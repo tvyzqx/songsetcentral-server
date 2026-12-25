@@ -48,3 +48,6 @@
 | 44 | Schriften (Lexend, Plus Jakarta Sans) liegen in der App, Ersatzschriften der Webversion auf der Zentrale | vorher lud die App sie von Google; Chinesisch, Japanisch und Koreanisch fehlen deshalb nur in der Webversion |
 | 45 | Kein automatisches Aufräumen verwaister Dateien auf dem Gerät | Dateien werden beim Löschen direkt entfernt; ein Aufräumer könnte bei mehreren Fenstern Daten treffen, der Nutzen ist klein |
 | 46 | Installationsskript, Befehl `songsetcentral` und Startdateien sind vorerst deutsch, Einrichtungsseite und Anleitung de/en | reicht für den Anfang |
+| 47 | Lizenz der App: MIT mit Commons Clause; der Server bleibt MIT | Vorgabe: jeder darf sie installieren und verändern, auch kommerziell, aber nicht verkaufen |
+| 48 | PDF-Ansicht mit `pdfrx` statt Syncfusion, `flutter_blue_plus` entfernt | beide verlangen je nach Nutzung eine Kauflizenz, das widerspräche Nr. 47 |
+| 49 | Docker-Image baut GitHub Actions aus den Paketen der Veröffentlichung | kein Zugang mit Paketrechten auf dem VPS nötig; Image und Pakete haben denselben Inhalt |

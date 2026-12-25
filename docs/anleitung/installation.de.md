@@ -3,9 +3,6 @@
 Die Zentrale verbindet die SongSetCentral-Apps deiner Band, deines Chors oder deines Vereins. Sie läuft auf
 deinem eigenen Computer oder Server. Die App funktioniert auch ganz ohne sie; du brauchst sie nur zum Teilen.
 
-> **Stand:** Paket und Docker-Image sind noch nicht veröffentlicht. Bis dahin entstehen sie mit
-> `tool/release/build-all.sh`, und `install.sh` bekommt das Paket mit `--bundle DATEI`.
-
 ## 1. Welcher Weg passt?
 
 | Du hast … | Nimm | Gut für |

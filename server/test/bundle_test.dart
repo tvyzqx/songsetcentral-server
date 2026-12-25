@@ -107,6 +107,11 @@ void main() {
         contains('The setDING authors'),
       );
     }
+    // The web app must not be sold: its license comes with it.
+    expect(
+      File('$bundle/LICENSES/SongSetCentral-app.txt').readAsStringSync(),
+      contains('Commons Clause'),
+    );
     expect(
       File('$bundle/LICENSES/PocketBase.md').readAsStringSync(),
       contains('MIT'),
