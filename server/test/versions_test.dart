@@ -382,6 +382,24 @@ void main() {
       expect(r.field('data.edit_policy.code'), 'deleted');
       expect((await stored(v['id']))['tempo'], 0);
     });
+
+    test('purged: nobody writes into what is left of it', () async {
+      final v = await version('all');
+      for (final change in ['deleted', 'purged']) {
+        (await f.admin.patch('song_versions', v['id'], {
+          change: true,
+        })).expectStatus(200);
+      }
+      for (final user in [f.member, f.admin]) {
+        final now = await stored(v['id']);
+        final r = await user.patch('song_versions', v['id'], {
+          'chordpro': 'hidden',
+          'revision': now['revision'],
+        });
+        r.expectStatus(403);
+      }
+      expect((await stored(v['id']))['chordpro'], '');
+    });
   });
 
   group('the default version', () {

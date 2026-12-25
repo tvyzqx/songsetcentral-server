@@ -36,7 +36,7 @@ function revs(record) {
 function checkConflict(e, fields) {
   if (!(e.auth && e.auth.collection().name === "users")) return;
   // Deleting for good clears the content; there is nothing to merge.
-  if (e.record.getBool("purged")) return;
+  if (e.record.getBool("purged") && !e.record.original().getBool("purged")) return;
   const list = changed(e.record, fields);
   if (list.length === 0) return;
   const base = e.requestInfo().body["revision"];

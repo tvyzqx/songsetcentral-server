@@ -101,7 +101,8 @@ function checkUpdate(e) {
   const userId = e.auth.id;
   const band = e.app.findRecordById("bands", record.getString("band"));
   // Deleting for good clears the content (trash.js).
-  const content = record.getBool("purged") ? [] : fields.changed(record, CONTENT);
+  const purging = record.getBool("purged") && !original.getBool("purged");
+  const content = purging ? [] : fields.changed(record, CONTENT);
   const policyChanged = record.getString("edit_policy") !== original.getString("edit_policy");
   const deletedChanged =
     record.getBool("deleted") !== original.getBool("deleted") ||
