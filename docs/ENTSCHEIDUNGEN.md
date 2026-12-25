@@ -37,3 +37,11 @@
 | 33 | Einladung im Browser: Token steht hinter `#` | landet in keinem Server-Protokoll |
 | 34 | „Meine Stimme“ fragt Singen und Spielen getrennt ab und zeigt immer an, was geöffnet wurde und wie sicher das ist | „Alt“ traf im Entwurf die Altblockflöte |
 | 35 | Bibliothekare sehen Namen und Art aller Gruppen | sonst könnten sie Stücke nicht gezielt freigeben |
+| 36 | Einrichtung nur mit Einmal-Code (12 Zeichen) aus dem Protokoll, nur solange der Server leer ist, einmalig | wer die Adresse zuerst findet, darf die Zentrale nicht übernehmen |
+| 37 | Der Schlüssel für Einladungslinks entsteht beim ersten Start in `keys/`, außerhalb von Daten und Sicherungen; geht er verloren, lassen sich nur alte Links nicht noch einmal anzeigen | niemand muss einen Schlüssel erfinden |
+| 38 | `SSC_SETTINGS_KEY` wird nicht automatisch gesetzt | sonst wäre eine Sicherung ohne den Schlüssel auf einem neuen Computer wertlos; das Risiko (Mailpasswort im Klartext in der Sicherung) steht in der Anleitung |
+| 39 | Sicherung vor einem Update macht der Server selbst, sobald eine andere Version die Daten öffnet; die letzten drei bleiben | gleich für Docker, Linux, Mac und Windows |
+| 40 | Compose-Datei öffnet Port 8090 im eigenen Netz; für öffentliche Server gibt es eine eigene Datei mit https | Laien brauchen im WLAN keinen weiteren Schritt; die App lehnt öffentliches http ab |
+| 41 | Mac und Windows bekommen ein Startfenster statt eines Dienstes und kein signiertes Paket | Signaturen kosten Geld (nicht freigegeben); zum Ausprobieren reicht es |
+| 42 | Mailversand über `SSC_SMTP_*` | sonst müsste jeder in die PocketBase-Verwaltung |
+| 43 | setDING-Website-Anleitungen durch eigene Anleitung de/en ersetzt; Tests nutzen die echten Dateien aus `install/` | nur eine Quelle |

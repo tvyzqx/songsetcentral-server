@@ -19,3 +19,16 @@ The server bundle and the Docker image contain the unmodified PocketBase program
 `tool/server/pocketbase.sha256`. Its licence is shipped next to it as `LICENSES/PocketBase.md`.
 
     Copyright (c) 2022 - present, Gani Georgiev
+
+## QR Code Generator for JavaScript (MIT)
+
+`server/pb_hooks/setup/qrcode.js` (https://github.com/kazuhikoarase/qrcode-generator, 2.0.4), unmodified.
+
+    Copyright (c) 2009 Kazuhiko Arase
+
+## Web app
+
+`pb_public/` in the bundles is the web build of SongSetCentral (https://github.com/tvyzqx/SongSetCentral).
+The licences of its packages are in `pb_public/assets/NOTICES`.
+It includes Verovio (LGPL-3.0-or-later, https://www.verovio.org), unmodified, with its licence texts in
+`pb_public/assets/assets/verovio/`.
