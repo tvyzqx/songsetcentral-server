@@ -45,3 +45,6 @@
 | 41 | Mac und Windows bekommen ein Startfenster statt eines Dienstes und kein signiertes Paket | Signaturen kosten Geld (nicht freigegeben); zum Ausprobieren reicht es |
 | 42 | Mailversand über `SSC_SMTP_*` | sonst müsste jeder in die PocketBase-Verwaltung |
 | 43 | setDING-Website-Anleitungen durch eigene Anleitung de/en ersetzt; Tests nutzen die echten Dateien aus `install/` | nur eine Quelle |
+| 44 | Schriften (Lexend, Plus Jakarta Sans) liegen in der App, Ersatzschriften der Webversion auf der Zentrale | vorher lud die App sie von Google; Chinesisch, Japanisch und Koreanisch fehlen deshalb nur in der Webversion |
+| 45 | Kein automatisches Aufräumen verwaister Dateien auf dem Gerät | Dateien werden beim Löschen direkt entfernt; ein Aufräumer könnte bei mehreren Fenstern Daten treffen, der Nutzen ist klein |
+| 46 | Installationsskript, Befehl `songsetcentral` und Startdateien sind vorerst deutsch, Einrichtungsseite und Anleitung de/en | reicht für den Anfang |
