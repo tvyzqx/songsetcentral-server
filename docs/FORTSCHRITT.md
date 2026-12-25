@@ -26,7 +26,8 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 
 - App: `main`, Repo öffentlich, Lizenz MIT mit Commons Clause. Worktree `/opt/songsetcentral-zentrale` (losgelöst auf `origin/main`); neue Arbeit auf einem neuen Zweig
 - Server: `main`, Repo öffentlich, Version 0.1.0 veröffentlicht. Image baut `.github/workflows/image.yml` beim Veröffentlichen
-- Zuletzt geprüft: App 653 Tests grün, Server 836 grün und 2 übersprungen, Zwei-Personen-Ablauf und PDF-Ansicht im Browser gegen das fertige Image
+- Zweig `feature/rechtslinks` in **beiden** Repos (2026-12-25, noch nicht gemergt, für 0.1.1): Links auf Impressum und Datenschutz über `SSC_IMPRINT_URL` und `SSC_PRIVACY_URL`, sichtbar bei Anmeldung, unter Profil, auf Einrichtungs-, Einladungs- und Passwortseite. Gesamtläufe: App 658 grün, Server 839 grün und 2 übersprungen; im Browser bei Desktop- und Handybreite geprüft (`b_recht.js`, `b_recht2.js`)
+- Zuvor geprüft (0.1.0): App 653 Tests grün, Server 836 grün und 2 übersprungen, Zwei-Personen-Ablauf und PDF-Ansicht im Browser gegen das fertige Image
 - Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.0), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst
 - Voller Serverlauf: `/root/arbeit-ssc-neutral/skripte/volltest.sh <name>` (braucht `zip` aus `/root/arbeit-ssc-neutral/werkzeug`, nicht installiert)
 - Vor dem Merge geprüft: App 4eb4b96 mit 646 Tests grün; Server seit dem Gesamtlauf nur Dokumente geändert, nicht erneut gelaufen
@@ -35,6 +36,14 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 - Browser: `/root/arbeit-ssc-neutral/skripte/browser.sh <skript.js>` (läuft als `nobody`), Helfer `lib_b.js`; ganzer Ablauf mit frischer Zentrale: `e2e.sh b_e5.js`
 
 **Nächster Schritt:** Zentrale unter https://ssc.t-velope.cc/setup einrichten, Xcode-Cloud-Workflow in Xcode anlegen (App-Eintrag und App-ID gibt es, `ios/ci_scripts/ci_post_clone.sh` liegt bereit, noch kein Lauf), dann iPhone-Test nach `docs/IPHONE-TEST.md`.
+
+Nachgeprüft am 2026-12-25: Zentrale noch nicht eingerichtet (0 Benutzer), Image in ghcr.io noch nicht öffentlich, bei Apple kein Xcode-Cloud-Produkt und kein Build. Den ersten Workflow kann nur Xcode anlegen, nicht die Schnittstelle.
+
+**Danach, der Reihe nach:**
+
+1. „Passwort vergessen“ auf der Live-Zentrale mit dem eigenen Konto testen. Der Versand ist eingerichtet (eigenes Postfach, Port 465), aber es ging noch keine E-Mail hinaus.
+2. Datenschutzerklärung für SongSetCentral schreiben und freigeben lassen (die auf t-velope.cc nennt nur Website und HereToKeep). Inhalt: Konto (Name, E-Mail), Stücke, Dateien und Setlisten, wer in der Gruppe was sieht, Zugriffsprotokolle mit IP-Adresse 7 Tage (`SSC_LOG_DAYS`), Sicherungen und ihre Dauer, E-Mail für vergessene Passwörter, Hoster und Cloudflare, Löschen des Kontos; für die App: Kamera, Mikrofon, Fotos, Bluetooth, lokales Netz, KI-Funktion mit eigenem Schlüssel, WebDAV. Braucht auch der App Store. Das Impressum auf t-velope.cc kann bleiben.
+3. `feature/rechtslinks` in beiden Repos mergen, Version 0.1.1 veröffentlichen, auf der Live-Zentrale die zwei Adressen eintragen und auf 0.1.1 aktualisieren.
 
 **Freigaben (Stand 2026-12-25, alle erteilt):**
 
@@ -46,6 +55,6 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 | 4 | Web-App und Zentrale auf dem VPS | läuft, Einrichtung offen |
 | 5 | Fehler bei setDING melden | erledigt: setDING/setDING#1958. Die langsamen Zugriffsregeln betrafen nur unser erweitertes Schema, nicht das Original (81 ms bei 100 Personen) |
 
-**Offen (klein):** Installationsskript und Startdateien nur deutsch; Echtzeit nicht genutzt (Abgleich jede Minute); Chinesisch/Japanisch/Koreanisch fehlen in der Webversion; Audio, Video und Links werden nicht geteilt; kein Mailversand auf der Live-Zentrale („Passwort vergessen“ geht dort nicht).
+**Offen (klein):** Installationsskript und Startdateien nur deutsch; Echtzeit nicht genutzt (Abgleich jede Minute); Chinesisch/Japanisch/Koreanisch fehlen in der Webversion; Audio, Video und Links werden nicht geteilt.
 
 Bleibt liegen: Testskripte `/root/arbeit-ssc-neutral/skripte`, fertige Pakete `/root/arbeit-ssc-neutral/pakete`, `zip` in `/root/arbeit-ssc-neutral/werkzeug`, PocketBase in `/root/.cache/songsetcentral`, Testbrowser `/tmp/ssc-browser`. Es laufen keine Testdienste oder Container.
