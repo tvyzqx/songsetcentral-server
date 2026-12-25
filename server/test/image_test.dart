@@ -101,9 +101,9 @@ void main() {
       expect(build.exitCode, 0, reason: '${build.stdout}${build.stderr}');
     }
 
-    final example = docExample('docker', 'docker-compose.yml');
+    final example = installFile('docker-compose.yml');
     final imageLine = RegExp(r'image: \S+');
-    final portLine = RegExp(r'"127\.0\.0\.1:8090:8090"');
+    final portLine = RegExp(r'"\$\{SSC_LISTEN\S+:8090"');
     expect(example, contains(imageLine));
     expect(example, contains(portLine));
     composeFile = '${work.path}/docker-compose.yml';
@@ -180,6 +180,7 @@ void main() {
       'CMD',
       '/songsetcentral/pocketbase',
       'healthcheck',
+      '--dev=false',
       '--encryptionEnv=SSC_SETTINGS_KEY',
     ]);
     expect(
@@ -195,6 +196,8 @@ void main() {
     config.expectStatus(200);
     expect(config.json['serverVersion'], bundle.version);
     expect(config.json['registration'], 'invite_only');
+    // An empty server shows its setup page first (setup_test.dart).
+    await pb.signUp();
     final page = await pb.guest.send('GET', '/');
     page.expectStatus(200);
     expect(page.raw.body, bundle.index);
@@ -243,6 +246,33 @@ void main() {
       '--encryptionEnv=SSC_SETTINGS_KEY',
     ]);
     expect('${check.stdout}${check.stderr}', contains('healthy'));
+  }, skip: _skip);
+
+  test('makes its key itself and restores a backup as documented', () async {
+    final pb = await PocketBase.remote(baseUrl);
+    addTearDown(pb.stop);
+    final f = await BandFixture.create(pb);
+    final before = await f.createSong(f.admin, title: 'Before');
+    const program = '/songsetcentral/pocketbase';
+    await compose(['exec', '-T', 'songsetcentral', program, 'backup', 'probe']);
+    final after = await f.createSong(f.admin, title: 'After');
+    await compose(['stop']);
+    final restore = await compose([
+      'run', '--rm', '-T', 'songsetcentral', 'restore', 'probe', //
+    ]);
+    expect('${restore.stdout}${restore.stderr}', contains('restored: probe'));
+    await compose(['up', '-d']);
+    await waitHealthy();
+    final again = await PocketBase.remote(baseUrl);
+    addTearDown(again.stop);
+    (await again.superuser.view(
+      'songs',
+      before['id'] as String,
+    )).expectStatus(200);
+    (await again.superuser.view(
+      'songs',
+      after['id'] as String,
+    )).expectStatus(404);
   }, skip: _skip);
 
   test('a backup is written into the volume', () async {

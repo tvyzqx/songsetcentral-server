@@ -23,7 +23,11 @@ final _pdf = utf8.encode(
 List<String> _execStart(String unit) {
   final joined = unit.replaceAll(RegExp(r'\\\n\s*'), ' ');
   final line = joined.split('\n').firstWhere((l) => l.startsWith('ExecStart='));
-  return line.substring('ExecStart='.length).trim().split(RegExp(r'\s+'));
+  return line
+      .substring('ExecStart='.length)
+      .trim()
+      .replaceFirst(r'$SSC_SERVE', '--http=127.0.0.1:8090')
+      .split(RegExp(r'\s+'));
 }
 
 late TestBundle _bundle;
@@ -152,6 +156,8 @@ void main() {
     final config = await pb.guest.send('GET', '/api/ssc/config');
     config.expectStatus(200);
     expect(config.json['serverVersion'], _bundle.version);
+    // An empty server shows its setup page first (setup_test.dart).
+    await pb.signUp();
     final page = await pb.guest.send('GET', '/');
     page.expectStatus(200);
     expect(page.raw.body, _bundle.index);
@@ -191,7 +197,7 @@ void main() {
     late List<String> exec;
 
     setUpAll(() {
-      exec = _execStart(docExample('native', 'songsetcentral.service'));
+      exec = _execStart(installFile('songsetcentral.service'));
     });
 
     /// The unit's command with its paths moved into [dir].
@@ -233,6 +239,8 @@ void main() {
       final config = await pb.guest.send('GET', '/api/ssc/config');
       config.expectStatus(200);
       expect(config.json['serverVersion'], _bundle.version);
+      // An empty server shows its setup page first (setup_test.dart).
+      await pb.signUp();
       final page = await pb.guest.send('GET', '/');
       page.expectStatus(200);
       expect(page.raw.body, _bundle.index);
@@ -280,6 +288,28 @@ void main() {
         expect(health.exitCode, 0, reason: '${health.stdout}${health.stderr}');
       },
     );
+
+    test('a new version saves the data before it touches them', () async {
+      final (dir, bundle) = await _unpack();
+      var pb = await start(dir, bundle);
+      addTearDown(() => pb.stop());
+      List<String> backups() => [
+        for (final f in Directory('${pb.dataDir}/backups').listSync())
+          if (f.path.endsWith('.zip')) f.uri.pathSegments.last,
+      ]..sort();
+      final stamp = File('$bundle/pb_hooks/ssc-version.txt');
+      for (final version in ['9.9.0', '9.9.0', '9.9.1', '9.9.2', '9.9.3']) {
+        pb = await pb.restart(
+          whileStopped: () => stamp.writeAsStringSync('$version\n'),
+        );
+      }
+      // One for each change of the version, the last three are kept.
+      expect(backups().map((b) => b.split('_from_').last), [
+        '9_9_0.zip',
+        '9_9_1.zip',
+        '9_9_2.zip',
+      ]);
+    });
 
     test('a backup restores the data', () async {
       final (dir, bundle) = await _unpack();

@@ -1,28 +1,25 @@
 #!/usr/bin/env bash
-# Builds the server bundle of a release (ADR-0063 §1):
+# Builds a server bundle:
 #
-#   songsetcentral-server-<version>-linux-<arch>.tar.gz
+#   songsetcentral-server-<version>-<platform>.tar.gz   (.zip for Windows)
 #     songsetcentral-server-<version>/
 #       pocketbase        the pinned PocketBase (PB_VERSION, checksum verified)
 #       pb_hooks/         server/pb_hooks, stamped with the version
 #       pb_migrations/    server/pb_migrations
-#       pb_public/        the web client (ADR-0018)
-#       VERSION
-#       LICENSES/         SongSetCentral and PocketBase
+#       pb_public/        the web app
+#       install/          Linux: install.sh with the service and the command
+#       SongSetCentral starten.*   macOS and Windows: start by double-click
+#       VERSION, LICENSES/
 #
-# and (re)writes SHA256SUMS for all bundles in the output directory. The bundle
-# runs as it is: `./pocketbase serve --http=127.0.0.1:8090` finds its hooks,
-# migrations and web client next to itself and creates pb_data/ there.
+# and (re)writes SHA256SUMS for all bundles in the output directory.
 #
 # Environment:
-#   ARCH            amd64 or arm64 (default: this machine)
+#   PLATFORM        linux-amd64, linux-arm64, macos-amd64, macos-arm64 or
+#                   windows-amd64 (default: Linux on this machine's processor)
 #   OUT             output directory (default: build/server-dist)
-#   WEB_DIR         an existing web build to bundle (default: built with
-#                   tool/build-web.sh into app/build/web)
+#   WEB_DIR         the web app's build, required (`flutter build web` in the
+#                   app repository, see tool/release/build-all.sh)
 #   SERVER_VERSION  version (default: tool/release/version-stamp.sh)
-#   SRC             checkout whose server/, LICENSE and version are bundled
-#                   (default: this repository), e.g. an older release for
-#                   the upgrade test (tool/server-dist/previous-bundle.sh)
 #   PB_VERSION      PocketBase version (default: PB_VERSION in the Makefile)
 #
 # Prints the path of the bundle.
@@ -31,19 +28,20 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 fail() { echo "build-bundle: $*" >&2; exit 1; }
 
-if [ -z "${ARCH:-}" ]; then
+if [ -z "${PLATFORM:-}" ]; then
   case "$(uname -m)" in
-    x86_64 | amd64) ARCH=amd64 ;;
-    aarch64 | arm64) ARCH=arm64 ;;
-    *) fail "unsupported architecture: $(uname -m); set ARCH" ;;
+    x86_64 | amd64) PLATFORM=linux-amd64 ;;
+    aarch64 | arm64) PLATFORM=linux-arm64 ;;
+    *) fail "unsupported architecture: $(uname -m); set PLATFORM" ;;
   esac
 fi
-case "$ARCH" in
-  amd64 | arm64) ;;
-  *) fail "ARCH must be amd64 or arm64, not $ARCH" ;;
+case "$PLATFORM" in
+  linux-amd64 | linux-arm64 | windows-amd64) pb_platform="${PLATFORM/-/_}" ;;
+  macos-amd64 | macos-arm64) pb_platform="darwin_${PLATFORM#macos-}" ;;
+  *) fail "unknown PLATFORM $PLATFORM" ;;
 esac
 
-SRC="${SRC:-$ROOT}"
+SRC="$ROOT"
 OUT="${OUT:-$ROOT/build/server-dist}"
 # Absolute, so the printed path works from any directory (#1064).
 mkdir -p "$OUT"
@@ -52,17 +50,10 @@ PB_VERSION="${PB_VERSION:-$(sed -n 's/^PB_VERSION *?= *//p' "$ROOT/Makefile")}"
 [ -n "$PB_VERSION" ] || fail "no PB_VERSION"
 version="${SERVER_VERSION:-$("$ROOT/tool/release/version-stamp.sh" "$SRC")}"
 
-if [ -z "${WEB_DIR:-}" ]; then
-  if ! command -v flutter >/dev/null 2>&1 && [ -x "$HOME/development/flutter/bin/flutter" ]; then
-    export PATH="$HOME/development/flutter/bin:$PATH"
-  fi
-  (cd "$ROOT/app" && flutter pub get >/dev/null)
-  "$ROOT/tool/build-web.sh" >&2
-  WEB_DIR="$ROOT/app/build/web"
-fi
+[ -n "${WEB_DIR:-}" ] || fail "set WEB_DIR to the build of the web app"
 [ -f "$WEB_DIR/index.html" ] || fail "no web build in $WEB_DIR (index.html missing)"
 
-pb="$("$ROOT/tool/server/fetch-pocketbase.sh" "$PB_VERSION" "linux_$ARCH")"
+pb="$("$ROOT/tool/server/fetch-pocketbase.sh" "$PB_VERSION" "$pb_platform")"
 
 name="songsetcentral-server-$version"
 tmp="$(mktemp -d)"
@@ -70,7 +61,17 @@ trap 'rm -rf "$tmp"' EXIT
 dir="$tmp/$name"
 mkdir -p "$dir/LICENSES"
 
-install -m 755 "$pb" "$dir/pocketbase"
+exe=pocketbase
+[ "$PLATFORM" != windows-amd64 ] || exe=pocketbase.exe
+install -m 755 "$pb" "$dir/$exe"
+case "$PLATFORM" in
+  linux-*)
+    mkdir "$dir/install"
+    cp "$SRC/install/install.sh" "$SRC/install/songsetcentral" "$SRC/install/songsetcentral.service" "$dir/install/"
+    ;;
+  macos-*) cp "$SRC/install/desktop/"*.command "$dir/" ;;
+  windows-*) cp "$SRC/install/desktop/"*.bat "$SRC/install/desktop/"*.ps1 "$dir/" ;;
+esac
 cp -R "$SRC/server/pb_hooks" "$SRC/server/pb_migrations" "$dir/"
 # Local stamps and placeholders are not part of a bundle.
 rm -f "$dir/pb_hooks/ssc-version.txt" "$dir/pb_hooks/.gitkeep" "$dir/pb_migrations/.gitkeep"
@@ -85,12 +86,18 @@ cp "$(dirname "$pb")/LICENSE.md" "$dir/LICENSES/PocketBase.md"
 chmod -R u+rwX,go+rX,go-w "$dir"
 
 mkdir -p "$OUT"
-archive="$OUT/$name-linux-$ARCH.tar.gz"
+archive="$OUT/$name-$PLATFORM.tar.gz"
+[ "$PLATFORM" != windows-amd64 ] || archive="$OUT/$name-$PLATFORM.zip"
 # Reproducible: sorted, no owners, the commit time as file time.
 mtime="$(git -C "$SRC" log -1 --format=%ct 2>/dev/null || date +%s)"
-tar --sort=name --owner=0 --group=0 --numeric-owner --mtime="@$mtime" \
-  -C "$tmp" -cf - "$name" | gzip -n >"$archive.part"
+if [ "$PLATFORM" = windows-amd64 ]; then
+  find "$tmp/$name" -exec touch -d "@$mtime" {} +
+  (cd "$tmp" && rm -f "$archive.part" && python3 -m zipfile -c "$archive.part" "$name")
+else
+  tar --sort=name --owner=0 --group=0 --numeric-owner --mtime="@$mtime" \
+    -C "$tmp" -cf - "$name" | gzip -n >"$archive.part"
+fi
 mv "$archive.part" "$archive"
 
-(cd "$OUT" && sha256sum songsetcentral-server-*.tar.gz >SHA256SUMS)
+(cd "$OUT" && find . -maxdepth 1 -name 'songsetcentral-server-*' ! -name '*.part' -printf '%f\n' | sort | xargs sha256sum >SHA256SUMS)
 echo "$archive"

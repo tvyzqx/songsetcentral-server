@@ -1,0 +1,41 @@
+# SongSetCentral-Zentrale mit eigener Domain; das https-Zertifikat kommt automatisch von Let's Encrypt.
+#
+#   echo "SSC_DOMAIN=chor.example.org" > .env
+#   docker compose -f docker-compose.https.yml up -d
+#
+# Die Domain muss auf diesen Computer zeigen, und die Ports 80 und 443 müssen aus dem Internet erreichbar sein.
+services:
+  songsetcentral:
+    image: ghcr.io/tvyzqx/songsetcentral-server:${SSC_VERSION:-latest}
+    restart: unless-stopped
+    command:
+      - serve
+      - ${SSC_DOMAIN:?Trage deine Domain als SSC_DOMAIN in die Datei .env ein}
+      - --dev=false
+      - --hooksWatch=false
+      - --encryptionEnv=SSC_SETTINGS_KEY
+    ports:
+      - "80:80"
+      - "443:443"
+    extra_hosts:
+      # Damit die Selbstprüfung ohne Umweg über das Internet auskommt.
+      - "${SSC_DOMAIN}:127.0.0.1"
+    environment:
+      SSC_URL: https://${SSC_DOMAIN}
+      SSC_HEALTH_URL: https://${SSC_DOMAIN}
+      SSC_TRUSTED_PROXY_HEADER: none
+      SSC_BACKUP_CRON: ${SSC_BACKUP_CRON:-0 3 * * *}
+      SSC_BACKUP_KEEP: ${SSC_BACKUP_KEEP:-14}
+      SSC_SMTP_HOST: ${SSC_SMTP_HOST:-}
+      SSC_SMTP_PORT: ${SSC_SMTP_PORT:-}
+      SSC_SMTP_USER: ${SSC_SMTP_USER:-}
+      SSC_SMTP_PASSWORD: ${SSC_SMTP_PASSWORD:-}
+      SSC_MAIL_FROM: ${SSC_MAIL_FROM:-}
+      TZ: ${TZ:-Europe/Berlin}
+    volumes:
+      - data:/songsetcentral/pb_data
+      - keys:/songsetcentral/keys
+
+volumes:
+  data:
+  keys:

@@ -91,11 +91,10 @@ function newToken() {
   return $security.randomString(TOKEN_LENGTH);
 }
 
-/// The secret for stored tokens: `SSC_INVITE_KEY`
-/// (`/etc/songsetcentral/songsetcentral.env` on the owner's servers, or the container's
-/// environment); the server does not start without it (ADR-0063).
+/// The secret for stored tokens: `SSC_INVITE_KEY` or the key the server made
+/// at its first start (lib/keys.js).
 function inviteSecret() {
-  return $os.getenv("SSC_INVITE_KEY") || "";
+  return require(`${__hooks}/lib/keys.js`).inviteKey();
 }
 
 /// Marks a `token_enc` encrypted with [tokenKey] (base64 has no ":").
@@ -265,22 +264,31 @@ function create(e) {
       });
     }
   }
-  const token = newToken();
-  const expires = expiry();
-  const invite = new Record(e.app.findCollectionByNameOrId("invites"));
-  invite.set("organization", orgId);
-  if (bandId) invite.set("band", bandId);
-  if (contactId) invite.set("contact", contactId);
-  setToken(invite, token);
-  invite.set("expires", expires);
-  invite.set("created_by", userId);
-  e.app.save(invite);
-  return e.json(200, {
-    id: invite.id,
-    token: token,
-    url: baseUrl(e.app) + "/invite/" + token,
-    expires: invite.getDateTime("expires").string(),
+  const issued = issue(e.app, {
+    organization: orgId,
+    band: bandId,
+    contact: contactId,
+    created_by: userId,
   });
+  return e.json(200, {
+    id: issued.id,
+    token: issued.token,
+    url: baseUrl(e.app) + "/invite/" + issued.token,
+    expires: issued.expires,
+  });
+}
+
+/// Saves a new invitation with [fields] and returns its id, token and expiry.
+function issue(app, fields) {
+  const token = newToken();
+  const invite = new Record(app.findCollectionByNameOrId("invites"));
+  for (const name of Object.keys(fields)) {
+    if (fields[name]) invite.set(name, fields[name]);
+  }
+  setToken(invite, token);
+  invite.set("expires", expiry());
+  app.save(invite);
+  return { id: invite.id, token: token, expires: invite.getDateTime("expires").string() };
 }
 
 /// Whether a band or organization membership stops being an active admin
@@ -671,6 +679,7 @@ module.exports = {
   lostAdmin,
   revokeLostRights,
   create,
+  issue,
   createFounder,
   link,
   preview,

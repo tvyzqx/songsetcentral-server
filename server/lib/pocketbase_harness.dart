@@ -129,6 +129,7 @@ class PocketBase {
       }
       migrations = older.path;
     }
+    environment = {'SSC_KEY_DIR': '${dir.path}/keys', ...environment};
     final data = '${dir.path}/pb_data';
     List<String> flags(String migrations) => [
       '--dir',

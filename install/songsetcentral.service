@@ -1,0 +1,34 @@
+# Installed by install.sh. SSC_SERVE in the environment file says where the
+# server listens: "--http=0.0.0.0:8090" or a domain with automatic https.
+[Unit]
+Description=SongSetCentral server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=songsetcentral
+Group=songsetcentral
+EnvironmentFile=/etc/songsetcentral/songsetcentral.env
+Environment=SSC_KEY_DIR=/var/lib/songsetcentral/keys
+ExecStart=/opt/songsetcentral/current/pocketbase serve $SSC_SERVE \
+  --dev=false \
+  --encryptionEnv=SSC_SETTINGS_KEY \
+  --dir=/var/lib/songsetcentral/pb_data \
+  --hooksDir=/opt/songsetcentral/current/pb_hooks \
+  --hooksWatch=false \
+  --migrationsDir=/opt/songsetcentral/current/pb_migrations \
+  --publicDir=/opt/songsetcentral/current/pb_public
+Restart=always
+RestartSec=5
+LimitNOFILE=4096
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/songsetcentral
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

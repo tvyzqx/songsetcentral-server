@@ -21,18 +21,20 @@ LABEL org.opencontainers.image.title="SongSetCentral server" \
 # volume is writable (created with its owner, so named volumes inherit it).
 COPY --chown=0:0 songsetcentral-${TARGETARCH}/ /songsetcentral/
 COPY --chown=65532:65532 pb_data/ /songsetcentral/pb_data/
+# The server's own key and the setup code, apart from the data and its backups.
+COPY --chown=65532:65532 keys/ /songsetcentral/keys/
 
 USER 65532:65532
 WORKDIR /songsetcentral
-VOLUME /songsetcentral/pb_data
+VOLUME ["/songsetcentral/pb_data", "/songsetcentral/keys"]
 EXPOSE 8090
 
 # The binary checks itself (no curl in distroless); every 2 s while starting.
 HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --start-interval=2s --retries=3 \
-  CMD ["/songsetcentral/pocketbase", "healthcheck", "--encryptionEnv=SSC_SETTINGS_KEY"]
+  CMD ["/songsetcentral/pocketbase", "healthcheck", "--dev=false", "--encryptionEnv=SSC_SETTINGS_KEY"]
 
 # --encryptionEnv: PocketBase's settings (the SMTP password among them) are
 # encrypted when SSC_SETTINGS_KEY is set (issue #1621); every command
 # needs the flag then, also the health check.
 ENTRYPOINT ["/songsetcentral/pocketbase"]
-CMD ["serve", "--encryptionEnv=SSC_SETTINGS_KEY", "--http=0.0.0.0:8090", "--dir=/songsetcentral/pb_data", "--hooksDir=/songsetcentral/pb_hooks", "--hooksWatch=false", "--migrationsDir=/songsetcentral/pb_migrations", "--publicDir=/songsetcentral/pb_public"]
+CMD ["serve", "--dev=false", "--encryptionEnv=SSC_SETTINGS_KEY", "--http=0.0.0.0:8090", "--dir=/songsetcentral/pb_data", "--hooksDir=/songsetcentral/pb_hooks", "--hooksWatch=false", "--migrationsDir=/songsetcentral/pb_migrations", "--publicDir=/songsetcentral/pb_public"]

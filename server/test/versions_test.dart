@@ -743,33 +743,36 @@ void main() {
     });
   });
 
-  test('leaders delete a version for good, after that nothing is left', () async {
-    final v = await version('leaders', data: {'chordpro': 'text'});
-    for (final (user, status) in [(f.member, 403), (f.admin, 200)]) {
-      final r = await user.patch('song_versions', v['id'], {
-        'deleted': true,
-        'purged': true,
-      });
-      expect(r.status, status, reason: '$r');
-    }
-    final now = await stored(v['id']);
-    expect(now['purged'], isTrue);
-    expect(now['chordpro'], '');
-    expect(
-      await pb.superuser.list(
-        'song_version_history',
-        filter: 'version = "${v['id']}"',
-      ),
-      isEmpty,
-    );
-    // A purged one does not come back.
-    expect(
-      (await f.admin.patch('song_versions', v['id'], {
-        'deleted': false,
-      })).status,
-      400,
-    );
-  });
+  test(
+    'leaders delete a version for good, after that nothing is left',
+    () async {
+      final v = await version('leaders', data: {'chordpro': 'text'});
+      for (final (user, status) in [(f.member, 403), (f.admin, 200)]) {
+        final r = await user.patch('song_versions', v['id'], {
+          'deleted': true,
+          'purged': true,
+        });
+        expect(r.status, status, reason: '$r');
+      }
+      final now = await stored(v['id']);
+      expect(now['purged'], isTrue);
+      expect(now['chordpro'], '');
+      expect(
+        await pb.superuser.list(
+          'song_version_history',
+          filter: 'version = "${v['id']}"',
+        ),
+        isEmpty,
+      );
+      // A purged one does not come back.
+      expect(
+        (await f.admin.patch('song_versions', v['id'], {
+          'deleted': false,
+        })).status,
+        400,
+      );
+    },
+  );
 
   test('nobody moves a version to another group or song', () async {
     final v = await version('all');

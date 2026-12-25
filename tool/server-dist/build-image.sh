@@ -4,7 +4,7 @@
 #
 # Environment:
 #   BUNDLE     the bundle (.tar.gz) to package (default: built now with
-#              tool/server-dist/build-bundle.sh, which takes ARCH, WEB_DIR,
+#              tool/server-dist/build-bundle.sh, which takes PLATFORM, WEB_DIR,
 #              SERVER_VERSION and PB_VERSION)
 #   BUNDLES    several bundles of one version (one per architecture) for a
 #              multi-platform build; needs PLATFORMS
@@ -52,7 +52,7 @@ for bundle in "${bundles[@]}"; do
   mv "$src" "$ctx/songsetcentral-$arch"
   rm -rf "$ctx/unpack"
 done
-mkdir "$ctx/pb_data"
+mkdir "$ctx/pb_data" "$ctx/keys"
 cp "$HERE/Dockerfile" "$ctx/Dockerfile"
 
 read -r -a images <<<"${IMAGE:-songsetcentral-server:${version//+/_}}"

@@ -8,8 +8,8 @@
 set -euo pipefail
 
 SRC="${1:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
-version="$(sed -n 's/^version: *\([^+]*\).*/\1/p' "$SRC/app/pubspec.yaml")"
-[ -n "$version" ] || { echo "no version in $SRC/app/pubspec.yaml" >&2; exit 1; }
+version="$(cat "$SRC/VERSION" 2>/dev/null || true)"
+[ -n "$version" ] || { echo "no version in $SRC/VERSION" >&2; exit 1; }
 
 dirty=""
 [ -z "$(git -C "$SRC" status --porcelain --untracked-files=no)" ] || dirty=".dirty"

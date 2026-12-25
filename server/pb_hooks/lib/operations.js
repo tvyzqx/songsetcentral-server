@@ -4,13 +4,6 @@
 // configuration, built-in backups and the health check, the same for the
 // native bundle and the Docker image.
 
-/// Environment variables the server does not start without.
-const REQUIRED = [
-  // Encrypts the stored invitation tokens (ADR-0005). Not generated here:
-  // a key written into pb_data would end up in every backup.
-  "SSC_INVITE_KEY",
-];
-
 const DEFAULT_BACKUP_CRON = "0 3 * * *";
 const DEFAULT_BACKUP_KEEP = 14;
 // Request logs (with IP addresses) are kept this many days; the privacy policy
@@ -43,11 +36,6 @@ function command(args) {
 /// console command such as `superuser upsert` or `founder-invite`.
 function serving() {
   return command($os.args) === "serve";
-}
-
-/// The names of the required variables that are missing or empty.
-function missingVariables() {
-  return REQUIRED.filter((name) => !($os.getenv(name) || "").trim());
 }
 
 /// The backup schedule from SSC_BACKUP_CRON and SSC_BACKUP_KEEP:
@@ -151,16 +139,11 @@ function checkSettingsKey(encryptionEnv, serving) {
   if (problem) throw new Error(`SongSetCentral cannot start: ${problem}`);
 }
 
-/// Refuses to serve without the required configuration, with a message that
-/// names what is missing or invalid, and logs the effective storage limit.
+/// Refuses to serve with an invalid configuration, with a message that names
+/// what is wrong, makes the key for stored invitation links when there is
+/// none, and logs the effective storage limit.
 function checkConfiguration() {
-  const missing = missingVariables();
-  if (missing.length > 0) {
-    throw new Error(
-      `SongSetCentral cannot start: missing environment variable(s) ${missing.join(", ")}. ` +
-        "Set them in the service's environment (see the self-hosting documentation).",
-    );
-  }
+  require(`${__hooks}/lib/keys.js`).ensureInviteKey();
   const limit = orgStorageLimitBytes();
   const text = limit === null ? "off" : `${limit / MB} MB`;
   console.log(`Storage limit per organization: ${text}`);
@@ -221,6 +204,40 @@ function applyApplicationSettings(app) {
     changed = true;
   }
   if (changed) app.save(settings);
+}
+
+/// Saves the public address (setup page, command `address`).
+function saveAddress(app, url) {
+  const settings = app.settings();
+  if (settings.meta.appURL === url) return;
+  settings.meta.appURL = url;
+  app.save(settings);
+}
+
+/// Takes the mail server over from SSC_SMTP_HOST, _PORT (587), _USER,
+/// _PASSWORD and SSC_MAIL_FROM. Without SSC_SMTP_HOST the admin UI's settings stay.
+/// Port 465 speaks TLS from the start, every other port uses STARTTLS.
+function applyMailSettings(app) {
+  const env = (name) => ($os.getenv(name) || "").trim();
+  const host = env("SSC_SMTP_HOST");
+  if (host === "") return;
+  const rawPort = env("SSC_SMTP_PORT") || "587";
+  if (!/^[1-9]\d{0,4}$/.test(rawPort)) {
+    throw new Error(`SSC_SMTP_PORT must be a port number, not "${rawPort}".`);
+  }
+  const from = env("SSC_MAIL_FROM") || env("SSC_SMTP_USER");
+  if (!require(`${__hooks}/lib/registration.js`).isMailAddress(from)) {
+    throw new Error("SSC_MAIL_FROM must be the mail address the server sends from.");
+  }
+  const settings = app.settings();
+  settings.smtp.enabled = true;
+  settings.smtp.host = host;
+  settings.smtp.port = Number(rawPort);
+  settings.smtp.username = env("SSC_SMTP_USER");
+  settings.smtp.password = $os.getenv("SSC_SMTP_PASSWORD") || "";
+  settings.smtp.tls = rawPort === "465";
+  settings.meta.senderAddress = from;
+  app.save(settings);
 }
 
 /// The number of days PocketBase keeps its request logs, from SSC_LOG_DAYS
@@ -310,7 +327,6 @@ function healthcheck(url) {
 module.exports = {
   command,
   serving,
-  missingVariables,
   backupConfig,
   orgStorageLimitBytes,
   personalStorageLimitBytes,
@@ -321,6 +337,8 @@ module.exports = {
   applyBackupSettings,
   publicUrl,
   applyApplicationSettings,
+  saveAddress,
+  applyMailSettings,
   logDays,
   applyLogSettings,
   trustedProxyHeaders,

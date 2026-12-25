@@ -2,19 +2,9 @@ import 'dart:io';
 
 import 'package:test/test.dart';
 
-/// The example file titled [title] on the self-hosting page [page]
-/// (`website/src/content/docs/self-hosting/<page>.mdx`), the same on the German
-/// and the English page (tool/server-dist/doc-example.py). The tests run what
-/// the documentation shows (ADR-0063 §5).
-String docExample(String page, String title) {
-  final r = Process.runSync('python3', [
-    '${Directory.current.parent.path}/tool/server-dist/doc-example.py',
-    page,
-    title,
-  ]);
-  if (r.exitCode != 0) throw StateError('${r.stderr}');
-  return r.stdout as String;
-}
+/// The file [name] of `install/`: the tests run what people install.
+String installFile(String name) =>
+    File('${Directory.current.parent.path}/install/$name').readAsStringSync();
 
 /// A free port of the system; it may be taken again before it is used.
 Future<int> freePort() async {

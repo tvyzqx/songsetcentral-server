@@ -34,13 +34,11 @@ Future<void> _expectRefused(
 
 void main() {
   group('required configuration', () {
-    test('the server does not start without SSC_INVITE_KEY', () async {
+    test('the server does not start when it cannot keep its key', () async {
       await _expectRefused({
         'SSC_INVITE_KEY': '',
-      }, 'missing environment variable(s) SSC_INVITE_KEY');
-      await _expectRefused({
-        'SSC_INVITE_KEY': '   ',
-      }, 'missing environment variable(s) SSC_INVITE_KEY');
+        'SSC_KEY_DIR': '/proc/keys-of-nobody',
+      }, 'cannot save its key in /proc/keys-of-nobody');
     });
 
     test('console commands work without it', () async {
@@ -518,26 +516,32 @@ void main() {
   });
 
   group('public address', () {
-    test('SSC_URL is used for invitation links, also after a restart', () async {
-      var pb = await PocketBase.start(
-        environment: {'SSC_URL': 'https://chor.example.org/'},
-      );
-      addTearDown(() => pb.stop());
-      final f = await BandFixture.create(pb);
-      final invite = await f.admin.send(
-        'POST',
-        '/api/ssc/invites',
-        body: {'organization': f.orgId},
-      );
-      expect(invite.json['url'], startsWith('https://chor.example.org/invite/'));
-      final settings = await pb.superuser.send('GET', '/api/settings');
-      expect(settings.field('meta.appName'), 'SongSetCentral');
-      pb = await pb.restart(
-        environment: {'SSC_URL': 'https://neu.example.org'},
-      );
-      final after = await pb.superuser.send('GET', '/api/settings');
-      expect(after.field('meta.appURL'), 'https://neu.example.org');
-    });
+    test(
+      'SSC_URL is used for invitation links, also after a restart',
+      () async {
+        var pb = await PocketBase.start(
+          environment: {'SSC_URL': 'https://chor.example.org/'},
+        );
+        addTearDown(() => pb.stop());
+        final f = await BandFixture.create(pb);
+        final invite = await f.admin.send(
+          'POST',
+          '/api/ssc/invites',
+          body: {'organization': f.orgId},
+        );
+        expect(
+          invite.json['url'],
+          startsWith('https://chor.example.org/invite/'),
+        );
+        final settings = await pb.superuser.send('GET', '/api/settings');
+        expect(settings.field('meta.appName'), 'SongSetCentral');
+        pb = await pb.restart(
+          environment: {'SSC_URL': 'https://neu.example.org'},
+        );
+        final after = await pb.superuser.send('GET', '/api/settings');
+        expect(after.field('meta.appURL'), 'https://neu.example.org');
+      },
+    );
 
     test('an invalid address stops the start with a message', () async {
       for (final value in ['chor.example.org', 'https://a b', 'ftp://x.de']) {

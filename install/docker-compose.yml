@@ -1,0 +1,36 @@
+# SongSetCentral-Zentrale / SongSetCentral server
+#
+#   docker compose up -d
+#   docker compose logs songsetcentral      → Adresse und Einmal-Code / address and one-time code
+#
+# So ist sie im eigenen Netz unter http://<Adresse dieses Computers>:8090 erreichbar.
+# Mit eigener Domain und https: docker-compose.https.yml.
+# Steht ein Reverse-Proxy oder Tunnel davor: SSC_LISTEN=127.0.0.1 und
+# SSC_TRUSTED_PROXY_HEADER=X-Forwarded-For (Cloudflare: CF-Connecting-IP) in eine Datei .env daneben.
+services:
+  songsetcentral:
+    image: ghcr.io/tvyzqx/songsetcentral-server:${SSC_VERSION:-latest}
+    restart: unless-stopped
+    ports:
+      - "${SSC_LISTEN:-0.0.0.0}:${SSC_PORT:-8090}:8090"
+    environment:
+      # Öffentliche Adresse, zum Beispiel https://chor.example.org. Leer: die aus der Einrichtung.
+      SSC_URL: ${SSC_URL:-}
+      SSC_TRUSTED_PROXY_HEADER: ${SSC_TRUSTED_PROXY_HEADER:-none}
+      # Tägliche Sicherung um 3 Uhr, die letzten 14 bleiben.
+      SSC_BACKUP_CRON: ${SSC_BACKUP_CRON:-0 3 * * *}
+      SSC_BACKUP_KEEP: ${SSC_BACKUP_KEEP:-14}
+      # E-Mail für vergessene Passwörter (freiwillig).
+      SSC_SMTP_HOST: ${SSC_SMTP_HOST:-}
+      SSC_SMTP_PORT: ${SSC_SMTP_PORT:-}
+      SSC_SMTP_USER: ${SSC_SMTP_USER:-}
+      SSC_SMTP_PASSWORD: ${SSC_SMTP_PASSWORD:-}
+      SSC_MAIL_FROM: ${SSC_MAIL_FROM:-}
+      TZ: ${TZ:-Europe/Berlin}
+    volumes:
+      - data:/songsetcentral/pb_data
+      - keys:/songsetcentral/keys
+
+volumes:
+  data:
+  keys:

@@ -128,8 +128,7 @@ void main() {
 
       // The example unit's command, with /opt/songsetcentral/current a link to the
       // bundle in use and the data in its own directory.
-      final unit = docExample(
-        'native',
+      final unit = installFile(
         'songsetcentral.service',
       ).replaceAll(RegExp(r'\\\n\s*'), ' ');
       final exec = unit
@@ -137,6 +136,7 @@ void main() {
           .firstWhere((l) => l.startsWith('ExecStart='))
           .substring('ExecStart='.length)
           .trim()
+          .replaceFirst(r'$SSC_SERVE', '--http=127.0.0.1:8090')
           .split(RegExp(r'\s+'));
       final link = Link('${work.path}/current')..createSync(previous);
       String map(String a) => a
@@ -181,12 +181,15 @@ void main() {
       final project =
           'songsetcentral-upgrade-test-${DateTime.now().microsecondsSinceEpoch}';
       var port = 0;
-      final example = docExample('docker', 'docker-compose.yml');
+      final example = installFile('docker-compose.yml');
       final composeFile = '${work.path}/docker-compose.yml';
       void write(String img) => File(composeFile).writeAsStringSync(
         example
             .replaceFirst(RegExp(r'image: \S+'), 'image: $img')
-            .replaceFirst('"127.0.0.1:8090:8090"', '"127.0.0.1:$port:8090"'),
+            .replaceFirst(
+              RegExp(r'"\$\{SSC_LISTEN\S+:8090"'),
+              '"127.0.0.1:$port:8090"',
+            ),
       );
       Future<ProcessResult> compose(List<String> args) async {
         final r = await Process.run('docker', [

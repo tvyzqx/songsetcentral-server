@@ -64,9 +64,9 @@ void main() {
         picks++;
         return original();
       };
-      // Without an invitation key the server refuses to start (ADR-0063).
+      // With an invalid limit the server refuses to start.
       await expectLater(
-        PocketBase.start(environment: {'SSC_INVITE_KEY': ''}),
+        PocketBase.start(environment: {'SSC_ORG_STORAGE_LIMIT_MB': 'x'}),
         throwsA(isA<StateError>()),
       );
       expect(picks, 1);

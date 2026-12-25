@@ -78,6 +78,8 @@ void main() {
   }
 
   test('serves the web build with security headers (#1196)', () async {
+    // An empty server shows its setup page first (setup_test.dart).
+    await pb.signUp();
     for (final path in ['/', '/main.dart.js', '/sets/abc']) {
       final r = await pb.guest.send('GET', path, headers: {'host': 'web.test'});
       r.expectStatus(200);
