@@ -436,16 +436,11 @@ function page(e, status, title, body) {
   e.response.header().set("Cache-Control", "no-store");
   return e.html(
     status,
-    `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
-      `<meta name="viewport" content="width=device-width, initial-scale=1">` +
-      `<meta name="robots" content="noindex">` +
-      `<title>${escapeHtml(title)}</title><style>` +
-      `body{font-family:system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem;line-height:1.5}` +
-      `button{padding:.75rem 1.25rem;background:#3f51b5;color:#fff;border:0;border-radius:.5rem;font:inherit;cursor:pointer}` +
-      `button.decline{background:#b3261e}` +
-      `textarea{width:100%;box-sizing:border-box;font:inherit;padding:.5rem}` +
-      `dt{color:#555}dd{margin:0 0 .75rem;white-space:pre-wrap}.hint{color:#555}` +
-      `</style></head><body><h1>${escapeHtml(title)}</h1>${body}</body></html>`,
+    require(`${__hooks}/lib/page.js`).frame(
+      "en",
+      escapeHtml(title),
+      `<h1>${escapeHtml(title)}</h1>${body}`,
+    ),
   );
 }
 

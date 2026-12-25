@@ -83,7 +83,7 @@ The server runs as long as the window is open.
 2. Enter the one-time code, then the name of your organization, the first group and your account.
 3. Send the invitation link to the others or show them the QR code.
 
-Connect your own app under **Collaborate → Connect** with the same address and your account.
+Connect your own app under **Groups → +** with the same address and your account.
 
 In your own Wi-Fi: give the computer a fixed address in the router. If it changes anyway, set the new one with the
 `address` command (see below); the others then connect their app to the new address.

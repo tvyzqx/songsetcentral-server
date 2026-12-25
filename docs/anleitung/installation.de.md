@@ -82,7 +82,7 @@ Die Zentrale läuft, solange das Fenster offen ist.
 2. Gib den Einmal-Code ein, dann den Namen eurer Organisation, die erste Gruppe und dein Konto.
 3. Schicke den Einladungslink an die anderen oder zeige ihnen den QR-Code.
 
-Verbinde deine eigene App unter **Team → Verbinden** mit derselben Adresse und deinem Konto.
+Verbinde deine eigene App unter **Gruppen → +** mit derselben Adresse und deinem Konto.
 
 Im eigenen WLAN: Gib dem Computer im Router eine feste Adresse. Ändert sie sich trotzdem, passt du sie mit dem
 Befehl `address` an (siehe unten); die anderen verbinden ihre App dann mit der neuen Adresse.

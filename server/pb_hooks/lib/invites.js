@@ -571,7 +571,7 @@ const TEXTS = {
     browserHint: "Oder ohne Installation im Browser:",
     install:
       "Noch keine App? Installiere SongSetCentral, öffne dann diesen Link nochmals " +
-      "oder füge ihn in der App unter „Team → Verbinden“ ein.",
+      "oder füge ihn in der App unter „Gruppen → +“ ein.",
     invalid: "Diese Einladung ist ungültig, abgelaufen oder widerrufen. Bitte um einen neuen Link.",
   },
   en: {
@@ -583,7 +583,7 @@ const TEXTS = {
     browserHint: "Or without installing, in the browser:",
     install:
       "No app yet? Install SongSetCentral, then open this link again " +
-      "or paste it in the app under “Collaborate → Connect”.",
+      "or paste it in the app under “Groups → +”.",
     invalid: "This invitation is invalid, expired or revoked. Please ask for a new link.",
   },
 };
@@ -605,7 +605,7 @@ function landing(e) {
     const org = organizationOf(e.app, invite);
     body =
       `<p>${escapeHtml(isFounder(invite) ? t.found(org.name) : t.invited(org.name))}</p>` +
-      `<p><a class="button" href="${escapeHtml(appLink(e.app, token))}">${escapeHtml(t.open)}</a></p>` +
+      `<p><a class="button start" href="${escapeHtml(appLink(e.app, token))}">${escapeHtml(t.open)}</a></p>` +
       `<p class="hint">${escapeHtml(t.install)}</p>` +
       (web.index() !== null
         ? `<p class="hint">${escapeHtml(t.browserHint)}</p>` +
@@ -613,7 +613,8 @@ function landing(e) {
           `${escapeHtml(t.browser)}</a></p>`
         : "");
   }
-  // Only the inline style above; links to the app and the web client are
+  const pageLang = lang.indexOf("de") === 0 ? "de" : "en";
+  // Only the inline style; links to the app and the web client are
   // navigations (#1196).
   web.securityHeaders(
     e.response.header(),
@@ -622,15 +623,11 @@ function landing(e) {
   );
   return e.html(
     200,
-    `<!doctype html><html><head><meta charset="utf-8">` +
-      `<meta name="viewport" content="width=device-width, initial-scale=1">` +
-      `<meta name="robots" content="noindex">` +
-      `<title>${escapeHtml(t.title)}</title><style>` +
-      `body{font-family:system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem;line-height:1.5}` +
-      `.button{display:inline-block;padding:.75rem 1.25rem;background:#3f51b5;color:#fff;border-radius:.5rem;text-decoration:none}` +
-      `.secondary{background:#fff;color:#3f51b5;border:1px solid #3f51b5}` +
-      `.hint{color:#555}</style></head><body><h1>${escapeHtml(t.title)}</h1>${body}` +
-      `${require(`${__hooks}/lib/legal.js`).footer(lang.indexOf("de") === 0 ? "de" : "en")}</body></html>`,
+    require(`${__hooks}/lib/page.js`).frame(
+      pageLang,
+      escapeHtml(t.title),
+      `<h1>${escapeHtml(t.title)}</h1>${body}${require(`${__hooks}/lib/legal.js`).footer(pageLang)}`,
+    ),
   );
 }
 
