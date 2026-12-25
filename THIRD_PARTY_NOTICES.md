@@ -29,6 +29,8 @@ The server bundle and the Docker image contain the unmodified PocketBase program
 ## Web app
 
 `pb_public/` in the bundles is the web build of SongSetCentral (https://github.com/tvyzqx/SongSetCentral).
+It is not covered by the MIT licence of this server but by MIT with the Commons Clause (free to use, change and
+pass on, not to be sold): `LICENSES/SongSetCentral-app.txt`.
 The licences of its packages are in `pb_public/assets/NOTICES`.
 It includes Verovio (LGPL-3.0-or-later, https://www.verovio.org), unmodified, with its licence texts in
 `pb_public/assets/assets/verovio/`.

@@ -79,6 +79,8 @@ echo "$version" >"$dir/pb_hooks/ssc-version.txt"
 cp -R "$WEB_DIR" "$dir/pb_public"
 echo "$version" >"$dir/VERSION"
 cp "$SRC/LICENSE" "$dir/LICENSES/SongSetCentral-server.txt"
+# The web app has a license of its own (MIT with the Commons Clause).
+cp "$SRC/tool/server-dist/LICENSE-app.txt" "$dir/LICENSES/SongSetCentral-app.txt"
 cp "$SRC/THIRD_PARTY_NOTICES.md" "$dir/LICENSES/"
 cp "$(dirname "$pb")/LICENSE.md" "$dir/LICENSES/PocketBase.md"
 # Readable for every user (the image runs the server as another user than

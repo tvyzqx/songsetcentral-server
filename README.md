@@ -9,3 +9,6 @@ Chöre, Orchester, Vereine und Einzelpersonen, auf dem eigenen Computer. Die App
 
 Auf Basis von [PocketBase](https://pocketbase.io) und dem Server von [setDING](https://github.com/setDING/setDING) (beide MIT),
 siehe `HERKUNFT.md` und `THIRD_PARTY_NOTICES.md`.
+
+**Lizenz:** Server MIT (`LICENSE`). Die mitgelieferte Web-App steht unter MIT mit Commons Clause: nutzen, selbst installieren
+und verändern ist frei, auch in Firmen, verkaufen nicht (`tool/server-dist/LICENSE-app.txt`).

@@ -3,9 +3,6 @@
 The server connects the SongSetCentral apps of your band, choir or club. It runs on your own computer or server.
 The app also works entirely without it; you only need it for sharing.
 
-> **Status:** the packages and the Docker image are not published yet. Until then `tool/release/build-all.sh`
-> builds them, and `install.sh` takes the package with `--bundle FILE`.
-
 ## 1. Which way fits?
 
 | You have … | Use | Good for |
