@@ -151,7 +151,7 @@ listRule:
   && ((id != ""
       && @request.auth.acc_bands ~ id)
     || (organization != ""
-      && @request.auth.acc_org_admin ~ organization))
+      && @request.auth.acc_org_manage ~ organization))
   && (organization.deleted = false
     || (organization != ""
       && @request.auth.acc_org_admin ~ organization))
@@ -161,7 +161,7 @@ viewRule:
   && ((id != ""
       && @request.auth.acc_bands ~ id)
     || (organization != ""
-      && @request.auth.acc_org_admin ~ organization))
+      && @request.auth.acc_org_manage ~ organization))
   && (organization.deleted = false
     || (organization != ""
       && @request.auth.acc_org_admin ~ organization))
