@@ -45,6 +45,15 @@ Nachgeprüft am 2026-12-25: Zentrale noch nicht eingerichtet (0 Benutzer), Image
 2. Datenschutzerklärung für SongSetCentral schreiben und freigeben lassen (die auf t-velope.cc nennt nur Website und HereToKeep). Inhalt: Konto (Name, E-Mail), Stücke, Dateien und Setlisten, wer in der Gruppe was sieht, Zugriffsprotokolle mit IP-Adresse 7 Tage (`SSC_LOG_DAYS`), Sicherungen und ihre Dauer, E-Mail für vergessene Passwörter, Hoster und Cloudflare, Löschen des Kontos; für die App: Kamera, Mikrofon, Fotos, Bluetooth, lokales Netz, KI-Funktion mit eigenem Schlüssel, WebDAV. Braucht auch der App Store. Das Impressum auf t-velope.cc kann bleiben.
 3. `feature/rechtslinks` in beiden Repos mergen, Version 0.1.1 veröffentlichen, auf der Live-Zentrale die zwei Adressen eintragen und auf 0.1.1 aktualisieren.
 
+**Neues Design (2026-12-25, App-Zweig `feature/studio-design`, baut auf `feature/rechtslinks` auf, gepusht, kein PR):**
+
+- Vorlage von Thomas umgesetzt; Regeln, Abweichungen und Vorschläge: `docs/DESIGN.md` im App-Repo. Kein neues Paket, keine Änderung an Datenbank, Abgleich oder Server
+- Geprüft: App 681 Tests grün, Analyse ohne Meldung; 24 davon neu (Navigation, Startseite, Übeliste, jede Seite in sechs Größen, Kontraste). Zwei-Personen-Ablauf und alle Seiten im Browser gegen eine frische Zentrale ohne Fehler: `/root/arbeit-ssc-neutral/skripte/design.sh`. Nicht geprüft: echte Geräte
+- Ältere Browserskripte (`b_e5.js`, `b_ende.js` …) passen nicht mehr zur neuen Navigation, `b_design.js` ersetzt sie
+- Dabei behoben: Bühnenmodus füllte bei kurzen Stücken die Fläche nicht; Überläufe bei Metronom, Terminen, KI-Einstellungen und leeren Listen
+- Datenschutzerklärung (de/en) liegt Thomas als Entwurf zur Freigabe vor, Punkt 2 oben. **Offen:** Die App bietet kein „Konto löschen“ (der Server kann es); Apple verlangt es für den App Store. Bis dahin nennt der Entwurf den Weg per E-Mail
+- Unverändert offen, erneut geprüft: Zentrale nicht eingerichtet (0 Benutzer), Image nicht öffentlich, kein Xcode-Cloud-Produkt
+
 **Freigaben (Stand 2026-12-25, alle erteilt):**
 
 | Nr. | Freigabe | Stand |
