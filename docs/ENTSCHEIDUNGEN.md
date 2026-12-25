@@ -32,7 +32,7 @@
 | 28 | Eigene Stücke, die von diesem Gerät eingestellt wurden, bleiben nach Entzug, Austritt oder „Zentrale entfernen“ als persönliches Stück | es war vorher das eigene Stück |
 | 29 | „Wer darf ändern“ und „Standard“ einer Fassung: die spätere Wahl gilt, ohne Rückfrage | dafür lohnt kein Konflikt |
 | 30 | Links, Audio und Video bleiben auf dem Gerät; abgeglichen werden Noten, PDF und Bilder | Konzept nennt nur Noten/Dateien bis 10 MB; Audio wäre schnell am Speicherlimit |
-| 31 | Abgleich beim Start, nach Änderungen, bei Netzrückkehr und jede Minute, keine Dauerverbindung | reicht für den Zweck, spart Akku |
+| 31 | Abgleich beim Start, nach Änderungen, bei Netzrückkehr und jede Minute; seit 0.1.3 zusätzlich Echtzeit, siehe 58 | der Minutenabgleich fängt alles auf, was die Echtzeit verpasst |
 | 32 | http nur im eigenen Netz (private Adressen, `.local`), sonst nur https | Passwörter wären sonst mitlesbar |
 | 33 | Einladung im Browser: Token steht hinter `#` | landet in keinem Server-Protokoll |
 | 34 | „Meine Stimme“ fragt Singen und Spielen getrennt ab und zeigt immer an, was geöffnet wurde und wie sicher das ist | „Alt“ traf im Entwurf die Altblockflöte |
@@ -45,10 +45,22 @@
 | 41 | Mac und Windows bekommen ein Startfenster statt eines Dienstes und kein signiertes Paket | Signaturen kosten Geld (nicht freigegeben); zum Ausprobieren reicht es |
 | 42 | Mailversand über `SSC_SMTP_*` | sonst müsste jeder in die PocketBase-Verwaltung |
 | 43 | setDING-Website-Anleitungen durch eigene Anleitung de/en ersetzt; Tests nutzen die echten Dateien aus `install/` | nur eine Quelle |
-| 44 | Schriften (Lexend, Plus Jakarta Sans) liegen in der App, Ersatzschriften der Webversion auf der Zentrale | vorher lud die App sie von Google; Chinesisch, Japanisch und Koreanisch fehlen deshalb nur in der Webversion |
+| 44 | Schriften (Lexend, Plus Jakarta Sans) liegen in der App, Ersatzschriften der Webversion auf der Zentrale | vorher lud die App sie von Google; Chinesisch, Japanisch und Koreanisch seit 0.1.3, siehe 57 |
 | 45 | Kein automatisches Aufräumen verwaister Dateien auf dem Gerät | Dateien werden beim Löschen direkt entfernt; ein Aufräumer könnte bei mehreren Fenstern Daten treffen, der Nutzen ist klein |
-| 46 | Installationsskript, Befehl `songsetcentral` und Startdateien sind vorerst deutsch, Einrichtungsseite und Anleitung de/en | reicht für den Anfang |
+| 46 | Installationsskript, Befehl `songsetcentral` und Startdateien seit 0.1.3 auch englisch, siehe 56 | |
 | 47 | Lizenz der App: MIT mit Commons Clause; der Server bleibt MIT | Vorgabe: jeder darf sie installieren und verändern, auch kommerziell, aber nicht verkaufen |
 | 48 | PDF-Ansicht mit `pdfrx` statt Syncfusion, `flutter_blue_plus` entfernt | beide verlangen je nach Nutzung eine Kauflizenz, das widerspräche Nr. 47 |
 | 49 | Docker-Image baut GitHub Actions aus den Paketen der Veröffentlichung | kein Zugang mit Paketrechten auf dem VPS nötig; Image und Pakete haben denselben Inhalt |
 | 50 | Impressum und Datenschutz sind zwei freiwillige Einstellungen (`SSC_IMPRINT_URL`, `SSC_PRIVACY_URL`), keine Texte im Programm | verantwortlich ist, wer die Zentrale betreibt; jeder verlinkt seine eigenen Seiten |
+| 51 | „Konto löschen“ bietet beim einzigen Admin zwei Wege an: jemand anderen zum Admin machen oder die Organisation mit dem Konto schließen | wer allein in seiner Organisation ist, könnte sein Konto sonst nie löschen; Apple verlangt, dass es immer geht |
+| 52 | Nach „Konto löschen“ bleiben die Daten auf dem Gerät als Bestand einer abgemeldeten Zentrale; abschaltbar. Ein neues Konto auf derselben Zentrale ersetzt sie, eigene Songs bleiben | Vorgabe; so ist nichts Fremdes als „eigenes“ Stück umetikettiert |
+| 53 | Anpinnen bleibt auf dem Gerät (wie Favoriten), Archivieren ist ein Feld der Setliste (`archived`, Migration 1800400000) mit den vorhandenen Rechten und Konfliktschutz | keine neue Regel nötig; kennt eine ältere Zentrale das Feld nicht, bleibt das Archiv auf dem Gerät |
+| 54 | Pausen und Ansagen sind Einträge vom Typ `text`; die Art steht in `icon` (`pause`, `talk`) | Apps bis 1.0.0 bewahren unbekannte Felder, und `icon` behält die Zentrale ohnehin. Ein anderer `type` hätte dort Scheinkonflikte ausgelöst |
+| 55 | Eigenes Zieltempo und Stift-Anmerkungen liegen nur auf dem Gerät | Übeliste ist persönlich; Anmerkungen zuerst ohne Abgleich (Vorgabe) |
+| 56 | Skripte sprechen Deutsch bei deutscher Systemsprache, sonst Englisch; `SSC_LANG` legt es fest. Startdateien gibt es unter beiden Namen, die alten bleiben | alte Anleitungen und Gewohnheiten stimmen weiter |
+| 57 | Noto-Schriften für Chinesisch, Japanisch, Koreanisch (SIL OFL) liegen ganz auf der Zentrale: 12 MB in 563 Teilen, der Browser holt nur die gebrauchten | die früher genannten 50 MB waren überschätzt |
+| 58 | Echtzeit ist nur eine Klingel: Die Meldung löst einen kleinen Abgleich aus (5 Anfragen statt 12), ihr Inhalt wird nie übernommen. Geräte warten verschieden lang (0,3–1,5 s); im Hintergrund ist die Leitung zu | Zusammenführen und Konflikte bleiben an einer Stelle; viele Geräte in einem WLAN bleiben unter der Anfragegrenze |
+| 59 | Verlassen einer Seite mit ungespeicherten Eingaben fragt nach; Wischen wirkt dort nicht | seit dem Wischen vom Rand wäre Text sonst schnell verloren |
+| 60 | Eine PDF wird beim Import ein eigener Song, benannt nach der Datei | einfachster Weg, viele Notenblätter auf einmal zu übernehmen; umkehrbar |
+| 61 | Anmerkungen auf Noten hängen am Takt und gelten je Fassung und Auswahl der Stimmen | die Zeilen brechen auf jedem Gerät anders um; ein Strich an der falschen Note wäre schlimmer als keiner |
+| 62 | Der Lauf vom 2026-12-25 abends heißt 0.1.3 | 0.1.2 war schon veröffentlicht und live; eine veröffentlichte Version wird nicht ersetzt |
