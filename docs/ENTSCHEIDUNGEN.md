@@ -10,7 +10,7 @@
 | 6 | Prüfsumme (`sha256`) schickt das hochladende Gerät mit, danach unveränderlich | Server-Hooks können Binärdaten nicht zuverlässig hashen; andere Geräte prüfen damit den Download |
 | 7 | Einladungslink zur App enthält die Adresse der Zentrale: `songsetcentral://invite/<token>?server=<url>` | die App ist an keinen Server gebunden |
 | 8 | P1: Freigabe je Gruppe klappt mit den setDING-Hooks, kein eigenes Schema nötig | Freigaben, Entzug, Austritt und Wieder-Freigabe sind getestet |
-| 9 | Zugriffsregeln ohne Verknüpfung über Mitgliedschaften: der Server führt je Person versteckte Felder `acc_…` | mit den setDING-Regeln dauerte eine Seite bei 3000 Stücken und 100 Personen über 30 s, jetzt 60 ms |
+| 9 | Zugriffsregeln ohne Verknüpfung über Mitgliedschaften: der Server führt je Person versteckte Felder `acc_…` | mit Regeln nach setDING-Art, erweitert um Freigaben je Gruppe, dauerte eine Seite bei 3000 Stücken und 100 Personen über 30 s, jetzt 60 ms (setDING selbst: 81 ms, dort gibt es keine Freigaben je Gruppe) |
 | 10 | Erste Freigaben kommen mit dem Anlegen des Stücks (`share_groups`), nicht danach | ein Stück ist nie kurz für zu viele sichtbar |
 | 11 | Ohne Angabe: Stücke von Verwaltern gehen an alle Gruppen, die einer Leitung an ihre Gruppen. Die App schickt immer eine Auswahl | verhält sich wie setDING, eine Leitung kann nie über ihre Gruppen hinaus freigeben |
 | 12 | Entfernt: `arrangements` (ersetzt durch `song_versions`), Setlisten anderer Gruppen und gruppenübergreifende Spielstatistik | die beiden Letzten zeigen Daten fremder Gruppen und werden von der App nicht gebraucht |
