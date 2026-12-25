@@ -47,6 +47,8 @@ Nachgeprüft am 2026-12-25: Zentrale noch nicht eingerichtet (0 Benutzer), Image
 
 Erledigt am 2026-12-25: Datenschutzerklärung (de/en) freigegeben und veröffentlicht, feste Adresse https://t-velope.cc/songsetcentral/privacy/ (leitet nach Browsersprache weiter; Quelle im Homepage-Repo `src/pages/[lang]/songsetcentral/privacy.astro`); 0.1.1 veröffentlicht und live.
 
+**Logo und Designdetails (2026-12-25 abends, in `main`, noch nicht live, für 0.1.2):** Logo von Thomas als App-Symbol, Startbild, Browser-Symbol und in der App; Einrichtungs-, Einladungs- und Passwortseite im neuen Design (`server/pb_hooks/lib/page.js`, `setup/setup.css`); Wochendiagramm, Textgröße im Reader, „Öffnen“-Knöpfe. App 681 und Server 839 Tests grün, Browserlauf `design.sh` ohne Fehler.
+
 **Neues Design (2026-12-25, seit 2026-12-25 in `main`, samt `feature/rechtslinks`):**
 
 - Vorlage von Thomas umgesetzt; Regeln, Abweichungen und Vorschläge: `docs/DESIGN.md` im App-Repo. Kein neues Paket, keine Änderung an Datenbank, Abgleich oder Server
