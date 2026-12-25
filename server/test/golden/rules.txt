@@ -959,6 +959,7 @@ fields:
   agenda text max=5000
   goals text max=5000
   follow_up text max=5000
+  tasks json maxSize=200000
   revision number onlyInt=true
   updated_by relation collectionId=users maxSelect=1
   deleted bool

@@ -64,3 +64,19 @@
 | 60 | Eine PDF wird beim Import ein eigener Song, benannt nach der Datei | einfachster Weg, viele Notenblätter auf einmal zu übernehmen; umkehrbar |
 | 61 | Anmerkungen auf Noten hängen am Takt und gelten je Fassung und Auswahl der Stimmen | die Zeilen brechen auf jedem Gerät anders um; ein Strich an der falschen Note wäre schlimmer als keiner |
 | 62 | Der Lauf vom 2026-12-25 abends heißt 0.1.3 | 0.1.2 war schon veröffentlicht und live; eine veröffentlichte Version wird nicht ersetzt |
+| 63 | Akkorde gehören zum Stück, nicht zur Stimme, an der die Datei sie speichert | sie bleiben sichtbar, wenn die Gesangsstimme ausgeblendet ist; über einer transponierenden Stimme stehen sie, wie diese liest |
+| 64 | Drei Reiter „ChordPro“, „Noten“, „Kombiniert“; „So lese ich“ und „Meine Stimme“ wählen, womit ein Song aufgeht. Beides bleibt auf dem Gerät | Vorgabe; ein Song, jeder sieht was er braucht |
+| 65 | Zusammengeführt wird in eine eigene persönliche Fassung „Kombiniert“; sie wird nicht zur aktiven Fassung | beide Originalansichten bleiben normal nutzbar |
+| 66 | Paare: gleicher Titel oder Dateiname und genau ein Gegenstück gelten als sicher. Alles andere steht zur Auswahl. Zwei Songs derselben Zentrale werden nicht vereinigt | ein Stück der Gruppe müsste sonst für alle gelöscht werden |
+| 67 | Jede Silbe und jeder Akkord bekommt einen Abstand zur nächstbesten Stelle; ist er klein, wird markiert | „lieber einen Song mehr in die Liste“; Zahlen in ZUSAMMENFUEHREN.md |
+| 68 | Silbentrennung aus tex-hyphen (Deutsch MIT, Englisch frei kopierbar), für Englisch zusätzlich Silbenzahlen aus dem CMU Pronouncing Dictionary (BSD) | englische Schreibung verrät die Silbenzahl nicht; ohne die Zahlen blieben Fehler unbemerkt |
+| 69 | Akkorde einer Einleitung, die in den Noten fehlt, werden ausgelassen, ohne den Song auf die Liste zu setzen | es steht nichts Falsches in den Noten, und fast jede ChordPro-Datei hat eine Einleitung |
+| 70 | Text in den Noten nutzt die mitgelieferte Schrift Tinos (SIL OFL) | der Notensatz rechnet mit den Breiten von Times; auf Geräten ohne Times stießen Silben aneinander |
+| 71 | Noten werden als Bild in das PDF gesetzt, Schrift außerhalb von Latein ebenso | funktioniert für jede Schrift ohne große Schriftdateien und ohne fremde Server |
+| 72 | Termine, Proben und Umfragen haben die Rechte von Setlisten: Leitung, Planer und Organisations-Admins schreiben, alle Mitglieder lesen. Antworten schreibt nur die Person selbst | wer den Auftritt plant, plant auch den Termin |
+| 73 | Songs und Aufgaben einer Probe liegen als Liste in der Probe | wie die Einträge einer Setliste; ein Datensatz, ein Konfliktschutz |
+| 74 | Bestehende Termine bleiben auf dem Gerät und können einzeln einer Gruppe gegeben werden | nichts wird ungefragt geteilt |
+| 75 | Stift-Anmerkungen nutzen die vorhandene, private Sammlung `annotations`: je Strich zusammengeführt | geht schon mit einer Zentrale 0.1.3; Anmerkungen auf persönlichen Fassungen bleiben auf dem Gerät |
+| 76 | „Ersetzen“ beim Import legt den bisherigen Inhalt als Fassung „Vor dem Ersetzen“ ab | nichts geht verloren |
+| 77 | Listen lesen Songs ohne den Noteninhalt | bei 1000 Songs las sonst jede Änderung alle Noten neu |
+| 78 | Tippen am Rand blättert auf der Bühne, die Mitte blendet die Bedienung ein und aus | Vorgabe „blättern per Tipp“; vorher schaltete jeder Tipp die Bedienung |
