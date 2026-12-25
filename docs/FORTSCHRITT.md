@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (E0–E12 abgeschlossen und nach `main` gemergt am 2026-12-25; bei „in Arbeit seit …“ keine zweite Sitzung beginnen)
+**Status: in Arbeit seit 2026-12-25 21:20** (langer Lauf für 0.1.4: Ansichten, Gemeinsam arbeiten, Alltag; bei „in Arbeit seit …“ keine zweite Sitzung beginnen)
 
 | Etappe | Stand | Beleg |
 |---|---|---|
