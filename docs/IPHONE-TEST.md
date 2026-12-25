@@ -1,6 +1,6 @@
 # iPhone-Test der Zentrale (höchstens 15 Minuten)
 
-Voraussetzung: TestFlight-Build aus `feature/eigene-zentrale`, eine laufende Zentrale (zum Beispiel per Paket auf dem
+Voraussetzung: TestFlight-Build aus `main` der App, eine laufende Zentrale (zum Beispiel per Paket auf dem
 Mac) und ein zweites Gerät oder ein Browser unter der Adresse der Zentrale. Alles, was am Computer geprüft
 werden konnte, ist geprüft; hier geht es nur um das, was nur ein echtes iPhone zeigt.
 

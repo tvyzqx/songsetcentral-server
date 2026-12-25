@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (E0–E12 abgeschlossen am 2026-12-25; bei „in Arbeit seit …“ keine zweite Sitzung beginnen)
+**Status: frei** (E0–E12 abgeschlossen und nach `main` gemergt am 2026-12-25; bei „in Arbeit seit …“ keine zweite Sitzung beginnen)
 
 | Etappe | Stand | Beleg |
 |---|---|---|
@@ -24,15 +24,26 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 
 **Nicht geprüft:** echte iPhones, Android-Geräte, Windows- und Mac-Rechner; automatisches https mit echter Domain; ARM-Paket auf echtem Gerät.
 
-- App: Worktree `/opt/songsetcentral-zentrale`, Zweig `feature/eigene-zentrale`
-- Server: `/opt/songsetcentral-server`, Zweig `feature/zentrale`; `main` = unveränderte Übernahme
+- App: PR 3 gemergt (778c84d). Worktree `/opt/songsetcentral-zentrale` steht noch auf `feature/eigene-zentrale`; neue Arbeit auf einem neuen Zweig von `origin/main`
+- Server: `/opt/songsetcentral-server`, PR 1 gemergt; die unveränderte Übernahme ist der Stand vor diesem Merge
+- App-PR 2 (Akkord-Vereinfachung, Ordner `/opt/songsetcentral`): `main` eingearbeitet, Konflikt gelöst, 653 Tests grün; Merge nicht freigegeben
 - Voller Serverlauf: `/root/arbeit-ssc-neutral/skripte/volltest.sh <name>` (braucht `zip` aus `/root/arbeit-ssc-neutral/werkzeug`, nicht installiert)
-- Letzter App-Commit: 4eb4b96; der letzte Server-Commit ist der dieses Eintrags
+- Vor dem Merge geprüft: App 4eb4b96 mit 646 Tests grün; Server seit dem Gesamtlauf nur Dokumente geändert, nicht erneut gelaufen
 - Umgebung: `. /opt/toolchains/env.sh`
 - Testserver: `/root/arbeit-ssc-neutral/skripte/testzentrale.sh <port> <name>` (nur 127.0.0.1), beenden mit `… <port> <name> stop`
 - Browser: `/root/arbeit-ssc-neutral/skripte/browser.sh <skript.js>` (läuft als `nobody`), Helfer `lib_b.js`; ganzer Ablauf mit frischer Zentrale: `e2e.sh b_e5.js`
 
-**Nächster Schritt:** iPhone-Test nach `docs/IPHONE-TEST.md`, gefundene Fehler beheben, dann über Merge und Veröffentlichung entscheiden.
+**Nächster Schritt:** Weg für einen TestFlight-Build schaffen: In `codemagic.yaml` der App sind signierter iOS-Bau und Upload auskommentiert (Freigabe 1 offen). Dann iPhone-Test nach `docs/IPHONE-TEST.md` (noch nicht gemacht) und gefundene Fehler beheben.
+
+**Freigaben (Stand 2026-12-25):**
+
+| Nr. | Freigabe | Stand |
+|---|---|---|
+| 1 | TestFlight-Build | offen |
+| 2 | Server-PR 1 und App-PR 3 mergen | erteilt, erledigt |
+| 3 | Server-Repo, Pakete und Docker-Image veröffentlichen | offen; vorher Lizenz für das App-Repo wählen |
+| 4 | Öffentliche Web-App oder eigene Zentrale auf dem VPS | offen |
+| 5 | Issue bei setDING (langsame Zugriffsregeln, verlorene gleichzeitige Änderungen) | offen |
 
 **Offen (klein):** Installationsskript und Startdateien nur deutsch; Echtzeit nicht genutzt (Abgleich jede Minute); Chinesisch/Japanisch/Koreanisch fehlen in der Webversion; Audio, Video und Links werden nicht geteilt; eigene Lizenz für das App-Repo fehlt (nötig, bevor das Paket mit der Web-App öffentlich wird).
 
