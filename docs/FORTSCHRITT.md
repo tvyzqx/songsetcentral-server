@@ -25,10 +25,11 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 **Nicht geprüft:** echte iPhones, Android-Geräte, Windows- und Mac-Rechner; automatisches https mit echter Domain; ARM-Paket auf echtem Gerät.
 
 - App: `main`, Repo öffentlich, Lizenz MIT mit Commons Clause. Worktree `/opt/songsetcentral-zentrale` (losgelöst auf `origin/main`); neue Arbeit auf einem neuen Zweig
-- Server: `main`, Repo öffentlich, Version 0.1.0 veröffentlicht. Image baut `.github/workflows/image.yml` beim Veröffentlichen
+- Server: `main`, Repo öffentlich, Version 0.1.1 veröffentlicht (2026-12-25). Image baut `.github/workflows/image.yml` beim Veröffentlichen
 - Zweig `feature/rechtslinks` in **beiden** Repos (2026-12-25, inzwischen in `main`, für 0.1.1): Links auf Impressum und Datenschutz über `SSC_IMPRINT_URL` und `SSC_PRIVACY_URL`, sichtbar bei Anmeldung, unter Profil, auf Einrichtungs-, Einladungs- und Passwortseite. Gesamtläufe: App 658 grün, Server 839 grün und 2 übersprungen; im Browser bei Desktop- und Handybreite geprüft (`b_recht.js`, `b_recht2.js`)
+- Geprüft für 0.1.1: Server 839 grün; Aktualisierung von 0.1.0 mit Daten als Paket und als Image grün (`upgrade_test`, die zwei sonst übersprungenen Tests; Umgebungsvariablen `SSC_TEST_PREVIOUS_BUNDLE`, `SSC_TEST_BUNDLE`, `SSC_TEST_PREVIOUS_IMAGE`, `SSC_TEST_IMAGE`); alle Seiten im Browser mit `design.sh` ohne Fehler; App-Code seit dem Lauf mit 681 Tests unverändert
 - Zuvor geprüft (0.1.0): App 653 Tests grün, Server 836 grün und 2 übersprungen, Zwei-Personen-Ablauf und PDF-Ansicht im Browser gegen das fertige Image
-- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.0), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst
+- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.1, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. **Solange das Image in ghcr.io privat ist**, kann der VPS es nicht laden: vor dem Stoppen lokal aus dem Release-Paket bauen (`BUNDLE=… IMAGE=ghcr.io/tvyzqx/songsetcentral-server:<version> tool/server-dist/build-image.sh`), dann `docker compose up -d --pull never`
 - Voller Serverlauf: `/root/arbeit-ssc-neutral/skripte/volltest.sh <name>` (braucht `zip` aus `/root/arbeit-ssc-neutral/werkzeug`, nicht installiert)
 - Vor dem Merge geprüft: App 4eb4b96 mit 646 Tests grün; Server seit dem Gesamtlauf nur Dokumente geändert, nicht erneut gelaufen
 - Umgebung: `. /opt/toolchains/env.sh`
@@ -42,8 +43,9 @@ Nachgeprüft am 2026-12-25: Zentrale noch nicht eingerichtet (0 Benutzer), Image
 **Danach, der Reihe nach:**
 
 1. „Passwort vergessen“ auf der Live-Zentrale mit dem eigenen Konto testen. Der Versand ist eingerichtet (eigenes Postfach, Port 465), aber es ging noch keine E-Mail hinaus.
-2. Datenschutzerklärung für SongSetCentral schreiben und freigeben lassen (die auf t-velope.cc nennt nur Website und HereToKeep). Inhalt: Konto (Name, E-Mail), Stücke, Dateien und Setlisten, wer in der Gruppe was sieht, Zugriffsprotokolle mit IP-Adresse 7 Tage (`SSC_LOG_DAYS`), Sicherungen und ihre Dauer, E-Mail für vergessene Passwörter, Hoster und Cloudflare, Löschen des Kontos; für die App: Kamera, Mikrofon, Fotos, Bluetooth, lokales Netz, KI-Funktion mit eigenem Schlüssel, WebDAV. Braucht auch der App Store. Das Impressum auf t-velope.cc kann bleiben.
-3. Version 0.1.1 veröffentlichen (beide Repos sind auf `main` aktuell), auf der Live-Zentrale die zwei Adressen eintragen und auf 0.1.1 aktualisieren.
+2. „Konto löschen“ in die App einbauen (Apple verlangt es für den App Store), danach den Abschnitt „Konto löschen“ der Datenschutzerklärung anpassen.
+
+Erledigt am 2026-12-25: Datenschutzerklärung (de/en) freigegeben und veröffentlicht, feste Adresse https://t-velope.cc/songsetcentral/privacy/ (leitet nach Browsersprache weiter; Quelle im Homepage-Repo `src/pages/[lang]/songsetcentral/privacy.astro`); 0.1.1 veröffentlicht und live.
 
 **Neues Design (2026-12-25, seit 2026-12-25 in `main`, samt `feature/rechtslinks`):**
 
@@ -51,7 +53,7 @@ Nachgeprüft am 2026-12-25: Zentrale noch nicht eingerichtet (0 Benutzer), Image
 - Geprüft: App 681 Tests grün, Analyse ohne Meldung; 24 davon neu (Navigation, Startseite, Übeliste, jede Seite in sechs Größen, Kontraste). Zwei-Personen-Ablauf und alle Seiten im Browser gegen eine frische Zentrale ohne Fehler: `/root/arbeit-ssc-neutral/skripte/design.sh`. Nicht geprüft: echte Geräte
 - Ältere Browserskripte (`b_e5.js`, `b_ende.js` …) passen nicht mehr zur neuen Navigation, `b_design.js` ersetzt sie
 - Dabei behoben: Bühnenmodus füllte bei kurzen Stücken die Fläche nicht; Überläufe bei Metronom, Terminen, KI-Einstellungen und leeren Listen
-- Datenschutzerklärung (de/en) liegt Thomas als Entwurf zur Freigabe vor, Punkt 2 oben. **Offen:** Die App bietet kein „Konto löschen“ (der Server kann es); Apple verlangt es für den App Store. Bis dahin nennt der Entwurf den Weg per E-Mail
+- **Offen:** Die App bietet kein „Konto löschen“ (der Server kann es); Apple verlangt es für den App Store. Bis dahin nennt die Datenschutzerklärung den Weg per E-Mail
 - Unverändert offen, erneut geprüft: Zentrale nicht eingerichtet (0 Benutzer), Image nicht öffentlich, kein Xcode-Cloud-Produkt
 
 **Freigaben (Stand 2026-12-25, alle erteilt):**
