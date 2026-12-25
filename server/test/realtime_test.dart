@@ -1,6 +1,6 @@
-// Live events after a right was taken away. The app does not use them, but
-// PocketBase offers them to everybody who signs in, and a connection stays
-// open while rights change.
+// Live events after a right was taken away. The app takes them as a sign to
+// sync, PocketBase offers them to everybody who signs in, and a connection
+// stays open while rights change.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
