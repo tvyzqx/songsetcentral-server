@@ -629,7 +629,8 @@ function landing(e) {
       `body{font-family:system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem;line-height:1.5}` +
       `.button{display:inline-block;padding:.75rem 1.25rem;background:#3f51b5;color:#fff;border-radius:.5rem;text-decoration:none}` +
       `.secondary{background:#fff;color:#3f51b5;border:1px solid #3f51b5}` +
-      `.hint{color:#555}</style></head><body><h1>${escapeHtml(t.title)}</h1>${body}</body></html>`,
+      `.hint{color:#555}</style></head><body><h1>${escapeHtml(t.title)}</h1>${body}` +
+      `${require(`${__hooks}/lib/legal.js`).footer(lang.indexOf("de") === 0 ? "de" : "en")}</body></html>`,
   );
 }
 

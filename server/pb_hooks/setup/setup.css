@@ -44,5 +44,7 @@ button:disabled { opacity: .6; cursor: default; }
 .link { overflow-wrap: anywhere; text-align: center; font-family: ui-monospace, monospace; font-size: .9rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
 #expires { text-align: center; }
+footer { display: flex; flex-wrap: wrap; gap: 0 1.25rem; justify-content: center; margin-top: 2rem; }
+footer a { color: inherit; padding: .75rem 0; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 [hidden] { display: none !important; }

@@ -109,6 +109,9 @@ SSC_BACKUP_KEEP="14"
 #SSC_SMTP_USER="chor@example.org"
 #SSC_SMTP_PASSWORD=""
 #SSC_MAIL_FROM="chor@example.org"
+# Links auf Impressum und Datenschutz (freiwillig):
+#SSC_IMPRINT_URL="https://example.org/impressum"
+#SSC_PRIVACY_URL="https://example.org/datenschutz"
 T
 elif [ "$mode" != lan ]; then
   echo "Die Einstellungen in $ENV bleiben, wie sie sind."

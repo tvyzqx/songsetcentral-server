@@ -3,6 +3,8 @@
   const TEXTS = {
     de: {
       other_language: "English",
+      imprint: "Impressum",
+      privacy: "Datenschutz",
       title: "Deine Zentrale einrichten",
       intro: "Das dauert zwei Minuten. Danach kannst du die anderen einladen.",
       codeTitle: "1. Einmal-Code",
@@ -49,6 +51,8 @@
     },
     en: {
       other_language: "Deutsch",
+      imprint: "Legal notice",
+      privacy: "Privacy policy",
       title: "Set up your server",
       intro: "This takes two minutes. Then you can invite the others.",
       codeTitle: "1. One-time code",
@@ -145,6 +149,21 @@
     }
   }
 
+  // The operator's own pages, if the server has any (SSC_IMPRINT_URL, SSC_PRIVACY_URL).
+  async function showLegal() {
+    try {
+      const config = await (await fetch("/api/ssc/config")).json();
+      for (const [id, url] of [["imprint", config.imprintUrl], ["privacy", config.privacyUrl]]) {
+        if (!url) continue;
+        $(id).href = url;
+        $(id).hidden = false;
+        $("legal").hidden = false;
+      }
+    } catch (_) {
+      // Without an answer the page works as before, only without the links.
+    }
+  }
+
   const FIELDS = ["code", "organization", "group", "first_name", "last_name", "email", "password", "address"];
 
   form.addEventListener("submit", async (event) => {
@@ -211,4 +230,5 @@
 
   $("address").value = location.origin;
   render();
+  showLegal();
 })();

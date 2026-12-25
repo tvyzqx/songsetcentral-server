@@ -20,12 +20,16 @@ onBootstrap((e) => {
       "SSC_OPERATOR_CONTACT is not a mail address; the app offers no request for an organization.",
     );
   }
+  for (const name of require(`${__hooks}/lib/legal.js`).invalidSettings()) {
+    console.error(`${name} is not a web address (https://…); the link is not shown.`);
+  }
 });
 
 // Settings the app needs before signing in or up.
 routerAdd("GET", "/api/ssc/config", (e) => {
   const reg = require(`${__hooks}/lib/registration.js`);
   const contact = reg.operatorContact();
+  const legal = require(`${__hooks}/lib/legal.js`);
   return e.json(200, {
     // Lets the app tell a SongSetCentral server from any other address.
     product: "songsetcentral",
@@ -37,6 +41,9 @@ routerAdd("GET", "/api/ssc/config", (e) => {
     // Whether the server takes requests for organizations (ADR-0079,
     // stage 2); left out when it does not.
     ...(require(`${__hooks}/lib/org_requests.js`).enabled(e.app) ? { organizationRequests: true } : {}),
+    // The operator's legal notice and privacy policy; left out when not set.
+    ...(legal.url("imprint") ? { imprintUrl: legal.url("imprint") } : {}),
+    ...(legal.url("privacy") ? { privacyUrl: legal.url("privacy") } : {}),
     registration: reg.mode(),
     emailVerification: reg.emailVerification(e.app),
     // Lowest app version this server accepts (ADR-0029).

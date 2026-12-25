@@ -122,6 +122,7 @@ Linux: `/etc/songsetcentral/songsetcentral.env`, danach `sudo systemctl restart 
 |---|---|---|
 | `SSC_URL` | öffentliche Adresse für Einladungslinks | aus der Einrichtung |
 | `SSC_SMTP_HOST`, `SSC_SMTP_PORT`, `SSC_SMTP_USER`, `SSC_SMTP_PASSWORD`, `SSC_MAIL_FROM` | E-Mail-Postfach zum Versenden, damit „Passwort vergessen“ funktioniert | aus |
+| `SSC_IMPRINT_URL`, `SSC_PRIVACY_URL` | Adressen deines Impressums und deiner Datenschutzerklärung; die App und die Seiten der Zentrale verlinken sie | aus |
 | `SSC_REGISTRATION` | `invite_only`: Konto nur mit Einladung. `open`: jeder darf eines anlegen | `invite_only` |
 | `SSC_ORG_STORAGE_LIMIT_MB` | Speicher je Organisation, `off` ohne Grenze | `1024` |
 | `SSC_BACKUP_CRON`, `SSC_BACKUP_KEEP` | Zeitpunkt und Anzahl der Sicherungen, `off` schaltet sie ab | `0 3 * * *`, `14` |

@@ -49,7 +49,8 @@ function page(e, status, lang, title, body) {
       `label{display:block;margin:0 0 1rem}` +
       `input{display:block;width:100%;box-sizing:border-box;font:inherit;padding:.5rem}` +
       `.error{color:#b3261e}.hint{color:#555}` +
-      `</style></head><body><h1>${escapeHtml(title)}</h1>${body}</body></html>`,
+      `</style></head><body><h1>${escapeHtml(title)}</h1>${body}` +
+      `${require(`${__hooks}/lib/legal.js`).footer(lang)}</body></html>`,
   );
 }
 

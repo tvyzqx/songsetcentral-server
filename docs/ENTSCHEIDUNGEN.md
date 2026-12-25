@@ -51,3 +51,4 @@
 | 47 | Lizenz der App: MIT mit Commons Clause; der Server bleibt MIT | Vorgabe: jeder darf sie installieren und verändern, auch kommerziell, aber nicht verkaufen |
 | 48 | PDF-Ansicht mit `pdfrx` statt Syncfusion, `flutter_blue_plus` entfernt | beide verlangen je nach Nutzung eine Kauflizenz, das widerspräche Nr. 47 |
 | 49 | Docker-Image baut GitHub Actions aus den Paketen der Veröffentlichung | kein Zugang mit Paketrechten auf dem VPS nötig; Image und Pakete haben denselben Inhalt |
+| 50 | Impressum und Datenschutz sind zwei freiwillige Einstellungen (`SSC_IMPRINT_URL`, `SSC_PRIVACY_URL`), keine Texte im Programm | verantwortlich ist, wer die Zentrale betreibt; jeder verlinkt seine eigenen Seiten |

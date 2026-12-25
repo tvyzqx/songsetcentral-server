@@ -123,6 +123,7 @@ next to the compose file, then `docker compose up -d`. Mac and Windows: a file `
 |---|---|---|
 | `SSC_URL` | public address for invitation links | from the setup |
 | `SSC_SMTP_HOST`, `SSC_SMTP_PORT`, `SSC_SMTP_USER`, `SSC_SMTP_PASSWORD`, `SSC_MAIL_FROM` | mailbox for sending, so that “Forgot password” works | off |
+| `SSC_IMPRINT_URL`, `SSC_PRIVACY_URL` | addresses of your legal notice and privacy policy; the app and the server's pages link to them | off |
 | `SSC_REGISTRATION` | `invite_only`: an account needs an invitation. `open`: anybody may create one | `invite_only` |
 | `SSC_ORG_STORAGE_LIMIT_MB` | storage per organization, `off` for no limit | `1024` |
 | `SSC_BACKUP_CRON`, `SSC_BACKUP_KEEP` | time and number of the backups, `off` turns them off | `0 3 * * *`, `14` |

@@ -26,6 +26,9 @@ services:
       SSC_SMTP_USER: ${SSC_SMTP_USER:-}
       SSC_SMTP_PASSWORD: ${SSC_SMTP_PASSWORD:-}
       SSC_MAIL_FROM: ${SSC_MAIL_FROM:-}
+      # Links auf Impressum und Datenschutz (freiwillig).
+      SSC_IMPRINT_URL: ${SSC_IMPRINT_URL:-}
+      SSC_PRIVACY_URL: ${SSC_PRIVACY_URL:-}
       TZ: ${TZ:-Europe/Berlin}
     volumes:
       - data:/songsetcentral/pb_data
