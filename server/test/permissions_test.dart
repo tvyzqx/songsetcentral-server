@@ -94,7 +94,7 @@ void main() {
     setId = set.json['id'] as String;
     substitute = await pb.signUp('Substitute');
     await BandFixture.addOrgMember(pb, f.orgId, substitute);
-    (await leader.patch('setlists', setId, {
+    (await leader.patchSet(setId, {
       'lineup': [member.id, substitute.id],
       'lineup_custom': true,
     })).expectStatus(200);
@@ -111,9 +111,7 @@ void main() {
     });
     gone.expectStatus(200);
     deletedSet = gone.json['id'] as String;
-    (await leader.patch('setlists', deletedSet, {
-      'deleted': true,
-    })).expectStatus(200);
+    (await leader.patchSet(deletedSet, {'deleted': true})).expectStatus(200);
     final invite = await leader.send(
       'POST',
       '/api/ssc/invites',
@@ -373,10 +371,7 @@ void main() {
     ]) {
       refused(
         '$who purges a deleted set (#866)',
-        () => user().patch('setlists', deletedSet, {
-          'deleted': true,
-          'purged': true,
-        }),
+        () => user().patchSet(deletedSet, {'deleted': true, 'purged': true}),
         unchanged: ('setlists', () => deletedSet, 'purged'),
       );
     }
@@ -415,8 +410,9 @@ void main() {
     );
     refused(
       'leader of a deleted band creates an arrangement in it (ADR-0044)',
-      () => leader.post('arrangements', {
+      () => leader.post('song_versions', {
         'id': uuid(),
+        'name': 'V',
         'band': deletedBand,
         'song': song['id'],
         'transpose': 1,
@@ -440,17 +436,17 @@ void main() {
     );
     refused(
       'member edits a set',
-      () => member.patch('setlists', setId, {'name': 'm'}),
+      () => member.patchSet(setId, {'name': 'm'}),
       unchanged: ('setlists', () => setId, 'name'),
     );
     refused(
       'member deletes a set',
-      () => member.patch('setlists', setId, {'deleted': true}),
+      () => member.patchSet(setId, {'deleted': true}),
       unchanged: ('setlists', () => setId, 'deleted'),
     );
     refused(
       'leader moves a set to another band',
-      () => leader.patch('setlists', setId, {'band': secondBand}),
+      () => leader.patchSet(setId, {'band': secondBand}),
       unchanged: ('setlists', () => setId, 'band'),
     );
     refused(
@@ -467,7 +463,7 @@ void main() {
     ]) {
       refused(
         '$who changes the lineup of a set',
-        () => user().patch('setlists', setId, {
+        () => user().patchSet(setId, {
           'lineup': [user().id],
           'lineup_custom': true,
         }),
@@ -480,7 +476,7 @@ void main() {
     }
     refused(
       'leader puts somebody outside the organization in a lineup',
-      () => leader.patch('setlists', setId, {
+      () => leader.patchSet(setId, {
         'lineup': [member.id, substitute.id, outsider.id],
         'lineup_custom': true,
       }),
@@ -488,7 +484,7 @@ void main() {
     );
     refused(
       'substitute edits the set they are in the lineup of',
-      () => substitute.patch('setlists', setId, {'name': 's'}),
+      () => substitute.patchSet(setId, {'name': 's'}),
       unchanged: ('setlists', () => setId, 'name'),
     );
     refused(
@@ -497,8 +493,9 @@ void main() {
     );
     refused(
       'substitute creates a band arrangement',
-      () => substitute.post('arrangements', {
+      () => substitute.post('song_versions', {
         'id': uuid(),
+        'name': 'V',
         'band': f.id,
         'song': song['id'],
         'transpose': 1,
@@ -506,8 +503,9 @@ void main() {
     );
     refused(
       'member creates a band arrangement',
-      () => member.post('arrangements', {
+      () => member.post('song_versions', {
         'id': uuid(),
+        'name': 'V',
         'band': f.id,
         'song': song['id'],
         'transpose': 2,
@@ -517,8 +515,9 @@ void main() {
       'leader creates an arrangement for a song of another organization',
       () async {
         final other = await g.createSong(g.admin);
-        return leader.post('arrangements', {
+        return leader.post('song_versions', {
           'id': uuid(),
+          'name': 'V',
           'band': f.id,
           'song': other['id'],
           'transpose': 2,
@@ -582,7 +581,7 @@ void main() {
     );
     refused(
       'leader puts a contact of another organization in a lineup',
-      () => leader.patch('setlists', setId, {
+      () => leader.patchSet(setId, {
         'lineup_contacts': [foreignContact],
         'lineup_custom': true,
       }),
@@ -590,7 +589,7 @@ void main() {
     );
     refused(
       'member puts a contact in a lineup',
-      () => member.patch('setlists', setId, {
+      () => member.patchSet(setId, {
         'lineup_contacts': [contactId],
         'lineup_custom': true,
       }),
@@ -1406,48 +1405,6 @@ void main() {
     test('set planners create sets', () async {
       final planner = await h.addPlanner();
       (await planner.post('setlists', newSet(h.id))).expectStatus(200);
-    });
-
-    test('set planners see the sets of the other bands of the organization '
-        'read-only; members, librarians and other organizations do not '
-        '(ADR-0081)', () async {
-      final planner = await h.addPlanner();
-      final second = await h.admin.post('bands', {
-        'name': 'Second',
-        'organization': h.orgId,
-      });
-      second.expectStatus(200);
-      final set = await h.admin.post('setlists', {
-        ...newSet(second.json['id'] as String),
-        'gig_date': DateTime.now().toUtc().toIso8601String().replaceFirst(
-          'T',
-          ' ',
-        ),
-      });
-      set.expectStatus(200);
-      Future<List<Object?>> ids(Client user) async {
-        final r = await user.send('GET', '/api/ssc/org-sets');
-        r.expectStatus(200);
-        return [for (final s in r.json['sets'] as List) (s as Map)['id']];
-      }
-
-      expect(await ids(planner), [set.json['id']]);
-      final librarian = await pb.signUp('Librarian');
-      await BandFixture.addOrgMember(pb, h.orgId, librarian, role: 'librarian');
-      for (final user in [h.member, librarian, g.admin]) {
-        expect(await ids(user), isEmpty);
-      }
-      // Read-only: the records API still refuses the planner.
-      (await planner.patch('setlists', set.json['id'] as String, {
-        'name': 'x',
-      })).expectStatus(404);
-      expect(
-        (await pb.superuser.view(
-          'setlists',
-          set.json['id'] as String,
-        )).json['name'],
-        'S',
-      );
     });
 
     test('set planners choose a lineup with a substitute, who gets the set '

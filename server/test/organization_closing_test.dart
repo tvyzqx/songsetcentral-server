@@ -72,8 +72,9 @@ void main() {
       'items': <dynamic>[],
     });
     set.expectStatus(200);
-    final arrangement = await leader.post('arrangements', {
+    final arrangement = await leader.post('song_versions', {
       'id': uuid(),
+      'name': 'V',
       'band': f.id,
       'song': song['id'],
       'transpose': 2,
@@ -127,7 +128,7 @@ void main() {
     expect(band['deleted'], isTrue);
     expect(band['deleted_at'], at);
     expect((await view('setlists', o.set))['deleted'], isTrue);
-    expect((await view('arrangements', o.arrangement))['deleted'], isTrue);
+    expect((await view('song_versions', o.arrangement))['deleted'], isTrue);
     expect((await o.f.membershipOf(o.f.member))['deleted'], isTrue);
     final song = await view('songs', o.song);
     expect(song['deleted'], isTrue);
@@ -159,7 +160,7 @@ void main() {
       ('attachments', o.attachment),
       ('bands', o.f.id),
       ('setlists', o.set),
-      ('arrangements', o.arrangement),
+      ('song_versions', o.arrangement),
     ]) {
       expect(
         (await o.leader.view(collection, id)).status,
@@ -261,7 +262,7 @@ void main() {
 
     expect((await view('bands', o.f.id))['deleted'], isFalse);
     expect((await view('setlists', o.set))['deleted'], isFalse);
-    expect((await view('arrangements', o.arrangement))['deleted'], isFalse);
+    expect((await view('song_versions', o.arrangement))['deleted'], isFalse);
     expect((await o.f.membershipOf(o.f.member))['deleted'], isFalse);
     expect((await view('songs', o.song))['deleted'], isFalse);
     expect((await view('attachments', o.attachment))['deleted'], isFalse);
@@ -371,7 +372,7 @@ void main() {
       for (final (collection, id) in [
         ('bands', o.f.id),
         ('setlists', o.set),
-        ('arrangements', o.arrangement),
+        ('song_versions', o.arrangement),
         ('songs', o.song),
         ('songs', o.oldSong),
         ('attachments', o.attachment),

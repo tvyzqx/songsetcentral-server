@@ -98,8 +98,7 @@ function inviteSecret() {
   return $os.getenv("SSC_INVITE_KEY") || "";
 }
 
-/// Marks a `token_enc` encrypted with [tokenKey] (base64 has no ":"); values
-/// without it use [legacyTokenKey].
+/// Marks a `token_enc` encrypted with [tokenKey] (base64 has no ":").
 const TOKEN_ENC_PREFIX = "v2:";
 
 /// AES-256 key for stored tokens (issue #1200): HMAC-SHA256 of the secret,
@@ -118,13 +117,6 @@ function tokenKey() {
   return key;
 }
 
-/// The key of links stored before issue #1200: the first 32 hex characters
-/// of a SHA-256 (128 bits). Only used to read them.
-function legacyTokenKey() {
-  const secret = inviteSecret();
-  return secret ? $security.sha256("songsetcentral-invite:" + secret).substring(0, 32) : "";
-}
-
 /// Sets the hash and, with a key, the encrypted token of a new invitation.
 function setToken(invite, token) {
   invite.set("token_hash", $security.sha256(token));
@@ -133,26 +125,18 @@ function setToken(invite, token) {
 }
 
 /// The token of an invitation, or "" when it cannot be shown (created
-/// before tokens were stored, without a key, or with another key). Reads
-/// both the current and the legacy format (issue #1200).
+/// before tokens were stored, without a key, or with another key).
 function storedToken(invite) {
   const enc = invite.getString("token_enc");
   if (!enc) return "";
-  const legacy = !enc.startsWith(TOKEN_ENC_PREFIX);
-  const key = legacy ? legacyTokenKey() : tokenKey();
-  if (!key) return "";
+  const key = tokenKey();
+  if (!key || !enc.startsWith(TOKEN_ENC_PREFIX)) return "";
   try {
-    const token = $security.decrypt(legacy ? enc : enc.substring(TOKEN_ENC_PREFIX.length), key);
+    const token = $security.decrypt(enc.substring(TOKEN_ENC_PREFIX.length), key);
     return $security.sha256(token) === invite.getString("token_hash") ? token : "";
   } catch (_) {
     return "";
   }
-}
-
-/// Whether the stored token of an invitation is in the legacy format.
-function hasLegacyToken(invite) {
-  const enc = invite.getString("token_enc");
-  return !!enc && !enc.startsWith(TOKEN_ENC_PREFIX);
 }
 
 /// Invitation tokens in request paths, replaced in the request log
@@ -357,11 +341,6 @@ function link(e) {
     throw new ApiError(409, "The link of this invitation is not stored.", {
       token: new ValidationError("not_stored", "The link of this invitation is not stored."),
     });
-  }
-  if (hasLegacyToken(invite)) {
-    // Re-encrypted with the current key once it was read (issue #1200).
-    setToken(invite, token);
-    e.app.save(invite);
   }
   return e.json(200, {
     id: invite.id,

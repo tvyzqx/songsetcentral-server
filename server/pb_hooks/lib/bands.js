@@ -3,7 +3,7 @@
 
 /// Soft-deletes what belongs to [band] when it is deleted: its sets (with
 /// the band's `deleted_at`, so the trash and the restore find them), its
-/// band arrangements and memberships, and revokes its open invitations.
+/// song versions and memberships, and revokes its open invitations.
 /// Runs inside the transaction that saves the band, after its new revision,
 /// so everything it changes gets a higher revision than the band.
 function cascadeDelete(app, band) {
@@ -15,7 +15,7 @@ function cascadeDelete(app, band) {
     set.set("updated_by", by);
     app.save(set);
   }
-  for (const collection of ["arrangements", "memberships"]) {
+  for (const collection of ["song_versions", "memberships"]) {
     for (const record of active(app, collection, band.id)) {
       record.set("deleted", true);
       record.set("updated_by", by);
@@ -37,7 +37,7 @@ function cascadeDelete(app, band) {
 }
 
 /// Restores what the deletion of [band] removed: the sets deleted with it
-/// (same `deleted_at`, not purged), and the arrangements and memberships
+/// (same `deleted_at`, not purged), and the versions and memberships
 /// deleted after the band's deletion revision [deletedRevision] (nothing
 /// can change them while the band is deleted). Memberships of people who
 /// left the organization meanwhile stay deleted. Invitations stay revoked.
@@ -58,7 +58,7 @@ function cascadeRestore(app, band, deletedRevision, deletedAt) {
     app.save(set);
   }
   const members = require(`${__hooks}/lib/members.js`);
-  for (const collection of ["arrangements", "memberships"]) {
+  for (const collection of ["song_versions", "memberships"]) {
     const records = app.findRecordsByFilter(
       collection,
       "band = {:band} && deleted = true && revision > {:since}",
@@ -77,13 +77,13 @@ function cascadeRestore(app, band, deletedRevision, deletedAt) {
 }
 
 /// Purges a band deleted more than the trash's retention ago (ADR-0043):
-/// marks it purged and hard-deletes its memberships and arrangements; its
+/// marks it purged and hard-deletes its memberships, versions and shares; its
 /// sets carry the band's `deleted_at` and are purged by the trash itself.
 function purge(app, band) {
   band.set("purged", true);
   app.runInTransaction((txApp) => {
     txApp.save(band);
-    for (const collection of ["memberships", "arrangements"]) {
+    for (const collection of ["memberships", "song_versions", "song_shares"]) {
       const records = txApp.findRecordsByFilter(
         collection,
         "band = {:band}",

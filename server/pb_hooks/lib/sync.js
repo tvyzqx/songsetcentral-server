@@ -33,7 +33,20 @@ function handleWriteRequest(e) {
   if (!linkOnly) e.record.set("updated_by", requestUserId(e));
   e.app.runInTransaction((txApp) => {
     e.app = txApp;
+    if (!e.record.isNew()) requireFresh(txApp, e.record);
     e.next();
+  });
+}
+
+/// PocketBase reads the record before the hooks and writes all its fields.
+/// If another request saved it in between, the checks were made against an
+/// old state and the save would undo the other change: the client sends the
+/// request again. Nothing can come in between here, inside the transaction.
+function requireFresh(txApp, record) {
+  const current = txApp.findRecordById(record.collection().name, record.id);
+  if (current.getInt("revision") === record.original().getInt("revision")) return;
+  throw new ApiError(409, "The record was changed at the same moment; send it again.", {
+    revision: new ValidationError("stale", "Changed at the same moment; send it again."),
   });
 }
 

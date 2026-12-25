@@ -156,3 +156,27 @@ class BandFixture {
     return r.json;
   }
 }
+
+/// [user] signed in again after a restart.
+Future<User> signIn(PocketBase pb, User user) async {
+  final record = await pb.superuser.view('users', user.id);
+  final r = await pb.guest.send(
+    'POST',
+    '/api/collections/users/auth-with-password',
+    body: {'identity': record.json['email'], 'password': 'password-123'},
+  );
+  r.expectStatus(200);
+  return User(pb, user.id, r.json['token'] as String);
+}
+
+/// Changes a set based on its current state: a change needs the revision it
+/// was made on (test/set_conflicts_test.dart).
+extension PatchSet on Client {
+  Future<Response> patchSet(Object? id, Map<String, dynamic> data) async {
+    final current = await pb.superuser.view('setlists', id! as String);
+    return patch('setlists', id as String, {
+      'revision': current.json['revision'] ?? 0,
+      ...data,
+    });
+  }
+}

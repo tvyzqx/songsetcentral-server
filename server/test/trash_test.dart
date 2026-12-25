@@ -61,7 +61,7 @@ void main() {
       'band': f.id,
       'name': 'Gig',
     });
-    final deleted = await f.admin.patch('setlists', set.json['id'], {
+    final deleted = await f.admin.patchSet(set.json['id'], {
       'deleted': true,
       'deleted_at': '2099-01-01 00:00:00.000Z',
     });
@@ -152,10 +152,10 @@ void main() {
         ],
       });
       set.expectStatus(200);
-      (await planner.patch('setlists', set.json['id'], {
+      (await planner.patchSet(set.json['id'], {
         'deleted': true,
       })).expectStatus(200);
-      final r = await planner.patch('setlists', set.json['id'], {
+      final r = await planner.patchSet(set.json['id'], {
         'deleted': true,
         'purged': true,
       });
@@ -172,9 +172,7 @@ void main() {
         'band': f.id,
         'name': 'Gig',
       });
-      final r = await f.admin.patch('setlists', set.json['id'], {
-        'purged': true,
-      });
+      final r = await f.admin.patchSet(set.json['id'], {'purged': true});
       r.expectStatus(200);
       expect(r.json['purged'], isFalse);
       expect(r.json['deleted'], isFalse);
@@ -273,12 +271,10 @@ void main() {
       'name': 'Gig',
       'items': items,
     });
-    (await f.admin.patch('setlists', set.json['id'], {
+    (await f.admin.patchSet(set.json['id'], {
       'deleted': true,
     })).expectStatus(200);
-    final restored = await f.admin.patch('setlists', set.json['id'], {
-      'deleted': false,
-    });
+    final restored = await f.admin.patchSet(set.json['id'], {'deleted': false});
     restored.expectStatus(200);
     expect(restored.json['items'], items);
   });

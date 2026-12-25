@@ -141,39 +141,6 @@ void main() {
     );
   });
 
-  test('the down migrations restore the rules of the older migrations, '
-      'and upgrading again gives the golden file (#1201)', () async {
-    // The earliest migration with a down migration that edits a rule.
-    const first = '1795800000_invite_token.js';
-    Future<String> rules(PocketBase pb, {bool sortFields = true}) async {
-      final r = await pb.superuser.send('GET', '/api/collections?perPage=500');
-      r.expectStatus(200);
-      return render(
-        (r.json['items'] as List).cast<Map<String, dynamic>>(),
-        sortFields: sortFields,
-      );
-    }
-
-    final older = await PocketBase.start(migrationsBefore: first);
-    final expected = await rules(older);
-    await older.stop();
-
-    var pb = await PocketBase.start();
-    try {
-      pb = await pb.downgrade(first);
-      expect(await rules(pb), expected);
-      pb = await pb.upgrade();
-      if (!_update) {
-        expect(
-          await rules(pb, sortFields: false),
-          File(_golden).readAsStringSync(),
-        );
-      }
-    } finally {
-      await pb.stop();
-    }
-  });
-
   group('formatRule', () {
     test('wraps before && and || by the depth of the parentheses', () {
       expect(

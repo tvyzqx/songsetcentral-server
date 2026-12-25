@@ -83,7 +83,7 @@ void main() {
       'band': band.id,
       'name': 'Forged',
     });
-    final u = await band.admin.patch('setlists', set.json['id'] as String, {
+    final u = await band.admin.patchSet(set.json['id'] as String, {
       'revision': 1,
       'updated_by': band.member.id,
     });

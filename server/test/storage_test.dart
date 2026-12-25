@@ -513,15 +513,3 @@ List<int> _png(int size) {
   const signature = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
   return [...signature, ...List<int>.filled(size - signature.length, 0)];
 }
-
-/// [user] signed in again after a restart.
-Future<User> signIn(PocketBase pb, User user) async {
-  final record = await pb.superuser.view('users', user.id);
-  final r = await pb.guest.send(
-    'POST',
-    '/api/collections/users/auth-with-password',
-    body: {'identity': record.json['email'], 'password': 'password-123'},
-  );
-  r.expectStatus(200);
-  return User(pb, user.id, r.json['token'] as String);
-}

@@ -42,9 +42,9 @@ rule change shows up as a readable diff in its PR.
 - In a migration, edit an existing rule only with `replaceInRule(rule, from,
   to)` (defined in each migration that needs it), which throws if `from` is
   not in the rule, in the up and the down migration; a plain
-  `String.replace` silently does nothing when the text is missing. The same
-  test downgrades through every migration that edits a rule and checks that
-  the down migrations restore the older rules.
+  `String.replace` silently does nothing when the text is missing.
+- Migrations need no way back: before an update the server makes a backup,
+  and going back means restoring it.
 
 ## Background
 

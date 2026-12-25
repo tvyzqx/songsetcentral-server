@@ -46,7 +46,7 @@ onRecordDeleteRequest((e) => {
 }, "bands");
 
 // The cascade of deleting and restoring a band (ADR-0044), in the
-// transaction that saves it: deleting takes its sets, arrangements and
+// transaction that saves it: deleting takes its sets, versions and
 // memberships with it and revokes its invitations; restoring (`deleted`
 // back to false, organization admins) brings back what went with it. A
 // purged band cannot be restored.

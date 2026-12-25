@@ -1,0 +1,3 @@
+03:31 +821 ~2: test/operations_test.dart: automatic backups invalid settings stop the start with a message
+03:32 +822 ~2: test/operations_test.dart: automatic backups a backup restores records, users and files
+03:36 +823 ~2: All tests passed!

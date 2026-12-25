@@ -239,7 +239,7 @@ void main() {
       })).expectStatus(200);
       final id = await createSet(f, lineup: [f.member.id]);
       for (final contact in [foreign, deleted, uuid()]) {
-        final r = await f.admin.patch('setlists', id, {
+        final r = await f.admin.patchSet(id, {
           'lineup_contacts': [contact],
           'lineup_custom': true,
         });
@@ -255,9 +255,7 @@ void main() {
       (await f.admin.patch('contacts', contact, {
         'deleted': true,
       })).expectStatus(200);
-      (await f.admin.patch('setlists', id, {
-        'name': 'Renamed',
-      })).expectStatus(200);
+      (await f.admin.patchSet(id, {'name': 'Renamed'})).expectStatus(200);
       expect((await stored('setlists', id))['lineup_contacts'], [contact]);
     });
 
@@ -265,9 +263,7 @@ void main() {
       final f = await BandFixture.create(pb);
       final contact = await createContact(f.admin, f);
       final id = await createSet(f, contacts: [contact]);
-      (await f.admin.patch('setlists', id, {
-        'lineup_custom': false,
-      })).expectStatus(200);
+      (await f.admin.patchSet(id, {'lineup_custom': false})).expectStatus(200);
       expect((await stored('setlists', id))['lineup_contacts'], isEmpty);
     });
 
@@ -310,9 +306,7 @@ void main() {
       final f = await BandFixture.create(pb);
       final contact = await createContact(f.admin, f);
       final id = await createSet(f, contacts: [contact]);
-      (await f.admin.patch('setlists', id, {
-        'deleted': true,
-      })).expectStatus(200);
+      (await f.admin.patchSet(id, {'deleted': true})).expectStatus(200);
       await age('setlists', id);
       await purgeTrash();
       expect((await stored('setlists', id))['purged'], isTrue);

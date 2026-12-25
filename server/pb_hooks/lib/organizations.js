@@ -4,8 +4,8 @@
 
 /// Soft-deletes the content of [org] when it is closed, with the
 /// organization's `deleted_at`: its bands (whose own cascade takes their
-/// sets, arrangements and memberships), its songs (whose cascade takes
-/// everyone's personal adjustments, arrangements and annotations) and its
+/// sets, versions and memberships), its songs (whose cascade takes
+/// everyone's personal adjustments, versions and annotations) and its
 /// attachments; revokes its invitations. Organization memberships stay, so
 /// its admins can restore it. Runs in the transaction that saves it.
 function cascadeClose(app, org) {
@@ -60,7 +60,9 @@ function purge(app, org) {
       ["overlays", "song.organization = {:org}"],
       ["annotations", "song.organization = {:org}"],
       ["song_reports", "organization = {:org}"],
-      ["arrangements", "band.organization = {:org} || song.organization = {:org}"],
+      ["version_files", "organization = {:org}"],
+      ["song_versions", "band.organization = {:org} || song.organization = {:org}"],
+      ["song_shares", "organization = {:org}"],
       ["attachments", "organization = {:org}"],
       ["personal_attachments", "organization = {:org}"],
       ["setlists", "band.organization = {:org}"],

@@ -160,8 +160,7 @@ function person(user) {
 /// substitute, i.e. sets with their own lineup that contains them, in a band
 /// whose sets they do not see through the records API, while they are an
 /// active member of its organization. With the band's name, the names of the
-/// lineups and the band arrangements of the songs in those sets; nothing
-/// else of the band. The client replaces its substitute data with the result.
+/// lineups; nothing else of the band. The client replaces its substitute data with the result.
 function substituteSets(e) {
   const userId = e.auth.id;
   const candidates = e.app.findRecordsByFilter(
@@ -198,19 +197,6 @@ function substituteSets(e) {
     for (const song in inSet) songs[song] = true;
     songsByBand[bandId] = songs;
   }
-  const arrangements = [];
-  for (const bandId in songsByBand) {
-    for (const a of e.app.findRecordsByFilter(
-      "arrangements",
-      "band = {:band} && deleted = false",
-      "",
-      0,
-      0,
-      { band: bandId },
-    )) {
-      if (songsByBand[bandId][a.getString("song")]) arrangements.push(a);
-    }
-  }
   const users = [];
   const ids = Object.keys(people);
   if (ids.length > 0) {
@@ -228,7 +214,6 @@ function substituteSets(e) {
     contacts: contactsByIds(e.app, Object.keys(contactIds)).map((c) =>
       require(`${__hooks}/lib/contacts.js`).names(c),
     ),
-    arrangements: arrangements,
   });
 }
 

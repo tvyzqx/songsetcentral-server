@@ -464,38 +464,6 @@ void main() {
       },
     );
 
-    test('links stored with the legacy key are still shown and then '
-        're-encrypted', () async {
-      // Encrypted before issue #1200 (AES-256-GCM, key: the first 32 hex
-      // characters of sha256("songsetcentral-invite:test-invite-key")), together
-      // with the SHA-256 of the token.
-      const token = 'LegacyToken0123456789abcdefABCDE';
-      const legacyEnc =
-          'AAECAwQFBgcICQoLAKmdXkAt0kJwal1mMQmlEe0pAthlQCH44ek8Dssi4XwxyuHGv9OIv8Z1u4/rGup7';
-      const tokenHash =
-          'fe6279431ac7a7361e86bd1cdc1a696941a926fe7e50730c06c9095db8c23e51';
-      final f = await BandFixture.create(pb);
-      final id = (await create(f.admin, f.orgId)).json['id'] as String;
-      (await pb.superuser.patch('invites', id, {
-        'token_hash': tokenHash,
-        'token_enc': legacyEnc,
-      })).expectStatus(200);
-
-      final r = await link(f.admin, id);
-      r.expectStatus(200);
-      expect(r.json['url'], endsWith('/invite/$token'));
-
-      final enc =
-          (await pb.superuser.view('invites', id)).json['token_enc'] as String;
-      expect(enc, startsWith('v2:'));
-      expect(enc, isNot(contains(token)));
-      final again = await link(f.admin, id);
-      again.expectStatus(200);
-      expect(again.json['url'], r.json['url']);
-      // The link itself works.
-      (await redeem(await pb.signUp(), token)).expectStatus(200);
-    });
-
     /// The request log entries whose URL contains [text].
     Future<List<dynamic>> logsWithUrl(String text) async {
       final r = await pb.superuser.send(

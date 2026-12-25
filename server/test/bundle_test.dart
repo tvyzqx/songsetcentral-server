@@ -93,7 +93,16 @@ void main() {
       File('$bundle/pb_public/index.html').readAsStringSync(),
       contains('<base href="/">'),
     );
-    expect(File('$bundle/LICENSES/SongSetCentral.txt').existsSync(), isTrue);
+    // setDING's notice has to stay (MIT).
+    for (final name in [
+      'SongSetCentral-server.txt',
+      'THIRD_PARTY_NOTICES.md',
+    ]) {
+      expect(
+        File('$bundle/LICENSES/$name').readAsStringSync(),
+        contains('The setDING authors'),
+      );
+    }
     expect(
       File('$bundle/LICENSES/PocketBase.md').readAsStringSync(),
       contains('MIT'),

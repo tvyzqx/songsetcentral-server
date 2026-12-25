@@ -55,4 +55,16 @@ function validate(e) {
   e.next();
 }
 
-module.exports = { allDates, extraDates, validate, MAX_EXTRA_DATES };
+/// The fields of a set that are checked for conflicts one by one.
+const CONTENT = [
+  "name",
+  "gig_date",
+  "extra_dates",
+  "venue",
+  "items",
+  "lineup",
+  "lineup_custom",
+  "lineup_contacts",
+];
+
+module.exports = { CONTENT, allDates, extraDates, validate, MAX_EXTRA_DATES };

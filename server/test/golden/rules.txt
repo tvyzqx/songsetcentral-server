@@ -8,38 +8,42 @@
 listRule:
   @request.auth.collectionName = "users"
   && user = @request.auth.id
-  && (@collection.org_memberships:annotationorg.organization ?= song.organization
-    && @collection.org_memberships:annotationorg.user ?= @request.auth.id
-    && @collection.org_memberships:annotationorg.deleted ?= false)
+  && (song.organization != ""
+    && @request.auth.acc_orgs ~ song.organization)
 
 viewRule:
   @request.auth.collectionName = "users"
   && user = @request.auth.id
-  && (@collection.org_memberships:annotationorg.organization ?= song.organization
-    && @collection.org_memberships:annotationorg.user ?= @request.auth.id
-    && @collection.org_memberships:annotationorg.deleted ?= false)
+  && (song.organization != ""
+    && @request.auth.acc_orgs ~ song.organization)
 
 createRule:
   @request.auth.collectionName = "users"
   && user = @request.auth.id
-  && (@collection.org_memberships:annotationorg.organization ?= song.organization
-    && @collection.org_memberships:annotationorg.user ?= @request.auth.id
-    && @collection.org_memberships:annotationorg.deleted ?= false)
+  && (song.organization != ""
+    && @request.auth.acc_orgs ~ song.organization)
   && (@request.body.attachment:isset = false
     || @request.body.attachment = ""
     || @request.body.attachment.song = @request.body.song)
   && song.organization.deleted = false
+  && (song.all_groups = true
+    || @request.auth.acc_bands ?~ song.groups.id
+    || (song.organization != ""
+      && @request.auth.acc_org_manage ~ song.organization))
 
 updateRule:
   @request.auth.collectionName = "users"
   && user = @request.auth.id
-  && (@collection.org_memberships:annotationorg.organization ?= song.organization
-    && @collection.org_memberships:annotationorg.user ?= @request.auth.id
-    && @collection.org_memberships:annotationorg.deleted ?= false)
+  && (song.organization != ""
+    && @request.auth.acc_orgs ~ song.organization)
   && @request.body.user:changed = false
   && @request.body.song:changed = false
   && @request.body.attachment:changed = false
   && song.organization.deleted = false
+  && (song.all_groups = true
+    || @request.auth.acc_bands ?~ song.groups.id
+    || (song.organization != ""
+      && @request.auth.acc_org_manage ~ song.organization))
 
 deleteRule:
   null
@@ -56,155 +60,68 @@ fields:
   created autodate onCreate=true
   updated autodate onCreate=true onUpdate=true
 
-## arrangements (base)
-
-listRule:
-  @request.auth.collectionName = "users"
-  && ((@collection.memberships:a4.band ?= band
-      && @collection.memberships:a4.user ?= @request.auth.id
-      && @collection.memberships:a4.deleted ?= false)
-    || (@collection.org_memberships:a5.organization ?= band.organization
-      && @collection.org_memberships:a5.user ?= @request.auth.id
-      && @collection.org_memberships:a5.deleted ?= false
-      && @collection.org_memberships:a5.role ?= "admin"))
-  && (band.organization.deleted = false
-    || (@collection.org_memberships:closed3.organization ?= band.organization
-      && @collection.org_memberships:closed3.user ?= @request.auth.id
-      && @collection.org_memberships:closed3.deleted ?= false
-      && @collection.org_memberships:closed3.role ?= "admin"))
-
-viewRule:
-  @request.auth.collectionName = "users"
-  && ((@collection.memberships:a4.band ?= band
-      && @collection.memberships:a4.user ?= @request.auth.id
-      && @collection.memberships:a4.deleted ?= false)
-    || (@collection.org_memberships:a5.organization ?= band.organization
-      && @collection.org_memberships:a5.user ?= @request.auth.id
-      && @collection.org_memberships:a5.deleted ?= false
-      && @collection.org_memberships:a5.role ?= "admin"))
-  && (band.organization.deleted = false
-    || (@collection.org_memberships:closed3.organization ?= band.organization
-      && @collection.org_memberships:closed3.user ?= @request.auth.id
-      && @collection.org_memberships:closed3.deleted ?= false
-      && @collection.org_memberships:closed3.role ?= "admin"))
-
-createRule:
-  @request.auth.collectionName = "users"
-  && song.organization = band.organization
-  && ((@collection.memberships:a1.band ?= band
-      && @collection.memberships:a1.user ?= @request.auth.id
-      && @collection.memberships:a1.deleted ?= false
-      && @collection.memberships:a1.role ?= "admin")
-    || (@collection.memberships:a2.band ?= band
-      && @collection.memberships:a2.user ?= @request.auth.id
-      && @collection.memberships:a2.deleted ?= false
-      && @collection.memberships:a2.role ?= "planner")
-    || (@collection.org_memberships:a3.organization ?= band.organization
-      && @collection.org_memberships:a3.user ?= @request.auth.id
-      && @collection.org_memberships:a3.deleted ?= false
-      && @collection.org_memberships:a3.role ?= "admin"))
-  && band.deleted = false
-
-updateRule:
-  @request.auth.collectionName = "users"
-  && @request.body.band:changed = false
-  && @request.body.song:changed = false
-  && ((@collection.memberships:a1.band ?= band
-      && @collection.memberships:a1.user ?= @request.auth.id
-      && @collection.memberships:a1.deleted ?= false
-      && @collection.memberships:a1.role ?= "admin")
-    || (@collection.memberships:a2.band ?= band
-      && @collection.memberships:a2.user ?= @request.auth.id
-      && @collection.memberships:a2.deleted ?= false
-      && @collection.memberships:a2.role ?= "planner")
-    || (@collection.org_memberships:a3.organization ?= band.organization
-      && @collection.org_memberships:a3.user ?= @request.auth.id
-      && @collection.org_memberships:a3.deleted ?= false
-      && @collection.org_memberships:a3.role ?= "admin"))
-  && band.deleted = false
-
-deleteRule:
-  null
-
-fields:
-  id text autogeneratePattern=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} max=36 min=36 pattern=^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ primaryKey=true required=true system=true
-  band relation cascadeDelete=true collectionId=bands maxSelect=1 required=true
-  song relation cascadeDelete=true collectionId=songs maxSelect=1 required=true
-  transpose number max=11 min=-11 onlyInt=true
-  sequence text max=2000
-  tempo number max=400 onlyInt=true
-  revision number onlyInt=true
-  updated_by relation collectionId=users maxSelect=1
-  deleted bool
-  created autodate onCreate=true
-  updated autodate onCreate=true onUpdate=true
-
 ## attachments (base)
 
 listRule:
   @request.auth.collectionName = "users"
-  && (@collection.org_memberships:o30.organization ?= organization
-    && @collection.org_memberships:o30.user ?= @request.auth.id
-    && @collection.org_memberships:o30.deleted ?= false)
+  && (organization != ""
+    && @request.auth.acc_orgs ~ organization)
   && (organization.deleted = false
-    || (@collection.org_memberships:closed6.organization ?= organization
-      && @collection.org_memberships:closed6.user ?= @request.auth.id
-      && @collection.org_memberships:closed6.deleted ?= false
-      && @collection.org_memberships:closed6.role ?= "admin"))
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
+  && (song.all_groups = true
+    || @request.auth.acc_bands ?~ song.groups.id
+    || (song.organization != ""
+      && @request.auth.acc_org_manage ~ song.organization))
 
 viewRule:
   @request.auth.collectionName = "users"
-  && (@collection.org_memberships:o30.organization ?= organization
-    && @collection.org_memberships:o30.user ?= @request.auth.id
-    && @collection.org_memberships:o30.deleted ?= false)
+  && (organization != ""
+    && @request.auth.acc_orgs ~ organization)
   && (organization.deleted = false
-    || (@collection.org_memberships:closed6.organization ?= organization
-      && @collection.org_memberships:closed6.user ?= @request.auth.id
-      && @collection.org_memberships:closed6.deleted ?= false
-      && @collection.org_memberships:closed6.role ?= "admin"))
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
+  && (song.all_groups = true
+    || @request.auth.acc_bands ?~ song.groups.id
+    || (song.organization != ""
+      && @request.auth.acc_org_manage ~ song.organization))
 
 createRule:
   @request.auth.collectionName = "users"
   && song.organization = organization
-  && (((@collection.org_memberships:r7.organization ?= organization
-        && @collection.org_memberships:r7.user ?= @request.auth.id
-        && @collection.org_memberships:r7.deleted ?= false
-        && @collection.org_memberships:r7.role ?= "admin")
-      || (@collection.org_memberships:r8.organization ?= organization
-        && @collection.org_memberships:r8.user ?= @request.auth.id
-        && @collection.org_memberships:r8.deleted ?= false
-        && @collection.org_memberships:r8.role ?= "librarian"))
+  && (((organization != ""
+        && @request.auth.acc_org_admin ~ organization)
+      || (organization != ""
+        && @request.auth.acc_org_librarian ~ organization))
     || ((song.created_by = @request.auth.id
         && song.updated_by = @request.auth.id)
-      && (@collection.memberships:r9.user ?= @request.auth.id
-        && @collection.memberships:r9.deleted ?= false
-        && @collection.memberships:r9.role ?= "admin"
-        && @collection.memberships:r9.band.organization ?= organization
-        && @collection.memberships:r9.band.deleted ?= false)))
+      && (organization != ""
+        && @request.auth.acc_lead_orgs ~ organization)))
   && organization.deleted = false
+  && (song.all_groups = true
+    || @request.auth.acc_bands ?~ song.groups.id
+    || (song.organization != ""
+      && @request.auth.acc_org_manage ~ song.organization))
 
 updateRule:
   @request.auth.collectionName = "users"
   && @request.body.organization:changed = false
   && @request.body.song:changed = false
-  && (((@collection.org_memberships:r10.organization ?= organization
-        && @collection.org_memberships:r10.user ?= @request.auth.id
-        && @collection.org_memberships:r10.deleted ?= false
-        && @collection.org_memberships:r10.role ?= "admin")
-      || (@collection.org_memberships:r11.organization ?= organization
-        && @collection.org_memberships:r11.user ?= @request.auth.id
-        && @collection.org_memberships:r11.deleted ?= false
-        && @collection.org_memberships:r11.role ?= "librarian"))
+  && (((organization != ""
+        && @request.auth.acc_org_admin ~ organization)
+      || (organization != ""
+        && @request.auth.acc_org_librarian ~ organization))
     || ((song.created_by = @request.auth.id
         && song.updated_by = @request.auth.id)
-      && (@collection.memberships:r12.user ?= @request.auth.id
-        && @collection.memberships:r12.deleted ?= false
-        && @collection.memberships:r12.role ?= "admin"
-        && @collection.memberships:r12.band.organization ?= organization
-        && @collection.memberships:r12.band.deleted ?= false)
+      && (organization != ""
+        && @request.auth.acc_lead_orgs ~ organization)
       && @request.body.deleted:changed = false
       && @request.body.purged:changed = false))
   && organization.deleted = false
+  && (song.all_groups = true
+    || @request.auth.acc_bands ?~ song.groups.id
+    || (song.organization != ""
+      && @request.auth.acc_org_manage ~ song.organization))
 
 deleteRule:
   null
@@ -231,56 +148,40 @@ fields:
 
 listRule:
   @request.auth.collectionName = "users"
-  && ((@collection.memberships:b5.band ?= id
-      && @collection.memberships:b5.user ?= @request.auth.id
-      && @collection.memberships:b5.deleted ?= false)
-    || (@collection.org_memberships:o6.organization ?= organization
-      && @collection.org_memberships:o6.user ?= @request.auth.id
-      && @collection.org_memberships:o6.deleted ?= false
-      && @collection.org_memberships:o6.role ?= "admin"))
+  && ((id != ""
+      && @request.auth.acc_bands ~ id)
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
   && (organization.deleted = false
-    || (@collection.org_memberships:closed1.organization ?= organization
-      && @collection.org_memberships:closed1.user ?= @request.auth.id
-      && @collection.org_memberships:closed1.deleted ?= false
-      && @collection.org_memberships:closed1.role ?= "admin"))
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
 
 viewRule:
   @request.auth.collectionName = "users"
-  && ((@collection.memberships:b5.band ?= id
-      && @collection.memberships:b5.user ?= @request.auth.id
-      && @collection.memberships:b5.deleted ?= false)
-    || (@collection.org_memberships:o6.organization ?= organization
-      && @collection.org_memberships:o6.user ?= @request.auth.id
-      && @collection.org_memberships:o6.deleted ?= false
-      && @collection.org_memberships:o6.role ?= "admin"))
+  && ((id != ""
+      && @request.auth.acc_bands ~ id)
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
   && (organization.deleted = false
-    || (@collection.org_memberships:closed1.organization ?= organization
-      && @collection.org_memberships:closed1.user ?= @request.auth.id
-      && @collection.org_memberships:closed1.deleted ?= false
-      && @collection.org_memberships:closed1.role ?= "admin"))
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
 
 createRule:
   @request.auth.collectionName = "users"
   && (@request.body.organization:isset = false
     || @request.body.organization = ""
-    || (@collection.org_memberships:o7.organization ?= organization
-      && @collection.org_memberships:o7.user ?= @request.auth.id
-      && @collection.org_memberships:o7.deleted ?= false
-      && @collection.org_memberships:o7.role ?= "admin"))
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
   && (organization = ""
     || organization.deleted = false)
 
 updateRule:
   (@request.auth.collectionName = "users"
     && @request.body.organization:changed = false
-    && ((@collection.memberships:b8.band ?= id
-        && @collection.memberships:b8.user ?= @request.auth.id
-        && @collection.memberships:b8.deleted ?= false
-        && @collection.memberships:b8.role ?= "admin")
-      || (@collection.org_memberships:o9.organization ?= organization
-        && @collection.org_memberships:o9.user ?= @request.auth.id
-        && @collection.org_memberships:o9.deleted ?= false
-        && @collection.org_memberships:o9.role ?= "admin"))
+    && ((id != ""
+        && @request.auth.acc_band_admin ~ id)
+      || (organization != ""
+        && @request.auth.acc_org_admin ~ organization))
     && @request.body.deleted_at:isset = false
     && @request.body.purged:isset = false
     && ((deleted = false
@@ -288,25 +189,19 @@ updateRule:
       || (deleted = true
         && purged = false
         && @request.body.deleted = false
-        && (@collection.org_memberships:bandadmin.organization ?= organization
-          && @collection.org_memberships:bandadmin.user ?= @request.auth.id
-          && @collection.org_memberships:bandadmin.deleted ?= false
-          && @collection.org_memberships:bandadmin.role ?= "admin")))
+        && (organization != ""
+          && @request.auth.acc_org_admin ~ organization)))
     && organization.deleted = false)
   || (@request.auth.collectionName = "users"
     && deleted = false
-    && (@collection.memberships:stale.band ?= id
-      && @collection.memberships:stale.user ?= @request.auth.id
-      && @collection.memberships:stale.deleted ?= false
-      && @collection.memberships:stale.role ?= "planner"))
+    && (id != ""
+      && @request.auth.acc_band_planner ~ id))
 
 deleteRule:
   @request.auth.collectionName = "users"
   && deleted = false
-  && (@collection.org_memberships:bandadmin.organization ?= organization
-    && @collection.org_memberships:bandadmin.user ?= @request.auth.id
-    && @collection.org_memberships:bandadmin.deleted ?= false
-    && @collection.org_memberships:bandadmin.role ?= "admin")
+  && (organization != ""
+    && @request.auth.acc_org_admin ~ organization)
 
 fields:
   id text autogeneratePattern=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} max=36 min=36 pattern=^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ primaryKey=true required=true system=true
@@ -320,56 +215,36 @@ fields:
   deleted_at date
   purged bool
   stale_after_months number max=36 onlyInt=true
+  kind select maxSelect=1 values=[band, choir, orchestra, club, school, other]
+  version_policy select maxSelect=1 values=[leaders, all]
 
 ## contacts (base)
 
 listRule:
   @request.auth.collectionName = "users"
-  && (@collection.org_memberships:ct1.organization ?= organization
-    && @collection.org_memberships:ct1.user ?= @request.auth.id
-    && @collection.org_memberships:ct1.deleted ?= false
-    && (@collection.org_memberships:ct1.role ?= "admin"
-      || @collection.org_memberships:ct1.role ?= "librarian"
-      || @collection.org_memberships:ct1.role ?= "member"))
+  && (organization != ""
+    && @request.auth.acc_orgs ~ organization)
   && (organization.deleted = false
-    || (@collection.org_memberships:ct2.organization ?= organization
-      && @collection.org_memberships:ct2.user ?= @request.auth.id
-      && @collection.org_memberships:ct2.deleted ?= false
-      && (@collection.org_memberships:ct2.role ?= "admin")))
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
 
 viewRule:
   @request.auth.collectionName = "users"
-  && (@collection.org_memberships:ct1.organization ?= organization
-    && @collection.org_memberships:ct1.user ?= @request.auth.id
-    && @collection.org_memberships:ct1.deleted ?= false
-    && (@collection.org_memberships:ct1.role ?= "admin"
-      || @collection.org_memberships:ct1.role ?= "librarian"
-      || @collection.org_memberships:ct1.role ?= "member"))
+  && (organization != ""
+    && @request.auth.acc_orgs ~ organization)
   && (organization.deleted = false
-    || (@collection.org_memberships:ct2.organization ?= organization
-      && @collection.org_memberships:ct2.user ?= @request.auth.id
-      && @collection.org_memberships:ct2.deleted ?= false
-      && (@collection.org_memberships:ct2.role ?= "admin")))
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
 
 createRule:
   @request.auth.collectionName = "users"
   && organization.deleted = false
-  && ((@collection.org_memberships:ct3.organization ?= organization
-      && @collection.org_memberships:ct3.user ?= @request.auth.id
-      && @collection.org_memberships:ct3.deleted ?= false
-      && (@collection.org_memberships:ct3.role ?= "admin"))
-    || ((@collection.org_memberships:ct4.organization ?= organization
-        && @collection.org_memberships:ct4.user ?= @request.auth.id
-        && @collection.org_memberships:ct4.deleted ?= false
-        && (@collection.org_memberships:ct4.role ?= "admin"
-          || @collection.org_memberships:ct4.role ?= "librarian"
-          || @collection.org_memberships:ct4.role ?= "member"))
-      && (@collection.memberships:ct5.user ?= @request.auth.id
-        && @collection.memberships:ct5.deleted ?= false
-        && (@collection.memberships:ct5.role ?= "admin"
-          || @collection.memberships:ct5.role ?= "planner")
-        && @collection.memberships:ct5.band.organization ?= organization
-        && @collection.memberships:ct5.band.deleted ?= false)))
+  && ((organization != ""
+      && @request.auth.acc_org_admin ~ organization)
+    || ((organization != ""
+        && @request.auth.acc_orgs ~ organization)
+      && (organization != ""
+        && @request.auth.acc_set_orgs ~ organization)))
   && @request.body.linked_user:isset = false
   && @request.body.created_by:isset = false
   && @request.body.deleted_at:isset = false
@@ -379,32 +254,20 @@ updateRule:
   @request.auth.collectionName = "users"
   && organization.deleted = false
   && deleted = false
-  && ((@collection.org_memberships:ct6.organization ?= organization
-      && @collection.org_memberships:ct6.user ?= @request.auth.id
-      && @collection.org_memberships:ct6.deleted ?= false
-      && (@collection.org_memberships:ct6.role ?= "admin"))
-    || ((@collection.org_memberships:ct7.organization ?= organization
-        && @collection.org_memberships:ct7.user ?= @request.auth.id
-        && @collection.org_memberships:ct7.deleted ?= false
-        && (@collection.org_memberships:ct7.role ?= "admin"
-          || @collection.org_memberships:ct7.role ?= "librarian"
-          || @collection.org_memberships:ct7.role ?= "member"))
-      && (@collection.memberships:ct8.user ?= @request.auth.id
-        && @collection.memberships:ct8.deleted ?= false
-        && (@collection.memberships:ct8.role ?= "admin"
-          || @collection.memberships:ct8.role ?= "planner")
-        && @collection.memberships:ct8.band.organization ?= organization
-        && @collection.memberships:ct8.band.deleted ?= false)))
+  && ((organization != ""
+      && @request.auth.acc_org_admin ~ organization)
+    || ((organization != ""
+        && @request.auth.acc_orgs ~ organization)
+      && (organization != ""
+        && @request.auth.acc_set_orgs ~ organization)))
   && @request.body.linked_user:isset = false
   && @request.body.created_by:isset = false
   && @request.body.deleted_at:isset = false
   && @request.body.organization:changed = false
   && (@request.body.deleted:changed = false
     || (@request.body.deleted = true
-      && (@collection.org_memberships:ct9.organization ?= organization
-        && @collection.org_memberships:ct9.user ?= @request.auth.id
-        && @collection.org_memberships:ct9.deleted ?= false
-        && (@collection.org_memberships:ct9.role ?= "admin"))))
+      && (organization != ""
+        && @request.auth.acc_org_admin ~ organization)))
 
 deleteRule:
   null
@@ -430,38 +293,26 @@ fields:
 listRule:
   @request.auth.collectionName = "users"
   && organization != ""
-  && ((@collection.org_memberships:r19.organization ?= organization
-      && @collection.org_memberships:r19.user ?= @request.auth.id
-      && @collection.org_memberships:r19.deleted ?= false
-      && @collection.org_memberships:r19.role ?= "admin")
+  && ((organization != ""
+      && @request.auth.acc_org_admin ~ organization)
     || (band != ""
-      && (@collection.memberships:r20.band ?= band
-        && @collection.memberships:r20.user ?= @request.auth.id
-        && @collection.memberships:r20.deleted ?= false
-        && @collection.memberships:r20.role ?= "admin")))
+      && (band != ""
+        && @request.auth.acc_band_admin ~ band)))
   && (organization.deleted = false
-    || (@collection.org_memberships:closed7.organization ?= organization
-      && @collection.org_memberships:closed7.user ?= @request.auth.id
-      && @collection.org_memberships:closed7.deleted ?= false
-      && @collection.org_memberships:closed7.role ?= "admin"))
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
 
 viewRule:
   @request.auth.collectionName = "users"
   && organization != ""
-  && ((@collection.org_memberships:r19.organization ?= organization
-      && @collection.org_memberships:r19.user ?= @request.auth.id
-      && @collection.org_memberships:r19.deleted ?= false
-      && @collection.org_memberships:r19.role ?= "admin")
+  && ((organization != ""
+      && @request.auth.acc_org_admin ~ organization)
     || (band != ""
-      && (@collection.memberships:r20.band ?= band
-        && @collection.memberships:r20.user ?= @request.auth.id
-        && @collection.memberships:r20.deleted ?= false
-        && @collection.memberships:r20.role ?= "admin")))
+      && (band != ""
+        && @request.auth.acc_band_admin ~ band)))
   && (organization.deleted = false
-    || (@collection.org_memberships:closed7.organization ?= organization
-      && @collection.org_memberships:closed7.user ?= @request.auth.id
-      && @collection.org_memberships:closed7.deleted ?= false
-      && @collection.org_memberships:closed7.role ?= "admin"))
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
 
 createRule:
   null
@@ -469,15 +320,11 @@ createRule:
 updateRule:
   @request.auth.collectionName = "users"
   && organization != ""
-  && ((@collection.org_memberships:r19.organization ?= organization
-      && @collection.org_memberships:r19.user ?= @request.auth.id
-      && @collection.org_memberships:r19.deleted ?= false
-      && @collection.org_memberships:r19.role ?= "admin")
+  && ((organization != ""
+      && @request.auth.acc_org_admin ~ organization)
     || (band != ""
-      && (@collection.memberships:r20.band ?= band
-        && @collection.memberships:r20.user ?= @request.auth.id
-        && @collection.memberships:r20.deleted ?= false
-        && @collection.memberships:r20.role ?= "admin")))
+      && (band != ""
+        && @request.auth.acc_band_admin ~ band)))
   && @request.body.organization:isset = false
   && @request.body.band:isset = false
   && @request.body.token_hash:isset = false
@@ -512,59 +359,41 @@ fields:
 listRule:
   @request.auth.collectionName = "users"
   && (user = @request.auth.id
-    || (@collection.memberships:b10.band ?= band
-      && @collection.memberships:b10.user ?= @request.auth.id
-      && @collection.memberships:b10.deleted ?= false)
-    || (@collection.org_memberships:o11.organization ?= band.organization
-      && @collection.org_memberships:o11.user ?= @request.auth.id
-      && @collection.org_memberships:o11.deleted ?= false
-      && @collection.org_memberships:o11.role ?= "admin"))
+    || (band != ""
+      && @request.auth.acc_bands ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
   && (band.organization.deleted = false
-    || (@collection.org_memberships:closed4.organization ?= band.organization
-      && @collection.org_memberships:closed4.user ?= @request.auth.id
-      && @collection.org_memberships:closed4.deleted ?= false
-      && @collection.org_memberships:closed4.role ?= "admin"))
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
 
 viewRule:
   @request.auth.collectionName = "users"
   && (user = @request.auth.id
-    || (@collection.memberships:b10.band ?= band
-      && @collection.memberships:b10.user ?= @request.auth.id
-      && @collection.memberships:b10.deleted ?= false)
-    || (@collection.org_memberships:o11.organization ?= band.organization
-      && @collection.org_memberships:o11.user ?= @request.auth.id
-      && @collection.org_memberships:o11.deleted ?= false
-      && @collection.org_memberships:o11.role ?= "admin"))
+    || (band != ""
+      && @request.auth.acc_bands ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
   && (band.organization.deleted = false
-    || (@collection.org_memberships:closed4.organization ?= band.organization
-      && @collection.org_memberships:closed4.user ?= @request.auth.id
-      && @collection.org_memberships:closed4.deleted ?= false
-      && @collection.org_memberships:closed4.role ?= "admin"))
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
 
 createRule:
   @request.auth.collectionName = "users"
-  && ((@collection.memberships:b12.band ?= band
-      && @collection.memberships:b12.user ?= @request.auth.id
-      && @collection.memberships:b12.deleted ?= false
-      && @collection.memberships:b12.role ?= "admin")
-    || (@collection.org_memberships:o13.organization ?= band.organization
-      && @collection.org_memberships:o13.user ?= @request.auth.id
-      && @collection.org_memberships:o13.deleted ?= false
-      && @collection.org_memberships:o13.role ?= "admin"))
+  && ((band != ""
+      && @request.auth.acc_band_admin ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
   && band.deleted = false
 
 updateRule:
   @request.auth.collectionName = "users"
   && @request.body.user:changed = false
   && @request.body.band:changed = false
-  && ((@collection.memberships:b14.band ?= band
-      && @collection.memberships:b14.user ?= @request.auth.id
-      && @collection.memberships:b14.deleted ?= false
-      && @collection.memberships:b14.role ?= "admin")
-    || (@collection.org_memberships:o15.organization ?= band.organization
-      && @collection.org_memberships:o15.user ?= @request.auth.id
-      && @collection.org_memberships:o15.deleted ?= false
-      && @collection.org_memberships:o15.role ?= "admin")
+  && ((band != ""
+      && @request.auth.acc_band_admin ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization)
     || (user = @request.auth.id
       && deleted = false
       && @request.body.role:changed = false
@@ -590,28 +419,22 @@ fields:
 listRule:
   @request.auth.collectionName = "users"
   && (user = @request.auth.id
-    || (@collection.org_memberships:o3.organization ?= organization
-      && @collection.org_memberships:o3.user ?= @request.auth.id
-      && @collection.org_memberships:o3.deleted ?= false))
+    || (organization != ""
+      && @request.auth.acc_orgs ~ organization))
   && (user = @request.auth.id
     || organization.deleted = false
-    || (@collection.org_memberships:closed8.organization ?= organization
-      && @collection.org_memberships:closed8.user ?= @request.auth.id
-      && @collection.org_memberships:closed8.deleted ?= false
-      && @collection.org_memberships:closed8.role ?= "admin"))
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
 
 viewRule:
   @request.auth.collectionName = "users"
   && (user = @request.auth.id
-    || (@collection.org_memberships:o3.organization ?= organization
-      && @collection.org_memberships:o3.user ?= @request.auth.id
-      && @collection.org_memberships:o3.deleted ?= false))
+    || (organization != ""
+      && @request.auth.acc_orgs ~ organization))
   && (user = @request.auth.id
     || organization.deleted = false
-    || (@collection.org_memberships:closed8.organization ?= organization
-      && @collection.org_memberships:closed8.user ?= @request.auth.id
-      && @collection.org_memberships:closed8.deleted ?= false
-      && @collection.org_memberships:closed8.role ?= "admin"))
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
 
 createRule:
   null
@@ -620,10 +443,8 @@ updateRule:
   @request.auth.collectionName = "users"
   && @request.body.user:changed = false
   && @request.body.organization:changed = false
-  && ((@collection.org_memberships:o4.organization ?= organization
-      && @collection.org_memberships:o4.user ?= @request.auth.id
-      && @collection.org_memberships:o4.deleted ?= false
-      && @collection.org_memberships:o4.role ?= "admin")
+  && ((organization != ""
+      && @request.auth.acc_org_admin ~ organization)
     || (user = @request.auth.id
       && deleted = false
       && @request.body.role:changed = false
@@ -682,25 +503,22 @@ fields:
 
 listRule:
   @request.auth.collectionName = "users"
-  && (@collection.org_memberships:o1.organization ?= id
-    && @collection.org_memberships:o1.user ?= @request.auth.id
-    && @collection.org_memberships:o1.deleted ?= false)
+  && (id != ""
+    && @request.auth.acc_orgs ~ id)
 
 viewRule:
   @request.auth.collectionName = "users"
-  && (@collection.org_memberships:o1.organization ?= id
-    && @collection.org_memberships:o1.user ?= @request.auth.id
-    && @collection.org_memberships:o1.deleted ?= false)
+  && (id != ""
+    && @request.auth.acc_orgs ~ id)
 
 createRule:
   @request.auth.collectionName = "users"
+  && @request.body.storage_limit_mb:isset = false
 
 updateRule:
   @request.auth.collectionName = "users"
-  && (@collection.org_memberships:o2.organization ?= id
-    && @collection.org_memberships:o2.user ?= @request.auth.id
-    && @collection.org_memberships:o2.deleted ?= false
-    && @collection.org_memberships:o2.role ?= "admin")
+  && (id != ""
+    && @request.auth.acc_org_admin ~ id)
   && @request.body.deleted_at:isset = false
   && @request.body.purged:isset = false
   && ((deleted = false
@@ -708,14 +526,13 @@ updateRule:
     || (deleted = true
       && purged = false
       && @request.body.deleted = false))
+  && @request.body.storage_limit_mb:isset = false
 
 deleteRule:
   @request.auth.collectionName = "users"
   && deleted = false
-  && (@collection.org_memberships:closed1.organization ?= id
-    && @collection.org_memberships:closed1.user ?= @request.auth.id
-    && @collection.org_memberships:closed1.deleted ?= false
-    && @collection.org_memberships:closed1.role ?= "admin")
+  && (id != ""
+    && @request.auth.acc_org_admin ~ id)
 
 fields:
   id text autogeneratePattern=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} max=36 min=36 pattern=^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ primaryKey=true required=true system=true
@@ -727,40 +544,45 @@ fields:
   updated autodate onCreate=true onUpdate=true
   deleted_at date
   purged bool
+  storage_limit_mb number onlyInt=true
 
 ## overlays (base)
 
 listRule:
   @request.auth.collectionName = "users"
   && user = @request.auth.id
-  && (@collection.org_memberships:overlayorg.organization ?= song.organization
-    && @collection.org_memberships:overlayorg.user ?= @request.auth.id
-    && @collection.org_memberships:overlayorg.deleted ?= false)
+  && (song.organization != ""
+    && @request.auth.acc_orgs ~ song.organization)
 
 viewRule:
   @request.auth.collectionName = "users"
   && user = @request.auth.id
-  && (@collection.org_memberships:overlayorg.organization ?= song.organization
-    && @collection.org_memberships:overlayorg.user ?= @request.auth.id
-    && @collection.org_memberships:overlayorg.deleted ?= false)
+  && (song.organization != ""
+    && @request.auth.acc_orgs ~ song.organization)
 
 createRule:
   @request.auth.collectionName = "users"
   && user = @request.auth.id
-  && (@collection.org_memberships:overlayorg.organization ?= song.organization
-    && @collection.org_memberships:overlayorg.user ?= @request.auth.id
-    && @collection.org_memberships:overlayorg.deleted ?= false)
+  && (song.organization != ""
+    && @request.auth.acc_orgs ~ song.organization)
   && song.organization.deleted = false
+  && (song.all_groups = true
+    || @request.auth.acc_bands ?~ song.groups.id
+    || (song.organization != ""
+      && @request.auth.acc_org_manage ~ song.organization))
 
 updateRule:
   @request.auth.collectionName = "users"
   && user = @request.auth.id
-  && (@collection.org_memberships:overlayorg.organization ?= song.organization
-    && @collection.org_memberships:overlayorg.user ?= @request.auth.id
-    && @collection.org_memberships:overlayorg.deleted ?= false)
+  && (song.organization != ""
+    && @request.auth.acc_orgs ~ song.organization)
   && @request.body.user:changed = false
   && @request.body.song:changed = false
   && song.organization.deleted = false
+  && (song.all_groups = true
+    || @request.auth.acc_bands ?~ song.groups.id
+    || (song.organization != ""
+      && @request.auth.acc_org_manage ~ song.organization))
 
 deleteRule:
   null
@@ -783,37 +605,41 @@ fields:
 listRule:
   @request.auth.collectionName = "users"
   && user = @request.auth.id
-  && (@collection.org_memberships:personalorg.organization ?= organization
-    && @collection.org_memberships:personalorg.user ?= @request.auth.id
-    && @collection.org_memberships:personalorg.deleted ?= false)
+  && (organization != ""
+    && @request.auth.acc_orgs ~ organization)
 
 viewRule:
   @request.auth.collectionName = "users"
   && user = @request.auth.id
-  && (@collection.org_memberships:personalorg.organization ?= organization
-    && @collection.org_memberships:personalorg.user ?= @request.auth.id
-    && @collection.org_memberships:personalorg.deleted ?= false)
+  && (organization != ""
+    && @request.auth.acc_orgs ~ organization)
 
 createRule:
   @request.auth.collectionName = "users"
   && user = @request.auth.id
-  && (@collection.org_memberships:personalorg.organization ?= organization
-    && @collection.org_memberships:personalorg.user ?= @request.auth.id
-    && @collection.org_memberships:personalorg.deleted ?= false)
+  && (organization != ""
+    && @request.auth.acc_orgs ~ organization)
   && @request.body.user = @request.auth.id
   && song.organization = organization
   && organization.deleted = false
+  && (song.all_groups = true
+    || @request.auth.acc_bands ?~ song.groups.id
+    || (song.organization != ""
+      && @request.auth.acc_org_manage ~ song.organization))
 
 updateRule:
   @request.auth.collectionName = "users"
   && user = @request.auth.id
-  && (@collection.org_memberships:personalorg.organization ?= organization
-    && @collection.org_memberships:personalorg.user ?= @request.auth.id
-    && @collection.org_memberships:personalorg.deleted ?= false)
+  && (organization != ""
+    && @request.auth.acc_orgs ~ organization)
   && @request.body.user:changed = false
   && @request.body.song:changed = false
   && @request.body.organization:changed = false
   && organization.deleted = false
+  && (song.all_groups = true
+    || @request.auth.acc_bands ?~ song.groups.id
+    || (song.organization != ""
+      && @request.auth.acc_org_manage ~ song.organization))
 
 deleteRule:
   null
@@ -839,65 +665,43 @@ fields:
 
 listRule:
   @request.auth.collectionName = "users"
-  && ((@collection.memberships:b16.band ?= band
-      && @collection.memberships:b16.user ?= @request.auth.id
-      && @collection.memberships:b16.deleted ?= false)
-    || (@collection.org_memberships:o17.organization ?= band.organization
-      && @collection.org_memberships:o17.user ?= @request.auth.id
-      && @collection.org_memberships:o17.deleted ?= false
-      && @collection.org_memberships:o17.role ?= "admin"))
+  && ((band != ""
+      && @request.auth.acc_bands ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
   && (band.organization.deleted = false
-    || (@collection.org_memberships:closed2.organization ?= band.organization
-      && @collection.org_memberships:closed2.user ?= @request.auth.id
-      && @collection.org_memberships:closed2.deleted ?= false
-      && @collection.org_memberships:closed2.role ?= "admin"))
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
 
 viewRule:
   @request.auth.collectionName = "users"
-  && ((@collection.memberships:b16.band ?= band
-      && @collection.memberships:b16.user ?= @request.auth.id
-      && @collection.memberships:b16.deleted ?= false)
-    || (@collection.org_memberships:o17.organization ?= band.organization
-      && @collection.org_memberships:o17.user ?= @request.auth.id
-      && @collection.org_memberships:o17.deleted ?= false
-      && @collection.org_memberships:o17.role ?= "admin"))
+  && ((band != ""
+      && @request.auth.acc_bands ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
   && (band.organization.deleted = false
-    || (@collection.org_memberships:closed2.organization ?= band.organization
-      && @collection.org_memberships:closed2.user ?= @request.auth.id
-      && @collection.org_memberships:closed2.deleted ?= false
-      && @collection.org_memberships:closed2.role ?= "admin"))
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
 
 createRule:
   @request.auth.collectionName = "users"
-  && ((@collection.memberships:r13.band ?= band
-      && @collection.memberships:r13.user ?= @request.auth.id
-      && @collection.memberships:r13.deleted ?= false
-      && @collection.memberships:r13.role ?= "admin")
-    || (@collection.memberships:r14.band ?= band
-      && @collection.memberships:r14.user ?= @request.auth.id
-      && @collection.memberships:r14.deleted ?= false
-      && @collection.memberships:r14.role ?= "planner")
-    || (@collection.org_memberships:r15.organization ?= band.organization
-      && @collection.org_memberships:r15.user ?= @request.auth.id
-      && @collection.org_memberships:r15.deleted ?= false
-      && @collection.org_memberships:r15.role ?= "admin"))
+  && ((band != ""
+      && @request.auth.acc_band_admin ~ band)
+    || (band != ""
+      && @request.auth.acc_band_planner ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
   && band.deleted = false
 
 updateRule:
   @request.auth.collectionName = "users"
   && @request.body.band:changed = false
-  && ((@collection.memberships:r16.band ?= band
-      && @collection.memberships:r16.user ?= @request.auth.id
-      && @collection.memberships:r16.deleted ?= false
-      && @collection.memberships:r16.role ?= "admin")
-    || (@collection.memberships:r17.band ?= band
-      && @collection.memberships:r17.user ?= @request.auth.id
-      && @collection.memberships:r17.deleted ?= false
-      && @collection.memberships:r17.role ?= "planner")
-    || (@collection.org_memberships:r18.organization ?= band.organization
-      && @collection.org_memberships:r18.user ?= @request.auth.id
-      && @collection.org_memberships:r18.deleted ?= false
-      && @collection.org_memberships:r18.role ?= "admin"))
+  && ((band != ""
+      && @request.auth.acc_band_admin ~ band)
+    || (band != ""
+      && @request.auth.acc_band_planner ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
   && band.deleted = false
 
 deleteRule:
@@ -922,69 +726,48 @@ fields:
   lineup_custom bool
   lineup_contacts relation collectionId=contacts maxSelect=200
   extra_dates json maxSize=4000
+  field_revs json hidden=true maxSize=5000
 
 ## song_reports (base)
 
 listRule:
   @request.auth.collectionName = "users"
-  && (@collection.org_memberships:sr1.organization ?= organization
-    && @collection.org_memberships:sr1.user ?= @request.auth.id
-    && @collection.org_memberships:sr1.deleted ?= false
-    && (@collection.org_memberships:sr1.role ?= "admin"
-      || @collection.org_memberships:sr1.role ?= "librarian"
-      || @collection.org_memberships:sr1.role ?= "member"))
+  && (organization != ""
+    && @request.auth.acc_orgs ~ organization)
   && (organization.deleted = false
-    || (@collection.org_memberships:sr2.organization ?= organization
-      && @collection.org_memberships:sr2.user ?= @request.auth.id
-      && @collection.org_memberships:sr2.deleted ?= false
-      && (@collection.org_memberships:sr2.role ?= "admin")))
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
   && (author = @request.auth.id
-    || (@collection.org_memberships:sr3.organization ?= organization
-      && @collection.org_memberships:sr3.user ?= @request.auth.id
-      && @collection.org_memberships:sr3.deleted ?= false
-      && (@collection.org_memberships:sr3.role ?= "admin"
-        || @collection.org_memberships:sr3.role ?= "librarian"))
-    || (@collection.memberships:sr4.user ?= @request.auth.id
-      && @collection.memberships:sr4.deleted ?= false
-      && (@collection.memberships:sr4.role ?= "admin"
-        || @collection.memberships:sr4.role ?= "planner")
-      && @collection.memberships:sr4.band.organization ?= organization
-      && @collection.memberships:sr4.band.deleted ?= false))
+    || (organization != ""
+      && @request.auth.acc_org_manage ~ organization)
+    || (organization != ""
+      && @request.auth.acc_set_orgs ~ organization))
+  && (song.all_groups = true
+    || @request.auth.acc_bands ?~ song.groups.id
+    || (song.organization != ""
+      && @request.auth.acc_org_manage ~ song.organization))
 
 viewRule:
   @request.auth.collectionName = "users"
-  && (@collection.org_memberships:sr1.organization ?= organization
-    && @collection.org_memberships:sr1.user ?= @request.auth.id
-    && @collection.org_memberships:sr1.deleted ?= false
-    && (@collection.org_memberships:sr1.role ?= "admin"
-      || @collection.org_memberships:sr1.role ?= "librarian"
-      || @collection.org_memberships:sr1.role ?= "member"))
+  && (organization != ""
+    && @request.auth.acc_orgs ~ organization)
   && (organization.deleted = false
-    || (@collection.org_memberships:sr2.organization ?= organization
-      && @collection.org_memberships:sr2.user ?= @request.auth.id
-      && @collection.org_memberships:sr2.deleted ?= false
-      && (@collection.org_memberships:sr2.role ?= "admin")))
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
   && (author = @request.auth.id
-    || (@collection.org_memberships:sr3.organization ?= organization
-      && @collection.org_memberships:sr3.user ?= @request.auth.id
-      && @collection.org_memberships:sr3.deleted ?= false
-      && (@collection.org_memberships:sr3.role ?= "admin"
-        || @collection.org_memberships:sr3.role ?= "librarian"))
-    || (@collection.memberships:sr4.user ?= @request.auth.id
-      && @collection.memberships:sr4.deleted ?= false
-      && (@collection.memberships:sr4.role ?= "admin"
-        || @collection.memberships:sr4.role ?= "planner")
-      && @collection.memberships:sr4.band.organization ?= organization
-      && @collection.memberships:sr4.band.deleted ?= false))
+    || (organization != ""
+      && @request.auth.acc_org_manage ~ organization)
+    || (organization != ""
+      && @request.auth.acc_set_orgs ~ organization))
+  && (song.all_groups = true
+    || @request.auth.acc_bands ?~ song.groups.id
+    || (song.organization != ""
+      && @request.auth.acc_org_manage ~ song.organization))
 
 createRule:
   @request.auth.collectionName = "users"
-  && (@collection.org_memberships:sr5.organization ?= organization
-    && @collection.org_memberships:sr5.user ?= @request.auth.id
-    && @collection.org_memberships:sr5.deleted ?= false
-    && (@collection.org_memberships:sr5.role ?= "admin"
-      || @collection.org_memberships:sr5.role ?= "librarian"
-      || @collection.org_memberships:sr5.role ?= "member"))
+  && (organization != ""
+    && @request.auth.acc_orgs ~ organization)
   && organization.deleted = false
   && song.organization = organization
   && song.deleted = false
@@ -997,15 +780,15 @@ createRule:
   && @request.body.resolved_at:isset = false
   && @request.body.deleted:isset = false
   && @request.body.purged:isset = false
+  && (song.all_groups = true
+    || @request.auth.acc_bands ?~ song.groups.id
+    || (song.organization != ""
+      && @request.auth.acc_org_manage ~ song.organization))
 
 updateRule:
   @request.auth.collectionName = "users"
-  && (@collection.org_memberships:sr6.organization ?= organization
-    && @collection.org_memberships:sr6.user ?= @request.auth.id
-    && @collection.org_memberships:sr6.deleted ?= false
-    && (@collection.org_memberships:sr6.role ?= "admin"
-      || @collection.org_memberships:sr6.role ?= "librarian"
-      || @collection.org_memberships:sr6.role ?= "member"))
+  && (organization != ""
+    && @request.auth.acc_orgs ~ organization)
   && organization.deleted = false
   && song.deleted = false
   && @request.body.song:changed = false
@@ -1016,18 +799,12 @@ updateRule:
   && @request.body.resolved_by:isset = false
   && @request.body.resolved_at:isset = false
   && (author = @request.auth.id
-    || ((@collection.org_memberships:sr7.organization ?= organization
-        && @collection.org_memberships:sr7.user ?= @request.auth.id
-        && @collection.org_memberships:sr7.deleted ?= false
-        && (@collection.org_memberships:sr7.role ?= "admin"
-          || @collection.org_memberships:sr7.role ?= "librarian"))
+    || ((organization != ""
+        && @request.auth.acc_org_manage ~ organization)
       || (song.created_by = @request.auth.id
         && song.updated_by = @request.auth.id
-        && (@collection.memberships:sr8.user ?= @request.auth.id
-          && @collection.memberships:sr8.deleted ?= false
-          && (@collection.memberships:sr8.role ?= "admin")
-          && @collection.memberships:sr8.band.organization ?= organization
-          && @collection.memberships:sr8.band.deleted ?= false))))
+        && (organization != ""
+          && @request.auth.acc_lead_orgs ~ organization))))
   && ((@request.body.category:changed = false
       && @request.body.comment:changed = false
       && @request.body.location:changed = false
@@ -1035,36 +812,28 @@ updateRule:
     || (author = @request.auth.id
       && status = "open"))
   && (@request.body.resolution:changed = false
-    || ((@collection.org_memberships:sr9.organization ?= organization
-        && @collection.org_memberships:sr9.user ?= @request.auth.id
-        && @collection.org_memberships:sr9.deleted ?= false
-        && (@collection.org_memberships:sr9.role ?= "admin"
-          || @collection.org_memberships:sr9.role ?= "librarian"))
+    || ((organization != ""
+        && @request.auth.acc_org_manage ~ organization)
       || (song.created_by = @request.auth.id
         && song.updated_by = @request.auth.id
-        && (@collection.memberships:sr10.user ?= @request.auth.id
-          && @collection.memberships:sr10.deleted ?= false
-          && (@collection.memberships:sr10.role ?= "admin")
-          && @collection.memberships:sr10.band.organization ?= organization
-          && @collection.memberships:sr10.band.deleted ?= false))))
+        && (organization != ""
+          && @request.auth.acc_lead_orgs ~ organization))))
   && (@request.body.status:changed = false
     || (@request.body.status = "withdrawn"
       && author = @request.auth.id
       && status = "open")
     || ((@request.body.status = "open"
         || @request.body.status = "resolved")
-      && ((@collection.org_memberships:sr11.organization ?= organization
-          && @collection.org_memberships:sr11.user ?= @request.auth.id
-          && @collection.org_memberships:sr11.deleted ?= false
-          && (@collection.org_memberships:sr11.role ?= "admin"
-            || @collection.org_memberships:sr11.role ?= "librarian"))
+      && ((organization != ""
+          && @request.auth.acc_org_manage ~ organization)
         || (song.created_by = @request.auth.id
           && song.updated_by = @request.auth.id
-          && (@collection.memberships:sr12.user ?= @request.auth.id
-            && @collection.memberships:sr12.deleted ?= false
-            && (@collection.memberships:sr12.role ?= "admin")
-            && @collection.memberships:sr12.band.organization ?= organization
-            && @collection.memberships:sr12.band.deleted ?= false)))))
+          && (organization != ""
+            && @request.auth.acc_lead_orgs ~ organization)))))
+  && (song.all_groups = true
+    || @request.auth.acc_bands ?~ song.groups.id
+    || (song.organization != ""
+      && @request.auth.acc_org_manage ~ song.organization))
 
 deleteRule:
   null
@@ -1090,69 +859,271 @@ fields:
   updated autodate onCreate=true onUpdate=true
   screenshot_bytes number onlyInt=true
 
+## song_shares (base)
+
+listRule:
+  @request.auth.collectionName = "users"
+  && (organization != ""
+    && @request.auth.acc_orgs ~ organization)
+  && (organization.deleted = false
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
+  && (all_groups = true
+    || (band != ""
+      && @request.auth.acc_bands ~ band)
+    || (organization != ""
+      && @request.auth.acc_org_manage ~ organization))
+
+viewRule:
+  @request.auth.collectionName = "users"
+  && (organization != ""
+    && @request.auth.acc_orgs ~ organization)
+  && (organization.deleted = false
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
+  && (all_groups = true
+    || (band != ""
+      && @request.auth.acc_bands ~ band)
+    || (organization != ""
+      && @request.auth.acc_org_manage ~ organization))
+
+createRule:
+  @request.auth.collectionName = "users"
+  && organization.deleted = false
+  && song.organization = organization
+  && song.deleted = false
+  && @request.body.deleted:isset = false
+  && ((all_groups = true
+      && band = "")
+    || (all_groups = false
+      && band != ""
+      && band.organization = organization
+      && band.deleted = false))
+  && ((organization != ""
+      && @request.auth.acc_org_manage ~ organization)
+    || (all_groups = false
+      && (band != ""
+        && @request.auth.acc_band_admin ~ band)
+      && song.created_by = @request.auth.id
+      && song.updated_by = @request.auth.id))
+
+updateRule:
+  @request.auth.collectionName = "users"
+  && organization.deleted = false
+  && @request.body.organization:changed = false
+  && @request.body.song:changed = false
+  && @request.body.band:changed = false
+  && @request.body.all_groups:changed = false
+  && ((organization != ""
+      && @request.auth.acc_org_manage ~ organization)
+    || (all_groups = false
+      && (band != ""
+        && @request.auth.acc_band_admin ~ band)
+      && song.created_by = @request.auth.id
+      && song.updated_by = @request.auth.id))
+
+deleteRule:
+  null
+
+fields:
+  id text autogeneratePattern=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} max=36 min=36 pattern=^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ primaryKey=true required=true system=true
+  organization relation cascadeDelete=true collectionId=organizations maxSelect=1 required=true
+  song relation cascadeDelete=true collectionId=songs maxSelect=1 required=true
+  band relation collectionId=bands maxSelect=1
+  all_groups bool
+  revision number onlyInt=true
+  updated_by relation collectionId=users maxSelect=1
+  deleted bool
+  created autodate onCreate=true
+  updated autodate onCreate=true onUpdate=true
+
+## song_version_history (base)
+
+listRule:
+  @request.auth.collectionName = "users"
+  && version.deleted = false
+  && (version.band.organization.deleted = false
+    || (version.band.organization != ""
+      && @request.auth.acc_org_admin ~ version.band.organization))
+  && ((version.band.organization != ""
+      && @request.auth.acc_org_admin ~ version.band.organization)
+    || ((version.band != ""
+        && @request.auth.acc_bands ~ version.band)
+      && (version.song.all_groups = true
+        || version.song.groups.id ?= version.band)))
+
+viewRule:
+  @request.auth.collectionName = "users"
+  && version.deleted = false
+  && (version.band.organization.deleted = false
+    || (version.band.organization != ""
+      && @request.auth.acc_org_admin ~ version.band.organization))
+  && ((version.band.organization != ""
+      && @request.auth.acc_org_admin ~ version.band.organization)
+    || ((version.band != ""
+        && @request.auth.acc_bands ~ version.band)
+      && (version.song.all_groups = true
+        || version.song.groups.id ?= version.band)))
+
+createRule:
+  null
+
+updateRule:
+  null
+
+deleteRule:
+  null
+
+fields:
+  id text autogeneratePattern=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} max=36 min=36 pattern=^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ primaryKey=true required=true system=true
+  version relation cascadeDelete=true collectionId=song_versions maxSelect=1 required=true
+  revision number onlyInt=true
+  data json maxSize=1200000
+  changed_by relation collectionId=users maxSelect=1
+  created autodate onCreate=true
+
+## song_versions (base)
+
+listRule:
+  @request.auth.collectionName = "users"
+  && (band.organization.deleted = false
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && ((band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization)
+    || ((band != ""
+        && @request.auth.acc_bands ~ band)
+      && (song.all_groups = true
+        || song.groups.id ?= band)))
+
+viewRule:
+  @request.auth.collectionName = "users"
+  && (band.organization.deleted = false
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && ((band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization)
+    || ((band != ""
+        && @request.auth.acc_bands ~ band)
+      && (song.all_groups = true
+        || song.groups.id ?= band)))
+
+createRule:
+  @request.auth.collectionName = "users"
+  && band.deleted = false
+  && band.organization.deleted = false
+  && song.organization = band.organization
+  && song.deleted = false
+  && (song.all_groups = true
+    || song.groups.id ?= band)
+  && ((band != ""
+      && @request.auth.acc_bands ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+
+updateRule:
+  @request.auth.collectionName = "users"
+  && band.deleted = false
+  && band.organization.deleted = false
+  && song.deleted = false
+  && @request.body.band:changed = false
+  && @request.body.song:changed = false
+  && @request.body.created_by:changed = false
+  && (band.organization.deleted = false
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && ((band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization)
+    || ((band != ""
+        && @request.auth.acc_bands ~ band)
+      && (song.all_groups = true
+        || song.groups.id ?= band)))
+
+deleteRule:
+  null
+
+fields:
+  id text autogeneratePattern=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} max=36 min=36 pattern=^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ primaryKey=true required=true system=true
+  band relation cascadeDelete=true collectionId=bands maxSelect=1 required=true
+  song relation cascadeDelete=true collectionId=songs maxSelect=1 required=true
+  name text max=200 required=true
+  song_key text max=20
+  transpose number max=11 min=-11 onlyInt=true
+  tempo number max=400 onlyInt=true
+  time_signature text max=20
+  style text max=100
+  sequence json maxSize=100000
+  sequence_base text max=200
+  notes text max=10000
+  chordpro text max=1000000
+  score_file text max=36 pattern=^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})?$
+  edit_policy select maxSelect=1 required=true values=[locked, leaders, all]
+  is_default bool
+  created_by relation collectionId=users maxSelect=1
+  revision number onlyInt=true
+  updated_by relation collectionId=users maxSelect=1
+  deleted bool
+  created autodate onCreate=true
+  updated autodate onCreate=true onUpdate=true
+  deleted_at date
+  purged bool
+  field_revs json hidden=true maxSize=5000
+
 ## songs (base)
 
 listRule:
   @request.auth.collectionName = "users"
-  && (@collection.org_memberships:o22.organization ?= organization
-    && @collection.org_memberships:o22.user ?= @request.auth.id
-    && @collection.org_memberships:o22.deleted ?= false)
+  && (organization != ""
+    && @request.auth.acc_orgs ~ organization)
   && (organization.deleted = false
-    || (@collection.org_memberships:closed5.organization ?= organization
-      && @collection.org_memberships:closed5.user ?= @request.auth.id
-      && @collection.org_memberships:closed5.deleted ?= false
-      && @collection.org_memberships:closed5.role ?= "admin"))
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
+  && (all_groups = true
+    || @request.auth.acc_bands ?~ groups.id
+    || (organization != ""
+      && @request.auth.acc_org_manage ~ organization))
 
 viewRule:
   @request.auth.collectionName = "users"
-  && (@collection.org_memberships:o22.organization ?= organization
-    && @collection.org_memberships:o22.user ?= @request.auth.id
-    && @collection.org_memberships:o22.deleted ?= false)
+  && (organization != ""
+    && @request.auth.acc_orgs ~ organization)
   && (organization.deleted = false
-    || (@collection.org_memberships:closed5.organization ?= organization
-      && @collection.org_memberships:closed5.user ?= @request.auth.id
-      && @collection.org_memberships:closed5.deleted ?= false
-      && @collection.org_memberships:closed5.role ?= "admin"))
+    || (organization != ""
+      && @request.auth.acc_org_admin ~ organization))
+  && (all_groups = true
+    || @request.auth.acc_bands ?~ groups.id
+    || (organization != ""
+      && @request.auth.acc_org_manage ~ organization))
 
 createRule:
   @request.auth.collectionName = "users"
-  && (((@collection.org_memberships:r1.organization ?= organization
-        && @collection.org_memberships:r1.user ?= @request.auth.id
-        && @collection.org_memberships:r1.deleted ?= false
-        && @collection.org_memberships:r1.role ?= "admin")
-      || (@collection.org_memberships:r2.organization ?= organization
-        && @collection.org_memberships:r2.user ?= @request.auth.id
-        && @collection.org_memberships:r2.deleted ?= false
-        && @collection.org_memberships:r2.role ?= "librarian"))
-    || (@collection.memberships:r3.user ?= @request.auth.id
-      && @collection.memberships:r3.deleted ?= false
-      && @collection.memberships:r3.role ?= "admin"
-      && @collection.memberships:r3.band.organization ?= organization
-      && @collection.memberships:r3.band.deleted ?= false))
+  && (((organization != ""
+        && @request.auth.acc_org_admin ~ organization)
+      || (organization != ""
+        && @request.auth.acc_org_librarian ~ organization))
+    || (organization != ""
+      && @request.auth.acc_lead_orgs ~ organization))
   && organization.deleted = false
 
 updateRule:
   @request.auth.collectionName = "users"
   && @request.body.organization:changed = false
   && @request.body.created_by:changed = false
-  && (((@collection.org_memberships:r4.organization ?= organization
-        && @collection.org_memberships:r4.user ?= @request.auth.id
-        && @collection.org_memberships:r4.deleted ?= false
-        && @collection.org_memberships:r4.role ?= "admin")
-      || (@collection.org_memberships:r5.organization ?= organization
-        && @collection.org_memberships:r5.user ?= @request.auth.id
-        && @collection.org_memberships:r5.deleted ?= false
-        && @collection.org_memberships:r5.role ?= "librarian"))
+  && (((organization != ""
+        && @request.auth.acc_org_admin ~ organization)
+      || (organization != ""
+        && @request.auth.acc_org_librarian ~ organization))
     || ((created_by = @request.auth.id
         && updated_by = @request.auth.id)
-      && (@collection.memberships:r6.user ?= @request.auth.id
-        && @collection.memberships:r6.deleted ?= false
-        && @collection.memberships:r6.role ?= "admin"
-        && @collection.memberships:r6.band.organization ?= organization
-        && @collection.memberships:r6.band.deleted ?= false)
+      && (organization != ""
+        && @request.auth.acc_lead_orgs ~ organization)
       && @request.body.deleted:changed = false
       && @request.body.purged:changed = false))
   && organization.deleted = false
+  && (all_groups = true
+    || @request.auth.acc_bands ?~ groups.id
+    || (organization != ""
+      && @request.auth.acc_org_manage ~ organization))
 
 deleteRule:
   null
@@ -1178,6 +1149,9 @@ fields:
   reviewed_by relation collectionId=users maxSelect=1
   reviewed_at date
   version_label text max=40 pattern=^[^\x00-\x1f\x7f]*$
+  all_groups bool hidden=true
+  groups relation collectionId=bands hidden=true maxSelect=999
+  meta json maxSize=20000
 
 ## user_settings (base)
 
@@ -1215,19 +1189,15 @@ fields:
 
 listRule:
   id = @request.auth.id
-  || (@collection.org_memberships:mine.user ?= @request.auth.id
-    && @collection.org_memberships:mine.deleted ?= false
-    && @collection.org_memberships:theirs.user ?= id
+  || (@collection.org_memberships:theirs.user ?= id
     && @collection.org_memberships:theirs.deleted ?= false
-    && @collection.org_memberships:theirs.organization ?= @collection.org_memberships:mine.organization)
+    && @request.auth.acc_orgs ?~ @collection.org_memberships:theirs.organization)
 
 viewRule:
   id = @request.auth.id
-  || (@collection.org_memberships:mine.user ?= @request.auth.id
-    && @collection.org_memberships:mine.deleted ?= false
-    && @collection.org_memberships:theirs.user ?= id
+  || (@collection.org_memberships:theirs.user ?= id
     && @collection.org_memberships:theirs.deleted ?= false
-    && @collection.org_memberships:theirs.organization ?= @collection.org_memberships:mine.organization)
+    && @request.auth.acc_orgs ?~ @collection.org_memberships:theirs.organization)
 
 createRule:
   (@request.body.emailVisibility:isset = false
@@ -1260,3 +1230,80 @@ fields:
   first_name text max=100
   last_name text max=100
   nickname text max=100
+  acc_orgs text hidden=true max=200000
+  acc_org_admin text hidden=true max=200000
+  acc_org_librarian text hidden=true max=200000
+  acc_org_manage text hidden=true max=200000
+  acc_bands text hidden=true max=200000
+  acc_band_admin text hidden=true max=200000
+  acc_band_planner text hidden=true max=200000
+  acc_lead_orgs text hidden=true max=200000
+  acc_set_orgs text hidden=true max=200000
+
+## version_files (base)
+
+listRule:
+  @request.auth.collectionName = "users"
+  && version.purged = false
+  && (version.band.organization.deleted = false
+    || (version.band.organization != ""
+      && @request.auth.acc_org_admin ~ version.band.organization))
+  && ((version.band.organization != ""
+      && @request.auth.acc_org_admin ~ version.band.organization)
+    || ((version.band != ""
+        && @request.auth.acc_bands ~ version.band)
+      && (version.song.all_groups = true
+        || version.song.groups.id ?= version.band)))
+
+viewRule:
+  @request.auth.collectionName = "users"
+  && version.purged = false
+  && (version.band.organization.deleted = false
+    || (version.band.organization != ""
+      && @request.auth.acc_org_admin ~ version.band.organization))
+  && ((version.band.organization != ""
+      && @request.auth.acc_org_admin ~ version.band.organization)
+    || ((version.band != ""
+        && @request.auth.acc_bands ~ version.band)
+      && (version.song.all_groups = true
+        || version.song.groups.id ?= version.band)))
+
+createRule:
+  @request.auth.collectionName = "users"
+  && version.deleted = false
+  && version.band.deleted = false
+  && organization.deleted = false
+  && version.band.organization = organization
+  && version.song = song
+  && song.deleted = false
+  && @request.body.deleted:isset = false
+  && @request.body.purged:isset = false
+  && (version.band.organization.deleted = false
+    || (version.band.organization != ""
+      && @request.auth.acc_org_admin ~ version.band.organization))
+  && ((version.band.organization != ""
+      && @request.auth.acc_org_admin ~ version.band.organization)
+    || ((version.band != ""
+        && @request.auth.acc_bands ~ version.band)
+      && (version.song.all_groups = true
+        || version.song.groups.id ?= version.band)))
+
+updateRule:
+  null
+
+deleteRule:
+  null
+
+fields:
+  id text autogeneratePattern=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} max=36 min=36 pattern=^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ primaryKey=true required=true system=true
+  organization relation cascadeDelete=true collectionId=organizations maxSelect=1 required=true
+  song relation cascadeDelete=true collectionId=songs maxSelect=1 required=true
+  version relation cascadeDelete=true collectionId=song_versions maxSelect=1 required=true
+  file file maxSelect=1 maxSize=10485760 mimeTypes=[text/xml, application/zip, text/plain] protected=true required=true
+  size_bytes number onlyInt=true
+  sha256 text max=64 pattern=^([0-9a-f]{64})?$
+  created_by relation collectionId=users maxSelect=1
+  deleted bool
+  purged bool
+  created autodate onCreate=true
+  updated autodate onCreate=true onUpdate=true

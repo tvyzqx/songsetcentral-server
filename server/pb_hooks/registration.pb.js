@@ -27,6 +27,8 @@ routerAdd("GET", "/api/ssc/config", (e) => {
   const reg = require(`${__hooks}/lib/registration.js`);
   const contact = reg.operatorContact();
   return e.json(200, {
+    // Lets the app tell a SongSetCentral server from any other address.
+    product: "songsetcentral",
     // Whom to ask for a new organization on an invite-only server
     // (ADR-0079); left out when the operator set none.
     ...(contact ? { operatorContact: contact } : {}),

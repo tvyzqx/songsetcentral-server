@@ -279,7 +279,7 @@ void main() {
     server = await server.upgrade();
     Future<Map<String, dynamic>> users() async =>
         (await server.superuser.send('GET', '/api/collections/users')).json;
-    var c = await users();
+    final c = await users();
     expect(c['resetPasswordTemplate'], {
       'subject': 'Neues Passwort',
       'body': 'Hallo: {APP_URL}/reset-password/{TOKEN}',
@@ -287,13 +287,6 @@ void main() {
     expect(
       (c['verificationTemplate'] as Map)['body'],
       contains('"{APP_URL}/confirm-email/{TOKEN}"'),
-    );
-
-    server = await server.downgrade(migration);
-    c = await users();
-    expect(
-      (c['resetPasswordTemplate'] as Map)['body'],
-      'Hallo: {APP_URL}/_/#/auth/confirm-password-reset/{TOKEN}',
     );
   });
 }

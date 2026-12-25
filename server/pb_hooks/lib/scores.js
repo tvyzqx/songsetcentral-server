@@ -121,7 +121,7 @@ function zipEntries(bytes) {
 
 /// Why the file is no score ("" when it is one).
 function problem(bytes, type) {
-  if (type === "text") return "This file type is not supported.";
+  if (type === "text" || type === "") return "This file type is not supported.";
   if (type === "xml") {
     return ROOTS.includes(rootElement(head(bytes))) ? "" : "The XML file is not a MusicXML score.";
   }
@@ -151,8 +151,9 @@ function readBytes(file) {
 /// Checks the files uploaded for [field] of a create request and sets
 /// `kind`: "score" for MusicXML, "other" for everything else. SVGs keep
 /// PocketBase's own check, which is stricter than "some XML": an SVG it does
-/// not recognise is refused here.
-function checkUpload(e, field) {
+/// not recognise is refused here. With [scoresOnly] nothing but MusicXML
+/// passes.
+function checkUpload(e, field, scoresOnly) {
   let files = [];
   try {
     files = e.findUploadedFiles(field) || [];
@@ -164,7 +165,7 @@ function checkUpload(e, field) {
     if (Number(file.size) > MAX_BYTES) continue; // PocketBase refuses it.
     const bytes = readBytes(file);
     const type = container(bytes);
-    if (type === "") continue;
+    if (type === "" && !scoresOnly) continue;
     const reason = problem(bytes, type);
     if (reason === "") {
       score = true;
@@ -172,7 +173,7 @@ function checkUpload(e, field) {
     }
     // SVGs PocketBase recognises pass its own check; it takes the others for
     // text/xml, which is only allowed for scores.
-    if (type === "xml" && isSvg(bytes)) continue;
+    if (type === "xml" && !scoresOnly && isSvg(bytes)) continue;
     throw new BadRequestError("The file is not supported.", {
       [field]: new ValidationError("validation_invalid_mime_type", reason),
     });

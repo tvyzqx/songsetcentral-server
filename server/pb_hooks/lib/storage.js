@@ -35,10 +35,26 @@ function usage(app, orgId) {
   const screenshots = sized
     ? sum("song_reports", "screenshot", "screenshot_bytes")
     : { used: 0, live: 0 };
+  const versions = hasCollection(app, "version_files")
+    ? sum("version_files", "file", "size_bytes")
+    : { used: 0, live: 0 };
   return {
-    used: attachments.used + personal.used + screenshots.used,
-    live: attachments.live + personal.live + screenshots.live,
+    used: attachments.used + personal.used + screenshots.used + versions.used,
+    live: attachments.live + personal.live + screenshots.live + versions.live,
   };
+}
+
+/// The limit of the organization in bytes, or null for none: its own
+/// (`storage_limit_mb`, set by the operator in the admin UI), else the
+/// server's.
+function limitBytes(app, orgId) {
+  try {
+    const own = app.findRecordById("organizations", orgId).getInt("storage_limit_mb");
+    if (own > 0) return own * 1024 * 1024;
+  } catch (_) {
+    // Unknown organization: the server's limit.
+  }
+  return operations().orgStorageLimitBytes();
 }
 
 function hasCollection(app, name) {
@@ -107,7 +123,7 @@ function checkUpload(e) {
       });
     }
   }
-  const limit = operations().orgStorageLimitBytes();
+  const limit = limitBytes(e.app, orgId);
   if (limit === null) return;
   const { used } = usage(e.app, orgId);
   if (used + size > limit) {
@@ -174,7 +190,7 @@ function storage(e) {
   const { used, live } = usage(e.app, orgId);
   return e.json(200, {
     used_bytes: used,
-    limit_bytes: require(`${__hooks}/lib/operations.js`).orgStorageLimitBytes(),
+    limit_bytes: limitBytes(e.app, orgId),
     live_bytes: live,
     trash_bytes: used - live,
   });
