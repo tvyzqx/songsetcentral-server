@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (E0–E12 abgeschlossen und nach `main` gemergt am 2026-12-25; bei „in Arbeit seit …“ keine zweite Sitzung beginnen)
+**Status: in Arbeit seit 2026-12-25 18:30** (langer Lauf mit 14 Themen, Ziel 0.1.3; E0–E12 abgeschlossen und nach `main` gemergt am 2026-12-25; bei „in Arbeit seit …“ keine zweite Sitzung beginnen)
 
 | Etappe | Stand | Beleg |
 |---|---|---|
