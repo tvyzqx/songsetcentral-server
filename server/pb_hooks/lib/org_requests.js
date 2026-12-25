@@ -31,9 +31,9 @@ function invites() {
   return require(`${__hooks}/lib/invites.js`);
 }
 
-/// Whether the operator asked for requests (SETDING_ORG_REQUESTS=on).
+/// Whether the operator asked for requests (SSC_ORG_REQUESTS=on).
 function requested() {
-  return ($os.getenv("SETDING_ORG_REQUESTS") || "").trim().toLowerCase() === "on";
+  return ($os.getenv("SSC_ORG_REQUESTS") || "").trim().toLowerCase() === "on";
 }
 
 /// Whether the server takes requests: asked for, invite-only, with an
@@ -156,7 +156,7 @@ function notifyOperator(app, request, token) {
   const approveUrl = decisionUrl(app, token, "approve");
   const declineUrl = decisionUrl(app, token, "decline");
   const text = [
-    `Somebody asks for a new organization on your setDING server (${invites().baseUrl(app)}).`,
+    `Somebody asks for a new organization on your SongSetCentral server (${invites().baseUrl(app)}).`,
     [
       `Organization: ${request.getString("name")}`,
       `Requested by: ${who.name} <${who.email}>` +
@@ -173,7 +173,7 @@ function notifyOperator(app, request, token) {
   send(
     app,
     registration().operatorContact(),
-    `setDING: request for the organization “${request.getString("name")}”`,
+    `SongSetCentral: request for the organization “${request.getString("name")}”`,
     text,
     [approveUrl, declineUrl],
   );
@@ -188,7 +188,7 @@ function publicView(request) {
   };
 }
 
-/// POST /api/setding/organization-requests: an account asks as itself, a
+/// POST /api/ssc/organization-requests: an account asks as itself, a
 /// person without an account gives a name and a mail address.
 function create(e) {
   requireEnabled(e.app);
@@ -265,7 +265,7 @@ function create(e) {
   return auth ? e.json(200, { request: publicView(request) }) : e.noContent(204);
 }
 
-/// GET /api/setding/organization-requests/mine: the account's pending
+/// GET /api/ssc/organization-requests/mine: the account's pending
 /// request, or null. Works while requests are off too, so a request made
 /// before can still be seen and withdrawn.
 function mine(e) {
@@ -273,7 +273,7 @@ function mine(e) {
   return e.json(200, { request: request ? publicView(request) : null });
 }
 
-/// DELETE /api/setding/organization-requests/mine: withdraws it.
+/// DELETE /api/ssc/organization-requests/mine: withdraws it.
 function withdraw(e) {
   const request = pendingOf(e.app, "user", e.auth.id);
   if (request) e.app.delete(request);
@@ -335,7 +335,7 @@ function notifyOperatorOfDecision(app, request, outcome) {
   const name = request.getString("name");
   const reason = request.getString("reason");
   const text = [
-    `The request for the organization “${name}” on your setDING server ` +
+    `The request for the organization “${name}” on your SongSetCentral server ` +
       `(${invites().baseUrl(app)}) was ${outcome}.`,
     `Requested by: ${who.name} <${who.email}>`,
     reason ? `Reason:\n${reason}` : "",
@@ -343,7 +343,7 @@ function notifyOperatorOfDecision(app, request, outcome) {
       "about the request. Check the organizations of the server in the admin UI.",
   ].filter((part) => part).join("\n\n");
   try {
-    send(app, registration().operatorContact(), `setDING: request for “${name}” ${outcome}`, text);
+    send(app, registration().operatorContact(), `SongSetCentral: request for “${name}” ${outcome}`, text);
   } catch (err) {
     app.logger().error("Organization request: mail to the operator failed", "error", String(err));
   }

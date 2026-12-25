@@ -24,7 +24,7 @@ onBootstrap((e) => {
 // HEALTHCHECK, monitoring).
 $app.rootCmd.addCommand(new Command({
   use: "healthcheck [url]",
-  short: "Checks that the setDING server answers its health endpoint",
+  short: "Checks that the SongSetCentral server answers its health endpoint",
   silenceUsage: true,
   runE: (cmd, args) => {
     console.log(require(`${__hooks}/lib/operations.js`).healthcheck((args || [])[0]));

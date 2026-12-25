@@ -2,7 +2,7 @@
 
 // People without an account in a set's lineup (ADR-0064, issue #1097).
 //
-// contacts: people of an organization without a setDING account. Every
+// contacts: people of an organization without a SongSetCentral account. Every
 // member of the organization reads them; band leaders and set planners of
 // any band of the organization and organization admins create and edit
 // them, and only they see the mail address (pb_hooks/contacts.pb.js hides

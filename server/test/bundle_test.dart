@@ -1,12 +1,12 @@
 // The server bundle (ADR-0063 §1, issue #1050), built with
 // tool/server-dist/build-bundle.sh and started the two documented ways: as it
 // is (`./pocketbase serve`) and with the example systemd unit's command
-// (native.mdx of the self-hosting docs). With SETDING_TEST_BUNDLE it tests that
+// (native.mdx of the self-hosting docs). With SSC_TEST_BUNDLE it tests that
 // release artifact instead (tool/server-dist/release-test.sh).
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/dist.dart';
@@ -31,7 +31,9 @@ late TestBundle _bundle;
 /// Unpacks the bundle into a new temporary directory and returns it with the
 /// bundle directory inside.
 Future<(Directory, String)> _unpack() async {
-  final dir = await Directory.systemTemp.createTemp('setding-bundle-run-');
+  final dir = await Directory.systemTemp.createTemp(
+    'songsetcentral-bundle-run-',
+  );
   final r = await Process.run('tar', ['-xzf', _bundle.archive, '-C', dir.path]);
   expect(r.exitCode, 0, reason: '${r.stderr}');
   return (dir, '${dir.path}/${_bundle.name}');
@@ -41,7 +43,7 @@ void main() {
   late Directory out;
 
   setUpAll(() async {
-    out = await Directory.systemTemp.createTemp('setding-bundle-');
+    out = await Directory.systemTemp.createTemp('songsetcentral-bundle-');
     _bundle = await TestBundle.obtain(out, '9.8.7-bundletest');
   });
   tearDownAll(() => out.delete(recursive: true));
@@ -68,7 +70,7 @@ void main() {
     addTearDown(() => dir.delete(recursive: true));
     expect(File('$bundle/VERSION').readAsStringSync().trim(), _bundle.version);
     expect(
-      File('$bundle/pb_hooks/setding-version.txt').readAsStringSync().trim(),
+      File('$bundle/pb_hooks/ssc-version.txt').readAsStringSync().trim(),
       _bundle.version,
     );
     for (final hook in Directory(
@@ -91,7 +93,7 @@ void main() {
       File('$bundle/pb_public/index.html').readAsStringSync(),
       contains('<base href="/">'),
     );
-    expect(File('$bundle/LICENSES/setDING.txt').existsSync(), isTrue);
+    expect(File('$bundle/LICENSES/SongSetCentral.txt').existsSync(), isTrue);
     expect(
       File('$bundle/LICENSES/PocketBase.md').readAsStringSync(),
       contains('MIT'),
@@ -138,7 +140,7 @@ void main() {
     );
     addTearDown(pb.stop);
 
-    final config = await pb.guest.send('GET', '/api/setding/config');
+    final config = await pb.guest.send('GET', '/api/ssc/config');
     config.expectStatus(200);
     expect(config.json['serverVersion'], _bundle.version);
     final page = await pb.guest.send('GET', '/');
@@ -150,7 +152,9 @@ void main() {
   test('the build prints an absolute path also for a relative OUT '
       '(issue #1064)', () async {
     // The release workflow passes OUT=dist-server, the tests run in server/.
-    final cwd = await Directory.systemTemp.createTemp('setding-bundle-cwd-');
+    final cwd = await Directory.systemTemp.createTemp(
+      'songsetcentral-bundle-cwd-',
+    );
     addTearDown(() => cwd.delete(recursive: true));
     final web = Directory('${cwd.path}/web')..createSync();
     File('${web.path}/index.html').writeAsStringSync('<html></html>');
@@ -178,7 +182,7 @@ void main() {
     late List<String> exec;
 
     setUpAll(() {
-      exec = _execStart(docExample('native', 'setding.service'));
+      exec = _execStart(docExample('native', 'songsetcentral.service'));
     });
 
     /// The unit's command with its paths moved into [dir].
@@ -189,8 +193,8 @@ void main() {
     }) {
       final current = Link('${dir.path}/current')..createSync(bundle);
       String map(String a) => a
-          .replaceAll('/opt/setding/current', current.path)
-          .replaceAll('/var/lib/setding', '${dir.path}/var');
+          .replaceAll('/opt/songsetcentral/current', current.path)
+          .replaceAll('/var/lib/songsetcentral', '${dir.path}/var');
       return PocketBase.startInstalled(
         binary: map(exec.first),
         flags: exec.skip(2).map(map).toList(),
@@ -200,9 +204,9 @@ void main() {
     }
 
     test('the unit starts the bundle with serve and keeps the data apart', () {
-      expect(exec.first, '/opt/setding/current/pocketbase');
+      expect(exec.first, '/opt/songsetcentral/current/pocketbase');
       expect(exec[1], 'serve');
-      expect(exec, contains('--dir=/var/lib/setding/pb_data'));
+      expect(exec, contains('--dir=/var/lib/songsetcentral/pb_data'));
       expect(exec, contains('--http=127.0.0.1:8090'));
     });
 
@@ -211,13 +215,13 @@ void main() {
       final pb = await start(
         dir,
         bundle,
-        environment: {'SETDING_WEB_URL': 'https://web.test'},
+        environment: {'SSC_WEB_URL': 'https://web.test'},
       );
       addTearDown(pb.stop);
       expect(File('${dir.path}/var/pb_data/data.db').existsSync(), isTrue);
       expect(Directory('$bundle/pb_data').existsSync(), isFalse);
 
-      final config = await pb.guest.send('GET', '/api/setding/config');
+      final config = await pb.guest.send('GET', '/api/ssc/config');
       config.expectStatus(200);
       expect(config.json['serverVersion'], _bundle.version);
       final page = await pb.guest.send('GET', '/');
@@ -225,11 +229,11 @@ void main() {
       expect(page.raw.body, _bundle.index);
 
       // The landing page finds the bundled web client without
-      // SETDING_PUBLIC_DIR.
+      // SSC_PUBLIC_DIR.
       final f = await BandFixture.create(pb);
       final invite = await f.admin.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': f.orgId},
       );
       invite.expectStatus(200);

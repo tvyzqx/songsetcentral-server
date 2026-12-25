@@ -59,7 +59,7 @@ function items(set) {
   return result;
 }
 
-/// GET /api/setding/org-sets: for every organization in which the signed-in
+/// GET /api/ssc/org-sets: for every organization in which the signed-in
 /// user leads a band or plans its sets, and is no organization admin (who
 /// sees every set already), the sets of the organization's other bands
 /// (bands the user is not a member of) whose gig date lies no more than 12

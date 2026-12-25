@@ -11,4 +11,4 @@ test:
 
 # Nach einer Regel- oder Feldänderung: Golden-Datei neu schreiben und den Unterschied lesen.
 rules-golden:
-	cd server && UPDATE_GOLDEN=1 dart test test/rules_golden_test.dart
+	cd server && SSC_UPDATE_GOLDEN=1 dart test test/rules_golden_test.dart

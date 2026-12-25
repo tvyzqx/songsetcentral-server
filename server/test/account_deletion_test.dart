@@ -1,4 +1,4 @@
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -190,7 +190,7 @@ void main() {
       )).expectStatus(200);
       final invite = await leader.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': f.orgId, 'band': f.id},
       );
       invite.expectStatus(200);

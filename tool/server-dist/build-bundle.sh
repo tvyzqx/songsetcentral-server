@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Builds the server bundle of a release (ADR-0063 §1):
 #
-#   setding-server-<version>-linux-<arch>.tar.gz
-#     setding-server-<version>/
+#   songsetcentral-server-<version>-linux-<arch>.tar.gz
+#     songsetcentral-server-<version>/
 #       pocketbase        the pinned PocketBase (PB_VERSION, checksum verified)
 #       pb_hooks/         server/pb_hooks, stamped with the version
 #       pb_migrations/    server/pb_migrations
 #       pb_public/        the web client (ADR-0018)
 #       VERSION
-#       LICENSES/         setDING and PocketBase
+#       LICENSES/         SongSetCentral and PocketBase
 #
 # and (re)writes SHA256SUMS for all bundles in the output directory. The bundle
 # runs as it is: `./pocketbase serve --http=127.0.0.1:8090` finds its hooks,
@@ -64,7 +64,7 @@ fi
 
 pb="$("$ROOT/tool/server/fetch-pocketbase.sh" "$PB_VERSION" "linux_$ARCH")"
 
-name="setding-server-$version"
+name="songsetcentral-server-$version"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 dir="$tmp/$name"
@@ -73,11 +73,12 @@ mkdir -p "$dir/LICENSES"
 install -m 755 "$pb" "$dir/pocketbase"
 cp -R "$SRC/server/pb_hooks" "$SRC/server/pb_migrations" "$dir/"
 # Local stamps and placeholders are not part of a bundle.
-rm -f "$dir/pb_hooks/setding-version.txt" "$dir/pb_hooks/.gitkeep" "$dir/pb_migrations/.gitkeep"
-echo "$version" >"$dir/pb_hooks/setding-version.txt"
+rm -f "$dir/pb_hooks/ssc-version.txt" "$dir/pb_hooks/.gitkeep" "$dir/pb_migrations/.gitkeep"
+echo "$version" >"$dir/pb_hooks/ssc-version.txt"
 cp -R "$WEB_DIR" "$dir/pb_public"
 echo "$version" >"$dir/VERSION"
-cp "$SRC/LICENSE" "$dir/LICENSES/setDING.txt"
+cp "$SRC/LICENSE" "$dir/LICENSES/SongSetCentral-server.txt"
+cp "$SRC/THIRD_PARTY_NOTICES.md" "$dir/LICENSES/"
 cp "$(dirname "$pb")/LICENSE.md" "$dir/LICENSES/PocketBase.md"
 # Readable for every user (the image runs the server as another user than
 # the files' owner), writable only for the owner, whatever the sources had.
@@ -91,5 +92,5 @@ tar --sort=name --owner=0 --group=0 --numeric-owner --mtime="@$mtime" \
   -C "$tmp" -cf - "$name" | gzip -n >"$archive.part"
 mv "$archive.part" "$archive"
 
-(cd "$OUT" && sha256sum setding-server-*.tar.gz >SHA256SUMS)
+(cd "$OUT" && sha256sum songsetcentral-server-*.tar.gz >SHA256SUMS)
 echo "$archive"

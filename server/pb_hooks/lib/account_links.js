@@ -43,7 +43,7 @@ function page(e, status, lang, title, body) {
     `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">` +
       `<meta name="viewport" content="width=device-width, initial-scale=1">` +
       `<meta name="robots" content="noindex">` +
-      `<title>${escapeHtml(title)} – setDING</title><style>` +
+      `<title>${escapeHtml(title)} – SongSetCentral</title><style>` +
       `body{font-family:system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem;line-height:1.5}` +
       `button{padding:.75rem 1.25rem;background:#3f51b5;color:#fff;border:0;border-radius:.5rem;font:inherit;cursor:pointer}` +
       `label{display:block;margin:0 0 1rem}` +

@@ -1,6 +1,6 @@
 // Limits on the number of records outside the storage limit and report
 // screenshots counted against it (ADR-0070, issue #1619).
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -59,7 +59,7 @@ void _expectLimitReached(Response r) {
 }
 
 Future<Map<String, dynamic>> _storage(Client client, String org) async {
-  final r = await client.send('GET', '/api/setding/organizations/$org/storage');
+  final r = await client.send('GET', '/api/ssc/organizations/$org/storage');
   r.expectStatus(200);
   return r.json;
 }
@@ -71,10 +71,10 @@ void main() {
     setUpAll(
       () async => pb = await PocketBase.start(
         environment: {
-          'SETDING_MAX_SONGS_PER_ORGANIZATION': '3',
-          'SETDING_MAX_SETS_PER_BAND': '3',
-          'SETDING_MAX_OPEN_REPORTS_PER_MEMBER': '3',
-          'SETDING_MAX_ANNOTATIONS_PER_MEMBER': '3',
+          'SSC_MAX_SONGS_PER_ORGANIZATION': '3',
+          'SSC_MAX_SETS_PER_BAND': '3',
+          'SSC_MAX_OPEN_REPORTS_PER_MEMBER': '3',
+          'SSC_MAX_ANNOTATIONS_PER_MEMBER': '3',
         },
       ),
     );
@@ -211,8 +211,8 @@ void main() {
     for (final value in ['0', 'off']) {
       final pb = await PocketBase.start(
         environment: {
-          'SETDING_MAX_SETS_PER_BAND': value,
-          'SETDING_MAX_SONGS_PER_ORGANIZATION': '1',
+          'SSC_MAX_SETS_PER_BAND': value,
+          'SSC_MAX_SONGS_PER_ORGANIZATION': '1',
         },
       );
       addTearDown(pb.stop);
@@ -226,12 +226,12 @@ void main() {
   test('an invalid limit stops the start with a message', () async {
     for (final value in ['lots', '-1', '1.5']) {
       await expectLater(
-        PocketBase.start(environment: {'SETDING_MAX_SETS_PER_BAND': value}),
+        PocketBase.start(environment: {'SSC_MAX_SETS_PER_BAND': value}),
         throwsA(
           isA<StateError>().having(
             (e) => e.message,
             'message',
-            contains('SETDING_MAX_SETS_PER_BAND must be a whole number'),
+            contains('SSC_MAX_SETS_PER_BAND must be a whole number'),
           ),
         ),
       );
@@ -243,7 +243,7 @@ void main() {
 
     setUpAll(
       () async => pb = await PocketBase.start(
-        environment: {'SETDING_ORG_STORAGE_LIMIT_MB': '1'},
+        environment: {'SSC_ORG_STORAGE_LIMIT_MB': '1'},
       ),
     );
     tearDownAll(() => pb.stop());

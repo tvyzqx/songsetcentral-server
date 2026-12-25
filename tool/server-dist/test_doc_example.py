@@ -66,7 +66,7 @@ class DocExampleTest(unittest.TestCase):
 
     def test_the_real_examples_exist(self):
         for page, title in (('docker', 'docker-compose.yml'),
-                            ('native', 'setding.service'),
+                            ('native', 'songsetcentral.service'),
                             ('reverse-proxy', 'Caddyfile')):
             out = subprocess.run([sys.executable, str(SCRIPT), page, title],
                                  capture_output=True, text=True)

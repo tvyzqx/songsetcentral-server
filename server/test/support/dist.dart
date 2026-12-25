@@ -49,7 +49,7 @@ Future<int> startOnFreePort(
 }
 
 /// The server bundle a test runs (ADR-0063): the release artifact named by
-/// `SETDING_TEST_BUNDLE`, or one built now with
+/// `SSC_TEST_BUNDLE`, or one built now with
 /// tool/server-dist/build-bundle.sh, a stub web client and [version].
 class TestBundle {
   TestBundle._(this.archive, this.version, this.index, {required this.built});
@@ -67,12 +67,12 @@ class TestBundle {
   final bool built;
 
   /// The directory name inside the archive.
-  String get name => 'setding-server-$version';
+  String get name => 'songsetcentral-server-$version';
 
   static final _root = Directory.current.parent.path;
 
   static Future<TestBundle> obtain(Directory work, String version) async {
-    var archive = Platform.environment['SETDING_TEST_BUNDLE'] ?? '';
+    var archive = Platform.environment['SSC_TEST_BUNDLE'] ?? '';
     final built = archive.isEmpty;
     if (built) {
       final web = Directory('${work.path}/web')..createSync(recursive: true);
@@ -81,7 +81,7 @@ class TestBundle {
       await Process.run('chmod', ['700', web.path]);
       File('${web.path}/index.html').writeAsStringSync(
         '<!doctype html><html><head><base href="/"></head>'
-        '<body><!-- setding web client ($version) --></body></html>',
+        '<body><!-- songsetcentral web client ($version) --></body></html>',
       );
       final build = await Process.run(
         '$_root/tool/server-dist/build-bundle.sh',

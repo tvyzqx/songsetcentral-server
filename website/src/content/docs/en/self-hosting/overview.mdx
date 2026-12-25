@@ -1,28 +1,28 @@
 ---
 title: Overview
-description: Run setDING on your own server – what you get, what you need and which version goes with which app.
+description: Run SongSetCentral on your own server – what you get, what you need and which version goes with which app.
 sidebar:
   order: 1
 ---
 
-Your songs, sets and notes belong to you. That is why you can run the setDING
+Your songs, sets and notes belong to you. That is why you can run the SongSetCentral
 server yourself: for your band, your music school or your association, on a small
 VPS, a NAS or a computer at home. The apps then connect to your server instead of
-`setding.app`.
+`songsetcentral.example`.
 
 ## What you get
 
-Every version of setDING is also released as a server, in two forms of equal rank:
+Every version of SongSetCentral is also released as a server, in two forms of equal rank:
 
-- **Docker image** `ghcr.io/setding/setding-server` for amd64 and arm64 – the easiest
+- **Docker image** `ghcr.io/tvyzqx/songsetcentral-server` for amd64 and arm64 – the easiest
   way if your server runs Docker ([Docker](/en/self-hosting/docker/)).
-- **Server bundle** `setding-server-<version>-linux-<arch>.tar.gz` on the
-  [GitHub releases](https://github.com/setDING/setDING/releases/latest) – a directory
+- **Server bundle** `songsetcentral-server-<version>-linux-<arch>.tar.gz` on the
+  [GitHub releases](https://github.com/tvyzqx/songsetcentral-server/releases/latest) – a directory
   that runs as it is without Docker, for example as a systemd service
   ([Without Docker](/en/self-hosting/native/)).
 
 Both contain the same: the database server [PocketBase](https://pocketbase.io) with
-setDING's rules and extensions, and the [web app](/en/start/install/), which runs in
+SongSetCentral's rules and extensions, and the [web app](/en/start/install/), which runs in
 the browser at the same address. Every version is tested automatically before it is
 released, including the update from the previous version.
 
@@ -33,7 +33,7 @@ already have one ([Reverse proxy](/en/self-hosting/reverse-proxy/)).
 
 - A Linux server with an amd64 or arm64 processor. 1 CPU, 1 GB RAM and a few GB of
   storage are enough for many bands; PDFs take the most space.
-- A **domain** (for example `setding.musicschool.org`) that points to your server.
+- A **domain** (for example `songsetcentral.musicschool.org`) that points to your server.
 - A **reverse proxy with HTTPS** in front of it. The apps only connect encrypted.
 - Optionally a **mail server (SMTP)**, so passwords can be reset by mail.
 
@@ -41,7 +41,7 @@ already have one ([Reverse proxy](/en/self-hosting/reverse-proxy/)).
 
 Server and apps share their version number. A server accepts apps that are as new
 as its minimum version or newer; an app that is too old shows **Please update
-setDING** and syncs again only after the update.
+SongSetCentral** and syncs again only after the update.
 
 So for every update: **first the apps, then the server.** Update the server only
 once the apps of the new version are available, and with Docker use a fixed version

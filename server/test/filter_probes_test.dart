@@ -1,4 +1,4 @@
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -152,8 +152,8 @@ void main() {
   // Regression test for #1618: the mail address of a contact is hidden from
   // people who do not edit sets, so they must not filter or sort by it.
   group('hidden mail addresses of contacts', () {
-    const first = 'aaa-guest@setding.test';
-    const last = 'zzz-guest@setding.test';
+    const first = 'aaa-guest@songsetcentral.test';
+    const last = 'zzz-guest@songsetcentral.test';
     late String firstId;
     late String lastId;
 
@@ -238,7 +238,7 @@ void main() {
       })).expectStatus(400);
       expect((await a.admin.view('contacts', firstId)).json['email'], first);
       (await a.admin.patch('contacts', firstId, {
-        'email': 'new-guest@setding.test',
+        'email': 'new-guest@songsetcentral.test',
       })).expectStatus(200);
       (await a.admin.patch('contacts', firstId, {
         'email': '',
@@ -250,7 +250,7 @@ void main() {
   test('hidden invitation fields cannot be probed', () async {
     final link = await b.admin.send(
       'POST',
-      '/api/setding/invites',
+      '/api/ssc/invites',
       body: {'organization': b.orgId},
     );
     link.expectStatus(200);

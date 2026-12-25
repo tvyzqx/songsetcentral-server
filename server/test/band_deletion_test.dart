@@ -1,4 +1,4 @@
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -55,7 +55,7 @@ void main() {
     arrangement.expectStatus(200);
     final invite = await leader.send(
       'POST',
-      '/api/setding/invites',
+      '/api/ssc/invites',
       body: {'organization': f.orgId, 'band': f.id},
     );
     invite.expectStatus(200);
@@ -122,7 +122,7 @@ void main() {
     expect(
       (await b.f.admin.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': b.f.orgId, 'band': b.f.id},
       )).status,
       greaterThanOrEqualTo(400),
@@ -247,7 +247,7 @@ void main() {
       await ageBand(b.f.id, 31);
       (await pb.superuser.send(
         'POST',
-        '/api/setding/trash/purge',
+        '/api/ssc/trash/purge',
       )).expectStatus(200);
 
       final band = await view('bands', b.f.id);
@@ -275,7 +275,7 @@ void main() {
       await ageBand(b.f.id, 29);
       (await pb.superuser.send(
         'POST',
-        '/api/setding/trash/purge',
+        '/api/ssc/trash/purge',
       )).expectStatus(200);
       expect((await view('bands', b.f.id))['purged'], isFalse);
     });
@@ -284,7 +284,7 @@ void main() {
       final b = await setUpBand();
       final live = await pb.superuser.send(
         'POST',
-        '/api/setding/trash/purge',
+        '/api/ssc/trash/purge',
         body: {'collection': 'bands', 'id': b.f.id},
       );
       expect(live.status, 400);
@@ -292,14 +292,14 @@ void main() {
       expect(
         (await b.f.admin.send(
           'POST',
-          '/api/setding/trash/purge',
+          '/api/ssc/trash/purge',
           body: {'collection': 'bands', 'id': b.f.id},
         )).status,
         anyOf(401, 403),
       );
       final r = await pb.superuser.send(
         'POST',
-        '/api/setding/trash/purge',
+        '/api/ssc/trash/purge',
         body: {'collection': 'bands', 'id': b.f.id},
       );
       r.expectStatus(200);

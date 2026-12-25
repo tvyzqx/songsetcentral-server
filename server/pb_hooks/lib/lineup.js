@@ -156,7 +156,7 @@ function person(user) {
   };
 }
 
-/// GET /api/setding/lineup: the sets the signed-in user plays as a
+/// GET /api/ssc/lineup: the sets the signed-in user plays as a
 /// substitute, i.e. sets with their own lineup that contains them, in a band
 /// whose sets they do not see through the records API, while they are an
 /// active member of its organization. With the band's name, the names of the
@@ -232,7 +232,7 @@ function substituteSets(e) {
   });
 }
 
-/// GET /api/setding/lineup/{set}/emails: names and mail addresses of the
+/// GET /api/ssc/lineup/{set}/emails: names and mail addresses of the
 /// people in a set's lineup (the band's active members when the set has no
 /// lineup of its own), to notify them; and the contacts of the lineup with a
 /// mail address (ADR-0064). Only for those who may edit the set;

@@ -1,12 +1,12 @@
 // The backup of a running server on the owner's hosts
-// (tool/server/backup-now.sh, installed as setding-backup-now; ADR-0014,
+// (tool/server/backup-now.sh, installed as songsetcentral-backup-now; ADR-0014,
 // ADR-0063) and its restore as docs/operations/server.md and the
 // self-hosting docs describe it, against a real PocketBase (issue #644,
 // #1055). Needs sqlite3, zip and unzip, as the servers have.
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -23,7 +23,7 @@ final _pdf = utf8.encode(
 Future<ProcessResult> _backup(String pbData, [String? name]) => Process.run(
   _script,
   [?name],
-  environment: {'PB_DATA': pbData, 'OWNER': 'nobody-setding-test'},
+  environment: {'PB_DATA': pbData, 'OWNER': 'nobody-songsetcentral-test'},
 );
 
 void main() {
@@ -134,7 +134,9 @@ void main() {
   });
 
   test('a backup without a name is a dated manual backup', () async {
-    final pbData = await Directory.systemTemp.createTemp('setding-pbdata-');
+    final pbData = await Directory.systemTemp.createTemp(
+      'songsetcentral-pbdata-',
+    );
     addTearDown(() => pbData.delete(recursive: true));
     final db = await Process.run('sqlite3', [
       '${pbData.path}/data.db',
@@ -152,7 +154,9 @@ void main() {
   });
 
   test('without a database there is nothing to back up', () async {
-    final pbData = await Directory.systemTemp.createTemp('setding-pbdata-');
+    final pbData = await Directory.systemTemp.createTemp(
+      'songsetcentral-pbdata-',
+    );
     addTearDown(() => pbData.delete(recursive: true));
     final run = await _backup(pbData.path);
     expect(run.exitCode, 0, reason: '${run.stderr}');

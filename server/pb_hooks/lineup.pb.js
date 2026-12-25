@@ -13,8 +13,8 @@ onRecordUpdateRequest((e) => {
   e.next();
 }, "setlists");
 
-routerAdd("GET", "/api/setding/lineup", (e) =>
+routerAdd("GET", "/api/ssc/lineup", (e) =>
   require(`${__hooks}/lib/lineup.js`).substituteSets(e), $apis.requireAuth("users"));
 
-routerAdd("GET", "/api/setding/lineup/{set}/emails", (e) =>
+routerAdd("GET", "/api/ssc/lineup/{set}/emails", (e) =>
   require(`${__hooks}/lib/lineup.js`).lineupEmails(e), $apis.requireAuth("users"));

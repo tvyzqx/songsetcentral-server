@@ -4,8 +4,8 @@
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
-import 'package:setding_server/fake_smtp.dart';
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/fake_smtp.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 Future<void> _useSmtp(PocketBase pb, FakeSmtp smtp) async {
@@ -15,8 +15,8 @@ Future<void> _useSmtp(PocketBase pb, FakeSmtp smtp) async {
     body: {
       'meta': {
         'appURL': pb.baseUrl.toString(),
-        'senderName': 'setDING',
-        'senderAddress': 'noreply@setding.test',
+        'senderName': 'SongSetCentral',
+        'senderAddress': 'noreply@songsetcentral.test',
       },
       'smtp': {
         'enabled': true,

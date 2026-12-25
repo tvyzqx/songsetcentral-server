@@ -156,7 +156,7 @@ function mayUpload(app, orgId, userId) {
   );
 }
 
-/// GET /api/setding/organizations/{id}/storage (ADR-0070 §6): the storage
+/// GET /api/ssc/organizations/{id}/storage (ADR-0070 §6): the storage
 /// the organization uses and its limit, for those who may upload PDFs in it.
 /// Everyone else gets 404, as if it did not exist; so does a closed
 /// organization, where nobody uploads.
@@ -180,7 +180,7 @@ function storage(e) {
   });
 }
 
-/// GET /api/setding/organizations/{id}/personal-storage (ADR-0083): the
+/// GET /api/ssc/organizations/{id}/personal-storage (ADR-0083): the
 /// storage the caller's personal PDFs use in the organization and the limit
 /// per person, for every member of the organization (substitutes included).
 /// Everyone else gets 404, as does a closed organization.

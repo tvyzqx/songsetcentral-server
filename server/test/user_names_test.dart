@@ -1,4 +1,4 @@
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -16,7 +16,7 @@ void main() {
       n++;
       return {
         'email':
-            'names$n-${DateTime.now().microsecondsSinceEpoch}@setding.test',
+            'names$n-${DateTime.now().microsecondsSinceEpoch}@songsetcentral.test',
         'password': 'password-123',
         'passwordConfirm': 'password-123',
         ...names,
@@ -120,7 +120,7 @@ void main() {
     test('organization admins change the names of their people', () async {
       final f = await BandFixture.create(pb);
       String path(String org, String user) =>
-          '/api/setding/organizations/$org/people/$user/name';
+          '/api/ssc/organizations/$org/people/$user/name';
       final r = await f.admin.send(
         'POST',
         path(f.orgId, f.member.id),
@@ -129,7 +129,7 @@ void main() {
           'last_name': 'Keller',
           'nickname': '',
           // Nothing else of the account is taken.
-          'email': 'taken@setding.test',
+          'email': 'taken@songsetcentral.test',
           'name': 'ignored',
           'verified': false,
         },
@@ -147,7 +147,7 @@ void main() {
         [mia['first_name'], mia['last_name'], mia['nickname'], mia['name']],
         ['Mia Lou', 'Keller', '', 'Mia Lou Keller'],
       );
-      expect(mia['email'], isNot('taken@setding.test'));
+      expect(mia['email'], isNot('taken@songsetcentral.test'));
       // The person stays signed in and changes the name again.
       (await f.member.patch('users', f.member.id, {
         'nickname': 'Mimi',
@@ -247,7 +247,7 @@ void main() {
     addTearDown(() => pb.stop());
     Future<String> create(String name) async {
       final r = await pb.superuser.post('users', {
-        'email': '${uuid()}@setding.test',
+        'email': '${uuid()}@songsetcentral.test',
         'password': 'password-123',
         'passwordConfirm': 'password-123',
         'name': name,

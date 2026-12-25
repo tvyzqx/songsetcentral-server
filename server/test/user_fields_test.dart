@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -9,7 +9,7 @@ final _svg = utf8.encode(
   '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>',
 );
 
-/// PocketBase's default fields of `users` that setDING does not use are
+/// PocketBase's default fields of `users` that SongSetCentral does not use are
 /// removed (`avatar`) or locked (`emailVisibility`, `name`), issue #1197.
 void main() {
   group('unused user fields', () {
@@ -81,7 +81,7 @@ void main() {
 
     test('sign-up cannot make the e-mail visible (#1197)', () async {
       Map<String, dynamic> account(Object? visible) => {
-        'email': '${uuid()}@setding.test',
+        'email': '${uuid()}@songsetcentral.test',
         'password': 'password-123',
         'passwordConfirm': 'password-123',
         'first_name': 'Ann',

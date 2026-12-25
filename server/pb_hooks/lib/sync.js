@@ -9,7 +9,7 @@ function nextRevision(app) {
   app
     .db()
     .newQuery(
-      "UPDATE setding_sync SET revision = revision + 1 WHERE id = 1 RETURNING revision",
+      "UPDATE ssc_sync SET revision = revision + 1 WHERE id = 1 RETURNING revision",
     )
     .one(row);
   return row.revision;

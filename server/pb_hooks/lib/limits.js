@@ -8,12 +8,12 @@
 
 /// What is limited, with the environment variable and the default.
 const LIMITS = {
-  songs: { env: "SETDING_MAX_SONGS_PER_ORGANIZATION", max: 10000 },
-  setlists: { env: "SETDING_MAX_SETS_PER_BAND", max: 2000 },
-  song_reports: { env: "SETDING_MAX_OPEN_REPORTS_PER_MEMBER", max: 200 },
-  annotations: { env: "SETDING_MAX_ANNOTATIONS_PER_MEMBER", max: 5000 },
+  songs: { env: "SSC_MAX_SONGS_PER_ORGANIZATION", max: 10000 },
+  setlists: { env: "SSC_MAX_SETS_PER_BAND", max: 2000 },
+  song_reports: { env: "SSC_MAX_OPEN_REPORTS_PER_MEMBER", max: 200 },
+  annotations: { env: "SSC_MAX_ANNOTATIONS_PER_MEMBER", max: 5000 },
   // Personal PDFs of one person for one song (ADR-0083).
-  personal_attachments: { env: "SETDING_MAX_PERSONAL_PDFS_PER_SONG", max: 5 },
+  personal_attachments: { env: "SSC_MAX_PERSONAL_PDFS_PER_SONG", max: 5 },
 };
 
 /// The limit of [collection]: the default, the number from its environment

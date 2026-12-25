@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -12,7 +12,7 @@ void main() {
   setUpAll(() async => pb = await PocketBase.start());
   tearDownAll(() => pb.stop());
 
-  String path(String org) => '/api/setding/plays/$org';
+  String path(String org) => '/api/ssc/plays/$org';
 
   Map<String, dynamic> song(String id, {String? key}) => {
     'id': uuid(),

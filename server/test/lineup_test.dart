@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -12,8 +12,8 @@ void main() {
   setUpAll(() async => pb = await PocketBase.start());
   tearDownAll(() => pb.stop());
 
-  const lineupPath = '/api/setding/lineup';
-  String emailsPath(String set) => '/api/setding/lineup/$set/emails';
+  const lineupPath = '/api/ssc/lineup';
+  String emailsPath(String set) => '/api/ssc/lineup/$set/emails';
 
   Future<Map<String, dynamic>> stored(String id) async {
     final r = await pb.superuser.view('setlists', id);
@@ -233,7 +233,7 @@ void main() {
         for (final p in people) p['id'],
       ], unorderedEquals([f.member.id, substitute.id]));
       final body = jsonEncode(r.json);
-      expect(body, isNot(contains('@setding.test')));
+      expect(body, isNot(contains('@songsetcentral.test')));
       expect(body, isNot(contains('Without them')));
       expect(body, isNot(contains('Whole band')));
 
@@ -344,7 +344,7 @@ void main() {
       ]) {
         final r = await user.send('GET', emailsPath(id));
         expect(r.status, 404);
-        expect(r.raw.body, isNot(contains('@setding.test')));
+        expect(r.raw.body, isNot(contains('@songsetcentral.test')));
       }
       expect((await pb.guest.send('GET', emailsPath(id))).status, 401);
       (await f.admin.patch('setlists', id, {

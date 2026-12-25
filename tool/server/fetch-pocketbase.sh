@@ -8,7 +8,7 @@
 #       e.g. fetch-pocketbase.sh 0.40.6              (this machine)
 #            fetch-pocketbase.sh 0.40.6 linux_arm64  (another platform)
 #
-# The cache is ${SETDING_CACHE:-${XDG_CACHE_HOME:-~/.cache}/setding}. The
+# The cache is ${SSC_CACHE:-${XDG_CACHE_HOME:-~/.cache}/songsetcentral}. The
 # download is verified against the SHA-256 sums pinned in pocketbase.sha256
 # next to this script (#1761), not against the checksums.txt of the host it
 # comes from: the binary is part of every server bundle and image, and a file
@@ -24,7 +24,7 @@ PB_VERSION="${1:?usage: fetch-pocketbase.sh <pocketbase-version>}"
 PB_VERSION="${PB_VERSION#v}"
 PLATFORM="${2:-}"
 
-cache="${SETDING_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/setding}/pocketbase/$PB_VERSION"
+cache="${SSC_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/songsetcentral}/pocketbase/$PB_VERSION"
 if [ -n "$PLATFORM" ]; then
   case "$PLATFORM" in
     linux_amd64 | linux_arm64 | darwin_amd64 | darwin_arm64) ;;
@@ -75,5 +75,7 @@ fi
 unzip -q -o "$tmp/$zip" pocketbase LICENSE.md -d "$tmp"
 mkdir -p "$cache"
 install -m 644 "$tmp/LICENSE.md" "$cache/LICENSE.md"
-install -m 755 "$tmp/pocketbase" "$bin"
+# Atomic: tests that start in parallel must not run a half-written file.
+install -m 755 "$tmp/pocketbase" "$bin.$$"
+mv -f "$bin.$$" "$bin"
 echo "$bin"

@@ -41,7 +41,7 @@ class PocketBase {
   /// Token of a superuser; superusers bypass all access rules.
   final String superuserToken;
 
-  static const _superuserEmail = 'root@setding.test';
+  static const _superuserEmail = 'root@songsetcentral.test';
   static const _superuserPassword = 'superuser-password';
 
   /// The superuser [start], [startInstalled] and [remote] sign in as.
@@ -55,7 +55,7 @@ class PocketBase {
   static Future<PocketBase> remote(Uri baseUrl) async {
     final pb = PocketBase._(
       null,
-      await Directory.systemTemp.createTemp('setding-remote-'),
+      await Directory.systemTemp.createTemp('songsetcentral-remote-'),
       '',
       const {},
       const [],
@@ -96,8 +96,8 @@ class PocketBase {
 
   /// [environment] is added to the server's environment (e.g. deep-link
   /// settings read by the hooks). Unless it says otherwise, sign-up is open
-  /// (`SETDING_REGISTRATION=open`, ADR-0024), so tests can create users, and
-  /// invitation tokens are stored encrypted (`SETDING_INVITE_KEY`).
+  /// (`SSC_REGISTRATION=open`, ADR-0024), so tests can create users, and
+  /// invitation tokens are stored encrypted (`SSC_INVITE_KEY`).
   /// [publicDir] holds static files (e.g. the web client, ADR-0018).
   /// The rate limits are turned off after the start unless [rateLimits].
   ///
@@ -111,13 +111,13 @@ class PocketBase {
     String? migrationsBefore,
   }) async {
     environment = {
-      'SETDING_REGISTRATION': 'open',
-      'SETDING_INVITE_KEY': 'test-invite-key',
+      'SSC_REGISTRATION': 'open',
+      'SSC_INVITE_KEY': 'test-invite-key',
       ...?environment,
     };
     final root = _repositoryRoot();
     final binary = await _binary(root);
-    final dir = await Directory.systemTemp.createTemp('setding-pb-');
+    final dir = await Directory.systemTemp.createTemp('songsetcentral-pb-');
     var migrations = '$root/server/pb_migrations';
     if (migrationsBefore != null) {
       final older = Directory('${dir.path}/pb_migrations')..createSync();
@@ -139,8 +139,8 @@ class PocketBase {
       migrations,
       if (publicDir != null) ...['--publicDir', publicDir],
       // As every installation starts it (issue #1621): the settings are
-      // encrypted once `SETDING_SETTINGS_KEY` is in the environment.
-      '--encryptionEnv=SETDING_SETTINGS_KEY',
+      // encrypted once `SSC_SETTINGS_KEY` is in the environment.
+      '--encryptionEnv=SSC_SETTINGS_KEY',
     ];
     return _launch(
       binary: binary,
@@ -159,7 +159,7 @@ class PocketBase {
   /// it is, which keeps everything next to the binary). `--http` is chosen
   /// here. [cleanup] is deleted by [stop]. The environment is that of
   /// [start]. Without `--dir`, the bundle's directory is the working
-  /// directory, as in `cd setding-server-x.y.z && ./pocketbase serve`:
+  /// directory, as in `cd songsetcentral-server-x.y.z && ./pocketbase serve`:
   /// PocketBase keeps its data next to a binary, except below the system's
   /// temporary directory, where it uses the working directory.
   static Future<PocketBase> startInstalled({
@@ -182,8 +182,8 @@ class PocketBase {
       restartFlags: flags,
       workingDirectory: File(binary).parent.path,
       environment: {
-        'SETDING_REGISTRATION': 'open',
-        'SETDING_INVITE_KEY': 'test-invite-key',
+        'SSC_REGISTRATION': 'open',
+        'SSC_INVITE_KEY': 'test-invite-key',
         ...?environment,
       },
       rateLimits: false,
@@ -480,7 +480,7 @@ class PocketBase {
   Future<User> signUp([String? name]) async {
     final n = ++_users;
     final email =
-        'user$n-${DateTime.now().microsecondsSinceEpoch}@setding.test';
+        'user$n-${DateTime.now().microsecondsSinceEpoch}@songsetcentral.test';
     const password = 'password-123';
     // As superuser, so it also works on invite-only servers (ADR-0024).
     final created = await superuser.post('users', {

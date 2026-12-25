@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -383,7 +383,7 @@ void main() {
       })).expectStatus(200);
       (await pb.superuser.send(
         'POST',
-        '/api/setding/trash/purge',
+        '/api/ssc/trash/purge',
       )).expectStatus(200);
       final stored = await view('song_reports', r.json['id'] as String);
       expect(stored['purged'], isTrue);

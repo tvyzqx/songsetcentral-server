@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -10,10 +10,10 @@ import 'support/fixtures.dart';
 void main() {
   late PocketBase pb;
   late Directory public;
-  const marker = '<!-- setding web client -->';
+  const marker = '<!-- songsetcentral web client -->';
 
   setUpAll(() async {
-    public = await Directory.systemTemp.createTemp('setding-public-');
+    public = await Directory.systemTemp.createTemp('songsetcentral-public-');
     File('${public.path}/index.html').writeAsStringSync(
       '<!doctype html><html><head><base href="/"></head>'
       '<body>$marker</body></html>',
@@ -22,8 +22,8 @@ void main() {
     pb = await PocketBase.start(
       publicDir: public.path,
       environment: {
-        'SETDING_WEB_URL': 'https://web.test/',
-        'SETDING_PUBLIC_DIR': public.path,
+        'SSC_WEB_URL': 'https://web.test/',
+        'SSC_PUBLIC_DIR': public.path,
       },
     );
   });
@@ -35,7 +35,7 @@ void main() {
   Future<String> token(BandFixture f) async {
     final r = await f.admin.send(
       'POST',
-      '/api/setding/invites',
+      '/api/ssc/invites',
       body: {'organization': f.orgId},
     );
     r.expectStatus(200);
@@ -85,7 +85,7 @@ void main() {
     }
     // The API is unchanged.
     expectNoSecurityHeaders(await pb.guest.send('GET', '/api/health'));
-    expectNoSecurityHeaders(await pb.guest.send('GET', '/api/setding/config'));
+    expectNoSecurityHeaders(await pb.guest.send('GET', '/api/ssc/config'));
   });
 
   test('the landing page has a strict policy (#1196)', () async {
@@ -144,7 +144,7 @@ void main() {
     final t = await token(f);
     final r = await pb.guest.send('GET', '/invite/$t');
     r.expectStatus(200);
-    expect(r.raw.body, contains('setding://invite/$t'));
+    expect(r.raw.body, contains('songsetcentral://invite/$t'));
     expect(r.raw.body, contains('Open in the browser'));
     expect(r.raw.body, contains('href="https://web.test/invite/$t"'));
   });
@@ -159,7 +159,7 @@ void main() {
     );
     r.expectStatus(200);
     expect(r.raw.body, contains(marker));
-    expect(r.raw.body, isNot(contains('setding://')));
+    expect(r.raw.body, isNot(contains('songsetcentral://')));
     expectIsolated(r);
   });
 
@@ -177,7 +177,7 @@ void main() {
 
   // ADR-0065: links to sets and songs open the web client in a browser.
   test('links to sets and songs use the web client\'s URL', () async {
-    final r = await pb.guest.send('GET', '/api/setding/config');
+    final r = await pb.guest.send('GET', '/api/ssc/config');
     r.expectStatus(200);
     expect(r.json['linkBase'], 'https://web.test');
   });

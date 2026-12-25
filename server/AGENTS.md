@@ -52,4 +52,4 @@ rule change shows up as a readable diff in its PR.
   `make check`, `make backend` runs it locally.
 - Roles and permission matrix: ADR-0023. Registration modes: ADR-0024.
 - Minimum client version (HTTP 426): ADR-0029. Soft delete, trash and purge: ADR-0044.
-- Hosting and operations: ADR-0014, [`docs/operations/server.md`](../docs/operations/server.md).
+- Hosting and operations: docs/herkunft-setding/operations/server.md.

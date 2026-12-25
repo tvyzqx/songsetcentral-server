@@ -1,4 +1,4 @@
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -30,14 +30,14 @@ void main() {
 
   Future<void> purgeTrash() async => (await pb.superuser.send(
     'POST',
-    '/api/setding/trash/purge',
+    '/api/ssc/trash/purge',
   )).expectStatus(200);
 
   Future<String> createContact(
     Client client,
     BandFixture f, {
     String first = 'Guest',
-    String email = 'guest@setding.test',
+    String email = 'guest@songsetcentral.test',
   }) async {
     final r = await client.post('contacts', {
       'id': uuid(),
@@ -78,7 +78,7 @@ void main() {
         'id': id,
         'organization': f.orgId,
         'first_name': 'Guest',
-        'email': 'guest@setding.test',
+        'email': 'guest@songsetcentral.test',
       });
       r.expectStatus(200);
       final contact = await stored('contacts', id);
@@ -142,7 +142,7 @@ void main() {
       for (final user in [f.admin, planner]) {
         final r = await user.view('contacts', id);
         r.expectStatus(200);
-        expect(r.json['email'], 'guest@setding.test');
+        expect(r.json['email'], 'guest@songsetcentral.test');
       }
       for (final user in [f.member, plain]) {
         final r = await user.view('contacts', id);
@@ -284,7 +284,7 @@ void main() {
         contacts: [contact, quiet],
       );
 
-      final lineup = await substitute.send('GET', '/api/setding/lineup');
+      final lineup = await substitute.send('GET', '/api/ssc/lineup');
       lineup.expectStatus(200);
       final names = lineup.json['contacts'] as List;
       expect(
@@ -295,14 +295,11 @@ void main() {
         expect((c as Map).containsKey('email'), isFalse);
       }
 
-      final emails = await f.admin.send(
-        'GET',
-        '/api/setding/lineup/$id/emails',
-      );
+      final emails = await f.admin.send('GET', '/api/ssc/lineup/$id/emails');
       emails.expectStatus(200);
       final withMail = emails.json['contacts'] as List;
       expect(withMail, hasLength(1));
-      expect((withMail.single as Map)['email'], 'guest@setding.test');
+      expect((withMail.single as Map)['email'], 'guest@songsetcentral.test');
       expect(
         ((emails.json['people'] as List).single as Map)['id'],
         substitute.id,
@@ -331,7 +328,7 @@ void main() {
       String? band,
     }) => client.send(
       'POST',
-      '/api/setding/invites',
+      '/api/ssc/invites',
       body: {'organization': f.orgId, 'band': ?band, 'contact': contact},
     );
 
@@ -394,16 +391,16 @@ void main() {
       created.expectStatus(200);
       final token = created.json['token'] as String;
 
-      final preview = await pb.guest.send('GET', '/api/setding/invites/$token');
+      final preview = await pb.guest.send('GET', '/api/ssc/invites/$token');
       preview.expectStatus(200);
       final prefill = preview.json['contact'] as Map;
       expect(prefill['first_name'], 'Guest');
       expect(prefill['last_name'], 'Drummer');
-      expect(prefill['email'], 'guest@setding.test');
+      expect(prefill['email'], 'guest@songsetcentral.test');
 
       // Signing up with the personal invitation on the invite-only server.
       final email =
-          'joined-${DateTime.now().microsecondsSinceEpoch}@setding.test';
+          'joined-${DateTime.now().microsecondsSinceEpoch}@songsetcentral.test';
       final signUp = await pb.guest.post('users', {
         'email': email,
         'password': 'password-123',
@@ -424,7 +421,7 @@ void main() {
 
       (await joined.send(
         'POST',
-        '/api/setding/invites/$token/redeem',
+        '/api/ssc/invites/$token/redeem',
       )).expectStatus(200);
 
       final firstSet = await stored('setlists', first);
@@ -449,7 +446,7 @@ void main() {
         hasLength(1),
       );
       // The joined person now plays both sets as a substitute.
-      final sets = await joined.send('GET', '/api/setding/lineup');
+      final sets = await joined.send('GET', '/api/ssc/lineup');
       expect(
         (sets.json['sets'] as List).map((s) => (s as Map)['id']),
         unorderedEquals([first, secondSet]),
@@ -457,12 +454,9 @@ void main() {
 
       // A personal invitation is used once.
       final again = await pb.signUp('Again');
-      final used = await again.send(
-        'POST',
-        '/api/setding/invites/$token/redeem',
-      );
+      final used = await again.send('POST', '/api/ssc/invites/$token/redeem');
       expect(used.status, 410);
-      final state = await pb.guest.send('GET', '/api/setding/invites/$token');
+      final state = await pb.guest.send('GET', '/api/ssc/invites/$token');
       expect(state.json['status'], 'used');
       expect(state.json['contact'], isNull);
     });
@@ -476,7 +470,7 @@ void main() {
       // A band member who turns out to be the contact.
       (await f.member.send(
         'POST',
-        '/api/setding/invites/$token/redeem',
+        '/api/ssc/invites/$token/redeem',
       )).expectStatus(200);
       final set = await stored('setlists', id);
       expect(set['lineup'], [f.member.id]);
@@ -492,10 +486,10 @@ void main() {
       (await f.admin.patch('contacts', contact, {
         'deleted': true,
       })).expectStatus(200);
-      final preview = await pb.guest.send('GET', '/api/setding/invites/$token');
+      final preview = await pb.guest.send('GET', '/api/ssc/invites/$token');
       expect(preview.json['status'], 'revoked');
       final joined = await pb.signUp('Late');
-      final r = await joined.send('POST', '/api/setding/invites/$token/redeem');
+      final r = await joined.send('POST', '/api/ssc/invites/$token/redeem');
       expect(r.status, 410);
       expect((await stored('setlists', id))['lineup_contacts'], [contact]);
       expect((await stored('contacts', contact))['linked_user'], '');
@@ -506,7 +500,7 @@ void main() {
       final contact = await createContact(f.admin, f);
       final r = await f.admin.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': f.orgId},
       );
       final id = r.json['id'] as String;

@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -88,7 +88,7 @@ void main() {
     overlay.expectStatus(200);
     final invite = await f.admin.send(
       'POST',
-      '/api/setding/invites',
+      '/api/ssc/invites',
       body: {'organization': f.orgId},
     );
     invite.expectStatus(200);
@@ -227,7 +227,7 @@ void main() {
         'invite people',
         () => f.admin.send(
           'POST',
-          '/api/setding/invites',
+          '/api/ssc/invites',
           body: {'organization': f.orgId},
         ),
       ),
@@ -356,7 +356,7 @@ void main() {
 
     Future<void> purge() async => (await pb.superuser.send(
       'POST',
-      '/api/setding/trash/purge',
+      '/api/ssc/trash/purge',
     )).expectStatus(200);
 
     test('after 30 days everything is gone for good', () async {
@@ -421,7 +421,7 @@ void main() {
       final o = await setUpOrg();
       Future<Response> now() => pb.superuser.send(
         'POST',
-        '/api/setding/trash/purge',
+        '/api/ssc/trash/purge',
         body: {'collection': 'organizations', 'id': o.f.orgId},
       );
       expect((await now()).status, 400);

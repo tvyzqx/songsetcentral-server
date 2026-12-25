@@ -1,7 +1,7 @@
 /// <reference path="../../pb_data/types.d.ts" />
 
 // Minimum client version (ADR-0029): clients send their version in the
-// X-Setding-Version header; the server answers outdated clients with
+// X-SSC-Version header; the server answers outdated clients with
 // HTTP 426, so the app can ask the person to update instead of syncing with
 // a server it no longer understands (ADR-0028).
 
@@ -11,7 +11,7 @@
 /// (docs/development/releases.md).
 const MIN_CLIENT_VERSION = "0.0.0";
 
-const HEADER = "X-Setding-Version";
+const HEADER = "X-SSC-Version";
 
 /// [major, minor, patch, prerelease identifiers] of a SemVer string; the
 /// build metadata (+…) is ignored. Null if it is not a version.
@@ -52,21 +52,21 @@ function compare(a, b) {
 }
 
 /// The minimum client version in effect: MIN_CLIENT_VERSION, or
-/// SETDING_MIN_CLIENT_VERSION if that is higher (for tests, or to lock out
+/// SSC_MIN_CLIENT_VERSION if that is higher (for tests, or to lock out
 /// clients by hand).
 function minClientVersion() {
-  const fromEnv = ($os.getenv("SETDING_MIN_CLIENT_VERSION") || "").trim();
+  const fromEnv = ($os.getenv("SSC_MIN_CLIENT_VERSION") || "").trim();
   if (parse(fromEnv) && compare(fromEnv, MIN_CLIENT_VERSION) > 0) return fromEnv;
   return MIN_CLIENT_VERSION;
 }
 
-/// The setDING version this server was deployed from, stamped by
-/// tool/server/deploy.sh into pb_hooks/setding-version.txt: x.y.z for a
+/// The SongSetCentral version this server was deployed from, stamped by
+/// tool/server/deploy.sh into pb_hooks/ssc-version.txt: x.y.z for a
 /// release (make server-release), x.y.z-dev+<commit> otherwise; null when
 /// not deployed that way (local backend, tests).
 function serverVersion() {
   try {
-    const v = toString($os.readFile(`${__hooks}/setding-version.txt`)).trim();
+    const v = toString($os.readFile(`${__hooks}/ssc-version.txt`)).trim();
     return v || null;
   } catch (_) {
     return null;
@@ -83,15 +83,15 @@ function latestClientVersion() {
   return v.replace(/^v/, "");
 }
 
-/// Whether the request path is checked: the collections API and setDING's
+/// Whether the request path is checked: the collections API and SongSetCentral's
 /// own routes, except the config route the app reads before signing in and
 /// the superusers' collection (the admin UI signs in there). Health,
 /// realtime and file downloads stay open: they change nothing, and a sync
 /// after a realtime event is checked anyway.
 function checked(path) {
-  if (path === "/api/setding/config") return false;
+  if (path === "/api/ssc/config") return false;
   if (path.startsWith("/api/collections/_superusers/")) return false;
-  return path.startsWith("/api/collections/") || path.startsWith("/api/setding/");
+  return path.startsWith("/api/collections/") || path.startsWith("/api/ssc/");
 }
 
 /// Middleware: answers 426 to clients older than the minimum version. A
@@ -106,7 +106,7 @@ function requireClientVersion(e) {
   if (compare(client, min) >= 0) return e.next();
   return e.json(426, {
     status: 426,
-    message: "Please update setDING.",
+    message: "Please update SongSetCentral.",
     data: { minClientVersion: min, clientVersion: client },
   });
 }

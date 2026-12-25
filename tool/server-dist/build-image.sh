@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the Docker image of the setDING server from server bundles
+# Builds the Docker image of the SongSetCentral server from server bundles
 # (ADR-0063 §2b).
 #
 # Environment:
@@ -12,7 +12,7 @@
 #              docker buildx (no --load: set PUSH=1 to push it)
 #   PUSH       1: push the image (multi-platform builds)
 #   IMAGE      image name(s) with tag, separated by spaces (default:
-#              setding-server:<version>)
+#              songsetcentral-server:<version>)
 #   DOCKER     container tool (default: docker)
 #
 # Without PLATFORMS the image is built for the bundle's architecture and
@@ -44,18 +44,18 @@ for bundle in "${bundles[@]}"; do
   case "$arch" in amd64 | arm64) ;; *) fail "no architecture in the name of $bundle" ;; esac
   mkdir "$ctx/unpack"
   tar -xzf "$bundle" -C "$ctx/unpack"
-  src="$(find "$ctx/unpack" -mindepth 1 -maxdepth 1 -type d -name 'setding-server-*' | head -n 1)"
-  [ -n "$src" ] || fail "$bundle holds no setding-server-* directory"
+  src="$(find "$ctx/unpack" -mindepth 1 -maxdepth 1 -type d -name 'songsetcentral-server-*' | head -n 1)"
+  [ -n "$src" ] || fail "$bundle holds no songsetcentral-server-* directory"
   v="$(cat "$src/VERSION")"
   [ -z "$version" ] || [ "$version" = "$v" ] || fail "the bundles have different versions ($version, $v)"
   version="$v"
-  mv "$src" "$ctx/setding-$arch"
+  mv "$src" "$ctx/songsetcentral-$arch"
   rm -rf "$ctx/unpack"
 done
 mkdir "$ctx/pb_data"
 cp "$HERE/Dockerfile" "$ctx/Dockerfile"
 
-read -r -a images <<<"${IMAGE:-setding-server:${version//+/_}}"
+read -r -a images <<<"${IMAGE:-songsetcentral-server:${version//+/_}}"
 tags=()
 for image in "${images[@]}"; do tags+=(-t "$image"); done
 

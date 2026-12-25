@@ -4,7 +4,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -34,19 +34,19 @@ Future<void> _expectRefused(
 
 void main() {
   group('required configuration', () {
-    test('the server does not start without SETDING_INVITE_KEY', () async {
+    test('the server does not start without SSC_INVITE_KEY', () async {
       await _expectRefused({
-        'SETDING_INVITE_KEY': '',
-      }, 'missing environment variable(s) SETDING_INVITE_KEY');
+        'SSC_INVITE_KEY': '',
+      }, 'missing environment variable(s) SSC_INVITE_KEY');
       await _expectRefused({
-        'SETDING_INVITE_KEY': '   ',
-      }, 'missing environment variable(s) SETDING_INVITE_KEY');
+        'SSC_INVITE_KEY': '   ',
+      }, 'missing environment variable(s) SSC_INVITE_KEY');
     });
 
     test('console commands work without it', () async {
       final pb = await PocketBase.start();
       addTearDown(pb.stop);
-      final env = {'SETDING_INVITE_KEY': ''};
+      final env = {'SSC_INVITE_KEY': ''};
       final health = await pb.command([
         'healthcheck',
         '${pb.baseUrl}',
@@ -61,7 +61,7 @@ void main() {
   });
 
   // Issue #1621: PocketBase's settings hold the SMTP password; they are
-  // encrypted with SETDING_SETTINGS_KEY (`--encryptionEnv`).
+  // encrypted with SSC_SETTINGS_KEY (`--encryptionEnv`).
   group('encrypted settings', () {
     const key = '0123456789abcdef0123456789abcdef';
 
@@ -98,7 +98,7 @@ void main() {
         await setSmtpPassword(pb);
         expect(await stored(pb), startsWith('{'));
 
-        pb = await pb.restart(environment: {'SETDING_SETTINGS_KEY': key});
+        pb = await pb.restart(environment: {'SSC_SETTINGS_KEY': key});
         addTearDown(() => pb.stop());
         final value = await stored(pb);
         expect(value, isNot(startsWith('{')));
@@ -130,24 +130,22 @@ void main() {
     );
 
     test('console commands need the key of encrypted settings', () async {
-      final pb = await PocketBase.start(
-        environment: {'SETDING_SETTINGS_KEY': key},
-      );
+      final pb = await PocketBase.start(environment: {'SSC_SETTINGS_KEY': key});
       addTearDown(pb.stop);
       await setSmtpPassword(pb);
       final withKey = await pb.command(
         ['founder-invite', 'Music school'],
-        environment: {'SETDING_SETTINGS_KEY': key},
+        environment: {'SSC_SETTINGS_KEY': key},
       );
       expect(withKey.exitCode, 0, reason: '${withKey.stderr}');
       final without = await pb.command(
         ['founder-invite', 'Music school'],
-        environment: {'SETDING_SETTINGS_KEY': ''},
+        environment: {'SSC_SETTINGS_KEY': ''},
       );
       expect(without.exitCode, isNot(0));
       expect(
         '${without.stdout}${without.stderr}',
-        contains('missing encryption key "SETDING_SETTINGS_KEY"'),
+        contains('missing encryption key "SSC_SETTINGS_KEY"'),
       );
     });
 
@@ -156,14 +154,12 @@ void main() {
       addTearDown(pb.stop);
       final r = await pb.command(
         ['founder-invite', 'Music school'],
-        environment: {'SETDING_SETTINGS_KEY': 'too-short'},
+        environment: {'SSC_SETTINGS_KEY': 'too-short'},
       );
       expect(r.exitCode, isNot(0));
       expect(
         '${r.stdout}${r.stderr}',
-        contains(
-          'SETDING_SETTINGS_KEY must have exactly 32 characters (it has 9)',
-        ),
+        contains('SSC_SETTINGS_KEY must have exactly 32 characters (it has 9)'),
       );
     });
   });
@@ -188,12 +184,12 @@ void main() {
       expect('${r.stdout}${r.stderr}', contains('unhealthy'));
     });
 
-    test('uses SETDING_HEALTH_URL without an argument', () async {
+    test('uses SSC_HEALTH_URL without an argument', () async {
       final pb = await PocketBase.start();
       addTearDown(pb.stop);
       final r = await pb.command(
         ['healthcheck'],
-        environment: {'SETDING_HEALTH_URL': '${pb.baseUrl}/'},
+        environment: {'SSC_HEALTH_URL': '${pb.baseUrl}/'},
       );
       expect(r.exitCode, 0, reason: '${r.stdout}${r.stderr}');
     });
@@ -213,38 +209,35 @@ void main() {
       expect(await maxDays(pb), 7);
     });
 
-    test(
-      'follow SETDING_LOG_DAYS, also over changes in the admin UI',
-      () async {
-        var pb = await PocketBase.start(environment: {'SETDING_LOG_DAYS': '2'});
-        addTearDown(() => pb.stop());
-        expect(await maxDays(pb), 2);
+    test('follow SSC_LOG_DAYS, also over changes in the admin UI', () async {
+      var pb = await PocketBase.start(environment: {'SSC_LOG_DAYS': '2'});
+      addTearDown(() => pb.stop());
+      expect(await maxDays(pb), 2);
 
-        (await pb.superuser.send(
-          'PATCH',
-          '/api/settings',
-          body: {
-            'logs': {'maxDays': 90},
-          },
-        )).expectStatus(200);
-        pb = await pb.restart();
-        expect(await maxDays(pb), 2);
-      },
-    );
+      (await pb.superuser.send(
+        'PATCH',
+        '/api/settings',
+        body: {
+          'logs': {'maxDays': 90},
+        },
+      )).expectStatus(200);
+      pb = await pb.restart();
+      expect(await maxDays(pb), 2);
+    });
 
-    test('are off with SETDING_LOG_DAYS=0', () async {
-      final pb = await PocketBase.start(environment: {'SETDING_LOG_DAYS': '0'});
+    test('are off with SSC_LOG_DAYS=0', () async {
+      final pb = await PocketBase.start(environment: {'SSC_LOG_DAYS': '0'});
       addTearDown(pb.stop);
       expect(await maxDays(pb), 0);
     });
 
     test('an invalid value stops the start with a message', () async {
       await _expectRefused({
-        'SETDING_LOG_DAYS': 'a week',
-      }, 'SETDING_LOG_DAYS must be a whole number of at least 0');
+        'SSC_LOG_DAYS': 'a week',
+      }, 'SSC_LOG_DAYS must be a whole number of at least 0');
       await _expectRefused({
-        'SETDING_LOG_DAYS': '-1',
-      }, 'SETDING_LOG_DAYS must be a whole number of at least 0');
+        'SSC_LOG_DAYS': '-1',
+      }, 'SSC_LOG_DAYS must be a whole number of at least 0');
     });
   });
 
@@ -278,10 +271,10 @@ void main() {
       }
     }
 
-    test('follows SETDING_TRUSTED_PROXY_HEADER, also over changes in the '
+    test('follows SSC_TRUSTED_PROXY_HEADER, also over changes in the '
         'admin UI', () async {
       var pb = await PocketBase.start(
-        environment: {'SETDING_TRUSTED_PROXY_HEADER': 'CF-Connecting-IP'},
+        environment: {'SSC_TRUSTED_PROXY_HEADER': 'CF-Connecting-IP'},
       );
       addTearDown(() => pb.stop());
       expect(await headers(pb), ['CF-Connecting-IP']);
@@ -302,14 +295,12 @@ void main() {
     test('takes a list of headers, and "none" trusts no header', () async {
       var pb = await PocketBase.start(
         environment: {
-          'SETDING_TRUSTED_PROXY_HEADER': ' X-Forwarded-For , X-Real-IP ',
+          'SSC_TRUSTED_PROXY_HEADER': ' X-Forwarded-For , X-Real-IP ',
         },
       );
       addTearDown(() => pb.stop());
       expect(await headers(pb), ['X-Forwarded-For', 'X-Real-IP']);
-      pb = await pb.restart(
-        environment: {'SETDING_TRUSTED_PROXY_HEADER': 'none'},
-      );
+      pb = await pb.restart(environment: {'SSC_TRUSTED_PROXY_HEADER': 'none'});
       expect(await headers(pb), isEmpty);
       expect(
         await logsWith(
@@ -330,7 +321,7 @@ void main() {
       expect(warnings, isNotEmpty);
       expect(
         (warnings.first as Map)['message'],
-        contains('SETDING_TRUSTED_PROXY_HEADER'),
+        contains('SSC_TRUSTED_PROXY_HEADER'),
       );
 
       (await pb.superuser.send(
@@ -349,13 +340,16 @@ void main() {
     test('gives every client its own rate limit behind the proxy', () async {
       final pb = await PocketBase.start(
         rateLimits: true,
-        environment: {'SETDING_TRUSTED_PROXY_HEADER': 'CF-Connecting-IP'},
+        environment: {'SSC_TRUSTED_PROXY_HEADER': 'CF-Connecting-IP'},
       );
       addTearDown(pb.stop);
       Future<int> signIn(String ip) async => (await pb.guest.send(
         'POST',
         '/api/collections/users/auth-with-password',
-        body: {'identity': 'nobody@setding.test', 'password': 'wrong-password'},
+        body: {
+          'identity': 'nobody@songsetcentral.test',
+          'password': 'wrong-password',
+        },
         headers: {'CF-Connecting-IP': ip},
       )).status;
 
@@ -375,8 +369,8 @@ void main() {
 
     test('an invalid value stops the start with a message', () async {
       await _expectRefused({
-        'SETDING_TRUSTED_PROXY_HEADER': 'CF Connecting IP',
-      }, 'SETDING_TRUSTED_PROXY_HEADER must name HTTP headers');
+        'SSC_TRUSTED_PROXY_HEADER': 'CF Connecting IP',
+      }, 'SSC_TRUSTED_PROXY_HEADER must name HTTP headers');
     });
   });
 
@@ -389,13 +383,10 @@ void main() {
       expect(backups['cronMaxKeep'], 14);
     });
 
-    test('follow SETDING_BACKUP_CRON and SETDING_BACKUP_KEEP, also over '
+    test('follow SSC_BACKUP_CRON and SSC_BACKUP_KEEP, also over '
         'changes in the admin UI', () async {
       var pb = await PocketBase.start(
-        environment: {
-          'SETDING_BACKUP_CRON': '30 2 * * 1',
-          'SETDING_BACKUP_KEEP': '3',
-        },
+        environment: {'SSC_BACKUP_CRON': '30 2 * * 1', 'SSC_BACKUP_KEEP': '3'},
       );
       addTearDown(() => pb.stop());
       var backups = await _backupSettings(pb);
@@ -415,9 +406,9 @@ void main() {
       expect(backups['cronMaxKeep'], 3);
     });
 
-    test('are off with SETDING_BACKUP_CRON=off', () async {
+    test('are off with SSC_BACKUP_CRON=off', () async {
       final pb = await PocketBase.start(
-        environment: {'SETDING_BACKUP_CRON': 'off'},
+        environment: {'SSC_BACKUP_CRON': 'off'},
       );
       addTearDown(pb.stop);
       expect((await _backupSettings(pb))['cron'], '');
@@ -425,14 +416,14 @@ void main() {
 
     test('invalid settings stop the start with a message', () async {
       await _expectRefused({
-        'SETDING_BACKUP_CRON': 'every night',
-      }, 'SETDING_BACKUP_CRON "every night" is not a valid cron expression');
+        'SSC_BACKUP_CRON': 'every night',
+      }, 'SSC_BACKUP_CRON "every night" is not a valid cron expression');
       await _expectRefused({
-        'SETDING_BACKUP_KEEP': '0',
-      }, 'SETDING_BACKUP_KEEP must be a whole number of at least 1');
+        'SSC_BACKUP_KEEP': '0',
+      }, 'SSC_BACKUP_KEEP must be a whole number of at least 1');
       await _expectRefused({
-        'SETDING_BACKUP_KEEP': 'many',
-      }, 'SETDING_BACKUP_KEEP must be a whole number of at least 1');
+        'SSC_BACKUP_KEEP': 'many',
+      }, 'SSC_BACKUP_KEEP must be a whole number of at least 1');
     });
 
     test('a backup restores records, users and files', () async {

@@ -1,6 +1,6 @@
 // Song play history across the bands of an organization (ADR-0046, #662).
 
-/// GET /api/setding/plays/{organization}: per song and band of the
+/// GET /api/ssc/plays/{organization}: per song and band of the
 /// organization, how often the band played the song (each started date of a set
 /// once, ADR-0088),
 /// on which dates, when last and in which key (from the frozen `played`

@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -18,7 +18,7 @@ void main() {
 
   int counter = 0;
   String email() =>
-      'new${++counter}-${DateTime.now().microsecondsSinceEpoch}@setding.test';
+      'new${++counter}-${DateTime.now().microsecondsSinceEpoch}@songsetcentral.test';
 
   Future<User> signIn(PocketBase pb, String email) async {
     final auth = await pb.guest.send(
@@ -37,7 +37,7 @@ void main() {
   Future<String> invite(BandFixture f) async {
     final r = await f.admin.send(
       'POST',
-      '/api/setding/invites',
+      '/api/ssc/invites',
       body: {'organization': f.orgId},
     );
     r.expectStatus(200);
@@ -59,14 +59,13 @@ void main() {
     late PocketBase pb;
 
     setUpAll(
-      () async => pb = await PocketBase.start(
-        environment: {'SETDING_REGISTRATION': ''},
-      ),
+      () async =>
+          pb = await PocketBase.start(environment: {'SSC_REGISTRATION': ''}),
     );
     tearDownAll(() => pb.stop());
 
     test('the config route reports the mode without an account', () async {
-      final r = await pb.guest.send('GET', '/api/setding/config');
+      final r = await pb.guest.send('GET', '/api/ssc/config');
       r.expectStatus(200);
       // serverVersion depends on a deploy stamp (compat_test.dart).
       expect(r.json, containsPair('registration', 'invite_only'));
@@ -87,7 +86,7 @@ void main() {
     test('sign-up with an invitation, then joining', () async {
       final f = await BandFixture.create(pb);
       final token = await invite(f);
-      final preview = await pb.guest.send('GET', '/api/setding/invites/$token');
+      final preview = await pb.guest.send('GET', '/api/ssc/invites/$token');
       preview.expectStatus(200);
       expect(preview.field('organization.id'), f.orgId);
       expect(preview.json['member'], isFalse);
@@ -101,7 +100,7 @@ void main() {
       final user = await signIn(pb, address);
       (await user.send(
         'POST',
-        '/api/setding/invites/$token/redeem',
+        '/api/ssc/invites/$token/redeem',
       )).expectStatus(200);
       expect(await user.list('organizations'), hasLength(1));
     });
@@ -146,10 +145,7 @@ void main() {
         expect(token, hasLength(32));
         expect(founder['url'], endsWith('/invite/$token'));
 
-        final preview = await pb.guest.send(
-          'GET',
-          '/api/setding/invites/$token',
-        );
+        final preview = await pb.guest.send('GET', '/api/ssc/invites/$token');
         preview.expectStatus(200);
         expect(preview.json['founder'], isTrue);
         expect(preview.field('organization.name'), 'Music school');
@@ -163,7 +159,7 @@ void main() {
         final user = await signIn(pb, address);
         final redeemed = await user.send(
           'POST',
-          '/api/setding/invites/$token/redeem',
+          '/api/ssc/invites/$token/redeem',
         );
         redeemed.expectStatus(200);
         final orgId = redeemed.field('organization.id') as String;
@@ -180,7 +176,7 @@ void main() {
         // Used: neither a second organization nor a sign-up.
         final again = await (await pb.signUpVia(
           token,
-        )).send('POST', '/api/setding/invites/$token/redeem');
+        )).send('POST', '/api/ssc/invites/$token/redeem');
         expect(again.status, 410);
         expect(
           (await pb.guest.post(
@@ -220,13 +216,13 @@ void main() {
 
     setUpAll(
       () async => pb = await PocketBase.start(
-        environment: {'SETDING_REGISTRATION': 'open'},
+        environment: {'SSC_REGISTRATION': 'open'},
       ),
     );
     tearDownAll(() => pb.stop());
 
     test('anyone signs up and founds organizations', () async {
-      final r = await pb.guest.send('GET', '/api/setding/config');
+      final r = await pb.guest.send('GET', '/api/ssc/config');
       expect(r.json['registration'], 'open');
       (await pb.guest.post('users', account(email()))).expectStatus(200);
       final user = await pb.signUp();
@@ -238,28 +234,28 @@ void main() {
     Future<Map<String, dynamic>> config(Map<String, String> environment) async {
       final pb = await PocketBase.start(environment: environment);
       addTearDown(pb.stop);
-      final r = await pb.guest.send('GET', '/api/setding/config');
+      final r = await pb.guest.send('GET', '/api/ssc/config');
       r.expectStatus(200);
       return r.json;
     }
 
     test('is in the config route of an invite-only server, trimmed', () async {
       final json = await config({
-        'SETDING_REGISTRATION': 'invite_only',
-        'SETDING_OPERATOR_CONTACT': '  orgs@example.org ',
+        'SSC_REGISTRATION': 'invite_only',
+        'SSC_OPERATOR_CONTACT': '  orgs@example.org ',
       });
       expect(json['operatorContact'], 'orgs@example.org');
     });
 
     test('is left out when the operator set none', () async {
-      final json = await config({'SETDING_REGISTRATION': 'invite_only'});
+      final json = await config({'SSC_REGISTRATION': 'invite_only'});
       expect(json.containsKey('operatorContact'), isFalse);
     });
 
     test('is left out on an open server', () async {
       final json = await config({
-        'SETDING_REGISTRATION': 'open',
-        'SETDING_OPERATOR_CONTACT': 'orgs@example.org',
+        'SSC_REGISTRATION': 'open',
+        'SSC_OPERATOR_CONTACT': 'orgs@example.org',
       });
       expect(json.containsKey('operatorContact'), isFalse);
     });
@@ -276,8 +272,8 @@ void main() {
     ]) {
       test('ignores the invalid value "$value"', () async {
         final json = await config({
-          'SETDING_REGISTRATION': 'invite_only',
-          'SETDING_OPERATOR_CONTACT': value,
+          'SSC_REGISTRATION': 'invite_only',
+          'SSC_OPERATOR_CONTACT': value,
         });
         expect(json.containsKey('operatorContact'), isFalse);
       });
@@ -287,17 +283,17 @@ void main() {
   group('email verification', () {
     test('required without SMTP stays off', () async {
       final pb = await PocketBase.start(
-        environment: {'SETDING_EMAIL_VERIFICATION': 'required'},
+        environment: {'SSC_EMAIL_VERIFICATION': 'required'},
       );
       addTearDown(pb.stop);
-      final r = await pb.guest.send('GET', '/api/setding/config');
+      final r = await pb.guest.send('GET', '/api/ssc/config');
       expect(r.json['emailVerification'], 'off');
       await pb.signUp();
     });
 
     test('required with SMTP blocks sign-in until verified', () async {
       final pb = await PocketBase.start(
-        environment: {'SETDING_EMAIL_VERIFICATION': 'required'},
+        environment: {'SSC_EMAIL_VERIFICATION': 'required'},
       );
       addTearDown(pb.stop);
       // SMTP pointing nowhere: sending fails, which only gets logged.
@@ -308,7 +304,7 @@ void main() {
           'smtp': {'enabled': true, 'host': '127.0.0.1', 'port': 1},
         },
       )).expectStatus(200);
-      final r = await pb.guest.send('GET', '/api/setding/config');
+      final r = await pb.guest.send('GET', '/api/ssc/config');
       expect(r.json['emailVerification'], 'required');
 
       final address = email();
@@ -343,7 +339,7 @@ void main() {
         containsAll([
           'users:create',
           '*:auth',
-          '/api/setding/invites/',
+          '/api/ssc/invites/',
           '/invite/',
         ]),
       );
@@ -356,7 +352,7 @@ void main() {
       setUpAll(
         () async => pb = await PocketBase.start(
           rateLimits: true,
-          environment: {'SETDING_TRUSTED_PROXY_HEADER': 'CF-Connecting-IP'},
+          environment: {'SSC_TRUSTED_PROXY_HEADER': 'CF-Connecting-IP'},
         ),
       );
       tearDownAll(() => pb.stop());
@@ -382,16 +378,19 @@ void main() {
             )).status;
 
         for (var i = 0; i < 5; i++) {
-          expect(await signUp('203.0.113.10', 'limit$i@setding.test'), 200);
+          expect(
+            await signUp('203.0.113.10', 'limit$i@songsetcentral.test'),
+            200,
+          );
         }
-        expect(await signUp('203.0.113.10', 'limit5@setding.test'), 429);
-        expect(await users('limit5@setding.test'), 0);
-        expect(await signUp('203.0.113.11', 'limit6@setding.test'), 200);
-        expect(await users('limit6@setding.test'), 1);
+        expect(await signUp('203.0.113.10', 'limit5@songsetcentral.test'), 429);
+        expect(await users('limit5@songsetcentral.test'), 0);
+        expect(await signUp('203.0.113.11', 'limit6@songsetcentral.test'), 200);
+        expect(await users('limit6@songsetcentral.test'), 1);
       });
 
       test('invitation routes: 30 per minute each', () async {
-        for (final path in ['/api/setding/invites/', '/invite/']) {
+        for (final path in ['/api/ssc/invites/', '/invite/']) {
           Future<int> open(String ip, int i) async => (await pb.guest.send(
             'GET',
             '${path}unknown-token-$i',
@@ -431,7 +430,8 @@ void main() {
 extension on PocketBase {
   /// Signs up a user with an invitation and signs in (invite-only servers).
   Future<User> signUpVia(String token) async {
-    final address = 'via-${DateTime.now().microsecondsSinceEpoch}@setding.test';
+    final address =
+        'via-${DateTime.now().microsecondsSinceEpoch}@songsetcentral.test';
     // The invitation is used already, so sign up as superuser.
     (await superuser.post('users', {
       'email': address,

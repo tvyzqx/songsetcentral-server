@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 /// The test harness itself (`lib/pocketbase_harness.dart`).
@@ -67,7 +67,7 @@ void main() {
       };
       // Without an invitation key the server refuses to start (ADR-0063).
       await expectLater(
-        PocketBase.start(environment: {'SETDING_INVITE_KEY': ''}),
+        PocketBase.start(environment: {'SSC_INVITE_KEY': ''}),
         throwsA(isA<StateError>()),
       );
       expect(picks, 1);
@@ -75,7 +75,7 @@ void main() {
   });
 
   // Other test files write into the shared `server/pb_hooks` while this one
-  // runs (compat_test.dart stamps `setding-version.txt`). A `migrate down`
+  // runs (compat_test.dart stamps `ssc-version.txt`). A `migrate down`
   // that watched the hooks directory restarted and cancelled itself
   // (issue #1240).
   test(

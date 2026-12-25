@@ -1,6 +1,6 @@
 ---
 title: Set up and run
-description: Administrator, settings, first organization, connecting the apps, backups and updates of your own setDING server.
+description: Administrator, settings, first organization, connecting the apps, backups and updates of your own SongSetCentral server.
 sidebar:
   order: 5
 ---
@@ -8,20 +8,20 @@ sidebar:
 import { Image } from 'astro:assets';
 import serverSetting from '../../../../../../docs/screenshots/self_hosted_server.png';
 
-The commands below are written for Docker. Without Docker, use the command `setding`
+The commands below are written for Docker. Without Docker, use the command `songsetcentral`
 from [Without Docker](/en/self-hosting/native/#admin-commands) instead of
-`docker compose exec setding /setding/pocketbase` and leave out
-`--encryptionEnv=SETDING_SETTINGS_KEY`; with Docker every command needs that
+`docker compose exec songsetcentral /songsetcentral/pocketbase` and leave out
+`--encryptionEnv=SSC_SETTINGS_KEY`; with Docker every command needs that
 addition, so it can read the encrypted settings.
 
 ## Create the administrator
 
 ```bash
-docker compose exec setding /setding/pocketbase superuser upsert admin@example.org 'a-long-password' \
-  --encryptionEnv=SETDING_SETTINGS_KEY
+docker compose exec songsetcentral /songsetcentral/pocketbase superuser upsert admin@example.org 'a-long-password' \
+  --encryptionEnv=SSC_SETTINGS_KEY
 ```
 
-Sign in with it at `https://setding.example.org/_/` and turn on two-factor sign-in
+Sign in with it at `https://songsetcentral.example.org/_/` and turn on two-factor sign-in
 (MFA) for administrators there.
 
 ## Settings in PocketBase
@@ -29,33 +29,33 @@ Sign in with it at `https://setding.example.org/_/` and turn on two-factor sign-
 In the admin UI under **Settings**:
 
 1. **Application → Application URL:** your server's address, for example
-   `https://setding.example.org`. The invitation links and the links in the mails
+   `https://songsetcentral.example.org`. The invitation links and the links in the mails
    to reset passwords are built from it; without
    it they point to `http://127.0.0.1:8090` and work for nobody.
-2. **Mail settings (SMTP):** so setDING can send mails to reset passwords. Without
+2. **Mail settings (SMTP):** so SongSetCentral can send mails to reset passwords. Without
    SMTP everything else works, only these mails do not.
 
 ## More settings
 
-All of setDING's settings come from the server's environment (`environment:` with
-Docker, otherwise `/etc/setding/setding.env`). Restart the server after a change.
+All of SongSetCentral's settings come from the server's environment (`environment:` with
+Docker, otherwise `/etc/songsetcentral/songsetcentral.env`). Restart the server after a change.
 
 | Variable | Meaning |
 |---|---|
-| `SETDING_SETTINGS_KEY` | Encrypts the server settings stored in the database (the SMTP password among them), so they are not readable in the backups. **Exactly 32 characters**; create it with `openssl rand -hex 16`. It is not in the backups: without it the server does not start on encrypted settings, so keep it safe. Without the variable the settings stay unencrypted. |
-| `SETDING_INVITE_KEY` | **Required.** Encrypts stored invitation links so they can be shown again. Create it with `openssl rand -base64 32`; it is not in the backups, so keep it safe. |
-| `SETDING_REGISTRATION` | `invite_only` (default): accounts only with an invitation, new organizations only with a founder invitation. `open`: anyone may sign up and found organizations. |
-| `SETDING_EMAIL_VERIFICATION` | `off` (default) or `required`: new accounts confirm their email address. Needs SMTP. |
-| `SETDING_OPERATOR_CONTACT` | Optional mail address people ask for a new organization when registration is `invite_only`. The app then offers **Request an organization** and opens a prepared mail to it. The address is public (anyone who reaches the server can read it), so use one made for this purpose. Not set: the app offers no request. |
-| `SETDING_ORG_REQUESTS` | `on`: people send their request for an organization from the app to the server, and you approve or decline it with a link in a mail (declining with an optional reason). Whoever has the links decides without signing in: do not forward the mail. After every decision you get a mail about it. A request without a decision expires after 7 days. Needs `invite_only`, `SETDING_OPERATOR_CONTACT` and SMTP. Off by default: the app then opens a mail to you instead. |
-| `SETDING_BACKUP_CRON` | Schedule of the automatic backups in cron format, default `0 3 * * *` (daily at 3 am); `off` turns them off. |
-| `SETDING_BACKUP_KEEP` | How many automatic backups are kept, default `14`. |
-| `SETDING_TRUSTED_PROXY_HEADER` | The header your [reverse proxy](/en/self-hosting/reverse-proxy/) passes the users' IP address in, usually `X-Forwarded-For` (`CF-Connecting-IP` with Cloudflare); several separated by commas. `none` if the server is reached without a proxy. Without the variable, the server keeps what the admin UI shows under **Settings → Trusted proxy** and warns in its log at every start while nothing is entered there. |
-| `SETDING_LOG_DAYS` | How many days PocketBase keeps the request logs (with IP addresses), default `7`; `0` keeps none. |
-| `SETDING_ORG_STORAGE_LIMIT_MB` | The most storage the PDF attachments and the screenshots of mistake reports of one organization may use on the server, in megabytes, default `25`; `0` or `off` sets no limit. Deleted PDFs count until they are purged from the trash. See [Disk space](#disk-space). |
-| `SETDING_PERSONAL_STORAGE_LIMIT_MB` | The most storage the personal PDFs of one person may use in one organization, in megabytes, default `5`; they also count toward `SETDING_ORG_STORAGE_LIMIT_MB`. `0` or `off` sets no limit. |
-| `SETDING_MAX_SONGS_PER_ORGANIZATION`, `SETDING_MAX_SETS_PER_BAND`, `SETDING_MAX_OPEN_REPORTS_PER_MEMBER`, `SETDING_MAX_ANNOTATIONS_PER_MEMBER`, `SETDING_MAX_PERSONAL_PDFS_PER_SONG` | Limits against misuse: the most songs of an organization (default `10000`), sets of a band (`2000`), open mistake reports (`200`) and freehand annotations (`5000`) of one person in an organization, and personal PDFs of one person for one song (`5`). No band comes near them; `0` or `off` sets no limit. |
-| `SETDING_WEB_URL` | Address of the web app if it has its own. The invitation page then offers **Open in the browser**. |
+| `SSC_SETTINGS_KEY` | Encrypts the server settings stored in the database (the SMTP password among them), so they are not readable in the backups. **Exactly 32 characters**; create it with `openssl rand -hex 16`. It is not in the backups: without it the server does not start on encrypted settings, so keep it safe. Without the variable the settings stay unencrypted. |
+| `SSC_INVITE_KEY` | **Required.** Encrypts stored invitation links so they can be shown again. Create it with `openssl rand -base64 32`; it is not in the backups, so keep it safe. |
+| `SSC_REGISTRATION` | `invite_only` (default): accounts only with an invitation, new organizations only with a founder invitation. `open`: anyone may sign up and found organizations. |
+| `SSC_EMAIL_VERIFICATION` | `off` (default) or `required`: new accounts confirm their email address. Needs SMTP. |
+| `SSC_OPERATOR_CONTACT` | Optional mail address people ask for a new organization when registration is `invite_only`. The app then offers **Request an organization** and opens a prepared mail to it. The address is public (anyone who reaches the server can read it), so use one made for this purpose. Not set: the app offers no request. |
+| `SSC_ORG_REQUESTS` | `on`: people send their request for an organization from the app to the server, and you approve or decline it with a link in a mail (declining with an optional reason). Whoever has the links decides without signing in: do not forward the mail. After every decision you get a mail about it. A request without a decision expires after 7 days. Needs `invite_only`, `SSC_OPERATOR_CONTACT` and SMTP. Off by default: the app then opens a mail to you instead. |
+| `SSC_BACKUP_CRON` | Schedule of the automatic backups in cron format, default `0 3 * * *` (daily at 3 am); `off` turns them off. |
+| `SSC_BACKUP_KEEP` | How many automatic backups are kept, default `14`. |
+| `SSC_TRUSTED_PROXY_HEADER` | The header your [reverse proxy](/en/self-hosting/reverse-proxy/) passes the users' IP address in, usually `X-Forwarded-For` (`CF-Connecting-IP` with Cloudflare); several separated by commas. `none` if the server is reached without a proxy. Without the variable, the server keeps what the admin UI shows under **Settings → Trusted proxy** and warns in its log at every start while nothing is entered there. |
+| `SSC_LOG_DAYS` | How many days PocketBase keeps the request logs (with IP addresses), default `7`; `0` keeps none. |
+| `SSC_ORG_STORAGE_LIMIT_MB` | The most storage the PDF attachments and the screenshots of mistake reports of one organization may use on the server, in megabytes, default `25`; `0` or `off` sets no limit. Deleted PDFs count until they are purged from the trash. See [Disk space](#disk-space). |
+| `SSC_PERSONAL_STORAGE_LIMIT_MB` | The most storage the personal PDFs of one person may use in one organization, in megabytes, default `5`; they also count toward `SSC_ORG_STORAGE_LIMIT_MB`. `0` or `off` sets no limit. |
+| `SSC_MAX_SONGS_PER_ORGANIZATION`, `SSC_MAX_SETS_PER_BAND`, `SSC_MAX_OPEN_REPORTS_PER_MEMBER`, `SSC_MAX_ANNOTATIONS_PER_MEMBER`, `SSC_MAX_PERSONAL_PDFS_PER_SONG` | Limits against misuse: the most songs of an organization (default `10000`), sets of a band (`2000`), open mistake reports (`200`) and freehand annotations (`5000`) of one person in an organization, and personal PDFs of one person for one song (`5`). No band comes near them; `0` or `off` sets no limit. |
+| `SSC_WEB_URL` | Address of the web app if it has its own. The invitation page then offers **Open in the browser**. |
 | `TZ` | Time zone for schedules and logs, for example `Europe/Zurich`. |
 
 The settings for backups, logs and the trusted proxy apply at every start and
@@ -63,17 +63,17 @@ replace what the admin UI shows. An invalid value stops the start with a message
 
 ## Disk space
 
-Each organization may keep at most `SETDING_ORG_STORAGE_LIMIT_MB` of PDFs and report screenshots on the
+Each organization may keep at most `SSC_ORG_STORAGE_LIMIT_MB` of PDFs and report screenshots on the
 server (default 25 MB, about 190 PDFs of a typical size). A PDF may be at most
 1 MB, a screenshot of a mistake report at most 300 KB. Every automatic backup holds
 the files again, so in the worst case the server needs:
 
-**limit × number of organizations × (1 + `SETDING_BACKUP_KEEP`)**
+**limit × number of organizations × (1 + `SSC_BACKUP_KEEP`)**
 
 For example, 25 MB × 10 organizations × (1 + 14) = 3.75 GB, plus the database.
 Organizations over the limit keep their files; only new PDFs and screenshots are
 refused until something is purged from the trash. On a server with
-`SETDING_REGISTRATION=open`, anyone can found several organizations, each with its
+`SSC_REGISTRATION=open`, anyone can found several organizations, each with its
 own limit.
 
 ## First organization
@@ -82,31 +82,31 @@ On a server with `invite_only`, a **founder invitation** founds the first
 organization:
 
 ```bash
-docker compose exec setding /setding/pocketbase founder-invite "Example Music School" \
-  --encryptionEnv=SETDING_SETTINGS_KEY
+docker compose exec songsetcentral /songsetcentral/pocketbase founder-invite "Example Music School" \
+  --encryptionEnv=SSC_SETTINGS_KEY
 ```
 
 The command prints a link (`url`), valid for 7 days and usable once. Whoever opens it
-in setDING creates an account (or signs in) and becomes the administrator of the new
+in SongSetCentral creates an account (or signs in) and becomes the administrator of the new
 organization. That person then invites bands and members as described under
 [Invitations](/en/bands/invitations/).
 
 ## Connect the apps
 
 In every app, under **Settings** → **Account & sync** → **Server**, enter your
-server's address, for example `https://setding.example.org`. Changing the server
+server's address, for example `https://songsetcentral.example.org`. Changing the server
 signs you out; then sign in on your server or open an invitation link. The web app
 runs at the same address in the browser and is already connected to your server.
 
 <Image src={serverSetting} alt="The «Server» dialog in the settings with the address of an own server" />
 
 Invitation links to your server open the apps through your server's invitation
-page: it offers **Open in setDING**, and the link can also be pasted into the app or
+page: it offers **Open in SongSetCentral**, and the link can also be pasted into the app or
 scanned as a QR code.
 
 If your server runs in your local network (for example at home, at
 `http://192.168.1.20:8090` or a `.local` name), iPhone and iPad ask once whether
-setDING may connect to devices on your local network. Allow it; otherwise the app
+SongSetCentral may connect to devices on your local network. Allow it; otherwise the app
 cannot reach the server and shows **No connection to the server**. You can change it later under
 **Settings** → **Privacy & Security** → **Local Network**.
 
@@ -115,37 +115,37 @@ cannot reach the server and shows **No connection to the server**. You can chang
 The server puts the automatic backups as ZIP files into `pb_data/backups/`: the
 database and all PDFs. They are on the same machine as the data, so copy them to
 another place regularly (another computer, a NAS, cloud storage). Keep the keys
-`SETDING_INVITE_KEY` and `SETDING_SETTINGS_KEY` safe separately: a backup with
+`SSC_INVITE_KEY` and `SSC_SETTINGS_KEY` safe separately: a backup with
 encrypted settings can only be restored on a server that has the same
-`SETDING_SETTINGS_KEY`.
+`SSC_SETTINGS_KEY`.
 
 In the admin UI under **Settings → Backups** you can also create and download a
 backup by hand.
 
 ### Restore a backup
 
-1. Stop the server: `docker compose stop` (without Docker `systemctl stop setding`).
+1. Stop the server: `docker compose stop` (without Docker `systemctl stop songsetcentral`).
 2. Delete everything in `pb_data` except the folder `backups/` and unpack the backup
    into it. With Docker, for example with a short-lived container:
 
    ```bash
-   docker run --rm -v setding-data:/data -w /data alpine \
+   docker run --rm -v songsetcentral-data:/data -w /data alpine \
      sh -c 'find . -mindepth 1 -maxdepth 1 ! -name backups -exec rm -rf {} + && unzip -q backups/<backup>.zip && chown -R 65532:65532 .'
    ```
 
    Without Docker:
 
    ```bash
-   cd /var/lib/setding/pb_data
+   cd /var/lib/songsetcentral/pb_data
    find . -mindepth 1 -maxdepth 1 ! -name backups -exec rm -rf {} +
-   unzip -q backups/<backup>.zip && chown -R setding:setding .
+   unzip -q backups/<backup>.zip && chown -R songsetcentral:songsetcentral .
    ```
 
-3. Start the server: `docker compose start` (without Docker `systemctl start setding`).
+3. Start the server: `docker compose start` (without Docker `systemctl start songsetcentral`).
 
 ## Updates
 
-New versions are on the [GitHub releases](https://github.com/setDING/setDING/releases);
+New versions are on the [GitHub releases](https://github.com/tvyzqx/songsetcentral-server/releases);
 what changes is under [What's new](/en/news/). Update **first the apps, then the
 server**, as described for [Docker](/en/self-hosting/docker/#update) or
 [without Docker](/en/self-hosting/native/#update).

@@ -4,7 +4,7 @@
 // and how an SVG is served (protected, a download, sandboxed).
 import 'dart:convert';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -135,7 +135,7 @@ void main() {
         expect(r.json['size_bytes'], bytes.length);
         final storage = await f.admin.send(
           'GET',
-          '/api/setding/organizations/${f.orgId}/storage',
+          '/api/ssc/organizations/${f.orgId}/storage',
         );
         expect(storage.json['used_bytes'], bytes.length);
       });
@@ -192,10 +192,10 @@ void main() {
     }
   });
 
-  test('images over 1 MB are refused (ADR-0070)', () async {
+  test('images over 10 MB are refused (ADR-0070)', () async {
     final f = await BandFixture.create(pb);
     final song = await f.createSong(f.admin);
-    final big = [..._png, ...List<int>.filled(_mb, 0)];
+    final big = [..._png, ...List<int>.filled(10 * _mb, 0)];
     final r = await upload(
       f.admin,
       f.orgId,
@@ -240,7 +240,7 @@ void main() {
 
   test('images count toward the storage limit', () async {
     final limited = await PocketBase.start(
-      environment: {'SETDING_ORG_STORAGE_LIMIT_MB': '1'},
+      environment: {'SSC_ORG_STORAGE_LIMIT_MB': '1'},
     );
     addTearDown(limited.stop);
     final f = await BandFixture.create(limited);

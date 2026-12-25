@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -116,7 +116,7 @@ void main() {
     })).expectStatus(200);
     final invite = await leader.send(
       'POST',
-      '/api/setding/invites',
+      '/api/ssc/invites',
       body: {'organization': f.orgId, 'band': f.id},
     );
     invite.expectStatus(200);
@@ -132,7 +132,7 @@ void main() {
       'id': uuid(),
       'organization': f.orgId,
       'first_name': 'Guest',
-      'email': 'guest@setding.test',
+      'email': 'guest@songsetcentral.test',
     });
     contact.expectStatus(200);
     contactId = contact.json['id'] as String;
@@ -354,7 +354,7 @@ void main() {
       'admin of a closed organization invites people (ADR-0044)',
       () => closed.admin.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': closed.orgId},
       ),
     );
@@ -475,7 +475,7 @@ void main() {
       );
       refused(
         '$who gets the mail addresses of a set\'s lineup',
-        () => user().send('GET', '/api/setding/lineup/$setId/emails'),
+        () => user().send('GET', '/api/ssc/lineup/$setId/emails'),
       );
     }
     refused(
@@ -604,7 +604,7 @@ void main() {
         '$who invites a contact',
         () => user().send(
           'POST',
-          '/api/setding/invites',
+          '/api/ssc/invites',
           body: {'organization': f.orgId, 'band': f.id, 'contact': contactId},
         ),
       );
@@ -613,7 +613,7 @@ void main() {
       'organization admin invites a contact of another organization',
       () => orgAdmin.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': f.orgId, 'contact': foreignContact},
       ),
     );
@@ -779,7 +779,7 @@ void main() {
     ]) {
       refused(
         '$name reads the storage usage of an organization',
-        () => user().send('GET', '/api/setding/organizations/${org()}/storage'),
+        () => user().send('GET', '/api/ssc/organizations/${org()}/storage'),
       );
     }
 
@@ -815,7 +815,7 @@ void main() {
         '$name changes the name of a person of an organization',
         () => user().send(
           'POST',
-          '/api/setding/organizations/${org()}/people/${person()}/name',
+          '/api/ssc/organizations/${org()}/people/${person()}/name',
           body: {'first_name': 'Hacked', 'last_name': 'Hacked'},
         ),
         unchanged: ('users', person, 'name'),
@@ -825,14 +825,16 @@ void main() {
       'an organization admin changes the name of a person outside it',
       () => orgAdmin.send(
         'POST',
-        '/api/setding/organizations/${f.orgId}/people/${outsider.id}/name',
+        '/api/ssc/organizations/${f.orgId}/people/${outsider.id}/name',
         body: {'first_name': 'Hacked', 'last_name': 'Hacked'},
       ),
       unchanged: ('users', () => outsider.id, 'name'),
     );
     refused(
       'an organization admin changes the mail address of a person',
-      () => orgAdmin.patch('users', member.id, {'email': 'x@setding.test'}),
+      () => orgAdmin.patch('users', member.id, {
+        'email': 'x@songsetcentral.test',
+      }),
       unchanged: ('users', () => member.id, 'email'),
     );
 
@@ -1177,7 +1179,7 @@ void main() {
       'member creates an invitation',
       () => member.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': f.orgId, 'band': f.id},
       ),
     );
@@ -1185,7 +1187,7 @@ void main() {
       'leader invites into the whole organization',
       () => leader.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': f.orgId},
       ),
     );
@@ -1193,7 +1195,7 @@ void main() {
       'leader invites into a band they do not lead',
       () => leader.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': f.orgId, 'band': secondBand},
       ),
     );
@@ -1218,7 +1220,7 @@ void main() {
     );
     refused(
       'member shows an invitation link',
-      () => member.send('GET', '/api/setding/invites/$inviteId/link'),
+      () => member.send('GET', '/api/ssc/invites/$inviteId/link'),
     );
   });
 
@@ -1297,7 +1299,7 @@ void main() {
       'outsider reads the personal storage of an organization',
       () => outsider.send(
         'GET',
-        '/api/setding/organizations/${f.orgId}/personal-storage',
+        '/api/ssc/organizations/${f.orgId}/personal-storage',
       ),
     );
     refused(
@@ -1370,7 +1372,9 @@ void main() {
     );
     refused(
       'member changes their email without confirmation',
-      () => member.patch('users', member.id, {'email': 'new@setding.test'}),
+      () => member.patch('users', member.id, {
+        'email': 'new@songsetcentral.test',
+      }),
       unchanged: ('users', () => member.id, 'email'),
     );
     refused(
@@ -1381,7 +1385,7 @@ void main() {
     refused(
       'guest signs up as verified',
       () => pb.guest.post('users', {
-        'email': 'self-${uuid()}@setding.test',
+        'email': 'self-${uuid()}@songsetcentral.test',
         'password': 'password-123',
         'passwordConfirm': 'password-123',
         'verified': true,
@@ -1422,7 +1426,7 @@ void main() {
       });
       set.expectStatus(200);
       Future<List<Object?>> ids(Client user) async {
-        final r = await user.send('GET', '/api/setding/org-sets');
+        final r = await user.send('GET', '/api/ssc/org-sets');
         r.expectStatus(200);
         return [for (final s in r.json['sets'] as List) (s as Map)['id']];
       }
@@ -1457,7 +1461,7 @@ void main() {
         'lineup_custom': true,
       });
       set.expectStatus(200);
-      final sets = await substitute.send('GET', '/api/setding/lineup');
+      final sets = await substitute.send('GET', '/api/ssc/lineup');
       sets.expectStatus(200);
       expect(
         [for (final s in sets.json['sets'] as List) (s as Map)['id']],
@@ -1465,7 +1469,7 @@ void main() {
       );
       (await planner.send(
         'GET',
-        '/api/setding/lineup/${set.json['id']}/emails',
+        '/api/ssc/lineup/${set.json['id']}/emails',
       )).expectStatus(200);
     });
 
@@ -1498,7 +1502,7 @@ void main() {
       contact.expectStatus(200);
       (await leader.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {
           'organization': h.orgId,
           'band': h.id,
@@ -1518,7 +1522,7 @@ void main() {
       (await leader.post('songs', newSong(h.orgId))).expectStatus(200);
       (await leader.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': h.orgId, 'band': h.id},
       )).expectStatus(200);
     });
@@ -1562,7 +1566,7 @@ void main() {
         )).expectStatus(200);
         (await user.send(
           'GET',
-          '/api/setding/organizations/${f.orgId}/personal-storage',
+          '/api/ssc/organizations/${f.orgId}/personal-storage',
         )).expectStatus(200);
       }
     });
@@ -1571,7 +1575,7 @@ void main() {
       for (final user in [librarian, leader, orgAdmin]) {
         (await user.send(
           'GET',
-          '/api/setding/organizations/${f.orgId}/storage',
+          '/api/ssc/organizations/${f.orgId}/storage',
         )).expectStatus(200);
       }
     });
@@ -1581,7 +1585,7 @@ void main() {
       await BandFixture.addOrgMember(pb, h.orgId, person);
       (await h.admin.send(
         'POST',
-        '/api/setding/organizations/${h.orgId}/people/${person.id}/name',
+        '/api/ssc/organizations/${h.orgId}/people/${person.id}/name',
         body: {'first_name': 'New', 'last_name': 'Name'},
       )).expectStatus(200);
       expect(await field('users', person.id, 'name'), 'New Name');

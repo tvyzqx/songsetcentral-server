@@ -1,0 +1,8 @@
+03:21 +734 ~2: test/operations_test.dart: automatic backups are off with SETDING_BACKUP_CRON=off
+03:23 +735 ~2: test/operations_test.dart: automatic backups invalid settings stop the start with a message
+03:24 +736 ~2: test/operations_test.dart: automatic backups a backup restores records, users and files
+03:27 +737 ~2: All tests passed!
+
+real	3m40.692s
+user	9m38.713s
+sys	1m28.352s

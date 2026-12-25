@@ -12,5 +12,5 @@ onRecordUpdateRequest((e) => {
 }, "users");
 
 // Organization admins correct the names of their people (ADR-0023, #1575).
-routerAdd("POST", "/api/setding/organizations/{id}/people/{user}/name", (e) =>
+routerAdd("POST", "/api/ssc/organizations/{id}/people/{user}/name", (e) =>
   require(`${__hooks}/lib/names.js`).rename(e), $apis.requireAuth("users"));

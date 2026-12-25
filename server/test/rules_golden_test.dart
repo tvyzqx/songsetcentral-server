@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 /// The golden file of the effective API rules and fields (issue #1201).
@@ -8,7 +8,7 @@ const _golden = 'test/golden/rules.txt';
 
 /// Set to `1` to rewrite the golden file instead of comparing
 /// (`make rules-golden`).
-final _update = Platform.environment['SETDING_UPDATE_GOLDEN'] == '1';
+final _update = Platform.environment['SSC_UPDATE_GOLDEN'] == '1';
 
 const _rules = [
   'listRule',

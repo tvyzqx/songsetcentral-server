@@ -81,7 +81,7 @@ function check(e, creating) {
   }
 }
 
-/// POST /api/setding/organizations/{id}/people/{user}/name (ADR-0023,
+/// POST /api/ssc/organizations/{id}/people/{user}/name (ADR-0023,
 /// #1575): an admin of the organization sets first name, last name and
 /// nickname of one of its people. The names are those of the account, so
 /// the change shows in every organization of the person, who can change

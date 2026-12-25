@@ -9,7 +9,7 @@ onBootstrap((e) => {
   const requests = require(`${__hooks}/lib/org_requests.js`);
   if (requests.requested() && !requests.enabled(e.app)) {
     console.error(
-      "SETDING_ORG_REQUESTS=on needs SETDING_REGISTRATION=invite_only, SETDING_OPERATOR_CONTACT " +
+      "SSC_ORG_REQUESTS=on needs SSC_REGISTRATION=invite_only, SSC_OPERATOR_CONTACT " +
         "and SMTP (Settings → Mail settings); requests for organizations stay off.",
     );
   }
@@ -17,17 +17,17 @@ onBootstrap((e) => {
 
 // Asks for an organization: as the signed-in account, or without an
 // account with a name and a mail address.
-routerAdd("POST", "/api/setding/organization-requests", (e) =>
+routerAdd("POST", "/api/ssc/organization-requests", (e) =>
   require(`${__hooks}/lib/org_requests.js`).create(e));
 
 // The account's own pending request, and withdrawing it.
-routerAdd("GET", "/api/setding/organization-requests/mine", (e) =>
+routerAdd("GET", "/api/ssc/organization-requests/mine", (e) =>
   require(`${__hooks}/lib/org_requests.js`).mine(e), $apis.requireAuth("users"));
-routerAdd("DELETE", "/api/setding/organization-requests/mine", (e) =>
+routerAdd("DELETE", "/api/ssc/organization-requests/mine", (e) =>
   require(`${__hooks}/lib/org_requests.js`).withdraw(e), $apis.requireAuth("users"));
 
 // Expires and deletes old requests now instead of with the daily job.
-routerAdd("POST", "/api/setding/organization-requests/sweep", (e) =>
+routerAdd("POST", "/api/ssc/organization-requests/sweep", (e) =>
   e.json(200, require(`${__hooks}/lib/org_requests.js`).sweep(e.app)),
   $apis.requireSuperuserAuth());
 
@@ -41,7 +41,7 @@ routerAdd("POST", "/organization-request/{token}", (e) =>
 onRecordUpdateRequest((e) =>
   require(`${__hooks}/lib/org_requests.js`).decideInAdminUi(e), "org_requests");
 
-cronAdd("setding_org_requests_sweep", "27 3 * * *", () => {
+cronAdd("ssc_org_requests_sweep", "27 3 * * *", () => {
   const swept = require(`${__hooks}/lib/org_requests.js`).sweep($app);
   if (swept.expired + swept.deleted > 0) {
     $app.logger().info("Organization requests swept", "expired", swept.expired, "deleted", swept.deleted);

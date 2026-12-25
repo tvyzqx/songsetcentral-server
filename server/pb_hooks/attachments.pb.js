@@ -13,3 +13,20 @@ onRecordUpdate((e) => {
   }
   e.next();
 }, "attachments", "personal_attachments");
+
+// Uploads that PocketBase takes for text/xml or application/zip must be
+// MusicXML (lib/scores.js); the kind follows the content.
+onRecordCreateRequest((e) => {
+  require(`${__hooks}/lib/scores.js`).checkUpload(e, "file");
+  e.next();
+}, "attachments");
+
+// The checksum and the kind belong to the file, which never changes.
+onRecordUpdateRequest((e) => {
+  if (e.auth && e.auth.collection().name === "users") {
+    for (const field of ["sha256", "kind"]) {
+      e.record.set(field, e.record.original().getString(field));
+    }
+  }
+  e.next();
+}, "attachments");

@@ -1,6 +1,6 @@
 ---
 title: Without Docker
-description: Install the setDING server from the server bundle, run it as a systemd service and update it.
+description: Install the SongSetCentral server from the server bundle, run it as a systemd service and update it.
 sidebar:
   order: 3
 ---
@@ -9,23 +9,23 @@ The server bundle is a directory that runs without further dependencies. For a
 first try this is enough:
 
 ```bash
-cd setding-server-0.22.0
-SETDING_INVITE_KEY="$(openssl rand -base64 32)" ./pocketbase serve --http=127.0.0.1:8090
+cd songsetcentral-server-0.22.0
+SSC_INVITE_KEY="$(openssl rand -base64 32)" ./pocketbase serve --http=127.0.0.1:8090
 ```
 
 The data then lands in `pb_data/` next to the program. To run it for real, set up
-setDING as a systemd service as described here. The commands run as `root`.
+SongSetCentral as a systemd service as described here. The commands run as `root`.
 
 ## Install
 
 1. Download the bundle for your processor (`amd64` or `arm64`) and the checksums
-   from the [GitHub releases](https://github.com/setDING/setDING/releases/latest) and
+   from the [GitHub releases](https://github.com/tvyzqx/songsetcentral-server/releases/latest) and
    check it:
 
    ```bash
    v=0.22.0; a=amd64
-   curl -fLO "https://github.com/setDING/setDING/releases/download/v$v/setding-server-$v-linux-$a.tar.gz"
-   curl -fLO "https://github.com/setDING/setDING/releases/download/v$v/SHA256SUMS"
+   curl -fLO "https://github.com/tvyzqx/songsetcentral-server/releases/download/v$v/songsetcentral-server-$v-linux-$a.tar.gz"
+   curl -fLO "https://github.com/tvyzqx/songsetcentral-server/releases/download/v$v/SHA256SUMS"
    sha256sum --ignore-missing -c SHA256SUMS
    ```
 
@@ -33,60 +33,60 @@ setDING as a systemd service as described here. The commands run as `root`.
    it:
 
    ```bash
-   useradd --system --home-dir /var/lib/setding --shell /usr/sbin/nologin setding
-   install -d -o setding -g setding -m 750 /var/lib/setding /var/lib/setding/pb_data
-   install -d -m 755 /opt/setding
-   tar -xzf "setding-server-$v-linux-$a.tar.gz" -C /opt/setding
-   ln -sfn "/opt/setding/setding-server-$v" /opt/setding/current
+   useradd --system --home-dir /var/lib/songsetcentral --shell /usr/sbin/nologin songsetcentral
+   install -d -o songsetcentral -g songsetcentral -m 750 /var/lib/songsetcentral /var/lib/songsetcentral/pb_data
+   install -d -m 755 /opt/songsetcentral
+   tar -xzf "songsetcentral-server-$v-linux-$a.tar.gz" -C /opt/songsetcentral
+   ln -sfn "/opt/songsetcentral/songsetcentral-server-$v" /opt/songsetcentral/current
    ```
 
-3. Put the settings into `/etc/setding/setding.env`:
+3. Put the settings into `/etc/songsetcentral/songsetcentral.env`:
 
    ```bash
-   install -d -m 755 /etc/setding
-   install -m 640 -o root -g setding /dev/null /etc/setding/setding.env
-   cat >/etc/setding/setding.env <<EOF
+   install -d -m 755 /etc/songsetcentral
+   install -m 640 -o root -g songsetcentral /dev/null /etc/songsetcentral/songsetcentral.env
+   cat >/etc/songsetcentral/songsetcentral.env <<EOF
    # Required: encrypts stored invitation links.
-   SETDING_INVITE_KEY=$(openssl rand -base64 32)
+   SSC_INVITE_KEY=$(openssl rand -base64 32)
    # Encrypts the stored server settings (SMTP password); exactly 32 characters.
-   SETDING_SETTINGS_KEY=$(openssl rand -hex 16)
-   SETDING_REGISTRATION=invite_only
+   SSC_SETTINGS_KEY=$(openssl rand -hex 16)
+   SSC_REGISTRATION=invite_only
    # Header your reverse proxy passes the client IP in (CF-Connecting-IP
    # with Cloudflare); "none" without a proxy.
-   SETDING_TRUSTED_PROXY_HEADER=X-Forwarded-For
-   SETDING_BACKUP_CRON="0 3 * * *"
-   SETDING_BACKUP_KEEP=14
+   SSC_TRUSTED_PROXY_HEADER=X-Forwarded-For
+   SSC_BACKUP_CRON="0 3 * * *"
+   SSC_BACKUP_KEEP=14
    EOF
    ```
 
-4. Create the file `/etc/systemd/system/setding.service`:
+4. Create the file `/etc/systemd/system/songsetcentral.service`:
 
-   ```ini title="setding.service"
+   ```ini title="songsetcentral.service"
    [Unit]
-   Description=setDING server
+   Description=SongSetCentral server
    After=network-online.target
    Wants=network-online.target
 
    [Service]
    Type=simple
-   User=setding
-   Group=setding
-   EnvironmentFile=/etc/setding/setding.env
-   ExecStart=/opt/setding/current/pocketbase serve \
-     --encryptionEnv=SETDING_SETTINGS_KEY \
+   User=songsetcentral
+   Group=songsetcentral
+   EnvironmentFile=/etc/songsetcentral/songsetcentral.env
+   ExecStart=/opt/songsetcentral/current/pocketbase serve \
+     --encryptionEnv=SSC_SETTINGS_KEY \
      --http=127.0.0.1:8090 \
-     --dir=/var/lib/setding/pb_data \
-     --hooksDir=/opt/setding/current/pb_hooks \
+     --dir=/var/lib/songsetcentral/pb_data \
+     --hooksDir=/opt/songsetcentral/current/pb_hooks \
      --hooksWatch=false \
-     --migrationsDir=/opt/setding/current/pb_migrations \
-     --publicDir=/opt/setding/current/pb_public
+     --migrationsDir=/opt/songsetcentral/current/pb_migrations \
+     --publicDir=/opt/songsetcentral/current/pb_public
    Restart=always
    RestartSec=5
    LimitNOFILE=4096
    NoNewPrivileges=true
    PrivateTmp=true
    ProtectSystem=strict
-   ReadWritePaths=/var/lib/setding
+   ReadWritePaths=/var/lib/songsetcentral
    ProtectHome=true
 
    [Install]
@@ -97,12 +97,12 @@ setDING as a systemd service as described here. The commands run as `root`.
 
    ```bash
    systemctl daemon-reload
-   systemctl enable --now setding
-   systemctl status setding
+   systemctl enable --now songsetcentral
+   systemctl status songsetcentral
    ```
 
    Without the key the server does not start and says in its log
-   (`journalctl -u setding`) what is missing.
+   (`journalctl -u songsetcentral`) what is missing.
 
 6. Put a [reverse proxy](/en/self-hosting/reverse-proxy/) with HTTPS in front of
    `127.0.0.1:8090` and [set up](/en/self-hosting/operation/) the server.
@@ -113,26 +113,26 @@ The commands need the same directories as the service. The easiest way is a shor
 command for them:
 
 ```bash
-cat >/usr/local/bin/setding <<'EOF'
+cat >/usr/local/bin/songsetcentral <<'EOF'
 #!/bin/sh
 # The key of the encrypted settings, as the service has it.
-SETDING_SETTINGS_KEY="$(sed -n 's/^SETDING_SETTINGS_KEY=//p' /etc/setding/setding.env)"
-export SETDING_SETTINGS_KEY
-cd / && exec runuser -u setding -- /opt/setding/current/pocketbase "$@" \
-  --encryptionEnv=SETDING_SETTINGS_KEY \
-  --dir=/var/lib/setding/pb_data \
-  --hooksDir=/opt/setding/current/pb_hooks \
-  --migrationsDir=/opt/setding/current/pb_migrations
+SSC_SETTINGS_KEY="$(sed -n 's/^SSC_SETTINGS_KEY=//p' /etc/songsetcentral/songsetcentral.env)"
+export SSC_SETTINGS_KEY
+cd / && exec runuser -u songsetcentral -- /opt/songsetcentral/current/pocketbase "$@" \
+  --encryptionEnv=SSC_SETTINGS_KEY \
+  --dir=/var/lib/songsetcentral/pb_data \
+  --hooksDir=/opt/songsetcentral/current/pb_hooks \
+  --migrationsDir=/opt/songsetcentral/current/pb_migrations
 EOF
-chmod 755 /usr/local/bin/setding
+chmod 755 /usr/local/bin/songsetcentral
 ```
 
 Then, for example:
 
 ```bash
-setding superuser upsert admin@example.org 'a-long-password'
-setding founder-invite "Example Music School"
-setding healthcheck
+songsetcentral superuser upsert admin@example.org 'a-long-password'
+songsetcentral founder-invite "Example Music School"
+songsetcentral healthcheck
 ```
 
 ## Update
@@ -144,12 +144,12 @@ goes next to the old one, and `current` switches to it:
 ```bash
 v=0.23.0; a=amd64
 # download and check as in step 1, then:
-tar -xzf "setding-server-$v-linux-$a.tar.gz" -C /opt/setding
-ln -sfn "/opt/setding/setding-server-$v" /opt/setding/current
-systemctl restart setding
+tar -xzf "songsetcentral-server-$v-linux-$a.tar.gz" -C /opt/songsetcentral
+ln -sfn "/opt/songsetcentral/songsetcentral-server-$v" /opt/songsetcentral/current
+systemctl restart songsetcentral
 ```
 
 The server updates the database itself when it starts; the data in
-`/var/lib/setding/pb_data` stays. Make a [backup](/en/self-hosting/operation/#backups)
+`/var/lib/songsetcentral/pb_data` stays. Make a [backup](/en/self-hosting/operation/#backups)
 first. If something goes wrong, point `current` back to the old version and restore
 the backup. Delete old versions once you no longer need them.
