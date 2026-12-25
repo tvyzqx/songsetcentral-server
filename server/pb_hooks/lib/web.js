@@ -27,14 +27,6 @@ function available() {
   return webUrl() !== "" && index() !== null;
 }
 
-/// Whether the request is for the web client's hostname.
-function isWebHost(e) {
-  const url = webUrl();
-  if (!url) return false;
-  const host = url.replace(/^[a-z]+:\/\//i, "").split("/")[0].toLowerCase();
-  return (e.request.host || "").toLowerCase() === host;
-}
-
 /// Content Security Policy of the web client (#1196). What the Flutter web
 /// build needs, all from this server (tool/build-web.sh, no CDN):
 /// - scripts only from this origin (index.html has no inline script) and
@@ -97,4 +89,4 @@ function webHeaders(e) {
   return e.next();
 }
 
-module.exports = { webUrl, index, available, isWebHost, securityHeaders, webHeaders };
+module.exports = { webUrl, index, available, securityHeaders, webHeaders };

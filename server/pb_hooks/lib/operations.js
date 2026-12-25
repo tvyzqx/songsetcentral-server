@@ -192,6 +192,37 @@ function applyBackupSettings(app) {
   );
 }
 
+/// The server's public address from SSC_URL (e.g. https://chor.example.org):
+/// invitation links and the links in mails are built from it. "" when the
+/// variable is empty: then the address saved while setting up, or in the
+/// admin UI, counts. Throws on anything that is no address.
+function publicUrl() {
+  const raw = ($os.getenv("SSC_URL") || "").trim().replace(/\/+$/, "");
+  if (raw === "") return "";
+  if (!/^https?:\/\/[A-Za-z0-9.-]+(:\d+)?$/.test(raw)) {
+    throw new Error(`SSC_URL must be an address like https://chor.example.org, not "${raw}".`);
+  }
+  return raw;
+}
+
+/// Takes the public address over into PocketBase's settings, and the app's
+/// name for the mails.
+function applyApplicationSettings(app) {
+  const url = publicUrl();
+  const settings = app.settings();
+  let changed = false;
+  if (url !== "" && settings.meta.appURL !== url) {
+    settings.meta.appURL = url;
+    changed = true;
+  }
+  if (settings.meta.appName === "Acme") {
+    settings.meta.appName = "SongSetCentral";
+    settings.meta.senderName = "SongSetCentral";
+    changed = true;
+  }
+  if (changed) app.save(settings);
+}
+
 /// The number of days PocketBase keeps its request logs, from SSC_LOG_DAYS
 /// (default 7); 0 keeps no logs.
 function logDays() {
@@ -288,6 +319,8 @@ module.exports = {
   checkSettingsKey,
   encryptStoredSettings,
   applyBackupSettings,
+  publicUrl,
+  applyApplicationSettings,
   logDays,
   applyLogSettings,
   trustedProxyHeaders,

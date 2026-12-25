@@ -25,3 +25,15 @@
 | 21 | Passt ein Ablauf nicht mehr zu Text oder Noten, wird er nicht angewendet, sondern gemeldet | nie still falsch |
 | 22 | Notenänderung bei Stücken mit Originaldatei legt eine eigene Fassung an | das Original bleibt Hauptfassung |
 | 23 | Browser-Tests laufen als `nobody` mit einem vorhandenen Chromium ohne dessen eigene Sandbox, nur gegen 127.0.0.1 | die Sandbox startet auf dem VPS nicht (AppArmor); es wird nur eigener Code geladen |
+| 24 | Vor jedem Abgleich wird die Anmeldung geprüft; bei leerer Antwort ein zweites Mal | PocketBase behandelt eine abgelaufene Anmeldung wie einen Gast und liefert leere Listen – das darf nie wie „alles entzogen“ wirken |
+| 25 | Ändern sich eigene Rechte oder Gruppen, wird die Organisation einmal ganz neu gelesen statt je Gruppe ein Merker geführt | einfacher und lückenlos; Dateien werden dabei nicht erneut geladen |
+| 26 | Nicht sendbare Änderungen (gesperrt, gelöscht, kein Recht) werden zur eigenen Fassung bzw. eigenen Setliste, mit dauerhafter Meldung | nichts geht still verloren |
+| 27 | Löscht jemand etwas, das inzwischen geändert wurde, wird das Löschen zurückgenommen und gemeldet | dito; im Papierkorb der Zentrale liegt Gelöschtes 30 Tage |
+| 28 | Eigene Stücke, die von diesem Gerät eingestellt wurden, bleiben nach Entzug, Austritt oder „Zentrale entfernen“ als persönliches Stück | es war vorher das eigene Stück |
+| 29 | „Wer darf ändern“ und „Standard“ einer Fassung: die spätere Wahl gilt, ohne Rückfrage | dafür lohnt kein Konflikt |
+| 30 | Links, Audio und Video bleiben auf dem Gerät; abgeglichen werden Noten, PDF und Bilder | Konzept nennt nur Noten/Dateien bis 10 MB; Audio wäre schnell am Speicherlimit |
+| 31 | Abgleich beim Start, nach Änderungen, bei Netzrückkehr und jede Minute, keine Dauerverbindung | reicht für den Zweck, spart Akku |
+| 32 | http nur im eigenen Netz (private Adressen, `.local`), sonst nur https | Passwörter wären sonst mitlesbar |
+| 33 | Einladung im Browser: Token steht hinter `#` | landet in keinem Server-Protokoll |
+| 34 | „Meine Stimme“ fragt Singen und Spielen getrennt ab und zeigt immer an, was geöffnet wurde und wie sicher das ist | „Alt“ traf im Entwurf die Altblockflöte |
+| 35 | Bibliothekare sehen Namen und Art aller Gruppen | sonst könnten sie Stücke nicht gezielt freigeben |

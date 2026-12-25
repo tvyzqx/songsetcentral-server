@@ -560,10 +560,10 @@ const TEXTS = {
     found: (org) => `Du bist eingeladen, die Organisation ${org} auf SongSetCentral zu gründen.`,
     open: "In SongSetCentral öffnen",
     browser: "Im Browser öffnen",
-    browserHint: "Oder ohne Installation im Browser verwalten:",
+    browserHint: "Oder ohne Installation im Browser:",
     install:
       "Noch keine App? Installiere SongSetCentral, öffne dann diesen Link nochmals " +
-      "oder füge ihn in der App unter «Bands → Beitreten» ein.",
+      "oder füge ihn in der App unter „Team → Verbinden“ ein.",
     invalid: "Diese Einladung ist ungültig, abgelaufen oder widerrufen. Bitte um einen neuen Link.",
   },
   en: {
@@ -572,23 +572,20 @@ const TEXTS = {
     found: (org) => `You are invited to found the organization ${org} on SongSetCentral.`,
     open: "Open in SongSetCentral",
     browser: "Open in the browser",
-    browserHint: "Or manage without installing, in the browser:",
+    browserHint: "Or without installing, in the browser:",
     install:
       "No app yet? Install SongSetCentral, then open this link again " +
-      "or paste it in the app under “Bands → Join”.",
+      "or paste it in the app under “Collaborate → Connect”.",
     invalid: "This invitation is invalid, expired or revoked. Please ask for a new link.",
   },
 };
 
 /// Landing page for people who open a link without the app (ADR-0005).
-/// On the web client's hostname the link opens the web client instead,
-/// which takes the token from the URL (ADR-0018).
+/// It offers the app and, when the web app is installed here, the browser. The
+/// web app gets the token after a "#", which browsers do not send, so it
+/// appears in no log.
 function landing(e) {
   const web = require(`${__hooks}/lib/web.js`);
-  if (web.isWebHost(e)) {
-    const html = web.index();
-    if (html !== null) return e.html(200, html);
-  }
   const lang = (e.request.header.get("Accept-Language") || "").toLowerCase();
   const t = lang.indexOf("de") === 0 ? TEXTS.de : TEXTS.en;
   const token = e.request.pathValue("token");
@@ -602,9 +599,9 @@ function landing(e) {
       `<p>${escapeHtml(isFounder(invite) ? t.found(org.name) : t.invited(org.name))}</p>` +
       `<p><a class="button" href="${escapeHtml(appLink(e.app, token))}">${escapeHtml(t.open)}</a></p>` +
       `<p class="hint">${escapeHtml(t.install)}</p>` +
-      (web.available()
+      (web.index() !== null
         ? `<p class="hint">${escapeHtml(t.browserHint)}</p>` +
-          `<p><a class="button secondary" href="${escapeHtml(web.webUrl())}/invite/${escapeHtml(token)}">` +
+          `<p><a class="button secondary" href="${escapeHtml(web.webUrl())}/#/join/${escapeHtml(token)}">` +
           `${escapeHtml(t.browser)}</a></p>`
         : "");
   }

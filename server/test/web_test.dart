@@ -101,15 +101,6 @@ void main() {
       expect(r.raw.headers['x-content-type-options'], 'nosniff');
       expect(r.raw.headers['referrer-policy'], 'no-referrer');
     }
-    // On the web hostname the link opens the web client with its policy.
-    final web = await pb.guest.send(
-      'GET',
-      '/invite/$t',
-      headers: {'host': 'web.test'},
-    );
-    web.expectStatus(200);
-    expect(web.raw.body, contains(marker));
-    expectSecure(web);
   });
 
   test('serves the web build with cross-origin isolation', () async {
@@ -146,21 +137,8 @@ void main() {
     r.expectStatus(200);
     expect(r.raw.body, contains('songsetcentral://invite/$t'));
     expect(r.raw.body, contains('Open in the browser'));
-    expect(r.raw.body, contains('href="https://web.test/invite/$t"'));
-  });
-
-  test('on the web hostname an invitation opens the web client', () async {
-    final f = await BandFixture.create(pb);
-    final t = await token(f);
-    final r = await pb.guest.send(
-      'GET',
-      '/invite/$t',
-      headers: {'host': 'web.test'},
-    );
-    r.expectStatus(200);
-    expect(r.raw.body, contains(marker));
-    expect(r.raw.body, isNot(contains('songsetcentral://')));
-    expectIsolated(r);
+    // After the "#", so the token is in no request and no log.
+    expect(r.raw.body, contains('href="https://web.test/#/join/$t"'));
   });
 
   // ADR-0065 (#1113): screens have path URLs, so a reload or a shared link

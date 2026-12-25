@@ -13,6 +13,7 @@ onBootstrap((e) => {
   e.next();
   if (ops.serving()) {
     ops.encryptStoredSettings(e.app);
+    ops.applyApplicationSettings(e.app);
     ops.applyBackupSettings(e.app);
     ops.applyLogSettings(e.app);
     ops.applyTrustedProxySettings(e.app);
