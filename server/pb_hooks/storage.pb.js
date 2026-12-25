@@ -23,8 +23,8 @@ onRecordUpdateRequest((e) => {
   e.next();
 }, "attachments", "personal_attachments");
 
-routerAdd("GET", "/api/setding/organizations/{id}/storage", (e) =>
+routerAdd("GET", "/api/ssc/organizations/{id}/storage", (e) =>
   require(`${__hooks}/lib/storage.js`).storage(e), $apis.requireAuth("users"));
 
-routerAdd("GET", "/api/setding/organizations/{id}/personal-storage", (e) =>
+routerAdd("GET", "/api/ssc/organizations/{id}/personal-storage", (e) =>
   require(`${__hooks}/lib/storage.js`).personalStorage(e), $apis.requireAuth("users"));

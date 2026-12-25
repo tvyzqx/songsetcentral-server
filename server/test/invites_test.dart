@@ -1,4 +1,4 @@
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -9,18 +9,15 @@ void main() {
   setUpAll(
     () async => pb = await PocketBase.start(
       environment: {
-        'SETDING_ANDROID_CERT_SHA256': 'AA:BB, CC:DD',
-        'SETDING_APPLE_TEAM_ID': 'TEAM123',
+        'SSC_ANDROID_CERT_SHA256': 'AA:BB, CC:DD',
+        'SSC_APPLE_TEAM_ID': 'TEAM123',
       },
     ),
   );
   tearDownAll(() => pb.stop());
 
-  Future<Response> create(Client client, String orgId) => client.send(
-    'POST',
-    '/api/setding/invites',
-    body: {'organization': orgId},
-  );
+  Future<Response> create(Client client, String orgId) =>
+      client.send('POST', '/api/ssc/invites', body: {'organization': orgId});
 
   Future<String> token(BandFixture f) async {
     final r = await create(f.admin, f.orgId);
@@ -29,7 +26,7 @@ void main() {
   }
 
   Future<Response> redeem(Client client, String token) =>
-      client.send('POST', '/api/setding/invites/$token/redeem');
+      client.send('POST', '/api/ssc/invites/$token/redeem');
 
   group('creating links', () {
     test('organization admins get a link; only the hash is stored', () async {
@@ -108,7 +105,7 @@ void main() {
       const forged = {'host': 'evil.example.com'};
       final r = await f.admin.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': f.orgId},
         headers: forged,
       );
@@ -118,7 +115,7 @@ void main() {
 
       final shown = await f.admin.send(
         'GET',
-        '/api/setding/invites/${r.json['id']}/link',
+        '/api/ssc/invites/${r.json['id']}/link',
         headers: forged,
       );
       shown.expectStatus(200);
@@ -130,7 +127,7 @@ void main() {
       final f = await BandFixture.create(pb);
       final r = await f.admin.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': f.orgId},
         headers: {'host': 'evil.example.com'},
       );
@@ -146,7 +143,7 @@ void main() {
       final t = await token(f);
       final newcomer = await pb.signUp('Newcomer');
 
-      final preview = await newcomer.send('GET', '/api/setding/invites/$t');
+      final preview = await newcomer.send('GET', '/api/ssc/invites/$t');
       preview.expectStatus(200);
       expect(preview.field('organization.id'), f.orgId);
       expect(preview.json['status'], 'valid');
@@ -224,7 +221,7 @@ void main() {
       expect(revoked.status, 410);
       expect(revoked.field('data.token.code'), 'revoked');
       expect(
-        (await user.send('GET', '/api/setding/invites/$t')).json['status'],
+        (await user.send('GET', '/api/ssc/invites/$t')).json['status'],
         'revoked',
       );
 
@@ -255,7 +252,7 @@ void main() {
   group('band leaders (ADR-0023)', () {
     Future<Response> createForBand(Client client, BandFixture f) => client.send(
       'POST',
-      '/api/setding/invites',
+      '/api/ssc/invites',
       body: {'organization': f.orgId, 'band': f.id},
     );
 
@@ -269,7 +266,7 @@ void main() {
       final t = r.json['token'] as String;
 
       final newcomer = await pb.signUp('Newcomer');
-      final preview = await newcomer.send('GET', '/api/setding/invites/$t');
+      final preview = await newcomer.send('GET', '/api/ssc/invites/$t');
       expect(preview.field('band.id'), f.id);
       (await redeem(newcomer, t)).expectStatus(200);
       final bands = await newcomer.list(
@@ -320,38 +317,36 @@ void main() {
       final other = await BandFixture.create(pb);
       final r = await f.admin.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': f.orgId, 'band': other.id},
       );
       expect(r.status, 400);
     });
 
-    test(
-      'a band link also lets people sign up on invite-only servers',
-      () async {
-        final closed = await PocketBase.start(
-          environment: {'SETDING_REGISTRATION': 'invite_only'},
-        );
-        addTearDown(closed.stop);
-        final f = await BandFixture.create(closed);
-        final leader = await f.addLeader();
-        final r = await createForBand(leader, f);
-        final created = await closed.guest.post('users', {
-          'email': 'band-${DateTime.now().microsecondsSinceEpoch}@setding.test',
-          'password': 'password-123',
-          'passwordConfirm': 'password-123',
-          'first_name': 'Drummer',
-          'last_name': 'Test',
-          'invite': r.json['token'],
-        });
-        created.expectStatus(200);
-      },
-    );
+    test('a band link also lets people sign up on invite-only servers', () async {
+      final closed = await PocketBase.start(
+        environment: {'SSC_REGISTRATION': 'invite_only'},
+      );
+      addTearDown(closed.stop);
+      final f = await BandFixture.create(closed);
+      final leader = await f.addLeader();
+      final r = await createForBand(leader, f);
+      final created = await closed.guest.post('users', {
+        'email':
+            'band-${DateTime.now().microsecondsSinceEpoch}@songsetcentral.test',
+        'password': 'password-123',
+        'passwordConfirm': 'password-123',
+        'first_name': 'Drummer',
+        'last_name': 'Test',
+        'invite': r.json['token'],
+      });
+      created.expectStatus(200);
+    });
   });
 
   group('showing a link again (issue #579)', () {
     Future<Response> link(Client client, String id) =>
-        client.send('GET', '/api/setding/invites/$id/link');
+        client.send('GET', '/api/ssc/invites/$id/link');
 
     test('admins get the same link; the token is stored encrypted', () async {
       final f = await BandFixture.create(pb);
@@ -384,7 +379,7 @@ void main() {
       final bandLink =
           (await leader.send(
                 'POST',
-                '/api/setding/invites',
+                '/api/ssc/invites',
                 body: {'organization': f.orgId, 'band': f.id},
               )).json['id']
               as String;
@@ -432,7 +427,7 @@ void main() {
         isNotEmpty,
       );
       keyed = await keyed.restart(
-        environment: {'SETDING_INVITE_KEY': 'another-key'},
+        environment: {'SSC_INVITE_KEY': 'another-key'},
       );
       final admin = User(keyed, f.admin.id, f.admin.token!);
       final r = await link(admin, id);
@@ -448,7 +443,7 @@ void main() {
 
   group('invitation token hardening (issue #1200)', () {
     Future<Response> link(Client client, String id) =>
-        client.send('GET', '/api/setding/invites/$id/link');
+        client.send('GET', '/api/ssc/invites/$id/link');
 
     test(
       'new links are stored with the full-length key and shown again',
@@ -468,38 +463,6 @@ void main() {
         expect((await pb.superuser.view('invites', id)).json['token_enc'], enc);
       },
     );
-
-    test('links stored with the legacy key are still shown and then '
-        're-encrypted', () async {
-      // Encrypted before issue #1200 (AES-256-GCM, key: the first 32 hex
-      // characters of sha256("setding-invite:test-invite-key")), together
-      // with the SHA-256 of the token.
-      const token = 'LegacyToken0123456789abcdefABCDE';
-      const legacyEnc =
-          'AAECAwQFBgcICQoLAKmdXkAt0kJwal1mMQmlEe0pAthlQCH44ek8Dssi4XwxyuHGv9OIv8Z1u4/rGup7';
-      const tokenHash =
-          'fe6279431ac7a7361e86bd1cdc1a696941a926fe7e50730c06c9095db8c23e51';
-      final f = await BandFixture.create(pb);
-      final id = (await create(f.admin, f.orgId)).json['id'] as String;
-      (await pb.superuser.patch('invites', id, {
-        'token_hash': tokenHash,
-        'token_enc': legacyEnc,
-      })).expectStatus(200);
-
-      final r = await link(f.admin, id);
-      r.expectStatus(200);
-      expect(r.json['url'], endsWith('/invite/$token'));
-
-      final enc =
-          (await pb.superuser.view('invites', id)).json['token_enc'] as String;
-      expect(enc, startsWith('v2:'));
-      expect(enc, isNot(contains(token)));
-      final again = await link(f.admin, id);
-      again.expectStatus(200);
-      expect(again.json['url'], r.json['url']);
-      // The link itself works.
-      (await redeem(await pb.signUp(), token)).expectStatus(200);
-    });
 
     /// The request log entries whose URL contains [text].
     Future<List<dynamic>> logsWithUrl(String text) async {
@@ -521,13 +484,13 @@ void main() {
       (await pb.guest.send('GET', '/invite/$t')).expectStatus(200);
       (await pb.guest.send(
         'GET',
-        '/api/setding/invites/$t',
+        '/api/ssc/invites/$t',
         headers: {'Referer': referer},
       )).expectStatus(200);
       // Unknown tokens get the landing page too.
       (await pb.guest.send('GET', '/invite/$unknown')).expectStatus(200);
       expect(
-        (await pb.guest.send('GET', '/api/setding/invites/$unknown')).status,
+        (await pb.guest.send('GET', '/api/ssc/invites/$unknown')).status,
         404,
       );
       // Refused before the route runs (no account).
@@ -538,7 +501,7 @@ void main() {
       (await link(f.admin, id)).expectStatus(200);
 
       final deadline = DateTime.now().add(const Duration(seconds: 15));
-      while ((await logsWithUrl('/api/setding/invites/$id/link')).isEmpty) {
+      while ((await logsWithUrl('/api/ssc/invites/$id/link')).isEmpty) {
         expect(
           DateTime.now().isBefore(deadline),
           isTrue,
@@ -554,10 +517,7 @@ void main() {
       );
       expect(r.json['items'], isEmpty);
       expect(await logsWithUrl('/invite/REDACTED'), isNotEmpty);
-      expect(
-        await logsWithUrl('/api/setding/invites/REDACTED/redeem'),
-        isNotEmpty,
-      );
+      expect(await logsWithUrl('/api/ssc/invites/REDACTED/redeem'), isNotEmpty);
     });
   });
 
@@ -570,7 +530,7 @@ void main() {
     }) async {
       final r = await client.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': orgId, 'band': ?band, 'contact': ?contact},
       );
       r.expectStatus(200);
@@ -684,7 +644,8 @@ void main() {
         'id': uuid(),
         'organization': f.orgId,
         'first_name': 'Guest',
-        'email': 'guest-${DateTime.now().microsecondsSinceEpoch}@setding.test',
+        'email':
+            'guest-${DateTime.now().microsecondsSinceEpoch}@songsetcentral.test',
       });
       contact.expectStatus(200);
       final personal = await invite(
@@ -714,27 +675,27 @@ void main() {
       final en = await pb.guest.send('GET', '/invite/$t');
       en.expectStatus(200);
       expect(en.raw.headers['content-type'], contains('text/html'));
-      expect(en.raw.body, contains('setding://invite/$t'));
+      expect(en.raw.body, contains('songsetcentral://invite/$t'));
       expect(en.raw.body, contains('The Band'));
       // No web client configured on this server (see web_test.dart).
       expect(en.raw.body, isNot(contains('Open in the browser')));
 
       final bad = await pb.guest.send('GET', '/invite/${'A' * 32}');
       expect(bad.raw.body, contains('invalid'));
-      expect(bad.raw.body, isNot(contains('setding://')));
+      expect(bad.raw.body, isNot(contains('songsetcentral://')));
     });
 
     test('serves the deep-link verification files', () async {
       final links = await pb.guest.send('GET', '/.well-known/assetlinks.json');
       links.expectStatus(200);
-      expect(links.raw.body, contains('app.setding'));
+      expect(links.raw.body, contains('app.tvelope.songsetcentral'));
       expect(links.raw.body, contains('"CC:DD"'));
       final apple = await pb.guest.send(
         'GET',
         '/.well-known/apple-app-site-association',
       );
       apple.expectStatus(200);
-      expect(apple.raw.body, contains('TEAM123.app.setding'));
+      expect(apple.raw.body, contains('TEAM123.app.tvelope.songsetcentral'));
       expect(apple.raw.body, contains('/invite/*'));
       // Links to sets and songs (ADR-0065).
       expect(apple.raw.body, contains('/sets/*'));

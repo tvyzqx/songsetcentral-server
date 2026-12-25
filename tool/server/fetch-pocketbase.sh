@@ -8,7 +8,7 @@
 #       e.g. fetch-pocketbase.sh 0.40.6              (this machine)
 #            fetch-pocketbase.sh 0.40.6 linux_arm64  (another platform)
 #
-# The cache is ${SETDING_CACHE:-${XDG_CACHE_HOME:-~/.cache}/setding}. The
+# The cache is ${SSC_CACHE:-${XDG_CACHE_HOME:-~/.cache}/songsetcentral}. The
 # download is verified against the SHA-256 sums pinned in pocketbase.sha256
 # next to this script (#1761), not against the checksums.txt of the host it
 # comes from: the binary is part of every server bundle and image, and a file
@@ -24,10 +24,10 @@ PB_VERSION="${1:?usage: fetch-pocketbase.sh <pocketbase-version>}"
 PB_VERSION="${PB_VERSION#v}"
 PLATFORM="${2:-}"
 
-cache="${SETDING_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/setding}/pocketbase/$PB_VERSION"
+cache="${SSC_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/songsetcentral}/pocketbase/$PB_VERSION"
 if [ -n "$PLATFORM" ]; then
   case "$PLATFORM" in
-    linux_amd64 | linux_arm64 | darwin_amd64 | darwin_arm64) ;;
+    linux_amd64 | linux_arm64 | darwin_amd64 | darwin_arm64 | windows_amd64) ;;
     *) echo "unsupported platform: $PLATFORM" >&2; exit 1 ;;
   esac
   os="${PLATFORM%_*}"
@@ -35,6 +35,8 @@ if [ -n "$PLATFORM" ]; then
   cache="$cache/$PLATFORM"
 fi
 bin="$cache/pocketbase"
+exe=pocketbase
+[ "${os:-}" != windows ] || exe=pocketbase.exe
 
 if [ -x "$bin" ] && [ -f "$cache/LICENSE.md" ]; then
   echo "$bin"
@@ -72,8 +74,10 @@ if ! (cd "$tmp" && sha256sum -c - <<<"$pinned" >/dev/null 2>&1); then
   echo "fetch-pocketbase: $zip from $base does not match the SHA-256 pinned in $sums" >&2
   exit 1
 fi
-unzip -q -o "$tmp/$zip" pocketbase LICENSE.md -d "$tmp"
+unzip -q -o "$tmp/$zip" "$exe" LICENSE.md -d "$tmp"
 mkdir -p "$cache"
 install -m 644 "$tmp/LICENSE.md" "$cache/LICENSE.md"
-install -m 755 "$tmp/pocketbase" "$bin"
+# Atomic: tests that start in parallel must not run a half-written file.
+install -m 755 "$tmp/$exe" "$bin.$$"
+mv -f "$bin.$$" "$bin"
 echo "$bin"

@@ -6,7 +6,7 @@
 // lineup, `lineup_custom` is true and `lineup` holds the chosen people of the
 // organization. The collection rules stay as they are: who may edit a set
 // edits its lineup, and substitutes get their sets through the route
-// `/api/setding/lineup` (pb_hooks/lineup.pb.js), not through the records API.
+// `/api/ssc/lineup` (pb_hooks/lineup.pb.js), not through the records API.
 migrate(
   (app) => {
     const users = app.findCollectionByNameOrId("users");

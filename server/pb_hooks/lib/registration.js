@@ -1,9 +1,9 @@
 // Registration mode and email verification set by the server operator in
-// the environment (/etc/setding/setding.env or the container's, ADR-0024).
+// the environment (/etc/songsetcentral/songsetcentral.env or the container's, ADR-0024).
 
-/// "invite_only" (default) or "open" (SETDING_REGISTRATION).
+/// "invite_only" (default) or "open" (SSC_REGISTRATION).
 function mode() {
-  const value = ($os.getenv("SETDING_REGISTRATION") || "").trim().toLowerCase();
+  const value = ($os.getenv("SSC_REGISTRATION") || "").trim().toLowerCase();
   return value === "open" ? "open" : "invite_only";
 }
 
@@ -11,9 +11,9 @@ function inviteOnly() {
   return mode() === "invite_only";
 }
 
-/// Whether SETDING_EMAIL_VERIFICATION asks for verification.
+/// Whether SSC_EMAIL_VERIFICATION asks for verification.
 function verificationRequested() {
-  const value = ($os.getenv("SETDING_EMAIL_VERIFICATION") || "").trim().toLowerCase();
+  const value = ($os.getenv("SSC_EMAIL_VERIFICATION") || "").trim().toLowerCase();
   return value === "required";
 }
 
@@ -23,9 +23,9 @@ function emailVerification(app) {
   return verificationRequested() && app.settings().smtp.enabled ? "required" : "off";
 }
 
-/// What the operator set as SETDING_OPERATOR_CONTACT, trimmed.
+/// What the operator set as SSC_OPERATOR_CONTACT, trimmed.
 function operatorContactSetting() {
-  return ($os.getenv("SETDING_OPERATOR_CONTACT") || "").trim();
+  return ($os.getenv("SSC_OPERATOR_CONTACT") || "").trim();
 }
 
 /// Whether [value] is a plain mail address (no display name, no spaces, no

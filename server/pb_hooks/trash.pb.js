@@ -8,12 +8,12 @@
 onRecordCreateRequest((e) => {
   require(`${__hooks}/lib/trash.js`).handleTrashRequest(e);
   e.next();
-}, "songs", "setlists", "attachments", "personal_attachments");
+}, "songs", "setlists", "attachments", "personal_attachments", "song_versions");
 
 onRecordUpdateRequest((e) => {
   require(`${__hooks}/lib/trash.js`).handleTrashRequest(e);
   e.next();
-}, "songs", "setlists", "attachments", "personal_attachments");
+}, "songs", "setlists", "attachments", "personal_attachments", "song_versions");
 
 // A song purged by a user (#866) takes its attachments and mistake reports
 // (ADR-0060) with it, as the
@@ -26,9 +26,10 @@ onRecordUpdateExecute((e) => {
   const trash = require(`${__hooks}/lib/trash.js`);
   trash.purgeAttachmentsOf(e.app, e.record);
   trash.purgeReportsOf(e.app, e.record);
+  require(`${__hooks}/lib/versions.js`).purgeOfSong(e.app, e.record.id);
 }, "songs");
 
-cronAdd("setding_trash_purge", "17 3 * * *", () => {
+cronAdd("ssc_trash_purge", "17 3 * * *", () => {
   const purged = require(`${__hooks}/lib/trash.js`).purgeTrash($app);
   if (purged > 0) $app.logger().info("Trash purged", "records", purged);
 });
@@ -38,7 +39,7 @@ cronAdd("setding_trash_purge", "17 3 * * *", () => {
 // waiting for the 30 days (ADR-0044).
 routerAdd(
   "POST",
-  "/api/setding/trash/purge",
+  "/api/ssc/trash/purge",
   (e) => {
     const body = e.requestInfo().body || {};
     if (body.collection || body.id) {

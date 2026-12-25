@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
-# Creates a consistent backup of a running setDING server now, in the format
+# Creates a consistent backup of a running SongSetCentral server now, in the format
 # of PocketBase's own backups (a ZIP of the data directory, ADR-0063 §4), so
 # the admin UI lists it and can restore it. Installed by install.sh as
-# /usr/local/bin/setding-backup-now; used by `make server-backup` and before
+# /usr/local/bin/songsetcentral-backup-now; used by `make server-backup` and before
 # every update.
 #
-#   setding-backup-now [name]     default: manual-<timestamp>
+#   songsetcentral-backup-now [name]     default: manual-<timestamp>
 #
 # The database is copied with SQLite's online backup API (safe while the
 # server runs, also in WAL mode) and checked; the stored files are added.
-# Environment (for the tests): PB_DATA (default /var/lib/setding/pb_data),
-# OWNER (default setding, if that user exists).
+# Environment (for the tests): PB_DATA (default /var/lib/songsetcentral/pb_data),
+# OWNER (default songsetcentral, if that user exists).
 set -euo pipefail
 
-PB_DATA="${PB_DATA:-/var/lib/setding/pb_data}"
-OWNER="${OWNER:-setding}"
+PB_DATA="${PB_DATA:-/var/lib/songsetcentral/pb_data}"
+OWNER="${OWNER:-songsetcentral}"
 # PocketBase accepts backup names of [a-z0-9_-] with .zip.
 name="$(printf '%s' "${1:-manual-$(date +%Y%m%d-%H%M%S)}" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9_-' '_')"
 archive="$PB_DATA/backups/$name.zip"

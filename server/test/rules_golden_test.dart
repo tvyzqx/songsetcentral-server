@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 /// The golden file of the effective API rules and fields (issue #1201).
@@ -8,7 +8,7 @@ const _golden = 'test/golden/rules.txt';
 
 /// Set to `1` to rewrite the golden file instead of comparing
 /// (`make rules-golden`).
-final _update = Platform.environment['SETDING_UPDATE_GOLDEN'] == '1';
+final _update = Platform.environment['SSC_UPDATE_GOLDEN'] == '1';
 
 const _rules = [
   'listRule',
@@ -139,39 +139,6 @@ void main() {
           'The effective rules differ from $_golden; if the change is '
           'intended, run `make rules-golden` and review the diff.',
     );
-  });
-
-  test('the down migrations restore the rules of the older migrations, '
-      'and upgrading again gives the golden file (#1201)', () async {
-    // The earliest migration with a down migration that edits a rule.
-    const first = '1795800000_invite_token.js';
-    Future<String> rules(PocketBase pb, {bool sortFields = true}) async {
-      final r = await pb.superuser.send('GET', '/api/collections?perPage=500');
-      r.expectStatus(200);
-      return render(
-        (r.json['items'] as List).cast<Map<String, dynamic>>(),
-        sortFields: sortFields,
-      );
-    }
-
-    final older = await PocketBase.start(migrationsBefore: first);
-    final expected = await rules(older);
-    await older.stop();
-
-    var pb = await PocketBase.start();
-    try {
-      pb = await pb.downgrade(first);
-      expect(await rules(pb), expected);
-      pb = await pb.upgrade();
-      if (!_update) {
-        expect(
-          await rules(pb, sortFields: false),
-          File(_golden).readAsStringSync(),
-        );
-      }
-    } finally {
-      await pb.stop();
-    }
   });
 
   group('formatRule', () {

@@ -7,7 +7,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -254,7 +254,7 @@ void main() {
       },
     );
 
-    test('only PDFs of at most 1 MB', () async {
+    test('only PDFs of at most 10 MB', () async {
       final png = await _upload(
         f.member,
         f,
@@ -272,7 +272,7 @@ void main() {
         f,
         song['id'],
         user: f.member.id,
-        size: _mb + 1,
+        size: 10 * _mb + 1,
       );
       _expectFileError(big, 'validation_file_size_limit');
     });
@@ -342,8 +342,8 @@ void main() {
     setUpAll(
       () async => pb = await PocketBase.start(
         environment: {
-          'SETDING_ORG_STORAGE_LIMIT_MB': '3',
-          'SETDING_PERSONAL_STORAGE_LIMIT_MB': '2',
+          'SSC_ORG_STORAGE_LIMIT_MB': '3',
+          'SSC_PERSONAL_STORAGE_LIMIT_MB': '2',
         },
       ),
     );
@@ -398,7 +398,7 @@ void main() {
       final song = await f.createSong(f.admin);
       final before = await f.admin.send(
         'GET',
-        '/api/setding/organizations/${f.orgId}/storage',
+        '/api/ssc/organizations/${f.orgId}/storage',
       );
       before.expectStatus(200);
       expect(before.json['used_bytes'], 0);
@@ -411,7 +411,7 @@ void main() {
       )).expectStatus(200);
       final after = await f.admin.send(
         'GET',
-        '/api/setding/organizations/${f.orgId}/storage',
+        '/api/ssc/organizations/${f.orgId}/storage',
       );
       expect(after.json['used_bytes'], 1000 * _kb);
       // A band PDF and another person's PDF fill the organization.
@@ -458,7 +458,7 @@ void main() {
         user: f.member.id,
         size: 100 * _kb,
       )).expectStatus(200);
-      final path = '/api/setding/organizations/${f.orgId}/personal-storage';
+      final path = '/api/ssc/organizations/${f.orgId}/personal-storage';
       final member = await f.member.send('GET', path);
       member.expectStatus(200);
       expect(member.json['used_bytes'], 100 * _kb);
@@ -477,8 +477,8 @@ void main() {
     setUpAll(
       () async => pb = await PocketBase.start(
         environment: {
-          'SETDING_ORG_STORAGE_LIMIT_MB': 'off',
-          'SETDING_PERSONAL_STORAGE_LIMIT_MB': 'off',
+          'SSC_ORG_STORAGE_LIMIT_MB': 'off',
+          'SSC_PERSONAL_STORAGE_LIMIT_MB': 'off',
         },
       ),
     );
@@ -498,7 +498,7 @@ void main() {
       }
       final r = await f.member.send(
         'GET',
-        '/api/setding/organizations/${f.orgId}/personal-storage',
+        '/api/ssc/organizations/${f.orgId}/personal-storage',
       );
       expect(r.json['limit_bytes'], isNull);
       expect(r.json['used_bytes'], 5 * _mb);
@@ -516,7 +516,7 @@ void main() {
     tearDownAll(() => pb.stop());
 
     Future<int> purge() async {
-      final r = await pb.superuser.send('POST', '/api/setding/trash/purge');
+      final r = await pb.superuser.send('POST', '/api/ssc/trash/purge');
       r.expectStatus(200);
       return r.json['purged'] as int;
     }

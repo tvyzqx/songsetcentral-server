@@ -1,4 +1,4 @@
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -43,11 +43,12 @@ void main() {
     set.expectStatus(200);
     final oldSet = await leader.post('setlists', newSet(f.id, 'Old'));
     oldSet.expectStatus(200);
-    (await leader.patch('setlists', oldSet.json['id'], {
+    (await leader.patchSet(oldSet.json['id'], {
       'deleted': true,
     })).expectStatus(200);
-    final arrangement = await leader.post('arrangements', {
+    final arrangement = await leader.post('song_versions', {
       'id': uuid(),
+      'name': 'V',
       'band': f.id,
       'song': song['id'],
       'transpose': 2,
@@ -55,7 +56,7 @@ void main() {
     arrangement.expectStatus(200);
     final invite = await leader.send(
       'POST',
-      '/api/setding/invites',
+      '/api/ssc/invites',
       body: {'organization': f.orgId, 'band': f.id},
     );
     invite.expectStatus(200);
@@ -83,7 +84,7 @@ void main() {
     expect(set['deleted'], isTrue);
     expect(set['deleted_at'], band['deleted_at']);
     expect(set['revision'], greaterThan(band['revision'] as int));
-    expect((await view('arrangements', b.arrangement))['deleted'], isTrue);
+    expect((await view('song_versions', b.arrangement))['deleted'], isTrue);
     for (final user in [b.f.admin, b.f.member, b.leader]) {
       expect((await b.f.membershipOf(user))['deleted'], isTrue);
     }
@@ -104,7 +105,7 @@ void main() {
       greaterThanOrEqualTo(400),
     );
     expect(
-      (await b.f.admin.patch('setlists', b.set, {'name': 'x'})).status,
+      (await b.f.admin.patchSet(b.set, {'name': 'x'})).status,
       greaterThanOrEqualTo(400),
     );
     expect(
@@ -122,7 +123,7 @@ void main() {
     expect(
       (await b.f.admin.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': b.f.orgId, 'band': b.f.id},
       )).status,
       greaterThanOrEqualTo(400),
@@ -143,7 +144,7 @@ void main() {
     final set = await view('setlists', b.set);
     expect(set['deleted'], isFalse);
     expect(set['deleted_at'], isEmpty);
-    expect((await view('arrangements', b.arrangement))['deleted'], isFalse);
+    expect((await view('song_versions', b.arrangement))['deleted'], isFalse);
     for (final user in [b.f.admin, b.f.member, b.leader]) {
       expect((await b.f.membershipOf(user))['deleted'], isFalse);
     }
@@ -235,7 +236,7 @@ void main() {
         'setlists',
         filter: 'band = "$bandId" && deleted_at = "$before"',
       )) {
-        (await pb.superuser.patch('setlists', set['id'] as String, {
+        (await pb.superuser.patchSet(set['id'] as String, {
           'deleted_at': at,
         })).expectStatus(200);
       }
@@ -247,7 +248,7 @@ void main() {
       await ageBand(b.f.id, 31);
       (await pb.superuser.send(
         'POST',
-        '/api/setding/trash/purge',
+        '/api/ssc/trash/purge',
       )).expectStatus(200);
 
       final band = await view('bands', b.f.id);
@@ -260,7 +261,7 @@ void main() {
         isEmpty,
       );
       expect(
-        await pb.superuser.list('arrangements', filter: 'band = "${b.f.id}"'),
+        await pb.superuser.list('song_versions', filter: 'band = "${b.f.id}"'),
         isEmpty,
       );
       expect(
@@ -275,7 +276,7 @@ void main() {
       await ageBand(b.f.id, 29);
       (await pb.superuser.send(
         'POST',
-        '/api/setding/trash/purge',
+        '/api/ssc/trash/purge',
       )).expectStatus(200);
       expect((await view('bands', b.f.id))['purged'], isFalse);
     });
@@ -284,7 +285,7 @@ void main() {
       final b = await setUpBand();
       final live = await pb.superuser.send(
         'POST',
-        '/api/setding/trash/purge',
+        '/api/ssc/trash/purge',
         body: {'collection': 'bands', 'id': b.f.id},
       );
       expect(live.status, 400);
@@ -292,14 +293,14 @@ void main() {
       expect(
         (await b.f.admin.send(
           'POST',
-          '/api/setding/trash/purge',
+          '/api/ssc/trash/purge',
           body: {'collection': 'bands', 'id': b.f.id},
         )).status,
         anyOf(401, 403),
       );
       final r = await pb.superuser.send(
         'POST',
-        '/api/setding/trash/purge',
+        '/api/ssc/trash/purge',
         body: {'collection': 'bands', 'id': b.f.id},
       );
       r.expectStatus(200);

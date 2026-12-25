@@ -1,0 +1,50 @@
+# Entscheidungen
+
+| Nr. | Entscheidung | Warum |
+|---|---|---|
+| 1 | Zweig `main` im Server-Repo enthält nur die unveränderte Übernahme und die Testumgebung, alles Weitere liegt auf `feature/zentrale` | der Sammel-PR zeigt genau unsere Änderungen |
+| 2 | Technische Namen: Umgebungsvariablen `SSC_…`, Schnittstelle `/api/ssc/…`, Kopfzeile `X-SSC-Version` | kurz, kein „setDING“ mehr |
+| 3 | Nicht übernommen: Betreiber-Skripte von setDING (Tunnel, SSH-Härtung), Website-Server, App-Testhelfer | gehören zu deren Betrieb, nicht zur Zentrale |
+| 4 | Die Architekturentscheidungen von setDING liegen unverändert unter `docs/herkunft-setding`; `ADR-…` und `#…` in Kommentaren beziehen sich darauf | Begründungen bleiben nachlesbar |
+| 5 | MusicXML wird am Inhalt erkannt (Wurzelelement bzw. Inhaltsverzeichnis der `.mxl`), nicht nur am Dateityp | PocketBase sieht nur „XML“, „ZIP“ oder „Text“; sonst kämen vorher abgelehnte SVG- und beliebige XML-Dateien durch |
+| 6 | Prüfsumme (`sha256`) schickt das hochladende Gerät mit, danach unveränderlich | Server-Hooks können Binärdaten nicht zuverlässig hashen; andere Geräte prüfen damit den Download |
+| 7 | Einladungslink zur App enthält die Adresse der Zentrale: `songsetcentral://invite/<token>?server=<url>` | die App ist an keinen Server gebunden |
+| 8 | P1: Freigabe je Gruppe klappt mit den setDING-Hooks, kein eigenes Schema nötig | Freigaben, Entzug, Austritt und Wieder-Freigabe sind getestet |
+| 9 | Zugriffsregeln ohne Verknüpfung über Mitgliedschaften: der Server führt je Person versteckte Felder `acc_…` | mit den setDING-Regeln dauerte eine Seite bei 3000 Stücken und 100 Personen über 30 s, jetzt 60 ms |
+| 10 | Erste Freigaben kommen mit dem Anlegen des Stücks (`share_groups`), nicht danach | ein Stück ist nie kurz für zu viele sichtbar |
+| 11 | Ohne Angabe: Stücke von Verwaltern gehen an alle Gruppen, die einer Leitung an ihre Gruppen. Die App schickt immer eine Auswahl | verhält sich wie setDING, eine Leitung kann nie über ihre Gruppen hinaus freigeben |
+| 12 | Entfernt: `arrangements` (ersetzt durch `song_versions`), Setlisten anderer Gruppen und gruppenübergreifende Spielstatistik | die beiden Letzten zeigen Daten fremder Gruppen und werden von der App nicht gebraucht |
+| 13 | Feldweises Zusammenführen über `field_revs` je Datensatz; gleichzeitige Schreibvorgänge bekommen `409 stale` und werden wiederholt | setDING prüfte gegen den Stand vor der Transaktion, dabei konnte eine Änderung still verloren gehen |
+| 14 | Eigene Noten einer Fassung liegen unveränderlich in `version_files`; Fassung und Verlauf verweisen darauf | Wiederherstellen braucht die alten Dateien, sonst gäbe es Dateikonflikte |
+| 15 | Vorgabe für neue Fassungen: „Alle“ nur bei Band, sonst „Nur Leitung“; „Fest“ ist keine Vorgabe | eine neue Fassung, die sofort gesperrt ist, nützt niemandem |
+| 16 | Erste Fassung einer Gruppe wird automatisch Standard; „kein Standard“ (= Original) bleibt wählbar | weniger Handgriffe |
+| 17 | Migrationen ohne Rückweg | vor jedem Update läuft eine Sicherung, zurück heißt Wiederherstellen |
+| 18 | App: eigene Datei-Ablage mit kurzen Schlüsseln (`<Bereich>/<Name>`), ein Bereich je Zentrale; im Browser in der Datenbank | absolute Pfade ändern sich auf iOS mit jedem Update; „Zentrale entfernen“ löscht genau einen Bereich |
+| 19 | App: lokale `id` bleibt ein einzelner Schlüssel, zusätzlich eindeutig (`server_id`, `remote_id`) | erfüllt 4b, ohne jede Verknüpfung in der App umzubauen; auch zwei Zentralen aus derselben Sicherung stören sich nicht |
+| 20 | Eigener Text und eigene Noten einer Fassung stehen so da, wie gespielt wird; die Transposition gilt nur für Inhalt vom Stück | sonst würde doppelt transponiert |
+| 21 | Passt ein Ablauf nicht mehr zu Text oder Noten, wird er nicht angewendet, sondern gemeldet | nie still falsch |
+| 22 | Notenänderung bei Stücken mit Originaldatei legt eine eigene Fassung an | das Original bleibt Hauptfassung |
+| 23 | Browser-Tests laufen als `nobody` mit einem vorhandenen Chromium ohne dessen eigene Sandbox, nur gegen 127.0.0.1 | die Sandbox startet auf dem VPS nicht (AppArmor); es wird nur eigener Code geladen |
+| 24 | Vor jedem Abgleich wird die Anmeldung geprüft; bei leerer Antwort ein zweites Mal | PocketBase behandelt eine abgelaufene Anmeldung wie einen Gast und liefert leere Listen – das darf nie wie „alles entzogen“ wirken |
+| 25 | Ändern sich eigene Rechte oder Gruppen, wird die Organisation einmal ganz neu gelesen statt je Gruppe ein Merker geführt | einfacher und lückenlos; Dateien werden dabei nicht erneut geladen |
+| 26 | Nicht sendbare Änderungen (gesperrt, gelöscht, kein Recht) werden zur eigenen Fassung bzw. eigenen Setliste, mit dauerhafter Meldung | nichts geht still verloren |
+| 27 | Löscht jemand etwas, das inzwischen geändert wurde, wird das Löschen zurückgenommen und gemeldet | dito; im Papierkorb der Zentrale liegt Gelöschtes 30 Tage |
+| 28 | Eigene Stücke, die von diesem Gerät eingestellt wurden, bleiben nach Entzug, Austritt oder „Zentrale entfernen“ als persönliches Stück | es war vorher das eigene Stück |
+| 29 | „Wer darf ändern“ und „Standard“ einer Fassung: die spätere Wahl gilt, ohne Rückfrage | dafür lohnt kein Konflikt |
+| 30 | Links, Audio und Video bleiben auf dem Gerät; abgeglichen werden Noten, PDF und Bilder | Konzept nennt nur Noten/Dateien bis 10 MB; Audio wäre schnell am Speicherlimit |
+| 31 | Abgleich beim Start, nach Änderungen, bei Netzrückkehr und jede Minute, keine Dauerverbindung | reicht für den Zweck, spart Akku |
+| 32 | http nur im eigenen Netz (private Adressen, `.local`), sonst nur https | Passwörter wären sonst mitlesbar |
+| 33 | Einladung im Browser: Token steht hinter `#` | landet in keinem Server-Protokoll |
+| 34 | „Meine Stimme“ fragt Singen und Spielen getrennt ab und zeigt immer an, was geöffnet wurde und wie sicher das ist | „Alt“ traf im Entwurf die Altblockflöte |
+| 35 | Bibliothekare sehen Namen und Art aller Gruppen | sonst könnten sie Stücke nicht gezielt freigeben |
+| 36 | Einrichtung nur mit Einmal-Code (12 Zeichen) aus dem Protokoll, nur solange der Server leer ist, einmalig | wer die Adresse zuerst findet, darf die Zentrale nicht übernehmen |
+| 37 | Der Schlüssel für Einladungslinks entsteht beim ersten Start in `keys/`, außerhalb von Daten und Sicherungen; geht er verloren, lassen sich nur alte Links nicht noch einmal anzeigen | niemand muss einen Schlüssel erfinden |
+| 38 | `SSC_SETTINGS_KEY` wird nicht automatisch gesetzt | sonst wäre eine Sicherung ohne den Schlüssel auf einem neuen Computer wertlos; das Risiko (Mailpasswort im Klartext in der Sicherung) steht in der Anleitung |
+| 39 | Sicherung vor einem Update macht der Server selbst, sobald eine andere Version die Daten öffnet; die letzten drei bleiben | gleich für Docker, Linux, Mac und Windows |
+| 40 | Compose-Datei öffnet Port 8090 im eigenen Netz; für öffentliche Server gibt es eine eigene Datei mit https | Laien brauchen im WLAN keinen weiteren Schritt; die App lehnt öffentliches http ab |
+| 41 | Mac und Windows bekommen ein Startfenster statt eines Dienstes und kein signiertes Paket | Signaturen kosten Geld (nicht freigegeben); zum Ausprobieren reicht es |
+| 42 | Mailversand über `SSC_SMTP_*` | sonst müsste jeder in die PocketBase-Verwaltung |
+| 43 | setDING-Website-Anleitungen durch eigene Anleitung de/en ersetzt; Tests nutzen die echten Dateien aus `install/` | nur eine Quelle |
+| 44 | Schriften (Lexend, Plus Jakarta Sans) liegen in der App, Ersatzschriften der Webversion auf der Zentrale | vorher lud die App sie von Google; Chinesisch, Japanisch und Koreanisch fehlen deshalb nur in der Webversion |
+| 45 | Kein automatisches Aufräumen verwaister Dateien auf dem Gerät | Dateien werden beim Löschen direkt entfernt; ein Aufräumer könnte bei mehreren Fenstern Daten treffen, der Nutzen ist klein |
+| 46 | Installationsskript, Befehl `songsetcentral` und Startdateien sind vorerst deutsch, Einrichtungsseite und Anleitung de/en | reicht für den Anfang |

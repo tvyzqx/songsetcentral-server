@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -12,8 +12,8 @@ void main() {
   setUpAll(() async => pb = await PocketBase.start());
   tearDownAll(() => pb.stop());
 
-  const lineupPath = '/api/setding/lineup';
-  String emailsPath(String set) => '/api/setding/lineup/$set/emails';
+  const lineupPath = '/api/ssc/lineup';
+  String emailsPath(String set) => '/api/ssc/lineup/$set/emails';
 
   Future<Map<String, dynamic>> stored(String id) async {
     final r = await pb.superuser.view('setlists', id);
@@ -74,7 +74,7 @@ void main() {
       final planner = await f.addPlanner();
       final substitute = await substituteOf(f);
       final id = await createSet(f, [f.member.id]);
-      (await planner.patch('setlists', id, {
+      (await planner.patchSet(id, {
         'lineup': [f.member.id, substitute.id],
         'lineup_custom': true,
       })).expectStatus(200);
@@ -84,9 +84,7 @@ void main() {
       );
 
       // Back to the whole band.
-      (await planner.patch('setlists', id, {
-        'lineup_custom': false,
-      })).expectStatus(200);
+      (await planner.patchSet(id, {'lineup_custom': false})).expectStatus(200);
       expect((await stored(id))['lineup'], isEmpty);
     });
 
@@ -95,7 +93,7 @@ void main() {
       final g = await BandFixture.create(pb);
       final id = await createSet(f, [f.member.id]);
       for (final person in [f.outsider, g.member]) {
-        final r = await f.admin.patch('setlists', id, {
+        final r = await f.admin.patchSet(id, {
           'lineup': [f.member.id, person.id],
           'lineup_custom': true,
         });
@@ -125,15 +123,13 @@ void main() {
       (await pb.superuser.patch('org_memberships', m.single['id'] as String, {
         'deleted': true,
       })).expectStatus(200);
-      (await f.admin.patch('setlists', id, {
-        'name': 'Renamed',
-      })).expectStatus(200);
+      (await f.admin.patchSet(id, {'name': 'Renamed'})).expectStatus(200);
       // Adding them back is refused while they are not in the organization.
-      (await f.admin.patch('setlists', id, {
+      (await f.admin.patchSet(id, {
         'lineup': <String>[],
         'lineup_custom': true,
       })).expectStatus(200);
-      (await f.admin.patch('setlists', id, {
+      (await f.admin.patchSet(id, {
         'lineup': [substitute.id],
         'lineup_custom': true,
       })).expectStatus(400);
@@ -144,7 +140,7 @@ void main() {
       final f = await BandFixture.create(pb);
       final substitute = await substituteOf(f);
       final id = await createSet(f, [substitute.id]);
-      (await f.admin.patch('setlists', id, {
+      (await f.admin.patchSet(id, {
         'name': 'Renamed',
         'items': <dynamic>[],
       })).expectStatus(200);
@@ -175,10 +171,8 @@ void main() {
       final f = await BandFixture.create(pb);
       final substitute = await substituteOf(f);
       final id = await createSet(f, [substitute.id]);
-      (await f.admin.patch('setlists', id, {
-        'deleted': true,
-      })).expectStatus(200);
-      (await f.admin.patch('setlists', id, {'purged': true})).expectStatus(200);
+      (await f.admin.patchSet(id, {'deleted': true})).expectStatus(200);
+      (await f.admin.patchSet(id, {'purged': true})).expectStatus(200);
       final set = await stored(id);
       expect(set['lineup'], isEmpty);
       expect(set['lineup_custom'], isFalse);
@@ -187,20 +181,11 @@ void main() {
   });
 
   group('substitute sets', () {
-    test('a substitute gets their sets with the arrangements of their songs, '
+    test('a substitute gets their sets with '
         'the band name and the lineup names, nothing else', () async {
       final f = await BandFixture.create(pb);
       final substitute = await substituteOf(f);
       final a = (await f.createSong(f.admin, title: 'A'))['id'] as String;
-      final b = (await f.createSong(f.admin, title: 'B'))['id'] as String;
-      for (final (song, transpose) in [(a, 2), (b, -1)]) {
-        (await f.admin.post('arrangements', {
-          'id': uuid(),
-          'band': f.id,
-          'song': song,
-          'transpose': transpose,
-        })).expectStatus(200);
-      }
       final gig = await createSet(
         f,
         [f.member.id, substitute.id],
@@ -224,22 +209,17 @@ void main() {
       expect(r.json['bands'], [
         {'id': f.id, 'name': 'The Band', 'organization': f.orgId},
       ]);
-      final arrangements = (r.json['arrangements'] as List)
-          .cast<Map<String, dynamic>>();
-      expect([for (final x in arrangements) x['song']], [a]);
-      expect(arrangements.single['transpose'], 2);
       final people = (r.json['people'] as List).cast<Map<String, dynamic>>();
       expect([
         for (final p in people) p['id'],
       ], unorderedEquals([f.member.id, substitute.id]));
       final body = jsonEncode(r.json);
-      expect(body, isNot(contains('@setding.test')));
+      expect(body, isNot(contains('@songsetcentral.test')));
       expect(body, isNot(contains('Without them')));
       expect(body, isNot(contains('Whole band')));
 
       // Still not through the records API.
       expect((await substitute.view('setlists', gig)).status, 404);
-      expect(await substitute.list('arrangements'), isEmpty);
     });
 
     test('removing them, the whole band, deleting the set or the band, '
@@ -254,16 +234,14 @@ void main() {
         await substituteSetIds(substitute),
         unorderedEquals([removed, reset, deleted, kept]),
       );
-      (await f.admin.patch('setlists', removed, {
+      (await f.admin.patchSet(removed, {
         'lineup': <String>[],
         'lineup_custom': true,
       })).expectStatus(200);
-      (await f.admin.patch('setlists', reset, {
+      (await f.admin.patchSet(reset, {
         'lineup_custom': false,
       })).expectStatus(200);
-      (await f.admin.patch('setlists', deleted, {
-        'deleted': true,
-      })).expectStatus(200);
+      (await f.admin.patchSet(deleted, {'deleted': true})).expectStatus(200);
       expect(await substituteSetIds(substitute), [kept]);
 
       final m = await pb.superuser.list(
@@ -344,12 +322,10 @@ void main() {
       ]) {
         final r = await user.send('GET', emailsPath(id));
         expect(r.status, 404);
-        expect(r.raw.body, isNot(contains('@setding.test')));
+        expect(r.raw.body, isNot(contains('@songsetcentral.test')));
       }
       expect((await pb.guest.send('GET', emailsPath(id))).status, 401);
-      (await f.admin.patch('setlists', id, {
-        'deleted': true,
-      })).expectStatus(200);
+      (await f.admin.patchSet(id, {'deleted': true})).expectStatus(200);
       expect((await f.admin.send('GET', emailsPath(id))).status, 404);
       expect((await f.admin.send('GET', emailsPath('nope'))).status, 404);
     });

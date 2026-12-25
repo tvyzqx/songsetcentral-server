@@ -1,0 +1,11 @@
+# SongSetCentral-Zentrale
+
+Server für [SongSetCentral](https://github.com/tvyzqx/SongSetCentral): Gruppen, Stücke, Fassungen und Setlisten für Bands,
+Chöre, Orchester, Vereine und Einzelpersonen, auf dem eigenen Computer. Die App funktioniert auch ohne ihn.
+
+- **Einrichten:** [Anleitung](docs/anleitung/installation.de.md) · [Guide in English](docs/anleitung/installation.en.md)
+- **Bauen:** `APP_DIR=/pfad/zu/SongSetCentral tool/release/build-all.sh` (Pakete für Linux, macOS, Windows; `IMAGE=1` auch das Docker-Image)
+- **Entwickeln:** `AGENTS.md`, `docs/KONZEPT.md`, `docs/ENTSCHEIDUNGEN.md`, `make test`
+
+Auf Basis von [PocketBase](https://pocketbase.io) und dem Server von [setDING](https://github.com/setDING/setDING) (beide MIT),
+siehe `HERKUNFT.md` und `THIRD_PARTY_NOTICES.md`.

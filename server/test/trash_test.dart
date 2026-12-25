@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 
 final _pdf = utf8.encode(
   '%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\ntrailer << /Root 1 0 R >>\n%%EOF\n',
@@ -18,7 +18,7 @@ void main() {
   tearDownAll(() => pb.stop());
 
   Future<int> purge() async {
-    final r = await pb.superuser.send('POST', '/api/setding/trash/purge');
+    final r = await pb.superuser.send('POST', '/api/ssc/trash/purge');
     r.expectStatus(200);
     return r.json['purged'] as int;
   }
@@ -61,7 +61,7 @@ void main() {
       'band': f.id,
       'name': 'Gig',
     });
-    final deleted = await f.admin.patch('setlists', set.json['id'], {
+    final deleted = await f.admin.patchSet(set.json['id'], {
       'deleted': true,
       'deleted_at': '2099-01-01 00:00:00.000Z',
     });
@@ -152,10 +152,10 @@ void main() {
         ],
       });
       set.expectStatus(200);
-      (await planner.patch('setlists', set.json['id'], {
+      (await planner.patchSet(set.json['id'], {
         'deleted': true,
       })).expectStatus(200);
-      final r = await planner.patch('setlists', set.json['id'], {
+      final r = await planner.patchSet(set.json['id'], {
         'deleted': true,
         'purged': true,
       });
@@ -172,9 +172,7 @@ void main() {
         'band': f.id,
         'name': 'Gig',
       });
-      final r = await f.admin.patch('setlists', set.json['id'], {
-        'purged': true,
-      });
+      final r = await f.admin.patchSet(set.json['id'], {'purged': true});
       r.expectStatus(200);
       expect(r.json['purged'], isFalse);
       expect(r.json['deleted'], isFalse);
@@ -273,12 +271,10 @@ void main() {
       'name': 'Gig',
       'items': items,
     });
-    (await f.admin.patch('setlists', set.json['id'], {
+    (await f.admin.patchSet(set.json['id'], {
       'deleted': true,
     })).expectStatus(200);
-    final restored = await f.admin.patch('setlists', set.json['id'], {
-      'deleted': false,
-    });
+    final restored = await f.admin.patchSet(set.json['id'], {'deleted': false});
     restored.expectStatus(200);
     expect(restored.json['items'], items);
   });
@@ -392,7 +388,7 @@ void main() {
 
   test('only superusers start the purge', () async {
     final f = await BandFixture.create(pb);
-    final r = await f.admin.send('POST', '/api/setding/trash/purge');
+    final r = await f.admin.send('POST', '/api/ssc/trash/purge');
     expect(r.status, anyOf(401, 403));
   });
 }

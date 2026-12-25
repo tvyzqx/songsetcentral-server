@@ -2,7 +2,7 @@
 
 // Showing an active invitation link again (ADR-0005, issue #579): besides
 // its hash, the server stores the token encrypted with the key
-// `SETDING_INVITE_KEY` from `pocketbase.env` (pb_hooks/lib/invites.js).
+// `SSC_INVITE_KEY` from `pocketbase.env` (pb_hooks/lib/invites.js).
 // Hidden like the hash, and never set through the records API.
 
 /// [rule] with the first [from] replaced by [to]; throws if [rule] does not

@@ -1,6 +1,6 @@
 /// <reference path="../pb_data/types.d.ts" />
 
-// PocketBase's default fields of `users` that setDING does not use are
+// PocketBase's default fields of `users` that SongSetCentral does not use are
 // removed or locked (issue #1197, deny by default):
 //
 // - `avatar` is removed: no client uses it, and it was a public file field

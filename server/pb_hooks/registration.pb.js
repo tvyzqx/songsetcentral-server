@@ -10,23 +10,27 @@ onBootstrap((e) => {
   const reg = require(`${__hooks}/lib/registration.js`);
   if (reg.verificationRequested() && reg.emailVerification(e.app) === "off") {
     console.error(
-      "SETDING_EMAIL_VERIFICATION=required needs SMTP (Settings → Mail settings); " +
+      "SSC_EMAIL_VERIFICATION=required needs SMTP (Settings → Mail settings); " +
         "email verification stays off.",
     );
   }
   const contact = reg.operatorContactSetting();
   if (contact && !reg.isMailAddress(contact)) {
     console.error(
-      "SETDING_OPERATOR_CONTACT is not a mail address; the app offers no request for an organization.",
+      "SSC_OPERATOR_CONTACT is not a mail address; the app offers no request for an organization.",
     );
   }
 });
 
 // Settings the app needs before signing in or up.
-routerAdd("GET", "/api/setding/config", (e) => {
+routerAdd("GET", "/api/ssc/config", (e) => {
   const reg = require(`${__hooks}/lib/registration.js`);
   const contact = reg.operatorContact();
   return e.json(200, {
+    // Lets the app tell a SongSetCentral server from any other address.
+    product: "songsetcentral",
+    // An empty server has to be set up first (lib/setup.js).
+    ...(require(`${__hooks}/lib/setup.js`).pending(e.app) ? { setup: true } : {}),
     // Whom to ask for a new organization on an invite-only server
     // (ADR-0079); left out when the operator set none.
     ...(contact ? { operatorContact: contact } : {}),
@@ -96,7 +100,7 @@ onRecordCreateRequest((e) => {
 //   pocketbase founder-invite "Music school" --dir=… --hooksDir=… --migrationsDir=…
 $app.rootCmd.addCommand(new Command({
   use: "founder-invite [organization name]",
-  short: "Creates a one-time invitation that founds an organization (setDING)",
+  short: "Creates a one-time invitation that founds an organization (SongSetCentral)",
   run: (cmd, args) => {
     const name = (args || []).join(" ").trim();
     if (!name) throw new Error("Usage: founder-invite <organization name>");

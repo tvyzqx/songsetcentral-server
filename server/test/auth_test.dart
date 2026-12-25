@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -32,7 +32,7 @@ void main() {
 
   test('anyone can sign up, but not twice with the same email', () async {
     final body = {
-      'email': 'twice@setding.test',
+      'email': 'twice@songsetcentral.test',
       'password': 'password-123',
       'passwordConfirm': 'password-123',
       'first_name': 'Twice',
@@ -55,7 +55,7 @@ void main() {
     })).expectStatus(200);
     for (final path in [
       '/api/collections/songs/records',
-      '/api/setding/config',
+      '/api/ssc/config',
       '/api/health',
     ]) {
       expect((await user.send('GET', path)).status, 401, reason: path);
@@ -66,7 +66,7 @@ void main() {
     );
     expect(refresh.status, 401);
     // Without the token the public routes stay open.
-    (await pb.guest.send('GET', '/api/setding/config')).expectStatus(200);
+    (await pb.guest.send('GET', '/api/ssc/config')).expectStatus(200);
     (await pb.guest.send('GET', '/api/health')).expectStatus(200);
   });
 

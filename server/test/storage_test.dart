@@ -4,7 +4,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -63,7 +63,7 @@ List<FileSystemEntity> _storedFiles(
 }
 
 Future<Map<String, dynamic>> _storage(Client client, String org) async {
-  final r = await client.send('GET', '/api/setding/organizations/$org/storage');
+  final r = await client.send('GET', '/api/ssc/organizations/$org/storage');
   r.expectStatus(200);
   return r.json;
 }
@@ -74,7 +74,7 @@ void main() {
 
     setUpAll(
       () async => pb = await PocketBase.start(
-        environment: {'SETDING_ORG_STORAGE_LIMIT_MB': '1'},
+        environment: {'SSC_ORG_STORAGE_LIMIT_MB': '1'},
       ),
     );
     tearDownAll(() => pb.stop());
@@ -256,11 +256,16 @@ void main() {
     );
 
     test(
-      'a file over 1 MB gets the size validation error, not the limit',
+      'a file over 10 MB gets the size validation error, not the limit',
       () async {
         final f = await BandFixture.create(pb);
         final song = await f.createSong(f.admin);
-        final r = await _upload(f.admin, f.orgId, song['id'], size: _mb + 1);
+        final r = await _upload(
+          f.admin,
+          f.orgId,
+          song['id'],
+          size: 10 * _mb + 1,
+        );
         expect(r.status, 400);
         final file = (r.json['data'] as Map<String, dynamic>)['file'] as Map;
         expect(file['code'], isNot('storage_limit_reached'));
@@ -332,7 +337,7 @@ void main() {
         expect(s['used_bytes'], 60 * _kb);
         expect(s['live_bytes'], 10 * _kb);
         expect(s['trash_bytes'], 50 * _kb);
-        expect(s['limit_bytes'], 25 * _mb);
+        expect(s['limit_bytes'], 1024 * _mb);
       }
     });
 
@@ -353,13 +358,13 @@ void main() {
       ]) {
         final r = await user.send(
           'GET',
-          '/api/setding/organizations/${f.orgId}/storage',
+          '/api/ssc/organizations/${f.orgId}/storage',
         );
         expect(r.status, 404, reason: user.id);
       }
       final anonymous = await pb.guest.send(
         'GET',
-        '/api/setding/organizations/${f.orgId}/storage',
+        '/api/ssc/organizations/${f.orgId}/storage',
       );
       expect(anonymous.status, greaterThanOrEqualTo(400));
     });
@@ -369,7 +374,7 @@ void main() {
       (await c.admin.delete('organizations', c.orgId)).expectStatus(204);
       final r = await c.admin.send(
         'GET',
-        '/api/setding/organizations/${c.orgId}/storage',
+        '/api/ssc/organizations/${c.orgId}/storage',
       );
       expect(r.status, 404);
     });
@@ -377,9 +382,9 @@ void main() {
 
   group('without a limit', () {
     for (final value in ['0', 'off']) {
-      test('SETDING_ORG_STORAGE_LIMIT_MB=$value', () async {
+      test('SSC_ORG_STORAGE_LIMIT_MB=$value', () async {
         final pb = await PocketBase.start(
-          environment: {'SETDING_ORG_STORAGE_LIMIT_MB': value},
+          environment: {'SSC_ORG_STORAGE_LIMIT_MB': value},
         );
         addTearDown(pb.stop);
         final f = await BandFixture.create(pb);
@@ -402,12 +407,12 @@ void main() {
   test('an invalid limit stops the start with a message', () async {
     for (final value in ['lots', '-1', '1.5', '25MB']) {
       await expectLater(
-        PocketBase.start(environment: {'SETDING_ORG_STORAGE_LIMIT_MB': value}),
+        PocketBase.start(environment: {'SSC_ORG_STORAGE_LIMIT_MB': value}),
         throwsA(
           isA<StateError>().having(
             (e) => e.message,
             'message',
-            contains('SETDING_ORG_STORAGE_LIMIT_MB must be a whole number'),
+            contains('SSC_ORG_STORAGE_LIMIT_MB must be a whole number'),
           ),
         ),
       );
@@ -425,7 +430,7 @@ void main() {
       f.admin,
       f.orgId,
       song['id'],
-      size: 2 * _mb,
+      size: 12 * _mb,
       claimedSize: 7,
     );
     big.expectStatus(200);
@@ -453,7 +458,7 @@ void main() {
     final member = await signIn(pb, f.member);
     final id = big.json['id'] as String;
     final stored = await pb.superuser.view('attachments', id);
-    expect(stored.json['size_bytes'], 2 * _mb);
+    expect(stored.json['size_bytes'], 12 * _mb);
     expect(stored.json['file'], big.json['file']);
     // The larger file stays and its record can still be changed.
     (await admin.patch('attachments', id, {
@@ -466,7 +471,7 @@ void main() {
     expect(report.json['screenshot'], screenshot.json['screenshot']);
     // New uploads over the maximum sizes are refused.
     expect(
-      (await _upload(admin, f.orgId, song['id'], size: 2 * _mb)).status,
+      (await _upload(admin, f.orgId, song['id'], size: 12 * _mb)).status,
       400,
     );
     final tooLarge = await member.postMultipart(
@@ -507,16 +512,4 @@ void main() {
 List<int> _png(int size) {
   const signature = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
   return [...signature, ...List<int>.filled(size - signature.length, 0)];
-}
-
-/// [user] signed in again after a restart.
-Future<User> signIn(PocketBase pb, User user) async {
-  final record = await pb.superuser.view('users', user.id);
-  final r = await pb.guest.send(
-    'POST',
-    '/api/collections/users/auth-with-password',
-    body: {'identity': record.json['email'], 'password': 'password-123'},
-  );
-  r.expectStatus(200);
-  return User(pb, user.id, r.json['token'] as String);
 }

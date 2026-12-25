@@ -7,7 +7,7 @@
 // overwritten. A change of the version group, the language, the version
 // label or the review status alone needs no base revision: those fields are
 // last writer wins (ADR-0053, ADR-0077, ADR-0060).
-// Sets use last writer wins and are not checked.
+// Sets are checked field by field (setlists.pb.js).
 onRecordUpdateRequest((e) => {
   const songs = require(`${__hooks}/lib/songs.js`);
   const isUser = e.auth && e.auth.collection().name === "users";
@@ -43,7 +43,7 @@ onRecordCreateRequest((e) => {
 }, "songs");
 
 // Deleting a song removes the personal adjustments of all users
-// (ADR-0020), the arrangements of all bands (ADR-0025), the freehand
+// (ADR-0020), the versions of all groups, the freehand
 // annotations of all users (ADR-0032) and the mistake reports (ADR-0060)
 // for it: soft
 // deletes, so the delta pull carries them to the devices. Restoring the song
@@ -57,7 +57,7 @@ onRecordUpdateExecute((e) => {
   const deletedAt = e.record.original().getInt("revision");
   e.next();
   if (!deleting && !restoring) return;
-  for (const collection of ["overlays", "arrangements", "annotations", "song_reports"]) {
+  for (const collection of ["overlays", "song_versions", "annotations", "song_reports"]) {
     const records = e.app.findRecordsByFilter(
       collection,
       deleting ? "song = {:song} && deleted = false" : "song = {:song} && deleted = true && revision > {:since}",

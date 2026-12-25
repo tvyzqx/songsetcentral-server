@@ -3,3 +3,5 @@ build/
 pb_data/
 *.bak-*
 server/pb_hooks/setding-version.txt
+server/keys/
+server/pb_hooks/ssc-version.txt

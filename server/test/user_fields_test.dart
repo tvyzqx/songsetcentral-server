@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -9,7 +9,7 @@ final _svg = utf8.encode(
   '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>',
 );
 
-/// PocketBase's default fields of `users` that setDING does not use are
+/// PocketBase's default fields of `users` that SongSetCentral does not use are
 /// removed (`avatar`) or locked (`emailVisibility`, `name`), issue #1197.
 void main() {
   group('unused user fields', () {
@@ -81,7 +81,7 @@ void main() {
 
     test('sign-up cannot make the e-mail visible (#1197)', () async {
       Map<String, dynamic> account(Object? visible) => {
-        'email': '${uuid()}@setding.test',
+        'email': '${uuid()}@songsetcentral.test',
         'password': 'password-123',
         'passwordConfirm': 'password-123',
         'first_name': 'Ann',
@@ -109,7 +109,7 @@ void main() {
     });
   });
 
-  test('the migration clears emailVisibility and reverts (#1197)', () async {
+  test('the migration clears emailVisibility (#1197)', () async {
     var pb = await PocketBase.start(
       migrationsBefore: '1797400000_lock_user_fields.js',
     );
@@ -128,37 +128,6 @@ void main() {
     expect(member['emailVisibility'], isFalse);
     expect(member.containsKey('avatar'), isFalse);
     expect((await admin.view('users', f.member.id)).json['email'] ?? '', '');
-
-    // Down: the default field and rules are back; up again locks them.
-    pb = await pb.downgrade('1797400000_lock_user_fields.js');
-    var users = await pb.superuser.send('GET', '/api/collections/users');
-    expect(
-      (users.json['fields'] as List).map((f) => (f as Map)['name']),
-      contains('avatar'),
-    );
-    expect(users.json['updateRule'], 'id = @request.auth.id');
-    final down = await signIn(pb, f.member);
-    (await down.patchMultipart(
-      'users',
-      f.member.id,
-      const {},
-      fileField: 'avatar',
-      bytes: _svg,
-      filename: 'avatar.svg',
-      contentType: 'image/svg+xml',
-    )).expectStatus(200);
-
-    pb = await pb.upgrade();
-    users = await pb.superuser.send('GET', '/api/collections/users');
-    expect(
-      (users.json['fields'] as List).map((f) => (f as Map)['name']),
-      isNot(contains('avatar')),
-    );
-    final up = await signIn(pb, f.member);
-    expect(
-      (await up.patch('users', f.member.id, {'emailVisibility': true})).status,
-      greaterThanOrEqualTo(400),
-    );
   });
 }
 

@@ -2,20 +2,20 @@
 // stage 2, issue #1600): asking, the operator's mail and decision page,
 // approving, declining, the limits and what nobody may do.
 import 'package:http/http.dart' as http;
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
-import 'package:setding_server/fake_smtp.dart';
+import 'package:songsetcentral_server/fake_smtp.dart';
 
 const _operator = 'orgs@example.org';
 
 const _on = {
-  'SETDING_REGISTRATION': 'invite_only',
-  'SETDING_OPERATOR_CONTACT': _operator,
-  'SETDING_ORG_REQUESTS': 'on',
+  'SSC_REGISTRATION': 'invite_only',
+  'SSC_OPERATOR_CONTACT': _operator,
+  'SSC_ORG_REQUESTS': 'on',
 };
 
-const _route = '/api/setding/organization-requests';
+const _route = '/api/ssc/organization-requests';
 
 Future<void> _useSmtp(PocketBase pb, FakeSmtp smtp) async {
   (await pb.superuser.send(
@@ -24,8 +24,8 @@ Future<void> _useSmtp(PocketBase pb, FakeSmtp smtp) async {
     body: {
       'meta': {
         'appURL': pb.baseUrl.toString(),
-        'senderName': 'setDING',
-        'senderAddress': 'noreply@setding.test',
+        'senderName': 'SongSetCentral',
+        'senderAddress': 'noreply@songsetcentral.test',
       },
       'smtp': {
         'enabled': true,
@@ -136,7 +136,7 @@ void main() {
 
   group('asking', () {
     test('the config route says that requests are taken', () async {
-      final r = await pb.guest.send('GET', '/api/setding/config');
+      final r = await pb.guest.send('GET', '/api/ssc/config');
       expect(r.json['organizationRequests'], isTrue);
       expect(r.json['operatorContact'], _operator);
     });
@@ -445,7 +445,7 @@ void main() {
       expect(record['status'], 'approved');
       expect(record['decided_at'], isNotEmpty);
       final mail = decided('approved');
-      expect(mail.to.single, endsWith('@setding.test'));
+      expect(mail.to.single, endsWith('@songsetcentral.test'));
       expect(mail.subject, contains('«Music School»'));
       expect(mail.text, contains('Deine Anfrage wurde bestätigt.'));
 
@@ -524,7 +524,7 @@ void main() {
       final invite = mail.links.single;
       expect(invite, startsWith('${pb.baseUrl.origin}/invite/'));
       final token = Uri.parse(invite).pathSegments.last;
-      final preview = await pb.guest.send('GET', '/api/setding/invites/$token');
+      final preview = await pb.guest.send('GET', '/api/ssc/invites/$token');
       preview.expectStatus(200);
       expect(preview.field('organization.name'), 'Choir');
       expect(preview.json['founder'], isTrue);
@@ -551,7 +551,7 @@ void main() {
       );
       (await cleo.send(
         'POST',
-        '/api/setding/invites/$token/redeem',
+        '/api/ssc/invites/$token/redeem',
       )).expectStatus(200);
       final org = (await organizations()).single;
       expect(org['name'], 'Choir');
@@ -821,7 +821,7 @@ void main() {
 
   group('off', () {
     Future<void> expectOff(PocketBase server) async {
-      final config = await server.guest.send('GET', '/api/setding/config');
+      final config = await server.guest.send('GET', '/api/ssc/config');
       expect(config.json.containsKey('organizationRequests'), isFalse);
       final user = await server.signUp();
       expect((await ask(user, {'name': 'School'})).status, 404);
@@ -839,8 +839,8 @@ void main() {
     test('by default', () async {
       final server = await PocketBase.start(
         environment: {
-          'SETDING_REGISTRATION': 'invite_only',
-          'SETDING_OPERATOR_CONTACT': _operator,
+          'SSC_REGISTRATION': 'invite_only',
+          'SSC_OPERATOR_CONTACT': _operator,
         },
       );
       addTearDown(server.stop);
@@ -857,8 +857,8 @@ void main() {
     test('without an operator contact', () async {
       final server = await PocketBase.start(
         environment: {
-          'SETDING_REGISTRATION': 'invite_only',
-          'SETDING_ORG_REQUESTS': 'on',
+          'SSC_REGISTRATION': 'invite_only',
+          'SSC_ORG_REQUESTS': 'on',
         },
       );
       addTearDown(server.stop);
@@ -868,7 +868,7 @@ void main() {
 
     test('on an open server', () async {
       final server = await PocketBase.start(
-        environment: {..._on, 'SETDING_REGISTRATION': 'open'},
+        environment: {..._on, 'SSC_REGISTRATION': 'open'},
       );
       addTearDown(server.stop);
       await _useSmtp(server, smtp);
@@ -884,7 +884,7 @@ void main() {
       for (final rule in settings.field('rateLimits.rules') as List)
         (rule as Map)['label']: rule['maxRequests'],
     };
-    expect(rules['/api/setding/organization-requests'], 10);
+    expect(rules['/api/ssc/organization-requests'], 10);
     expect(rules['/organization-request/'], 30);
     final statuses = <int>[];
     for (var i = 0; i < 12; i++) {

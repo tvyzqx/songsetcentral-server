@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 
 final _pdf = utf8.encode(
   '%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\ntrailer << /Root 1 0 R >>\n%%EOF\n',
@@ -111,15 +111,18 @@ void main() {
     expect(r.status, 400);
   });
 
-  test('files larger than 1 MB are refused (ADR-0070)', () async {
+  test('files larger than 10 MB are refused (ADR-0070)', () async {
     final f = await BandFixture.create(pb);
     final song = await f.createSong(f.admin);
-    final big = [..._pdf, ...List<int>.filled(1024 * 1024, 32)];
+    final big = [..._pdf, ...List<int>.filled(10 * 1024 * 1024, 32)];
     final r = await upload(f.admin, f.orgId, song['id'], bytes: big);
     expect(r.status, 400);
     final data = r.json['data'] as Map<String, dynamic>;
     expect((data['file'] as Map)['code'], 'validation_file_size_limit');
-    final fits = [..._pdf, ...List<int>.filled(1024 * 1024 - _pdf.length, 32)];
+    final fits = [
+      ..._pdf,
+      ...List<int>.filled(10 * 1024 * 1024 - _pdf.length, 32),
+    ];
     (await upload(f.admin, f.orgId, song['id'], bytes: fits)).expectStatus(200);
   });
 

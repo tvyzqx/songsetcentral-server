@@ -16,7 +16,7 @@
 // Rate limits per client for the public routes, like the invitation routes
 // (1795200000_registration.js).
 const LIMITS = [
-  { label: "/api/setding/organization-requests", audience: "", duration: 60, maxRequests: 10 },
+  { label: "/api/ssc/organization-requests", audience: "", duration: 60, maxRequests: 10 },
   { label: "/organization-request/", audience: "", duration: 60, maxRequests: 30 },
 ];
 

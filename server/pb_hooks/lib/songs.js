@@ -12,7 +12,7 @@ const REVIEW_FIELDS = ["review_state", "review_reason"];
 
 /// Fields whose change is a change of the song's content (ADR-0004): the
 /// conflict check and `content_revision` follow them.
-const CONTENT_FIELDS = ["organization", "title", "chordpro", "deleted", "deleted_at", "purged"];
+const CONTENT_FIELDS = ["organization", "title", "chordpro", "meta", "deleted", "deleted_at", "purged"];
 
 /// True if an update request changes only link or review fields (besides an
 /// optional base revision).

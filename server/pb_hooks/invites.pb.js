@@ -3,22 +3,22 @@
 // Invitation links (ADR-0005, ADR-0017); the logic is in lib/invites.js.
 
 // Creates a link for an organization (organization admins). The token is
-// stored as a hash and encrypted (SETDING_INVITE_KEY).
-routerAdd("POST", "/api/setding/invites", (e) =>
+// stored as a hash and encrypted (SSC_INVITE_KEY).
+routerAdd("POST", "/api/ssc/invites", (e) =>
   require(`${__hooks}/lib/invites.js`).create(e), $apis.requireAuth("users"));
 
 // Shows an active link again (organization admins, band leaders).
-routerAdd("GET", "/api/setding/invites/{id}/link", (e) =>
+routerAdd("GET", "/api/ssc/invites/{id}/link", (e) =>
   require(`${__hooks}/lib/invites.js`).link(e), $apis.requireAuth("users"));
 
 // Organization name and state of a link, for "Join X?"; also without an
 // account, before signing up with the link (ADR-0024).
-routerAdd("GET", "/api/setding/invites/{token}", (e) =>
+routerAdd("GET", "/api/ssc/invites/{token}", (e) =>
   require(`${__hooks}/lib/invites.js`).preview(e));
 
 // Joins the organization with the member role, or founds the organization
 // of a founder invitation (ADR-0024).
-routerAdd("POST", "/api/setding/invites/{token}/redeem", (e) =>
+routerAdd("POST", "/api/ssc/invites/{token}/redeem", (e) =>
   require(`${__hooks}/lib/invites.js`).redeem(e), $apis.requireAuth("users"));
 
 // Landing page of the link for people without the app.
@@ -38,5 +38,5 @@ routerAdd("GET", "/.well-known/apple-app-site-association", (e) =>
 routerUse(new Middleware(
   (e) => require(`${__hooks}/lib/invites.js`).redactTokenLog(e),
   -1035,
-  "setdingRedactInviteTokens",
+  "sscRedactInviteTokens",
 ));

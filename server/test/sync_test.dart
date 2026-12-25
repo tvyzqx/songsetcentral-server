@@ -1,7 +1,7 @@
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 
 void main() {
   late PocketBase pb;
@@ -83,7 +83,7 @@ void main() {
       'band': band.id,
       'name': 'Forged',
     });
-    final u = await band.admin.patch('setlists', set.json['id'] as String, {
+    final u = await band.admin.patchSet(set.json['id'] as String, {
       'revision': 1,
       'updated_by': band.member.id,
     });

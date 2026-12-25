@@ -1,6 +1,6 @@
-name: setding_server
+name: songsetcentral_server
 description: >-
-  Tests for the setDING PocketBase schema, access rules and hooks
+  Tests for the SongSetCentral PocketBase schema, access rules and hooks
   (pb_migrations, pb_hooks). They run against a real PocketBase instance;
   lib/pocketbase_harness.dart is also used by the app's integration tests.
 version: 0.1.0

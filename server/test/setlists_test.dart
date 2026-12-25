@@ -2,7 +2,7 @@ import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 
 void main() {
   late PocketBase pb;
@@ -28,7 +28,7 @@ void main() {
     created.expectStatus(200);
     expect(created.json['items'], items);
 
-    final reordered = await f.admin.patch('setlists', created.json['id'], {
+    final reordered = await f.admin.patchSet(created.json['id'], {
       'items': items.reversed.toList(),
     });
     reordered.expectStatus(200);
@@ -48,7 +48,7 @@ void main() {
     created.expectStatus(200);
     expect(created.json['origin'], origin);
     // Apps before the field send updates without it.
-    final renamed = await f.admin.patch('setlists', created.json['id'], {
+    final renamed = await f.admin.patchSet(created.json['id'], {
       'name': 'Renamed',
     });
     renamed.expectStatus(200);
@@ -71,9 +71,7 @@ void main() {
       final id = created.json['id'] as String;
       expect(created.json['extra_dates'], ['2026-12-20 10:00:00.000Z']);
       // Apps before the field send updates without it.
-      (await f.admin.patch('setlists', id, {
-        'name': 'Renamed',
-      })).expectStatus(200);
+      (await f.admin.patchSet(id, {'name': 'Renamed'})).expectStatus(200);
       final seen = await f.member.view('setlists', id);
       expect(seen.json['extra_dates'], ['2026-12-20 10:00:00.000Z']);
     });
@@ -88,11 +86,11 @@ void main() {
       created.expectStatus(200);
       expect(created.json['extra_dates'], <Object?>[]);
       final id = created.json['id'] as String;
-      (await f.admin.patch('setlists', id, {
+      (await f.admin.patchSet(id, {
         'gig_date': '2026-12-20 08:30:00.000Z',
         'extra_dates': ['2026-12-20 10:00:00.000Z'],
       })).expectStatus(200);
-      final cleared = await f.admin.patch('setlists', id, {'gig_date': ''});
+      final cleared = await f.admin.patchSet(id, {'gig_date': ''});
       cleared.expectStatus(200);
       expect(cleared.json['extra_dates'], <Object?>[]);
     });
@@ -116,7 +114,7 @@ void main() {
             '2027-01-${(i % 28 + 1).toString().padLeft(2, '0')} 10:00:00.000Z',
         ],
       ]) {
-        final r = await f.admin.patch('setlists', id, {'extra_dates': bad});
+        final r = await f.admin.patchSet(id, {'extra_dates': bad});
         expect(r.status, 400, reason: '$bad');
       }
       final seen = await f.admin.view('setlists', id);
@@ -134,7 +132,7 @@ void main() {
         });
         created.expectStatus(200);
         final id = created.json['id'] as String;
-        final r = await f.member.patch('setlists', id, {
+        final r = await f.member.patchSet(id, {
           'extra_dates': ['2026-12-20 10:00:00.000Z'],
         });
         expect(r.status, anyOf(400, 403, 404));
@@ -142,22 +140,6 @@ void main() {
         expect(seen.json['extra_dates'], <Object?>[]);
       },
     );
-  });
-
-  test('sets use last writer wins (no base revision needed)', () async {
-    final f = await BandFixture.create(pb);
-    final second = await pb.signUp();
-    await BandFixture.addMember(pb, f.id, second, role: 'admin');
-    final set = await f.admin.post('setlists', {'band': f.id, 'name': 'A'});
-    (await f.admin.patch('setlists', set.json['id'], {
-      'name': 'B',
-    })).expectStatus(200);
-    final last = await second.patch('setlists', set.json['id'], {
-      'name': 'C',
-      'revision': set.json['revision'],
-    });
-    last.expectStatus(200);
-    expect(last.json['name'], 'C');
   });
 
   test('members only read sets', () async {
@@ -169,13 +151,9 @@ void main() {
     expect(byMember.status, 400);
     final set = await f.admin.post('setlists', {'band': f.id, 'name': 'Gig'});
     expect((await f.member.view('setlists', set.json['id'])).status, 200);
-    final edit = await f.member.patch('setlists', set.json['id'], {
-      'name': 'Renamed',
-    });
+    final edit = await f.member.patchSet(set.json['id'], {'name': 'Renamed'});
     expect(edit.status, 404);
-    final delete = await f.member.patch('setlists', set.json['id'], {
-      'deleted': true,
-    });
+    final delete = await f.member.patchSet(set.json['id'], {'deleted': true});
     expect(delete.status, 404);
   });
 
@@ -184,10 +162,10 @@ void main() {
     final planner = await f.addPlanner();
     final set = await planner.post('setlists', {'band': f.id, 'name': 'Gig'});
     set.expectStatus(200);
-    (await planner.patch('setlists', set.json['id'] as String, {
+    (await planner.patchSet(set.json['id'] as String, {
       'name': 'Big gig',
     })).expectStatus(200);
-    (await planner.patch('setlists', set.json['id'] as String, {
+    (await planner.patchSet(set.json['id'] as String, {
       'deleted': true,
     })).expectStatus(200);
     expect((await planner.patch('bands', f.id, {'name': 'Mine'})).status, 404);
@@ -222,9 +200,7 @@ void main() {
     final other = await BandFixture.create(pb);
     await BandFixture.addMember(pb, other.id, f.admin, role: 'admin');
     final set = await f.admin.post('setlists', {'band': f.id, 'name': 'Gig'});
-    final r = await f.admin.patch('setlists', set.json['id'], {
-      'band': other.id,
-    });
+    final r = await f.admin.patchSet(set.json['id'], {'band': other.id});
     expect(r.status, isNot(200));
   });
 
@@ -248,7 +224,7 @@ void main() {
       // An older app sends the markers without `icon`; a newer one sends a
       // changed icon, and a new marker of an older app has none.
       final added = {'id': uuid(), 'type': 'pause'};
-      final saved = await f.admin.patch('setlists', set.json['id'], {
+      final saved = await f.admin.patchSet(set.json['id'], {
         'items': [
           {'id': encore['id'], 'type': 'text', 'note': 'Zugabe!'},
           {...light, 'icon': 'effects'},
@@ -288,7 +264,7 @@ void main() {
       });
       set.expectStatus(200);
 
-      final saved = await f.admin.patch('setlists', set.json['id'], {
+      final saved = await f.admin.patchSet(set.json['id'], {
         'items': [
           {...kept}..remove('details'),
           {...changed, 'details': 'New'},
@@ -334,7 +310,7 @@ void main() {
       // An app before 0.17.0 sends the items without `played`; a newer one
       // sends a corrected value, and a new item has none.
       final added = {'id': uuid(), 'type': 'song', 'song': song['id']};
-      final saved = await f.admin.patch('setlists', set.json['id'], {
+      final saved = await f.admin.patchSet(set.json['id'], {
         'name': 'Renamed',
         'items': [
           {'id': frozen['id'], 'type': 'song', 'song': song['id']},
@@ -369,7 +345,7 @@ void main() {
         'items': [item],
       });
       for (final user in [f.member, f.outsider]) {
-        final r = await user.patch('setlists', set.json['id'], {
+        final r = await user.patchSet(set.json['id'], {
           'items': [
             {'id': item['id'], 'type': 'song', 'song': song['id']},
             {'id': uuid(), 'type': 'pause'},

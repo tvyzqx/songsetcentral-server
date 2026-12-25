@@ -54,3 +54,16 @@ onRecordCreateRequest((e) => {
 onRecordUpdateRequest((e) => {
   require(`${__hooks}/lib/set_dates.js`).validate(e);
 }, "setlists");
+
+// Two people who change the same set at the same time (docs/KONZEPT.md,
+// E9): different fields are merged, the same field is a conflict (409) that
+// the app shows. Runs in the transaction of the save.
+onRecordUpdateRequest((e) => {
+  e.app.runInTransaction((txApp) => {
+    e.app = txApp;
+    require(`${__hooks}/lib/fields.js`).checkConflict(
+      e, require(`${__hooks}/lib/set_dates.js`).CONTENT,
+    );
+    e.next();
+  });
+}, "setlists");

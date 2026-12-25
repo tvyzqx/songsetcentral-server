@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -72,8 +72,9 @@ void main() {
       'items': <dynamic>[],
     });
     set.expectStatus(200);
-    final arrangement = await leader.post('arrangements', {
+    final arrangement = await leader.post('song_versions', {
       'id': uuid(),
+      'name': 'V',
       'band': f.id,
       'song': song['id'],
       'transpose': 2,
@@ -88,7 +89,7 @@ void main() {
     overlay.expectStatus(200);
     final invite = await f.admin.send(
       'POST',
-      '/api/setding/invites',
+      '/api/ssc/invites',
       body: {'organization': f.orgId},
     );
     invite.expectStatus(200);
@@ -127,7 +128,7 @@ void main() {
     expect(band['deleted'], isTrue);
     expect(band['deleted_at'], at);
     expect((await view('setlists', o.set))['deleted'], isTrue);
-    expect((await view('arrangements', o.arrangement))['deleted'], isTrue);
+    expect((await view('song_versions', o.arrangement))['deleted'], isTrue);
     expect((await o.f.membershipOf(o.f.member))['deleted'], isTrue);
     final song = await view('songs', o.song);
     expect(song['deleted'], isTrue);
@@ -159,7 +160,7 @@ void main() {
       ('attachments', o.attachment),
       ('bands', o.f.id),
       ('setlists', o.set),
-      ('arrangements', o.arrangement),
+      ('song_versions', o.arrangement),
     ]) {
       expect(
         (await o.leader.view(collection, id)).status,
@@ -227,7 +228,7 @@ void main() {
         'invite people',
         () => f.admin.send(
           'POST',
-          '/api/setding/invites',
+          '/api/ssc/invites',
           body: {'organization': f.orgId},
         ),
       ),
@@ -261,7 +262,7 @@ void main() {
 
     expect((await view('bands', o.f.id))['deleted'], isFalse);
     expect((await view('setlists', o.set))['deleted'], isFalse);
-    expect((await view('arrangements', o.arrangement))['deleted'], isFalse);
+    expect((await view('song_versions', o.arrangement))['deleted'], isFalse);
     expect((await o.f.membershipOf(o.f.member))['deleted'], isFalse);
     expect((await view('songs', o.song))['deleted'], isFalse);
     expect((await view('attachments', o.attachment))['deleted'], isFalse);
@@ -356,7 +357,7 @@ void main() {
 
     Future<void> purge() async => (await pb.superuser.send(
       'POST',
-      '/api/setding/trash/purge',
+      '/api/ssc/trash/purge',
     )).expectStatus(200);
 
     test('after 30 days everything is gone for good', () async {
@@ -371,7 +372,7 @@ void main() {
       for (final (collection, id) in [
         ('bands', o.f.id),
         ('setlists', o.set),
-        ('arrangements', o.arrangement),
+        ('song_versions', o.arrangement),
         ('songs', o.song),
         ('songs', o.oldSong),
         ('attachments', o.attachment),
@@ -421,7 +422,7 @@ void main() {
       final o = await setUpOrg();
       Future<Response> now() => pb.superuser.send(
         'POST',
-        '/api/setding/trash/purge',
+        '/api/ssc/trash/purge',
         body: {'collection': 'organizations', 'id': o.f.orgId},
       );
       expect((await now()).status, 400);

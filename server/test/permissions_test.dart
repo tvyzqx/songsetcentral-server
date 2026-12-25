@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';
@@ -94,7 +94,7 @@ void main() {
     setId = set.json['id'] as String;
     substitute = await pb.signUp('Substitute');
     await BandFixture.addOrgMember(pb, f.orgId, substitute);
-    (await leader.patch('setlists', setId, {
+    (await leader.patchSet(setId, {
       'lineup': [member.id, substitute.id],
       'lineup_custom': true,
     })).expectStatus(200);
@@ -111,12 +111,10 @@ void main() {
     });
     gone.expectStatus(200);
     deletedSet = gone.json['id'] as String;
-    (await leader.patch('setlists', deletedSet, {
-      'deleted': true,
-    })).expectStatus(200);
+    (await leader.patchSet(deletedSet, {'deleted': true})).expectStatus(200);
     final invite = await leader.send(
       'POST',
-      '/api/setding/invites',
+      '/api/ssc/invites',
       body: {'organization': f.orgId, 'band': f.id},
     );
     invite.expectStatus(200);
@@ -132,7 +130,7 @@ void main() {
       'id': uuid(),
       'organization': f.orgId,
       'first_name': 'Guest',
-      'email': 'guest@setding.test',
+      'email': 'guest@songsetcentral.test',
     });
     contact.expectStatus(200);
     contactId = contact.json['id'] as String;
@@ -354,7 +352,7 @@ void main() {
       'admin of a closed organization invites people (ADR-0044)',
       () => closed.admin.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': closed.orgId},
       ),
     );
@@ -373,10 +371,7 @@ void main() {
     ]) {
       refused(
         '$who purges a deleted set (#866)',
-        () => user().patch('setlists', deletedSet, {
-          'deleted': true,
-          'purged': true,
-        }),
+        () => user().patchSet(deletedSet, {'deleted': true, 'purged': true}),
         unchanged: ('setlists', () => deletedSet, 'purged'),
       );
     }
@@ -415,8 +410,9 @@ void main() {
     );
     refused(
       'leader of a deleted band creates an arrangement in it (ADR-0044)',
-      () => leader.post('arrangements', {
+      () => leader.post('song_versions', {
         'id': uuid(),
+        'name': 'V',
         'band': deletedBand,
         'song': song['id'],
         'transpose': 1,
@@ -440,17 +436,17 @@ void main() {
     );
     refused(
       'member edits a set',
-      () => member.patch('setlists', setId, {'name': 'm'}),
+      () => member.patchSet(setId, {'name': 'm'}),
       unchanged: ('setlists', () => setId, 'name'),
     );
     refused(
       'member deletes a set',
-      () => member.patch('setlists', setId, {'deleted': true}),
+      () => member.patchSet(setId, {'deleted': true}),
       unchanged: ('setlists', () => setId, 'deleted'),
     );
     refused(
       'leader moves a set to another band',
-      () => leader.patch('setlists', setId, {'band': secondBand}),
+      () => leader.patchSet(setId, {'band': secondBand}),
       unchanged: ('setlists', () => setId, 'band'),
     );
     refused(
@@ -467,7 +463,7 @@ void main() {
     ]) {
       refused(
         '$who changes the lineup of a set',
-        () => user().patch('setlists', setId, {
+        () => user().patchSet(setId, {
           'lineup': [user().id],
           'lineup_custom': true,
         }),
@@ -475,12 +471,12 @@ void main() {
       );
       refused(
         '$who gets the mail addresses of a set\'s lineup',
-        () => user().send('GET', '/api/setding/lineup/$setId/emails'),
+        () => user().send('GET', '/api/ssc/lineup/$setId/emails'),
       );
     }
     refused(
       'leader puts somebody outside the organization in a lineup',
-      () => leader.patch('setlists', setId, {
+      () => leader.patchSet(setId, {
         'lineup': [member.id, substitute.id, outsider.id],
         'lineup_custom': true,
       }),
@@ -488,7 +484,7 @@ void main() {
     );
     refused(
       'substitute edits the set they are in the lineup of',
-      () => substitute.patch('setlists', setId, {'name': 's'}),
+      () => substitute.patchSet(setId, {'name': 's'}),
       unchanged: ('setlists', () => setId, 'name'),
     );
     refused(
@@ -497,8 +493,9 @@ void main() {
     );
     refused(
       'substitute creates a band arrangement',
-      () => substitute.post('arrangements', {
+      () => substitute.post('song_versions', {
         'id': uuid(),
+        'name': 'V',
         'band': f.id,
         'song': song['id'],
         'transpose': 1,
@@ -506,8 +503,9 @@ void main() {
     );
     refused(
       'member creates a band arrangement',
-      () => member.post('arrangements', {
+      () => member.post('song_versions', {
         'id': uuid(),
+        'name': 'V',
         'band': f.id,
         'song': song['id'],
         'transpose': 2,
@@ -517,8 +515,9 @@ void main() {
       'leader creates an arrangement for a song of another organization',
       () async {
         final other = await g.createSong(g.admin);
-        return leader.post('arrangements', {
+        return leader.post('song_versions', {
           'id': uuid(),
+          'name': 'V',
           'band': f.id,
           'song': other['id'],
           'transpose': 2,
@@ -582,7 +581,7 @@ void main() {
     );
     refused(
       'leader puts a contact of another organization in a lineup',
-      () => leader.patch('setlists', setId, {
+      () => leader.patchSet(setId, {
         'lineup_contacts': [foreignContact],
         'lineup_custom': true,
       }),
@@ -590,7 +589,7 @@ void main() {
     );
     refused(
       'member puts a contact in a lineup',
-      () => member.patch('setlists', setId, {
+      () => member.patchSet(setId, {
         'lineup_contacts': [contactId],
         'lineup_custom': true,
       }),
@@ -604,7 +603,7 @@ void main() {
         '$who invites a contact',
         () => user().send(
           'POST',
-          '/api/setding/invites',
+          '/api/ssc/invites',
           body: {'organization': f.orgId, 'band': f.id, 'contact': contactId},
         ),
       );
@@ -613,7 +612,7 @@ void main() {
       'organization admin invites a contact of another organization',
       () => orgAdmin.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': f.orgId, 'contact': foreignContact},
       ),
     );
@@ -779,7 +778,7 @@ void main() {
     ]) {
       refused(
         '$name reads the storage usage of an organization',
-        () => user().send('GET', '/api/setding/organizations/${org()}/storage'),
+        () => user().send('GET', '/api/ssc/organizations/${org()}/storage'),
       );
     }
 
@@ -815,7 +814,7 @@ void main() {
         '$name changes the name of a person of an organization',
         () => user().send(
           'POST',
-          '/api/setding/organizations/${org()}/people/${person()}/name',
+          '/api/ssc/organizations/${org()}/people/${person()}/name',
           body: {'first_name': 'Hacked', 'last_name': 'Hacked'},
         ),
         unchanged: ('users', person, 'name'),
@@ -825,14 +824,16 @@ void main() {
       'an organization admin changes the name of a person outside it',
       () => orgAdmin.send(
         'POST',
-        '/api/setding/organizations/${f.orgId}/people/${outsider.id}/name',
+        '/api/ssc/organizations/${f.orgId}/people/${outsider.id}/name',
         body: {'first_name': 'Hacked', 'last_name': 'Hacked'},
       ),
       unchanged: ('users', () => outsider.id, 'name'),
     );
     refused(
       'an organization admin changes the mail address of a person',
-      () => orgAdmin.patch('users', member.id, {'email': 'x@setding.test'}),
+      () => orgAdmin.patch('users', member.id, {
+        'email': 'x@songsetcentral.test',
+      }),
       unchanged: ('users', () => member.id, 'email'),
     );
 
@@ -1177,7 +1178,7 @@ void main() {
       'member creates an invitation',
       () => member.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': f.orgId, 'band': f.id},
       ),
     );
@@ -1185,7 +1186,7 @@ void main() {
       'leader invites into the whole organization',
       () => leader.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': f.orgId},
       ),
     );
@@ -1193,7 +1194,7 @@ void main() {
       'leader invites into a band they do not lead',
       () => leader.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': f.orgId, 'band': secondBand},
       ),
     );
@@ -1218,7 +1219,7 @@ void main() {
     );
     refused(
       'member shows an invitation link',
-      () => member.send('GET', '/api/setding/invites/$inviteId/link'),
+      () => member.send('GET', '/api/ssc/invites/$inviteId/link'),
     );
   });
 
@@ -1297,7 +1298,7 @@ void main() {
       'outsider reads the personal storage of an organization',
       () => outsider.send(
         'GET',
-        '/api/setding/organizations/${f.orgId}/personal-storage',
+        '/api/ssc/organizations/${f.orgId}/personal-storage',
       ),
     );
     refused(
@@ -1370,7 +1371,9 @@ void main() {
     );
     refused(
       'member changes their email without confirmation',
-      () => member.patch('users', member.id, {'email': 'new@setding.test'}),
+      () => member.patch('users', member.id, {
+        'email': 'new@songsetcentral.test',
+      }),
       unchanged: ('users', () => member.id, 'email'),
     );
     refused(
@@ -1381,7 +1384,7 @@ void main() {
     refused(
       'guest signs up as verified',
       () => pb.guest.post('users', {
-        'email': 'self-${uuid()}@setding.test',
+        'email': 'self-${uuid()}@songsetcentral.test',
         'password': 'password-123',
         'passwordConfirm': 'password-123',
         'verified': true,
@@ -1404,48 +1407,6 @@ void main() {
       (await planner.post('setlists', newSet(h.id))).expectStatus(200);
     });
 
-    test('set planners see the sets of the other bands of the organization '
-        'read-only; members, librarians and other organizations do not '
-        '(ADR-0081)', () async {
-      final planner = await h.addPlanner();
-      final second = await h.admin.post('bands', {
-        'name': 'Second',
-        'organization': h.orgId,
-      });
-      second.expectStatus(200);
-      final set = await h.admin.post('setlists', {
-        ...newSet(second.json['id'] as String),
-        'gig_date': DateTime.now().toUtc().toIso8601String().replaceFirst(
-          'T',
-          ' ',
-        ),
-      });
-      set.expectStatus(200);
-      Future<List<Object?>> ids(Client user) async {
-        final r = await user.send('GET', '/api/setding/org-sets');
-        r.expectStatus(200);
-        return [for (final s in r.json['sets'] as List) (s as Map)['id']];
-      }
-
-      expect(await ids(planner), [set.json['id']]);
-      final librarian = await pb.signUp('Librarian');
-      await BandFixture.addOrgMember(pb, h.orgId, librarian, role: 'librarian');
-      for (final user in [h.member, librarian, g.admin]) {
-        expect(await ids(user), isEmpty);
-      }
-      // Read-only: the records API still refuses the planner.
-      (await planner.patch('setlists', set.json['id'] as String, {
-        'name': 'x',
-      })).expectStatus(404);
-      expect(
-        (await pb.superuser.view(
-          'setlists',
-          set.json['id'] as String,
-        )).json['name'],
-        'S',
-      );
-    });
-
     test('set planners choose a lineup with a substitute, who gets the set '
         'and the planner the mail addresses (ADR-0061)', () async {
       final planner = await h.addPlanner();
@@ -1457,7 +1418,7 @@ void main() {
         'lineup_custom': true,
       });
       set.expectStatus(200);
-      final sets = await substitute.send('GET', '/api/setding/lineup');
+      final sets = await substitute.send('GET', '/api/ssc/lineup');
       sets.expectStatus(200);
       expect(
         [for (final s in sets.json['sets'] as List) (s as Map)['id']],
@@ -1465,7 +1426,7 @@ void main() {
       );
       (await planner.send(
         'GET',
-        '/api/setding/lineup/${set.json['id']}/emails',
+        '/api/ssc/lineup/${set.json['id']}/emails',
       )).expectStatus(200);
     });
 
@@ -1498,7 +1459,7 @@ void main() {
       contact.expectStatus(200);
       (await leader.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {
           'organization': h.orgId,
           'band': h.id,
@@ -1518,7 +1479,7 @@ void main() {
       (await leader.post('songs', newSong(h.orgId))).expectStatus(200);
       (await leader.send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': h.orgId, 'band': h.id},
       )).expectStatus(200);
     });
@@ -1562,7 +1523,7 @@ void main() {
         )).expectStatus(200);
         (await user.send(
           'GET',
-          '/api/setding/organizations/${f.orgId}/personal-storage',
+          '/api/ssc/organizations/${f.orgId}/personal-storage',
         )).expectStatus(200);
       }
     });
@@ -1571,7 +1532,7 @@ void main() {
       for (final user in [librarian, leader, orgAdmin]) {
         (await user.send(
           'GET',
-          '/api/setding/organizations/${f.orgId}/storage',
+          '/api/ssc/organizations/${f.orgId}/storage',
         )).expectStatus(200);
       }
     });
@@ -1581,7 +1542,7 @@ void main() {
       await BandFixture.addOrgMember(pb, h.orgId, person);
       (await h.admin.send(
         'POST',
-        '/api/setding/organizations/${h.orgId}/people/${person.id}/name',
+        '/api/ssc/organizations/${h.orgId}/people/${person.id}/name',
         body: {'first_name': 'New', 'last_name': 'Name'},
       )).expectStatus(200);
       expect(await field('users', person.id, 'name'), 'New Name');

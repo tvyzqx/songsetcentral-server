@@ -1,11 +1,11 @@
 import 'dart:io';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 /// Minimum client version (ADR-0029).
 void main() {
-  Map<String, String> version(String v) => {'X-Setding-Version': v};
+  Map<String, String> version(String v) => {'X-SSC-Version': v};
 
   group('default minimum (0.0.0)', () {
     late PocketBase pb;
@@ -22,7 +22,7 @@ void main() {
     });
 
     test('the config route reports the minimum', () async {
-      final r = await pb.guest.send('GET', '/api/setding/config');
+      final r = await pb.guest.send('GET', '/api/ssc/config');
       r.expectStatus(200);
       expect(r.json['minClientVersion'], '0.0.0');
       // Only deploys stamp a version (tool/server/deploy.sh).
@@ -40,7 +40,7 @@ void main() {
   group('stamped server version', () {
     late PocketBase pb;
     // Where tool/server/deploy.sh puts the stamp; ignored by git.
-    final stamp = File('../server/pb_hooks/setding-version.txt');
+    final stamp = File('../server/pb_hooks/ssc-version.txt');
 
     setUpAll(() async {
       stamp.writeAsStringSync('1.2.3\n');
@@ -52,7 +52,7 @@ void main() {
     });
 
     test('the config route reports the deployed version', () async {
-      final r = await pb.guest.send('GET', '/api/setding/config');
+      final r = await pb.guest.send('GET', '/api/ssc/config');
       r.expectStatus(200);
       expect(r.json['serverVersion'], '1.2.3');
       // A release deploy reports the newest app release (ADR-0036).
@@ -62,7 +62,7 @@ void main() {
 
   group('server deployed from a working tree', () {
     late PocketBase pb;
-    final stamp = File('../server/pb_hooks/setding-version.txt');
+    final stamp = File('../server/pb_hooks/ssc-version.txt');
 
     setUpAll(() async {
       stamp.writeAsStringSync('1.2.4-dev+abc1234\n');
@@ -74,23 +74,24 @@ void main() {
     });
 
     test('reports no newest release', () async {
-      final r = await pb.guest.send('GET', '/api/setding/config');
+      final r = await pb.guest.send('GET', '/api/ssc/config');
       r.expectStatus(200);
       expect(r.json['serverVersion'], '1.2.4-dev+abc1234');
       expect(r.json['latestClientVersion'], isNull);
     });
   });
 
-  group('raised minimum (SETDING_MIN_CLIENT_VERSION=2.0.0)', () {
+  group('raised minimum (SSC_MIN_CLIENT_VERSION=2.0.0)', () {
     late PocketBase pb;
     late String email;
     const password = 'password-123';
 
     setUpAll(() async {
       pb = await PocketBase.start(
-        environment: {'SETDING_MIN_CLIENT_VERSION': '2.0.0'},
+        environment: {'SSC_MIN_CLIENT_VERSION': '2.0.0'},
       );
-      email = 'compat-${DateTime.now().microsecondsSinceEpoch}@setding.test';
+      email =
+          'compat-${DateTime.now().microsecondsSinceEpoch}@songsetcentral.test';
       (await pb.superuser.post('users', {
         'email': email,
         'password': password,
@@ -109,7 +110,7 @@ void main() {
     );
 
     test('the config route stays open and reports the minimum', () async {
-      final r = await pb.guest.send('GET', '/api/setding/config');
+      final r = await pb.guest.send('GET', '/api/ssc/config');
       r.expectStatus(200);
       expect(r.json['minClientVersion'], '2.0.0');
     });
@@ -148,7 +149,7 @@ void main() {
       expect(r.status, 426);
       final own = await Client(pb, token).send(
         'POST',
-        '/api/setding/invites',
+        '/api/ssc/invites',
         body: {'organization': 'x'},
         headers: version('1.0.0'),
       );

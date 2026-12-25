@@ -4,17 +4,17 @@
 //
 // Runs only when tool/server-dist/release-test.sh (make release-gate, the
 // release workflow) passes the artifacts:
-//   SETDING_TEST_PREVIOUS_BUNDLE  the previous release's bundle
-//   SETDING_TEST_BUNDLE           the new bundle (else one built now)
-//   SETDING_TEST_PREVIOUS_IMAGE   the previous release's image (optional)
-//   SETDING_TEST_IMAGE            the new image (with the previous image)
+//   SSC_TEST_PREVIOUS_BUNDLE  the previous release's bundle
+//   SSC_TEST_BUNDLE           the new bundle (else one built now)
+//   SSC_TEST_PREVIOUS_IMAGE   the previous release's image (optional)
+//   SSC_TEST_IMAGE            the new image (with the previous image)
 @Timeout(Duration(minutes: 5))
 library;
 
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/dist.dart';
@@ -66,7 +66,7 @@ class _Seed {
   }
 
   Future<void> check(PocketBase pb, String version) async {
-    final config = await pb.guest.send('GET', '/api/setding/config');
+    final config = await pb.guest.send('GET', '/api/ssc/config');
     config.expectStatus(200);
     expect(config.json['serverVersion'], version);
 
@@ -100,12 +100,14 @@ class _Seed {
 }
 
 void main() {
-  final previousBundle = _env['SETDING_TEST_PREVIOUS_BUNDLE'] ?? '';
+  final previousBundle = _env['SSC_TEST_PREVIOUS_BUNDLE'] ?? '';
 
   test(
     'the new bundle takes over the data of the previous release',
     () async {
-      final work = await Directory.systemTemp.createTemp('setding-upgrade-');
+      final work = await Directory.systemTemp.createTemp(
+        'songsetcentral-upgrade-',
+      );
       addTearDown(() => work.delete(recursive: true));
       final next = await TestBundle.obtain(work, '9.8.7-upgradetest');
 
@@ -124,31 +126,33 @@ void main() {
       ).readAsStringSync().trim();
       expect(previousVersion, isNot(next.version));
 
-      // The example unit's command, with /opt/setding/current a link to the
+      // The example unit's command, with /opt/songsetcentral/current a link to the
       // bundle in use and the data in its own directory.
-      final unit = docExample(
-        'native',
-        'setding.service',
+      final unit = installFile(
+        'songsetcentral.service',
       ).replaceAll(RegExp(r'\\\n\s*'), ' ');
       final exec = unit
           .split('\n')
           .firstWhere((l) => l.startsWith('ExecStart='))
           .substring('ExecStart='.length)
           .trim()
+          .replaceFirst(r'$SSC_SERVE', '--http=127.0.0.1:8090')
           .split(RegExp(r'\s+'));
       final link = Link('${work.path}/current')..createSync(previous);
       String map(String a) => a
-          .replaceAll('/opt/setding/current', link.path)
-          .replaceAll('/var/lib/setding', '${work.path}/var');
+          .replaceAll('/opt/songsetcentral/current', link.path)
+          .replaceAll('/var/lib/songsetcentral', '${work.path}/var');
       Future<PocketBase> start() async => PocketBase.startInstalled(
         binary: map(exec.first),
         flags: exec.skip(2).map(map).toList(),
-        cleanup: await Directory.systemTemp.createTemp('setding-upgrade-run-'),
+        cleanup: await Directory.systemTemp.createTemp(
+          'songsetcentral-upgrade-run-',
+        ),
       );
 
       var pb = await start();
       final seed = await _Seed.write(pb);
-      final config = await pb.guest.send('GET', '/api/setding/config');
+      final config = await pb.guest.send('GET', '/api/ssc/config');
       expect(config.json['serverVersion'], previousVersion);
       await pb.stop();
 
@@ -159,28 +163,33 @@ void main() {
       await seed.check(pb, next.version);
     },
     skip: previousBundle.isEmpty
-        ? 'needs SETDING_TEST_PREVIOUS_BUNDLE (tool/server-dist/release-test.sh)'
+        ? 'needs SSC_TEST_PREVIOUS_BUNDLE (tool/server-dist/release-test.sh)'
         : false,
   );
 
-  final previousImage = _env['SETDING_TEST_PREVIOUS_IMAGE'] ?? '';
-  final image = _env['SETDING_TEST_IMAGE'] ?? '';
+  final previousImage = _env['SSC_TEST_PREVIOUS_IMAGE'] ?? '';
+  final image = _env['SSC_TEST_IMAGE'] ?? '';
 
   test(
     'the new image takes over the volume of the previous release',
     () async {
-      final work = await Directory.systemTemp.createTemp('setding-upgrade-');
+      final work = await Directory.systemTemp.createTemp(
+        'songsetcentral-upgrade-',
+      );
       addTearDown(() => work.delete(recursive: true));
       final next = await TestBundle.obtain(work, '9.8.7-upgradetest');
       final project =
-          'setding-upgrade-test-${DateTime.now().microsecondsSinceEpoch}';
+          'songsetcentral-upgrade-test-${DateTime.now().microsecondsSinceEpoch}';
       var port = 0;
-      final example = docExample('docker', 'docker-compose.yml');
+      final example = installFile('docker-compose.yml');
       final composeFile = '${work.path}/docker-compose.yml';
       void write(String img) => File(composeFile).writeAsStringSync(
         example
             .replaceFirst(RegExp(r'image: \S+'), 'image: $img')
-            .replaceFirst('"127.0.0.1:8090:8090"', '"127.0.0.1:$port:8090"'),
+            .replaceFirst(
+              RegExp(r'"\$\{SSC_LISTEN\S+:8090"'),
+              '"127.0.0.1:$port:8090"',
+            ),
       );
       Future<ProcessResult> compose(List<String> args) async {
         final r = await Process.run('docker', [
@@ -248,15 +257,15 @@ void main() {
       await compose([
         'exec',
         '-T',
-        'setding',
-        '/setding/pocketbase',
+        'songsetcentral',
+        '/songsetcentral/pocketbase',
         'superuser',
         'upsert',
         PocketBase.superuserEmail,
         PocketBase.superuserPassword,
         // As in the docs: the example sets the key, so the settings are
         // encrypted and every command needs the flag (#1621).
-        '--encryptionEnv=SETDING_SETTINGS_KEY',
+        '--encryptionEnv=SSC_SETTINGS_KEY',
       ]);
       var pb = await PocketBase.remote(baseUrl);
       final seed = await _Seed.write(pb);
@@ -271,7 +280,7 @@ void main() {
       await seed.check(pb, next.version);
     },
     skip: previousImage.isEmpty || image.isEmpty
-        ? 'needs SETDING_TEST_PREVIOUS_IMAGE and SETDING_TEST_IMAGE '
+        ? 'needs SSC_TEST_PREVIOUS_IMAGE and SSC_TEST_IMAGE '
               '(tool/server-dist/release-test.sh)'
         : false,
   );

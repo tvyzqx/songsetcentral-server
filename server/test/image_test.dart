@@ -3,11 +3,11 @@
 // compose file of the self-hosting docs (docker.mdx; only the image and the
 // host port replaced).
 //
-// With SETDING_TEST_IMAGE (and SETDING_TEST_BUNDLE, the bundle it was built
+// With SSC_TEST_IMAGE (and SSC_TEST_BUNDLE, the bundle it was built
 // from) it tests that release image instead (tool/server-dist/release-test.sh).
 //
 // Needs Docker with Compose. Without it the tests are skipped, unless
-// SETDING_REQUIRE_DOCKER=1 (make check-full, make release-gate), where they
+// SSC_REQUIRE_DOCKER=1 (make check-full, make release-gate), where they
 // fail instead.
 @Timeout(Duration(minutes: 5))
 library;
@@ -15,7 +15,7 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:setding_server/pocketbase_harness.dart';
+import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
 import 'support/dist.dart';
@@ -32,10 +32,10 @@ bool _dockerAvailable() {
   }
 }
 
-final _required = Platform.environment['SETDING_REQUIRE_DOCKER'] == '1';
+final _required = Platform.environment['SSC_REQUIRE_DOCKER'] == '1';
 final Object _skip = _required || _dockerAvailable()
     ? false
-    : 'Docker with Compose is not available (SETDING_REQUIRE_DOCKER=1 '
+    : 'Docker with Compose is not available (SSC_REQUIRE_DOCKER=1 '
           'makes this fail)';
 
 Future<ProcessResult> _run(String exe, List<String> args) async {
@@ -59,7 +59,7 @@ void main() {
       _run('docker', ['compose', '-p', project!, '-f', composeFile!, ...args]);
 
   Future<String> containerId() async =>
-      ((await compose(['ps', '-q', 'setding'])).stdout as String).trim();
+      ((await compose(['ps', '-q', 'songsetcentral'])).stdout as String).trim();
 
   Future<String> health() async =>
       ((await _run('docker', [
@@ -75,7 +75,7 @@ void main() {
     final deadline = DateTime.now().add(const Duration(seconds: 60));
     while (await health() != 'healthy') {
       if (DateTime.now().isAfter(deadline)) {
-        final logs = await compose(['logs', 'setding']);
+        final logs = await compose(['logs', 'songsetcentral']);
         fail('the container did not become healthy:\n${logs.stdout}');
       }
       await Future<void>.delayed(const Duration(seconds: 1));
@@ -84,14 +84,14 @@ void main() {
 
   setUpAll(() async {
     if (_skip != false) return;
-    work = await Directory.systemTemp.createTemp('setding-image-');
+    work = await Directory.systemTemp.createTemp('songsetcentral-image-');
     expect(_dockerAvailable(), isTrue, reason: 'Docker with Compose needed');
     bundle = await TestBundle.obtain(work, '9.8.7-imagetest');
     final id = DateTime.now().microsecondsSinceEpoch;
-    project = 'setding-image-test-$id';
-    image = Platform.environment['SETDING_TEST_IMAGE'] ?? '';
+    project = 'songsetcentral-image-test-$id';
+    image = Platform.environment['SSC_TEST_IMAGE'] ?? '';
     if (image.isEmpty) {
-      image = 'setding-server-test:$id';
+      image = 'songsetcentral-server-test:$id';
       builtImage = true;
       final build = await Process.run(
         '$_root/tool/server-dist/build-image.sh',
@@ -101,9 +101,9 @@ void main() {
       expect(build.exitCode, 0, reason: '${build.stdout}${build.stderr}');
     }
 
-    final example = docExample('docker', 'docker-compose.yml');
+    final example = installFile('docker-compose.yml');
     final imageLine = RegExp(r'image: \S+');
-    final portLine = RegExp(r'"127\.0\.0\.1:8090:8090"');
+    final portLine = RegExp(r'"\$\{SSC_LISTEN\S+:8090"');
     expect(example, contains(imageLine));
     expect(example, contains(portLine));
     composeFile = '${work.path}/docker-compose.yml';
@@ -130,13 +130,13 @@ void main() {
     await compose([
       'exec',
       '-T',
-      'setding',
-      '/setding/pocketbase',
+      'songsetcentral',
+      '/songsetcentral/pocketbase',
       'superuser',
       'upsert',
       PocketBase.superuserEmail,
       PocketBase.superuserPassword,
-      '--encryptionEnv=SETDING_SETTINGS_KEY',
+      '--encryptionEnv=SSC_SETTINGS_KEY',
     ]);
   });
 
@@ -178,20 +178,26 @@ void main() {
     );
     expect((config['Healthcheck'] as Map)['Test'], [
       'CMD',
-      '/setding/pocketbase',
+      '/songsetcentral/pocketbase',
       'healthcheck',
-      '--encryptionEnv=SETDING_SETTINGS_KEY',
+      '--dev=false',
+      '--encryptionEnv=SSC_SETTINGS_KEY',
     ]);
-    expect((config['Volumes'] as Map).keys, contains('/setding/pb_data'));
+    expect(
+      (config['Volumes'] as Map).keys,
+      contains('/songsetcentral/pb_data'),
+    );
   }, skip: _skip);
 
   test('serves the API, the version and the web client', () async {
     final pb = await PocketBase.remote(baseUrl);
     addTearDown(pb.stop);
-    final config = await pb.guest.send('GET', '/api/setding/config');
+    final config = await pb.guest.send('GET', '/api/ssc/config');
     config.expectStatus(200);
     expect(config.json['serverVersion'], bundle.version);
     expect(config.json['registration'], 'invite_only');
+    // An empty server shows its setup page first (setup_test.dart).
+    await pb.signUp();
     final page = await pb.guest.send('GET', '/');
     page.expectStatus(200);
     expect(page.raw.body, bundle.index);
@@ -210,7 +216,7 @@ void main() {
     );
     expect(changes.map((s) => s['id']), contains(song['id']));
 
-    await compose(['restart', 'setding']);
+    await compose(['restart', 'songsetcentral']);
     await waitHealthy();
     pb = await PocketBase.remote(baseUrl);
     final kept = await pb.superuser.view('songs', song['id'] as String);
@@ -223,23 +229,50 @@ void main() {
     final invite = await compose([
       'exec',
       '-T',
-      'setding',
-      '/setding/pocketbase',
+      'songsetcentral',
+      '/songsetcentral/pocketbase',
       'founder-invite',
       'Music',
       'school',
-      '--encryptionEnv=SETDING_SETTINGS_KEY',
+      '--encryptionEnv=SSC_SETTINGS_KEY',
     ]);
     expect('${invite.stdout}${invite.stderr}', contains('"token"'));
     final check = await compose([
       'exec',
       '-T',
-      'setding',
-      '/setding/pocketbase',
+      'songsetcentral',
+      '/songsetcentral/pocketbase',
       'healthcheck',
-      '--encryptionEnv=SETDING_SETTINGS_KEY',
+      '--encryptionEnv=SSC_SETTINGS_KEY',
     ]);
     expect('${check.stdout}${check.stderr}', contains('healthy'));
+  }, skip: _skip);
+
+  test('makes its key itself and restores a backup as documented', () async {
+    final pb = await PocketBase.remote(baseUrl);
+    addTearDown(pb.stop);
+    final f = await BandFixture.create(pb);
+    final before = await f.createSong(f.admin, title: 'Before');
+    const program = '/songsetcentral/pocketbase';
+    await compose(['exec', '-T', 'songsetcentral', program, 'backup', 'probe']);
+    final after = await f.createSong(f.admin, title: 'After');
+    await compose(['stop']);
+    final restore = await compose([
+      'run', '--rm', '-T', 'songsetcentral', 'restore', 'probe', //
+    ]);
+    expect('${restore.stdout}${restore.stderr}', contains('restored: probe'));
+    await compose(['up', '-d']);
+    await waitHealthy();
+    final again = await PocketBase.remote(baseUrl);
+    addTearDown(again.stop);
+    (await again.superuser.view(
+      'songs',
+      before['id'] as String,
+    )).expectStatus(200);
+    (await again.superuser.view(
+      'songs',
+      after['id'] as String,
+    )).expectStatus(404);
   }, skip: _skip);
 
   test('a backup is written into the volume', () async {

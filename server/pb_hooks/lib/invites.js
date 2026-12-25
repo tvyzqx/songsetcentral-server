@@ -1,6 +1,6 @@
 // Invitation links (ADR-0005, ADR-0017). A link is
 // `<app URL>/invite/<token>`; the server finds a token by its SHA-256 hash
-// and keeps the token itself only encrypted with `SETDING_INVITE_KEY`, so
+// and keeps the token itself only encrypted with `SSC_INVITE_KEY`, so
 // the people who manage links can show an active one again. Links are valid for 7 days, can be used several times, can be
 // revoked, and always grant the member role of the organization.
 //
@@ -54,7 +54,7 @@ function isBandMember(app, userId, bandId) {
 const LOCAL_URL = "http://127.0.0.1:8090";
 
 /// Public base URL of the server: the application URL from the settings
-/// (https://api.setding.app in production), or the local default address.
+/// (https://api.songsetcentral.example in production), or the local default address.
 /// Never the request's Host header, which the client controls.
 function baseUrl(app) {
   const url = (app.settings().meta.appURL || "").trim();
@@ -91,15 +91,13 @@ function newToken() {
   return $security.randomString(TOKEN_LENGTH);
 }
 
-/// The secret for stored tokens: `SETDING_INVITE_KEY`
-/// (`/etc/setding/setding.env` on the owner's servers, or the container's
-/// environment); the server does not start without it (ADR-0063).
+/// The secret for stored tokens: `SSC_INVITE_KEY` or the key the server made
+/// at its first start (lib/keys.js).
 function inviteSecret() {
-  return $os.getenv("SETDING_INVITE_KEY") || "";
+  return require(`${__hooks}/lib/keys.js`).inviteKey();
 }
 
-/// Marks a `token_enc` encrypted with [tokenKey] (base64 has no ":"); values
-/// without it use [legacyTokenKey].
+/// Marks a `token_enc` encrypted with [tokenKey] (base64 has no ":").
 const TOKEN_ENC_PREFIX = "v2:";
 
 /// AES-256 key for stored tokens (issue #1200): HMAC-SHA256 of the secret,
@@ -110,19 +108,12 @@ const TOKEN_ENC_PREFIX = "v2:";
 function tokenKey() {
   const secret = inviteSecret();
   if (!secret) return "";
-  const digest = $security.hs256("setding-invite-key-v2", secret);
+  const digest = $security.hs256("songsetcentral-invite-key-v2", secret);
   let key = "";
   for (let i = 0; i < digest.length; i += 2) {
     key += String.fromCharCode(parseInt(digest.substr(i, 2), 16) & 0x7f);
   }
   return key;
-}
-
-/// The key of links stored before issue #1200: the first 32 hex characters
-/// of a SHA-256 (128 bits). Only used to read them.
-function legacyTokenKey() {
-  const secret = inviteSecret();
-  return secret ? $security.sha256("setding-invite:" + secret).substring(0, 32) : "";
 }
 
 /// Sets the hash and, with a key, the encrypted token of a new invitation.
@@ -133,34 +124,26 @@ function setToken(invite, token) {
 }
 
 /// The token of an invitation, or "" when it cannot be shown (created
-/// before tokens were stored, without a key, or with another key). Reads
-/// both the current and the legacy format (issue #1200).
+/// before tokens were stored, without a key, or with another key).
 function storedToken(invite) {
   const enc = invite.getString("token_enc");
   if (!enc) return "";
-  const legacy = !enc.startsWith(TOKEN_ENC_PREFIX);
-  const key = legacy ? legacyTokenKey() : tokenKey();
-  if (!key) return "";
+  const key = tokenKey();
+  if (!key || !enc.startsWith(TOKEN_ENC_PREFIX)) return "";
   try {
-    const token = $security.decrypt(legacy ? enc : enc.substring(TOKEN_ENC_PREFIX.length), key);
+    const token = $security.decrypt(enc.substring(TOKEN_ENC_PREFIX.length), key);
     return $security.sha256(token) === invite.getString("token_hash") ? token : "";
   } catch (_) {
     return "";
   }
 }
 
-/// Whether the stored token of an invitation is in the legacy format.
-function hasLegacyToken(invite) {
-  const enc = invite.getString("token_enc");
-  return !!enc && !enc.startsWith(TOKEN_ENC_PREFIX);
-}
-
 /// Invitation tokens in request paths, replaced in the request log
 /// (issue #1200): the landing page, the preview and redeeming. The link
-/// route (`/api/setding/invites/<id>/link`) has a record id, no token.
+/// route (`/api/ssc/invites/<id>/link`) has a record id, no token.
 const TOKEN_PATHS = [
   /^(\/invite\/)[^/]+(\/?)$/,
-  /^(\/api\/setding\/invites\/)[^/]+((?:\/redeem)?\/?)$/,
+  /^(\/api\/ssc\/invites\/)[^/]+((?:\/redeem)?\/?)$/,
   // The operator's decision links of organization requests (ADR-0079).
   /^(\/organization-request\/)[^/]+(\/?)$/,
   // The links of account mails (lib/account_links.js, issue #1801).
@@ -281,22 +264,31 @@ function create(e) {
       });
     }
   }
-  const token = newToken();
-  const expires = expiry();
-  const invite = new Record(e.app.findCollectionByNameOrId("invites"));
-  invite.set("organization", orgId);
-  if (bandId) invite.set("band", bandId);
-  if (contactId) invite.set("contact", contactId);
-  setToken(invite, token);
-  invite.set("expires", expires);
-  invite.set("created_by", userId);
-  e.app.save(invite);
-  return e.json(200, {
-    id: invite.id,
-    token: token,
-    url: baseUrl(e.app) + "/invite/" + token,
-    expires: invite.getDateTime("expires").string(),
+  const issued = issue(e.app, {
+    organization: orgId,
+    band: bandId,
+    contact: contactId,
+    created_by: userId,
   });
+  return e.json(200, {
+    id: issued.id,
+    token: issued.token,
+    url: baseUrl(e.app) + "/invite/" + issued.token,
+    expires: issued.expires,
+  });
+}
+
+/// Saves a new invitation with [fields] and returns its id, token and expiry.
+function issue(app, fields) {
+  const token = newToken();
+  const invite = new Record(app.findCollectionByNameOrId("invites"));
+  for (const name of Object.keys(fields)) {
+    if (fields[name]) invite.set(name, fields[name]);
+  }
+  setToken(invite, token);
+  invite.set("expires", expiry());
+  app.save(invite);
+  return { id: invite.id, token: token, expires: invite.getDateTime("expires").string() };
 }
 
 /// Whether a band or organization membership stops being an active admin
@@ -357,11 +349,6 @@ function link(e) {
     throw new ApiError(409, "The link of this invitation is not stored.", {
       token: new ValidationError("not_stored", "The link of this invitation is not stored."),
     });
-  }
-  if (hasLegacyToken(invite)) {
-    // Re-encrypted with the current key once it was read (issue #1200).
-    setToken(invite, token);
-    e.app.save(invite);
   }
   return e.json(200, {
     id: invite.id,
@@ -576,40 +563,37 @@ function escapeHtml(text) {
 
 const TEXTS = {
   de: {
-    title: "Einladung zu setDING",
-    invited: (org) => `Du bist eingeladen, ${org} auf setDING beizutreten.`,
-    found: (org) => `Du bist eingeladen, die Organisation ${org} auf setDING zu gründen.`,
-    open: "In setDING öffnen",
+    title: "Einladung zu SongSetCentral",
+    invited: (org) => `Du bist eingeladen, ${org} auf SongSetCentral beizutreten.`,
+    found: (org) => `Du bist eingeladen, die Organisation ${org} auf SongSetCentral zu gründen.`,
+    open: "In SongSetCentral öffnen",
     browser: "Im Browser öffnen",
-    browserHint: "Oder ohne Installation im Browser verwalten:",
+    browserHint: "Oder ohne Installation im Browser:",
     install:
-      "Noch keine App? Installiere setDING, öffne dann diesen Link nochmals " +
-      "oder füge ihn in der App unter «Bands → Beitreten» ein.",
+      "Noch keine App? Installiere SongSetCentral, öffne dann diesen Link nochmals " +
+      "oder füge ihn in der App unter „Team → Verbinden“ ein.",
     invalid: "Diese Einladung ist ungültig, abgelaufen oder widerrufen. Bitte um einen neuen Link.",
   },
   en: {
-    title: "Invitation to setDING",
-    invited: (org) => `You are invited to join ${org} on setDING.`,
-    found: (org) => `You are invited to found the organization ${org} on setDING.`,
-    open: "Open in setDING",
+    title: "Invitation to SongSetCentral",
+    invited: (org) => `You are invited to join ${org} on SongSetCentral.`,
+    found: (org) => `You are invited to found the organization ${org} on SongSetCentral.`,
+    open: "Open in SongSetCentral",
     browser: "Open in the browser",
-    browserHint: "Or manage without installing, in the browser:",
+    browserHint: "Or without installing, in the browser:",
     install:
-      "No app yet? Install setDING, then open this link again " +
-      "or paste it in the app under “Bands → Join”.",
+      "No app yet? Install SongSetCentral, then open this link again " +
+      "or paste it in the app under “Collaborate → Connect”.",
     invalid: "This invitation is invalid, expired or revoked. Please ask for a new link.",
   },
 };
 
 /// Landing page for people who open a link without the app (ADR-0005).
-/// On the web client's hostname the link opens the web client instead,
-/// which takes the token from the URL (ADR-0018).
+/// It offers the app and, when the web app is installed here, the browser. The
+/// web app gets the token after a "#", which browsers do not send, so it
+/// appears in no log.
 function landing(e) {
   const web = require(`${__hooks}/lib/web.js`);
-  if (web.isWebHost(e)) {
-    const html = web.index();
-    if (html !== null) return e.html(200, html);
-  }
   const lang = (e.request.header.get("Accept-Language") || "").toLowerCase();
   const t = lang.indexOf("de") === 0 ? TEXTS.de : TEXTS.en;
   const token = e.request.pathValue("token");
@@ -621,11 +605,11 @@ function landing(e) {
     const org = organizationOf(e.app, invite);
     body =
       `<p>${escapeHtml(isFounder(invite) ? t.found(org.name) : t.invited(org.name))}</p>` +
-      `<p><a class="button" href="setding://invite/${escapeHtml(token)}">${escapeHtml(t.open)}</a></p>` +
+      `<p><a class="button" href="${escapeHtml(appLink(e.app, token))}">${escapeHtml(t.open)}</a></p>` +
       `<p class="hint">${escapeHtml(t.install)}</p>` +
-      (web.available()
+      (web.index() !== null
         ? `<p class="hint">${escapeHtml(t.browserHint)}</p>` +
-          `<p><a class="button secondary" href="${escapeHtml(web.webUrl())}/invite/${escapeHtml(token)}">` +
+          `<p><a class="button secondary" href="${escapeHtml(web.webUrl())}/#/join/${escapeHtml(token)}">` +
           `${escapeHtml(t.browser)}</a></p>`
         : "");
   }
@@ -649,12 +633,18 @@ function landing(e) {
   );
 }
 
-const PACKAGE = "app.setding";
+/// The link that opens the app: it names the server as well, because the app
+/// is not bound to one (several servers in one app, KONZEPT 4b).
+function appLink(app, token) {
+  return `songsetcentral://invite/${token}?server=${encodeURIComponent(baseUrl(app))}`;
+}
 
-/// Android App Links verification; needs SETDING_ANDROID_CERT_SHA256 (one
+const PACKAGE = "app.tvelope.songsetcentral";
+
+/// Android App Links verification; needs SSC_ANDROID_CERT_SHA256 (one
 /// or more comma-separated SHA-256 fingerprints of the signing certificate).
 function assetLinks(e) {
-  const prints = ($os.getenv("SETDING_ANDROID_CERT_SHA256") || "")
+  const prints = ($os.getenv("SSC_ANDROID_CERT_SHA256") || "")
     .split(",")
     .map((s) => s.trim())
     .filter((s) => s);
@@ -665,9 +655,9 @@ function assetLinks(e) {
   }]);
 }
 
-/// iOS Universal Links verification; needs SETDING_APPLE_TEAM_ID.
+/// iOS Universal Links verification; needs SSC_APPLE_TEAM_ID.
 function appleAppSiteAssociation(e) {
-  const team = ($os.getenv("SETDING_APPLE_TEAM_ID") || "").trim();
+  const team = ($os.getenv("SSC_APPLE_TEAM_ID") || "").trim();
   if (!team) throw new NotFoundError();
   return e.json(200, {
     applinks: {
@@ -689,6 +679,7 @@ module.exports = {
   lostAdmin,
   revokeLostRights,
   create,
+  issue,
   createFounder,
   link,
   preview,
