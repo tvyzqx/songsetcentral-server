@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: in Arbeit seit 2026-12-25 21:20** (langer Lauf für 0.1.4: Ansichten, Gemeinsam arbeiten, Alltag; bei „in Arbeit seit …“ keine zweite Sitzung beginnen)
+**Status: frei** (0.1.4 veröffentlicht und live seit 2026-12-25 23:38; bei „in Arbeit seit …“ keine zweite Sitzung beginnen)
 
 | Etappe | Stand | Beleg |
 |---|---|---|
@@ -25,25 +25,25 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 **Nicht geprüft:** echte iPhones, Android-Geräte, Windows- und Mac-Rechner; automatisches https mit echter Domain; ARM-Paket auf echtem Gerät.
 
 - App: `main`, Repo öffentlich, Lizenz MIT mit Commons Clause. Worktree `/opt/songsetcentral-zentrale` (losgelöst auf `origin/main`); neue Arbeit auf einem neuen Zweig
-- Server: `main`, Repo öffentlich, Version 0.1.3 veröffentlicht (2026-12-25). Image baut `.github/workflows/image.yml` beim Veröffentlichen
+- Server: `main`, Repo öffentlich, Version 0.1.4 veröffentlicht (2026-12-25). Image baut `.github/workflows/image.yml` beim Veröffentlichen
 - Zweig `feature/rechtslinks` in **beiden** Repos (2026-12-25, inzwischen in `main`, für 0.1.1): Links auf Impressum und Datenschutz über `SSC_IMPRINT_URL` und `SSC_PRIVACY_URL`, sichtbar bei Anmeldung, unter Profil, auf Einrichtungs-, Einladungs- und Passwortseite. Gesamtläufe: App 658 grün, Server 839 grün und 2 übersprungen; im Browser bei Desktop- und Handybreite geprüft (`b_recht.js`, `b_recht2.js`)
 - Geprüft für 0.1.1: Server 839 grün; Aktualisierung von 0.1.0 mit Daten als Paket und als Image grün (`upgrade_test`, die zwei sonst übersprungenen Tests; Umgebungsvariablen `SSC_TEST_PREVIOUS_BUNDLE`, `SSC_TEST_BUNDLE`, `SSC_TEST_PREVIOUS_IMAGE`, `SSC_TEST_IMAGE`); alle Seiten im Browser mit `design.sh` ohne Fehler; App-Code seit dem Lauf mit 681 Tests unverändert
 - Zuvor geprüft (0.1.0): App 653 Tests grün, Server 836 grün und 2 übersprungen, Zwei-Personen-Ablauf und PDF-Ansicht im Browser gegen das fertige Image
-- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.3, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. **Solange das Image in ghcr.io privat ist**, kann der VPS es nicht laden: vor dem Stoppen lokal aus dem Release-Paket bauen (`BUNDLE=… IMAGE=ghcr.io/tvyzqx/songsetcentral-server:<version> tool/server-dist/build-image.sh`), dann `docker compose up -d --pull never`
+- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.4, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. **Solange das Image in ghcr.io privat ist**, kann der VPS es nicht laden: vor dem Stoppen lokal aus dem Release-Paket bauen (`BUNDLE=… IMAGE=ghcr.io/tvyzqx/songsetcentral-server:<version> tool/server-dist/build-image.sh`), dann `docker compose up -d --pull never`
 - Voller Serverlauf: `/root/arbeit-ssc-neutral/skripte/volltest.sh <name>` (braucht `zip` aus `/root/arbeit-ssc-neutral/werkzeug`, nicht installiert)
 - Vor dem Merge geprüft: App 4eb4b96 mit 646 Tests grün; Server seit dem Gesamtlauf nur Dokumente geändert, nicht erneut gelaufen
 - Umgebung: `. /opt/toolchains/env.sh`
 - Testserver: `/root/arbeit-ssc-neutral/skripte/testzentrale.sh <port> <name>` (nur 127.0.0.1), beenden mit `… <port> <name> stop`
 - Browser: `/root/arbeit-ssc-neutral/skripte/browser.sh <skript.js>` (läuft als `nobody`), Helfer `lib_b.js`; ganzer Ablauf mit frischer Zentrale: `e2e.sh b_e5.js`
 
-**Nächster Schritt:** Zentrale unter https://ssc.t-velope.cc/setup einrichten, Xcode-Cloud-Workflow in Xcode anlegen (App-Eintrag und App-ID gibt es, `ios/ci_scripts/ci_post_clone.sh` liegt bereit, noch kein Lauf), dann iPhone-Test nach `docs/IPHONE-TEST.md`.
+**Nächster Schritt:** Zentrale unter https://ssc.t-velope.cc/setup einrichten, Xcode-Cloud-Workflow in Xcode anlegen (App-Eintrag und App-ID gibt es, `ios/ci_scripts/ci_post_clone.sh` liegt bereit, noch kein Lauf), dann Rundgang nach [`docs/PRUEFLISTE.md`](PRUEFLISTE.md).
 
 Nachgeprüft am 2026-12-25: Zentrale noch nicht eingerichtet (0 Benutzer), Image in ghcr.io noch nicht öffentlich, bei Apple kein Xcode-Cloud-Produkt und kein Build. Den ersten Workflow kann nur Xcode anlegen, nicht die Schnittstelle.
 
 **Danach, der Reihe nach:**
 
 1. „Passwort vergessen“ auf der Live-Zentrale mit dem eigenen Konto testen. Der Versand ist eingerichtet (eigenes Postfach, Port 465), aber es ging noch keine E-Mail hinaus.
-2. Geänderte Datenschutzerklärung freigeben (Entwurf `docs/entwuerfe/datenschutz-0.1.3.md`): Die veröffentlichte Fassung nennt für „Konto löschen“ noch den Weg per E-Mail.
+2. Geänderte Datenschutzerklärung freigeben, **vor den ersten fremden Konten** (Entwürfe `docs/entwuerfe/datenschutz-0.1.3.md` und `datenschutz-0.1.4.md`): Die veröffentlichte Fassung sagt noch, Termine, Umfragen und Anmerkungen blieben auf dem Gerät, und nennt für „Konto löschen“ den Weg per E-Mail.
 
 Erledigt am 2026-12-25: Datenschutzerklärung (de/en) freigegeben und veröffentlicht, feste Adresse https://t-velope.cc/songsetcentral/privacy/ (leitet nach Browsersprache weiter; Quelle im Homepage-Repo `src/pages/[lang]/songsetcentral/privacy.astro`); 0.1.1 veröffentlicht und live.
 
@@ -73,6 +73,30 @@ Erledigt am 2026-12-25: Datenschutzerklärung (de/en) freigegeben und veröffent
 - Neue Helfer in `/root/arbeit-ssc-neutral/skripte`: `app-voll.sh <name>` (Web-Bau, Analyse, alle Tests im eigenen Worktree), `push-gruen.sh`, `ft.sh` (gezielte Tests, knappe Ausgabe), `mont.sh` (Bilder nebeneinander), `b_store.js` (Store-Bilder).
 - Neuere Datenbank: App-Schema 6, Server-Migration `1800400000_archived_sets`.
 
+**Zweiter langer Lauf (2026-12-25 nachts, 0.1.4 veröffentlicht und live):** alle 21 Themen fertig. Was nur ein Mensch prüfen kann, steht in der [Prüfliste](PRUEFLISTE.md).
+
+| Nr. | Thema | Geprüft |
+|---|---|---|
+| 1–3 | Akkorde als eigene Ebene, Ebenen und fertige Ansichten, „So lese ich“ | `song_score_layers_test.dart`, Browser (`b_a1.js`) |
+| 4–5 | Gitarrenansicht, Text und Akkorde an den Noten | `song_score_layers_test.dart`, `studio_design_test.dart`, Browser |
+| 6 | Text und Noten als ein Song: Paare, Silben, „Bitte ansehen“, Trennen | `song_merge_test.dart`, `song_join_test.dart`, Messung in [ZUSAMMENFUEHREN.md](ZUSAMMENFUEHREN.md), Browser (`b_a1.js`, `b_a2.js`) |
+| 7, 16 | Bühne mit Noten und PDF, Tipp, Pedal, halbe Seiten | `stage_pages_test.dart`, Browser (`b_a5.js`); **echtes Pedal nicht geprüft** |
+| 8, 15 | Ansicht drucken, Ablaufplan de/en in jeder Schrift | `pdf_texts_test.dart`, PDF angesehen |
+| 9–10 | Termine, Proben, Umfragen | `calendar_test.dart` (Leitung, Planer, Mitglied, Fremder, andere Gruppe, Gast), `sync/calendar_sync_test.dart`, auch gegen Zentrale 0.1.3; Browser mit zwei Personen (`b_a4.js`, nur ein Termin) |
+| 11–12 | Setlisten duplizieren, Vorlage, Termin; Papierkorb | Tests, Browser (`b_a4.js`, `b_a5.js`) |
+| 13 | Stift-Anmerkungen zwischen eigenen Geräten | `sync/calendar_sync_test.dart`; **Apple Pencil nicht geprüft** |
+| 14 | Silben unter engen Noten | Browser bei 390 Pixeln |
+| 17–18 | Doppelte Dateien, Filter, Mehrfachauswahl | `duplicates_test.dart`, `import_queue_test.dart`, Browser (`b_a5.js`) |
+| 19 | 1000 Songs, 100 Setlisten | `large_library_test.dart` (gibt die Zeiten aus) |
+| 20–21 | Bedienbarkeit, Hilfe | `studio_design_test.dart` auf jeder Seite; **VoiceOver nicht geprüft** |
+
+- Gesamtläufe: App 804 grün (8c3dc23), Server 869 grün; je 2 übersprungen. Die beiden Update-Tests einzeln grün für 0.1.2 → 0.1.4 und 0.1.3 → 0.1.4, als Paket und Image. `design.sh b_design14.js` ohne Fehler.
+- Datenbank der App: Schema 7. `db_upgrade_test.dart` aktualisiert eine Datenbank der Vorversion mit Inhalt in jeder Tabelle und vergleicht jede Spalte. Bei der nächsten Schemaänderung das alte Schema ebenso ablegen.
+- Server-Migration `1800500000_group_calendar`.
+- In der Durchsicht gefunden und behoben: Antworten blieben stehen, wenn ein Termin endgültig gelöscht wurde; „Rückgängig“ nahm Striche eines anderen Geräts weg; Symbole in Menüs waren weiß auf weiß; die letzte Notenseite der Bühne schnitt eine Zeile an.
+- Sicherung vor dem Update: `/var/backups/umzug/2026-12-25/ssc-0.1.4/daten.tgz`, dazu die eigene der Zentrale (`before_update_…_from_0_1_3.zip`) und `docker-compose.yml.bak-2026-12-25-0.1.4`.
+- Neue Helfer: `web-schnell.sh`, `b_a1.js` bis `b_a6.js`, `b_design14.js` (ersetzt `b_design.js`), `design-lang.sh`.
+
 **Neues Design (2026-12-25, seit 2026-12-25 in `main`, samt `feature/rechtslinks`):**
 
 - Vorlage von Thomas umgesetzt; Regeln, Abweichungen und Vorschläge: `docs/DESIGN.md` im App-Repo. Kein neues Paket, keine Änderung an Datenbank, Abgleich oder Server
@@ -91,6 +115,6 @@ Erledigt am 2026-12-25: Datenschutzerklärung (de/en) freigegeben und veröffent
 | 4 | Web-App und Zentrale auf dem VPS | läuft, Einrichtung offen |
 | 5 | Fehler bei setDING melden | erledigt: setDING/setDING#1958. Die langsamen Zugriffsregeln betrafen nur unser erweitertes Schema, nicht das Original (81 ms bei 100 Personen) |
 
-**Offen (klein):** Audio, Video und Links werden nicht geteilt; Stift-Anmerkungen ohne Abgleich; Silben unter engen Noten stoßen auf schmalen Geräten manchmal aneinander; Ablaufplan-PDF nur englisch beschriftet.
+**Offen (klein):** Audio, Video und Links werden nicht geteilt; zusammengeführte Noten bleiben auf dem Gerät, jedes Gerät führt selbst zusammen; im Browser schließt Escape das Blatt „Ansicht und Tonart“ nicht, wenn die Vorlesefunktion an ist (schon in 0.1.3 so, „Schließen“ geht).
 
 Bleibt liegen: Testskripte `/root/arbeit-ssc-neutral/skripte`, fertige Pakete `/root/arbeit-ssc-neutral/pakete`, `zip` in `/root/arbeit-ssc-neutral/werkzeug`, PocketBase in `/root/.cache/songsetcentral`, Testbrowser `/tmp/ssc-browser`. Es laufen keine Testdienste oder Container.
