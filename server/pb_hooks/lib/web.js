@@ -39,8 +39,7 @@ function available() {
 ///   attachments, PDF pages);
 /// - connections to this origin (the API and its realtime SSE: the web
 ///   client calls the API on the hostname it was loaded from, ADR-0018),
-///   blob: and data:, and fonts.gstatic.com, where Flutter loads the Noto
-///   fallback fonts for characters the bundled fonts lack;
+///   blob: and data:. Flutter's fallback fonts come from here too;
 /// - never framed (frame-ancestors 'none'), no plugins, base and form
 ///   targets only this origin.
 const CSP = [
@@ -49,9 +48,9 @@ const CSP = [
   "worker-src 'self' blob:",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
-  "font-src 'self' data: https://fonts.gstatic.com",
+  "font-src 'self' data:",
   "media-src 'self' data: blob:",
-  "connect-src 'self' data: blob: https://fonts.gstatic.com",
+  "connect-src 'self' data: blob:",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
