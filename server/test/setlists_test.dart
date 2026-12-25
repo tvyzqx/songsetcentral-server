@@ -195,6 +195,53 @@ void main() {
     expect(r.status, 400);
   });
 
+  test('who may change a set archives it for the group, nobody else', () async {
+    final f = await BandFixture.create(pb);
+    final planner = await f.addPlanner();
+    final set = await f.admin.post('setlists', {'band': f.id, 'name': 'Gig'});
+    set.expectStatus(200);
+    expect(set.json['archived'], isFalse);
+    final id = set.json['id'] as String;
+    Future<Object?> archived() async =>
+        (await pb.superuser.view('setlists', id)).json['archived'];
+
+    for (final user in [f.member, f.outsider, pb.guest]) {
+      final r = await user.patch('setlists', id, {
+        'archived': true,
+        'revision': set.json['revision'],
+      });
+      expect(r.status, anyOf(400, 401, 403, 404));
+      expect(await archived(), isFalse);
+    }
+    (await planner.patchSet(id, {'archived': true})).expectStatus(200);
+    // Only out of the lists: the group still reads it and may change it.
+    expect((await f.member.view('setlists', id)).json['archived'], isTrue);
+    expect((await f.outsider.view('setlists', id)).status, 404);
+    for (final user in [f.member, f.outsider, pb.guest]) {
+      final r = await user.patch('setlists', id, {
+        'archived': false,
+        'revision': set.json['revision'],
+      });
+      expect(r.status, anyOf(400, 401, 403, 404));
+      expect(await archived(), isTrue);
+    }
+    (await f.admin.patchSet(id, {'archived': false})).expectStatus(200);
+    expect(await archived(), isFalse);
+  });
+
+  test('an app that does not know the archive leaves it as it is', () async {
+    final f = await BandFixture.create(pb);
+    final set = await f.admin.post('setlists', {
+      'band': f.id,
+      'name': 'Gig',
+      'archived': true,
+    });
+    set.expectStatus(200);
+    final r = await f.admin.patchSet(set.json['id'], {'name': 'Big gig'});
+    r.expectStatus(200);
+    expect(r.json['archived'], isTrue);
+  });
+
   test('sets cannot be moved to another band', () async {
     final f = await BandFixture.create(pb);
     final other = await BandFixture.create(pb);

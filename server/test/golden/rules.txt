@@ -727,6 +727,7 @@ fields:
   lineup_contacts relation collectionId=contacts maxSelect=200
   extra_dates json maxSize=4000
   field_revs json hidden=true maxSize=5000
+  archived bool
 
 ## song_reports (base)
 
