@@ -170,6 +170,33 @@ void main() {
       }
     });
 
+    test('replies go with what is purged from the trash', () async {
+      for (final (field, c) in [
+        ('event', 'events'), ('rehearsal', 'rehearsals'), ('poll', 'polls'),
+      ]) {
+        final one = await make(c), kept = await make(c);
+        final to = c == 'polls' ? 'poll_answers' : 'event_replies';
+        final made = [
+          for (final target in [one, kept])
+            await f.member.post(to, {
+              ...reply(f.member, field, target['id']),
+              if (c == 'polls') 'answers': {'a': 'yes'},
+            }),
+        ];
+        for (final r in made) {
+          r.expectStatus(200);
+        }
+        (await f.admin.patch(c, one['id'],
+            {'deleted': true, 'revision': one['revision']})).expectStatus(200);
+        expect(await ids(pb.superuser, to), contains(made[0].json['id']));
+        (await f.admin.patch(c, one['id'], {'deleted': true, 'purged': true}))
+            .expectStatus(200);
+        final left = await ids(pb.superuser, to);
+        expect(left, isNot(contains(made[0].json['id'])));
+        expect(left, contains(made[1].json['id']));
+      }
+    });
+
     test('nobody else replies or reads', () async {
       final one = await make('events');
       final r = await f.member.post('event_replies', reply(f.member, 'event', one['id']));

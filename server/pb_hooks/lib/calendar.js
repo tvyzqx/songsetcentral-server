@@ -76,4 +76,14 @@ function clear(record) {
   }
 }
 
-module.exports = { CONTENT, sameBand, checkReply, checkPoll, clear };
+/// Deletes the replies to a purged date, rehearsal or poll.
+function deleteReplies(app, record) {
+  const name = record.collection().name;
+  const field = Object.keys(TARGETS).find((f) => TARGETS[f] === name);
+  const replies = app.findRecordsByFilter(
+    name === "polls" ? "poll_answers" : "event_replies", `${field} = {:id}`, "", 0, 0, { id: record.id },
+  );
+  for (const reply of replies) app.delete(reply);
+}
+
+module.exports = { CONTENT, sameBand, checkReply, checkPoll, clear, deleteReplies };

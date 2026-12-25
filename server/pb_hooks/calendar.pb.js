@@ -45,3 +45,10 @@ onRecordUpdateRequest((e) => {
     e.next();
   });
 }, "events", "rehearsals", "polls");
+
+// Who came and what they answered goes for good with a purged date.
+onRecordUpdateExecute((e) => {
+  const purging = e.record.getBool("purged") && !e.record.original().getBool("purged");
+  e.next();
+  if (purging) require(`${__hooks}/lib/calendar.js`).deleteReplies(e.app, e.record);
+}, "events", "rehearsals", "polls");
