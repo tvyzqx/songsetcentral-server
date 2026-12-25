@@ -33,8 +33,10 @@ def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     page, title = sys.argv[1:]
-    de = block(DOCS / 'self-hosting' / f'{page}.mdx', title)
     en = block(DOCS / 'en' / 'self-hosting' / f'{page}.mdx', title)
+    german = DOCS / 'self-hosting' / f'{page}.mdx'
+    # The German pages were not part of the archive this repository started from.
+    de = block(german, title) if german.exists() else en
     if de != en:
         sys.exit(f'doc-example: "{title}" differs between the German and the English page {page}.mdx')
     sys.stdout.write(de)
