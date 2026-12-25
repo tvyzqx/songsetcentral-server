@@ -1,82 +1,111 @@
 #!/usr/bin/env bash
-# Installiert oder aktualisiert die SongSetCentral-Zentrale auf Linux mit systemd.
-#
-#   sudo bash install.sh                            eigenes Netz: http://<Adresse>:8090
-#   sudo bash install.sh --domain chor.example.org  eigene Domain, https automatisch (Ports 80 und 443)
-#   sudo bash install.sh --proxy                    hinter eigenem Reverse-Proxy: 127.0.0.1:8090
-#
-#   --bundle DATEI    aus einem vorhandenen Paket (.tar.gz) statt aus dem Internet
-#   --version X.Y.Z   eine bestimmte Version
-#   --update          vorhandene Zentrale aktualisieren, Einstellungen bleiben
-#
-# Legt an: Benutzer songsetcentral, /opt/songsetcentral (Programm),
-# /var/lib/songsetcentral (Daten), /etc/songsetcentral (Einstellungen),
-# Dienst songsetcentral und den Befehl songsetcentral.
+# Installs or updates the SongSetCentral server on Linux with systemd; see
+# usage() below, or: bash install.sh --help
+# Speaks German or English, by the language of the system (SSC_LANG=de|en).
 set -euo pipefail
 
 REPO="tvyzqx/songsetcentral-server"
 mode="lan" domain="" bundle="" version="" update=0
-fail() { echo "FEHLER: $*" >&2; exit 1; }
+case "${SSC_LANG:-${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}}" in de*) german=1 ;; *) german=0 ;; esac
+# t GERMAN ENGLISH
+t() { if [ "$german" = 1 ]; then printf '%s\n' "$1"; else printf '%s\n' "$2"; fi; }
+fail() { echo "$(t FEHLER ERROR): $(t "$1" "$2")" >&2; exit 1; }
+
+usage() {
+  if [ "$german" = 1 ]; then
+    cat <<'T'
+Installiert oder aktualisiert die SongSetCentral-Zentrale auf Linux mit systemd.
+
+  sudo bash install.sh                            eigenes Netz: http://<Adresse>:8090
+  sudo bash install.sh --domain chor.example.org  eigene Domain, https automatisch (Ports 80 und 443)
+  sudo bash install.sh --proxy                    hinter eigenem Reverse-Proxy: 127.0.0.1:8090
+
+  --bundle DATEI    aus einem vorhandenen Paket (.tar.gz) statt aus dem Internet
+  --version X.Y.Z   eine bestimmte Version
+  --update          vorhandene Zentrale aktualisieren, Einstellungen bleiben
+
+Legt an: Benutzer songsetcentral, /opt/songsetcentral (Programm),
+/var/lib/songsetcentral (Daten), /etc/songsetcentral (Einstellungen),
+Dienst songsetcentral und den Befehl songsetcentral.
+T
+  else
+    cat <<'T'
+Installs or updates the SongSetCentral server on Linux with systemd.
+
+  sudo bash install.sh                             own network: http://<address>:8090
+  sudo bash install.sh --domain choir.example.org  own domain, https by itself (ports 80 and 443)
+  sudo bash install.sh --proxy                     behind your own reverse proxy: 127.0.0.1:8090
+
+  --bundle FILE     from a package (.tar.gz) you have instead of the internet
+  --version X.Y.Z   a certain version
+  --update          update the server that is there, keeping its settings
+
+Creates: the user songsetcentral, /opt/songsetcentral (program),
+/var/lib/songsetcentral (data), /etc/songsetcentral (settings),
+the service songsetcentral and the command songsetcentral.
+T
+  fi
+}
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    --domain) domain="${2:?--domain braucht einen Namen}"; mode="domain"; shift ;;
+    --domain) [ $# -gt 1 ] || fail "--domain braucht einen Namen" "--domain needs a name"; domain="$2"; mode="domain"; shift ;;
     --proxy) mode="proxy" ;;
-    --bundle) bundle="${2:?--bundle braucht eine Datei}"; shift ;;
-    --version) version="${2:?--version braucht eine Nummer}"; shift ;;
+    --bundle) [ $# -gt 1 ] || fail "--bundle braucht eine Datei" "--bundle needs a file"; bundle="$2"; shift ;;
+    --version) [ $# -gt 1 ] || fail "--version braucht eine Nummer" "--version needs a number"; version="$2"; shift ;;
     --update) update=1 ;;
-    -h | --help) sed -n '2,/^set /p' "$0" | sed '$d; s/^# \{0,1\}//'; exit 0 ;;
-    *) fail "Unbekannte Angabe: $1" ;;
+    -h | --help) usage; exit 0 ;;
+    *) fail "Unbekannte Angabe: $1" "Unknown option: $1" ;;
   esac
   shift
 done
 
-[ "$(id -u)" = 0 ] || fail "Bitte mit sudo aufrufen."
-[ -d /run/systemd/system ] || fail "Dieses Skript braucht systemd. Nimm sonst Docker."
-[[ -z "$domain" || "$domain" =~ ^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$ ]] || fail "Keine Domain: $domain"
+[ "$(id -u)" = 0 ] || fail "Bitte mit sudo aufrufen." "Please run it with sudo."
+[ -d /run/systemd/system ] || fail "Dieses Skript braucht systemd. Nimm sonst Docker." "This script needs systemd. Use Docker instead."
+[[ -z "$domain" || "$domain" =~ ^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$ ]] || fail "Keine Domain: $domain" "Not a domain: $domain"
 case "$(uname -m)" in
   x86_64 | amd64) arch=amd64 ;;
   aarch64 | arm64) arch=arm64 ;;
-  *) fail "Für diesen Prozessor ($(uname -m)) gibt es kein Paket." ;;
+  *) fail "Für diesen Prozessor ($(uname -m)) gibt es kein Paket." "There is no package for this processor ($(uname -m))." ;;
 esac
 for tool in tar gzip sha256sum runuser useradd; do
-  command -v "$tool" >/dev/null || fail "$tool fehlt auf diesem System."
+  command -v "$tool" >/dev/null || fail "$tool fehlt auf diesem System." "$tool is missing on this system."
 done
 
 ENV=/etc/songsetcentral/songsetcentral.env
 installed=0
 [ -f "$ENV" ] && installed=1
-[ "$update" = 0 ] || [ "$installed" = 1 ] || fail "Hier ist noch keine Zentrale installiert."
+[ "$update" = 0 ] || [ "$installed" = 1 ] || fail "Hier ist noch keine Zentrale installiert." "No server is installed here yet."
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
 if [ -z "$bundle" ]; then
-  command -v curl >/dev/null || fail "curl fehlt auf diesem System."
+  command -v curl >/dev/null || fail "curl fehlt auf diesem System." "curl is missing on this system."
   if [ -z "$version" ]; then
     # The address of the latest release ends with its version.
     version="$(curl -fsSLo /dev/null -w '%{url_effective}' "https://github.com/$REPO/releases/latest" | sed 's#.*/v##')" ||
-      fail "Die neueste Version lässt sich nicht abfragen."
+      fail "Die neueste Version lässt sich nicht abfragen." "The latest version cannot be looked up."
   fi
-  [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+ ]] || fail "Keine veröffentlichte Version gefunden."
+  [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+ ]] || fail "Keine veröffentlichte Version gefunden." "No released version found."
   if [ "$update" = 1 ] && [ "$(cat /opt/songsetcentral/current/VERSION 2>/dev/null)" = "$version" ]; then
-    echo "Version $version ist schon installiert."
+    t "Version $version ist schon installiert." "Version $version is installed already."
     exit 0
   fi
   file="songsetcentral-server-$version-linux-$arch.tar.gz"
-  echo "Lade $file …"
+  t "Lade $file …" "Downloading $file …"
   curl -fL --progress-bar -o "$tmp/$file" "https://github.com/$REPO/releases/download/v$version/$file"
   curl -fsSL -o "$tmp/SHA256SUMS" "https://github.com/$REPO/releases/download/v$version/SHA256SUMS"
-  (cd "$tmp" && grep " $file\$" SHA256SUMS | sha256sum -c --quiet -) || fail "Die Prüfsumme stimmt nicht."
+  (cd "$tmp" && grep " $file\$" SHA256SUMS | sha256sum -c --quiet -) || fail "Die Prüfsumme stimmt nicht." "The checksum is wrong."
   bundle="$tmp/$file"
 fi
-[ -f "$bundle" ] || fail "Es gibt keine Datei $bundle."
-case "$bundle" in *-linux-"$arch".tar.gz) ;; *) fail "$bundle passt nicht zu diesem Computer (linux-$arch)." ;; esac
+[ -f "$bundle" ] || fail "Es gibt keine Datei $bundle." "There is no file $bundle."
+case "$bundle" in *-linux-"$arch".tar.gz) ;; *) fail "$bundle passt nicht zu diesem Computer (linux-$arch)." "$bundle does not fit this computer (linux-$arch)." ;; esac
 
 mkdir "$tmp/unpack"
 tar -xzf "$bundle" -C "$tmp/unpack" --no-same-owner
 src="$(find "$tmp/unpack" -mindepth 1 -maxdepth 1 -type d -name 'songsetcentral-server-*' | head -n 1)"
-[ -n "$src" ] && [ -x "$src/pocketbase" ] || fail "$bundle ist kein Paket der Zentrale."
+[ -n "$src" ] && [ -x "$src/pocketbase" ] || fail "$bundle ist kein Paket der Zentrale." "$bundle is not a package of the server."
 version="$(cat "$src/VERSION")"
 
 id songsetcentral >/dev/null 2>&1 ||
@@ -96,25 +125,25 @@ if [ "$installed" = 0 ]; then
   esac
   install -m 640 -o root -g songsetcentral /dev/null "$ENV"
   cat >"$ENV" <<T
-# Einstellungen der SongSetCentral-Zentrale. Nach Änderungen: systemctl restart songsetcentral
+# $(t "Einstellungen der SongSetCentral-Zentrale. Nach Änderungen: systemctl restart songsetcentral" "Settings of the SongSetCentral server. After changes: systemctl restart songsetcentral")
 SSC_SERVE="$serve"
 SSC_URL="$url"
 SSC_TRUSTED_PROXY_HEADER="$proxy"
 SSC_INVITE_KEY="$(random)"
 SSC_BACKUP_CRON="0 3 * * *"
 SSC_BACKUP_KEEP="14"
-# E-Mail für vergessene Passwörter (freiwillig):
+# $(t "E-Mail für vergessene Passwörter (freiwillig):" "Email for forgotten passwords (optional):")
 #SSC_SMTP_HOST="mail.example.org"
 #SSC_SMTP_PORT="587"
 #SSC_SMTP_USER="chor@example.org"
 #SSC_SMTP_PASSWORD=""
 #SSC_MAIL_FROM="chor@example.org"
-# Links auf Impressum und Datenschutz (freiwillig):
+# $(t "Links auf Impressum und Datenschutz (freiwillig):" "Links to the legal notice and the privacy policy (optional):")
 #SSC_IMPRINT_URL="https://example.org/impressum"
 #SSC_PRIVACY_URL="https://example.org/datenschutz"
 T
 elif [ "$mode" != lan ]; then
-  echo "Die Einstellungen in $ENV bleiben, wie sie sind."
+  t "Die Einstellungen in $ENV bleiben, wie sie sind." "The settings in $ENV stay as they are."
 fi
 
 target="/opt/songsetcentral/$(basename "$src")"
@@ -144,10 +173,10 @@ done
 if [ "$up" = 0 ]; then
   journalctl -u songsetcentral -n 30 --no-pager >&2 || true
   if [ -n "$previous" ] && [ "$previous" != "$target" ] && [ -d "$previous" ]; then
-    echo "Zurück zur alten Version: ln -sfn $previous /opt/songsetcentral/current" >&2
-    echo "Danach: songsetcentral restore <Sicherung before_update_…> (siehe: songsetcentral backups)" >&2
+    t "Zurück zur alten Version: ln -sfn $previous /opt/songsetcentral/current" "Back to the former version: ln -sfn $previous /opt/songsetcentral/current" >&2
+    t "Danach: songsetcentral restore <Sicherung before_update_…> (siehe: songsetcentral backups)" "Then: songsetcentral restore <backup before_update_…> (see: songsetcentral backups)" >&2
   fi
-  fail "Die Zentrale startet nicht. Die Meldungen stehen oben."
+  fail "Die Zentrale startet nicht. Die Meldungen stehen oben." "The server does not start. Its messages are above."
 fi
 
 # Keep the version before this one, remove older ones.
@@ -156,6 +185,6 @@ for old in /opt/songsetcentral/songsetcentral-server-*; do
 done
 
 echo
-echo "SongSetCentral-Zentrale $version läuft."
+t "SongSetCentral-Zentrale $version läuft." "The SongSetCentral server $version is running."
 songsetcentral setup
-echo "Weitere Befehle: songsetcentral help"
+t "Weitere Befehle: songsetcentral help" "More commands: songsetcentral help"

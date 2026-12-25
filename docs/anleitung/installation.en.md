@@ -57,12 +57,13 @@ curl -fsSL https://github.com/tvyzqx/songsetcentral-server/releases/latest/downl
 
 If a web server is in front already, use `--proxy` (see [Reverse proxy](#reverse-proxy-or-tunnel)). At the end the
 script shows the address and the one-time code; `sudo songsetcentral setup` shows them again. The script and the
-`songsetcentral` command speak German for now.
+`songsetcentral` command speak German on a German system and English everywhere else; `SSC_LANG=en` or `SSC_LANG=de`
+chooses one.
 
 ### Mac
 
 1. Download `songsetcentral-server-…-macos-arm64.tar.gz` (older Macs with Intel: `amd64`) and open the file.
-2. Double-click `SongSetCentral starten.command`. macOS blocks it the first time because the program is not registered
+2. Double-click `Start SongSetCentral.command`. macOS blocks it the first time because the program is not registered
    with Apple: open **System Settings → Privacy & Security** and click **Open Anyway**.
 3. A window shows the address and the one-time code, and the browser opens the setup.
 
@@ -71,7 +72,7 @@ The server runs as long as the window is open.
 ### Windows
 
 1. Download `songsetcentral-server-…-windows-amd64.zip`, right-click it and choose **Extract All**.
-2. Double-click `SongSetCentral starten.bat`. If Windows warns about an unknown app, click **More info → Run anyway**.
+2. Double-click `Start SongSetCentral.bat`. If Windows warns about an unknown app, click **More info → Run anyway**.
    Allow **private networks** when the firewall asks.
 3. A window shows the address and the one-time code, and the browser opens the setup.
 
@@ -100,8 +101,8 @@ otherwise. A backup contains all scores and accounts, so keep it safe.
 |---|---|---|---|
 | Linux | `sudo songsetcentral backup` | `sudo songsetcentral restore NAME` | `/var/lib/songsetcentral/pb_data` |
 | Docker | `docker compose exec songsetcentral /songsetcentral/pocketbase backup` | `docker compose stop && docker compose run --rm songsetcentral restore NAME && docker compose up -d` | volume `data`, copy it out: `docker compose cp songsetcentral:/songsetcentral/pb_data/backups .` |
-| Mac (Terminal, in the server's folder) | `"./SongSetCentral starten.command" backup` | stop the server, then `"./SongSetCentral starten.command" restore NAME` | `~/Library/Application Support/SongSetCentral-Zentrale/pb_data` |
-| Windows | `"SongSetCentral starten.bat" backup` | stop the server, then `Sicherung zurueckspielen.bat` | `%LOCALAPPDATA%\SongSetCentral-Zentrale\pb_data` |
+| Mac (Terminal, in the server's folder) | `"./Start SongSetCentral.command" backup` | stop the server, then `"./Start SongSetCentral.command" restore NAME` | `~/Library/Application Support/SongSetCentral-Zentrale/pb_data` |
+| Windows | `"Start SongSetCentral.bat" backup` | stop the server, then `Restore backup.bat` | `%LOCALAPPDATA%\SongSetCentral-Zentrale\pb_data` |
 
 Moving to a new computer: install there, put the backup into the `backups` folder and restore it. All accounts,
 groups and scores are back.

@@ -1,12 +1,17 @@
 #!/bin/sh
-# Verwaltung der SongSetCentral-Zentrale unter Linux (von install.sh angelegt).
+# Manages the SongSetCentral server on Linux (put here by install.sh).
+# Speaks German or English, by the language of the system (SSC_LANG=de|en).
 set -eu
+case "${SSC_LANG:-${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}}" in de*) german=1 ;; *) german=0 ;; esac
+# t GERMAN ENGLISH
+t() { if [ "$german" = 1 ]; then printf '%s\n' "$1"; else printf '%s\n' "$2"; fi; }
 ENV=/etc/songsetcentral/songsetcentral.env
 DATA=/var/lib/songsetcentral
 CURRENT=/opt/songsetcentral/current
 
 usage() {
-  cat <<'T'
+  if [ "$german" = 1 ]; then
+    cat <<'T'
 songsetcentral setup              Adresse und Einmal-Code für die Einrichtung zeigen
 songsetcentral status             Läuft die Zentrale?
 songsetcentral logs               Letzte Meldungen
@@ -17,9 +22,22 @@ songsetcentral update             Neueste Version einspielen (sichert vorher)
 songsetcentral address <https://> Adresse für Einladungslinks ändern
 songsetcentral admin <E-Mail>     Zugang zur PocketBase-Verwaltung unter /_/ anlegen
 T
+  else
+    cat <<'T'
+songsetcentral setup              Show the address and the one-time code for the setup
+songsetcentral status             Is the server running?
+songsetcentral logs               The latest messages
+songsetcentral backup [name]      Back up now
+songsetcentral backups            List the backups
+songsetcentral restore <name>     Restore a backup (name or file.zip)
+songsetcentral update             Install the latest version (backs up first)
+songsetcentral address <https://> Change the address of invitation links
+songsetcentral admin <email>      Create an account for the PocketBase admin pages at /_/
+T
+  fi
 }
 
-[ "$(id -u)" = 0 ] || { echo "Bitte mit sudo aufrufen: sudo songsetcentral $*" >&2; exit 1; }
+[ "$(id -u)" = 0 ] || { t "Bitte mit sudo aufrufen: sudo songsetcentral $*" "Please run it with sudo: sudo songsetcentral $*" >&2; exit 1; }
 
 value() { sed -n "s/^$1=//p" "$ENV" | tail -n 1 | tr -d '"'; }
 
@@ -46,18 +64,19 @@ address() {
 case "${1:-}" in
   setup)
     if [ -f "$DATA/keys/setup-code.txt" ]; then
-      echo "Einrichten:  $(address)/setup"
-      echo "Einmal-Code: $(cat "$DATA/keys/setup-code.txt")"
+      t "Einrichten:  $(address)/setup" "Set up:        $(address)/setup"
+      t "Einmal-Code: $(cat "$DATA/keys/setup-code.txt")" "One-time code: $(cat "$DATA/keys/setup-code.txt")"
     else
-      echo "Die Zentrale ist eingerichtet: $(address)"
+      t "Die Zentrale ist eingerichtet: $(address)" "The server is set up: $(address)"
     fi
     ;;
   status) systemctl --no-pager status songsetcentral ;;
   logs) journalctl -u songsetcentral -n 100 --no-pager ;;
-  backup) shift; pb backup "$@"; echo "Ordner: $DATA/pb_data/backups" ;;
-  backups) ls -lh "$DATA/pb_data/backups" 2>/dev/null | grep '\.zip$' || echo "Noch keine Sicherung." ;;
+  backup) shift; pb backup "$@"; t "Ordner: $DATA/pb_data/backups" "Folder: $DATA/pb_data/backups" ;;
+  backups) ls -lh "$DATA/pb_data/backups" 2>/dev/null | grep '\.zip$' || t "Noch keine Sicherung." "No backup yet." ;;
   restore)
-    name="${2:?Name der Sicherung fehlt, siehe: songsetcentral backups}"
+    [ $# -gt 1 ] || { t "Name der Sicherung fehlt, siehe: songsetcentral backups" "The name of the backup is missing, see: songsetcentral backups" >&2; exit 1; }
+    name="$2"
     if [ -f "$name" ]; then
       base="$(basename "$name" .zip | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9_\n-' '_')"
       install -d -o songsetcentral -g songsetcentral -m 700 "$DATA/pb_data/backups"
@@ -73,8 +92,9 @@ case "${1:-}" in
   update) exec bash "$CURRENT/install/install.sh" --update ;;
   address) shift; pb address "$@"; systemctl restart songsetcentral ;;
   admin)
-    mail="${2:?E-Mail fehlt}"
-    printf 'Neues Passwort: '; stty -echo 2>/dev/null || true; read -r pass; stty echo 2>/dev/null || true; echo
+    [ $# -gt 1 ] || { t "E-Mail fehlt" "The email address is missing" >&2; exit 1; }
+    mail="$2"
+    printf '%s' "$(t "Neues Passwort: " "New password: ")"; stty -echo 2>/dev/null || true; read -r pass; stty echo 2>/dev/null || true; echo
     pb superuser upsert "$mail" "$pass"
     ;;
   "" | help | -h | --help) usage ;;

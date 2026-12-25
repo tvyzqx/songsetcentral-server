@@ -57,6 +57,8 @@ curl -fsSL https://github.com/tvyzqx/songsetcentral-server/releases/latest/downl
 
 Steht schon ein Webserver davor, nimm `--proxy` (siehe [Reverse-Proxy](#reverse-proxy-oder-tunnel)). Am Ende
 zeigt das Skript Adresse und Einmal-Code; später zeigt sie `sudo songsetcentral setup`.
+Skript und Befehl sprechen Deutsch auf einem deutschen System, sonst Englisch; `SSC_LANG=de` oder `SSC_LANG=en`
+legt es fest.
 
 ### Mac
 
