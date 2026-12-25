@@ -13,4 +13,4 @@ onRecordCreateRequest((e) => {
     require(`${__hooks}/lib/limits.js`).checkCreate(e);
     e.next();
   });
-}, "songs", "setlists", "song_reports", "annotations", "personal_attachments");
+}, "songs", "setlists", "song_reports", "annotations", "personal_attachments", "events", "rehearsals", "polls");

@@ -10,6 +10,10 @@
 const LIMITS = {
   songs: { env: "SSC_MAX_SONGS_PER_ORGANIZATION", max: 10000 },
   setlists: { env: "SSC_MAX_SETS_PER_BAND", max: 2000 },
+  // Dates, rehearsals and polls each.
+  events: { env: "SSC_MAX_DATES_PER_BAND", max: 5000 },
+  rehearsals: { env: "SSC_MAX_DATES_PER_BAND", max: 5000 },
+  polls: { env: "SSC_MAX_DATES_PER_BAND", max: 5000 },
   song_reports: { env: "SSC_MAX_OPEN_REPORTS_PER_MEMBER", max: 200 },
   annotations: { env: "SSC_MAX_ANNOTATIONS_PER_MEMBER", max: 5000 },
   // Personal PDFs of one person for one song (ADR-0083).
@@ -61,9 +65,12 @@ function existing(e, userId) {
         { org: record.getString("organization") },
       );
     case "setlists":
+    case "events":
+    case "rehearsals":
+    case "polls":
       return count(
         e.app,
-        "SELECT COUNT(*) AS n FROM setlists WHERE band = {:band}" + kept,
+        "SELECT COUNT(*) AS n FROM " + record.collection().name + " WHERE band = {:band}" + kept,
         { band: record.getString("band") },
       );
     case "song_reports":

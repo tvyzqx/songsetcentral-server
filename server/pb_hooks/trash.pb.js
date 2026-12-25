@@ -8,12 +8,12 @@
 onRecordCreateRequest((e) => {
   require(`${__hooks}/lib/trash.js`).handleTrashRequest(e);
   e.next();
-}, "songs", "setlists", "attachments", "personal_attachments", "song_versions");
+}, "songs", "setlists", "attachments", "personal_attachments", "song_versions", "events", "rehearsals", "polls");
 
 onRecordUpdateRequest((e) => {
   require(`${__hooks}/lib/trash.js`).handleTrashRequest(e);
   e.next();
-}, "songs", "setlists", "attachments", "personal_attachments", "song_versions");
+}, "songs", "setlists", "attachments", "personal_attachments", "song_versions", "events", "rehearsals", "polls");
 
 // A song purged by a user (#866) takes its attachments and mistake reports
 // (ADR-0060) with it, as the

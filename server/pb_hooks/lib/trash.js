@@ -10,7 +10,8 @@ const RETENTION_DAYS = 30;
 /// update rules allow it to organization admins and librarians. Attachments
 /// are also purged with their song. Personal PDFs (ADR-0083) are purged by
 /// their owner the same way.
-const PURGEABLE = ["songs", "setlists", "attachments", "personal_attachments", "song_versions"];
+const PURGEABLE = ["songs", "setlists", "attachments", "personal_attachments", "song_versions",
+  "events", "rehearsals", "polls"];
 
 /// Keeps `deleted_at` and `purged` consistent for a write request of a user:
 /// `deleted_at` is taken from the client when the record is deleted (it may
@@ -64,6 +65,7 @@ function clearContent(record) {
     record.set("lineup_custom", false);
   }
   if (name === "attachments" || name === "personal_attachments") record.set("file", "");
+  if (["events", "rehearsals", "polls"].includes(name)) require(`${__hooks}/lib/calendar.js`).clear(record);
   if (name === "song_versions") require(`${__hooks}/lib/versions.js`).clear(record);
 }
 
@@ -104,7 +106,7 @@ function purgeTrash(app) {
   }
   // Personal PDFs of people who left the organization (ADR-0083).
   purged += purgeLeftPersonal(app, cutoff);
-  for (const name of ["attachments", "personal_attachments", "setlists", "song_versions", "songs"]) {
+  for (const name of ["attachments", "personal_attachments", "setlists", "song_versions", "songs", "events", "rehearsals", "polls"]) {
     const records = app.findRecordsByFilter(
       name,
       "deleted = true && purged = false && deleted_at != '' && deleted_at < {:cutoff}",

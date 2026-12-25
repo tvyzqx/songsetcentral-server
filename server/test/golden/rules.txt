@@ -288,6 +288,134 @@ fields:
   created autodate onCreate=true
   updated autodate onCreate=true onUpdate=true
 
+## event_replies (base)
+
+listRule:
+  @request.auth.collectionName = "users"
+  && ((band != ""
+      && @request.auth.acc_bands ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && (band.organization.deleted = false
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+
+viewRule:
+  @request.auth.collectionName = "users"
+  && ((band != ""
+      && @request.auth.acc_bands ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && (band.organization.deleted = false
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+
+createRule:
+  @request.auth.collectionName = "users"
+  && user = @request.auth.id
+  && (band != ""
+    && @request.auth.acc_bands ~ band)
+  && band.deleted = false
+
+updateRule:
+  @request.auth.collectionName = "users"
+  && user = @request.auth.id
+  && (band != ""
+    && @request.auth.acc_bands ~ band)
+  && band.deleted = false
+  && @request.body.user:changed = false
+  && @request.body.band:changed = false
+  && @request.body.event:changed = false
+  && @request.body.rehearsal:changed = false
+
+deleteRule:
+  null
+
+fields:
+  id text autogeneratePattern=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} max=36 min=36 pattern=^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ primaryKey=true required=true system=true
+  band relation cascadeDelete=true collectionId=bands maxSelect=1 required=true
+  user relation cascadeDelete=true collectionId=users maxSelect=1 required=true
+  event relation cascadeDelete=true collectionId=events maxSelect=1
+  rehearsal relation cascadeDelete=true collectionId=rehearsals maxSelect=1
+  status select maxSelect=1 required=true values=[yes, maybe, no]
+  note text max=500
+  revision number onlyInt=true
+  updated_by relation collectionId=users maxSelect=1
+  deleted bool
+  created autodate onCreate=true
+  updated autodate onCreate=true onUpdate=true
+
+## events (base)
+
+listRule:
+  @request.auth.collectionName = "users"
+  && ((band != ""
+      && @request.auth.acc_bands ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && (band.organization.deleted = false
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+
+viewRule:
+  @request.auth.collectionName = "users"
+  && ((band != ""
+      && @request.auth.acc_bands ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && (band.organization.deleted = false
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+
+createRule:
+  @request.auth.collectionName = "users"
+  && ((band != ""
+      && @request.auth.acc_band_admin ~ band)
+    || (band != ""
+      && @request.auth.acc_band_planner ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && band.deleted = false
+
+updateRule:
+  @request.auth.collectionName = "users"
+  && @request.body.band:changed = false
+  && ((band != ""
+      && @request.auth.acc_band_admin ~ band)
+    || (band != ""
+      && @request.auth.acc_band_planner ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && band.deleted = false
+
+deleteRule:
+  null
+
+fields:
+  id text autogeneratePattern=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} max=36 min=36 pattern=^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ primaryKey=true required=true system=true
+  band relation cascadeDelete=true collectionId=bands maxSelect=1 required=true
+  title text max=500 required=true
+  type text max=40
+  starts_at date required=true
+  ends_at date
+  location text max=500
+  meeting_point text max=500
+  contact text max=500
+  clothing text max=1000
+  equipment text max=1000
+  travel text max=1000
+  parking text max=1000
+  catering text max=1000
+  notes text max=5000
+  revision number onlyInt=true
+  updated_by relation collectionId=users maxSelect=1
+  deleted bool
+  created autodate onCreate=true
+  updated autodate onCreate=true onUpdate=true
+  deleted_at date
+  purged bool
+  field_revs json hidden=true maxSize=5000
+
 ## invites (base)
 
 listRule:
@@ -661,6 +789,185 @@ fields:
   created autodate onCreate=true
   updated autodate onCreate=true onUpdate=true
 
+## poll_answers (base)
+
+listRule:
+  @request.auth.collectionName = "users"
+  && ((band != ""
+      && @request.auth.acc_bands ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && (band.organization.deleted = false
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+
+viewRule:
+  @request.auth.collectionName = "users"
+  && ((band != ""
+      && @request.auth.acc_bands ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && (band.organization.deleted = false
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+
+createRule:
+  @request.auth.collectionName = "users"
+  && user = @request.auth.id
+  && (band != ""
+    && @request.auth.acc_bands ~ band)
+  && band.deleted = false
+
+updateRule:
+  @request.auth.collectionName = "users"
+  && user = @request.auth.id
+  && (band != ""
+    && @request.auth.acc_bands ~ band)
+  && band.deleted = false
+  && @request.body.user:changed = false
+  && @request.body.band:changed = false
+  && @request.body.poll:changed = false
+
+deleteRule:
+  null
+
+fields:
+  id text autogeneratePattern=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} max=36 min=36 pattern=^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ primaryKey=true required=true system=true
+  band relation cascadeDelete=true collectionId=bands maxSelect=1 required=true
+  user relation cascadeDelete=true collectionId=users maxSelect=1 required=true
+  poll relation cascadeDelete=true collectionId=polls maxSelect=1 required=true
+  answers json maxSize=20000
+  revision number onlyInt=true
+  updated_by relation collectionId=users maxSelect=1
+  deleted bool
+  created autodate onCreate=true
+  updated autodate onCreate=true onUpdate=true
+
+## polls (base)
+
+listRule:
+  @request.auth.collectionName = "users"
+  && ((band != ""
+      && @request.auth.acc_bands ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && (band.organization.deleted = false
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+
+viewRule:
+  @request.auth.collectionName = "users"
+  && ((band != ""
+      && @request.auth.acc_bands ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && (band.organization.deleted = false
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+
+createRule:
+  @request.auth.collectionName = "users"
+  && ((band != ""
+      && @request.auth.acc_band_admin ~ band)
+    || (band != ""
+      && @request.auth.acc_band_planner ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && band.deleted = false
+
+updateRule:
+  @request.auth.collectionName = "users"
+  && @request.body.band:changed = false
+  && ((band != ""
+      && @request.auth.acc_band_admin ~ band)
+    || (band != ""
+      && @request.auth.acc_band_planner ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && band.deleted = false
+
+deleteRule:
+  null
+
+fields:
+  id text autogeneratePattern=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} max=36 min=36 pattern=^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ primaryKey=true required=true system=true
+  band relation cascadeDelete=true collectionId=bands maxSelect=1 required=true
+  title text max=500 required=true
+  options json maxSize=20000
+  closed bool
+  revision number onlyInt=true
+  updated_by relation collectionId=users maxSelect=1
+  deleted bool
+  created autodate onCreate=true
+  updated autodate onCreate=true onUpdate=true
+  deleted_at date
+  purged bool
+  field_revs json hidden=true maxSize=5000
+
+## rehearsals (base)
+
+listRule:
+  @request.auth.collectionName = "users"
+  && ((band != ""
+      && @request.auth.acc_bands ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && (band.organization.deleted = false
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+
+viewRule:
+  @request.auth.collectionName = "users"
+  && ((band != ""
+      && @request.auth.acc_bands ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && (band.organization.deleted = false
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+
+createRule:
+  @request.auth.collectionName = "users"
+  && ((band != ""
+      && @request.auth.acc_band_admin ~ band)
+    || (band != ""
+      && @request.auth.acc_band_planner ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && band.deleted = false
+
+updateRule:
+  @request.auth.collectionName = "users"
+  && @request.body.band:changed = false
+  && ((band != ""
+      && @request.auth.acc_band_admin ~ band)
+    || (band != ""
+      && @request.auth.acc_band_planner ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+  && band.deleted = false
+
+deleteRule:
+  null
+
+fields:
+  id text autogeneratePattern=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} max=36 min=36 pattern=^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ primaryKey=true required=true system=true
+  band relation cascadeDelete=true collectionId=bands maxSelect=1 required=true
+  title text max=500 required=true
+  starts_at date
+  event relation collectionId=events maxSelect=1
+  agenda text max=5000
+  goals text max=5000
+  follow_up text max=5000
+  revision number onlyInt=true
+  updated_by relation collectionId=users maxSelect=1
+  deleted bool
+  created autodate onCreate=true
+  updated autodate onCreate=true onUpdate=true
+  deleted_at date
+  purged bool
+  field_revs json hidden=true maxSize=5000
+
 ## setlists (base)
 
 listRule:
@@ -728,6 +1035,8 @@ fields:
   extra_dates json maxSize=4000
   field_revs json hidden=true maxSize=5000
   archived bool
+  event relation collectionId=events maxSelect=1
+  template bool
 
 ## song_reports (base)
 

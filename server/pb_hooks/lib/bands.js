@@ -1,6 +1,9 @@
 // Deleting and restoring bands (ADR-0044). PocketBase runs every hook
 // handler in its own context, so handlers load this module with require().
 
+/// What carries its own `deleted_at` and goes and comes with the band.
+const TIMED = ["setlists", "events", "rehearsals", "polls"];
+
 /// Soft-deletes what belongs to [band] when it is deleted: its sets (with
 /// the band's `deleted_at`, so the trash and the restore find them), its
 /// song versions and memberships, and revokes its open invitations.
@@ -9,11 +12,13 @@
 function cascadeDelete(app, band) {
   const by = band.getString("updated_by");
   const at = band.getString("deleted_at");
-  for (const set of active(app, "setlists", band.id)) {
-    set.set("deleted", true);
-    set.set("deleted_at", at);
-    set.set("updated_by", by);
-    app.save(set);
+  for (const collection of TIMED) {
+    for (const record of active(app, collection, band.id)) {
+      record.set("deleted", true);
+      record.set("deleted_at", at);
+      record.set("updated_by", by);
+      app.save(record);
+    }
   }
   for (const collection of ["song_versions", "memberships"]) {
     for (const record of active(app, collection, band.id)) {
@@ -43,19 +48,21 @@ function cascadeDelete(app, band) {
 /// left the organization meanwhile stay deleted. Invitations stay revoked.
 function cascadeRestore(app, band, deletedRevision, deletedAt) {
   const by = band.getString("updated_by");
-  const sets = app.findRecordsByFilter(
-    "setlists",
-    "band = {:band} && deleted = true && purged = false && deleted_at = {:at}",
-    "",
-    0,
-    0,
-    { band: band.id, at: deletedAt },
-  );
-  for (const set of sets) {
-    set.set("deleted", false);
-    set.set("deleted_at", "");
-    set.set("updated_by", by);
-    app.save(set);
+  for (const collection of TIMED) {
+    const records = app.findRecordsByFilter(
+      collection,
+      "band = {:band} && deleted = true && purged = false && deleted_at = {:at}",
+      "",
+      0,
+      0,
+      { band: band.id, at: deletedAt },
+    );
+    for (const record of records) {
+      record.set("deleted", false);
+      record.set("deleted_at", "");
+      record.set("updated_by", by);
+      app.save(record);
+    }
   }
   const members = require(`${__hooks}/lib/members.js`);
   for (const collection of ["song_versions", "memberships"]) {
@@ -83,7 +90,7 @@ function purge(app, band) {
   band.set("purged", true);
   app.runInTransaction((txApp) => {
     txApp.save(band);
-    for (const collection of ["memberships", "song_versions", "song_shares"]) {
+    for (const collection of ["memberships", "song_versions", "song_shares", "event_replies", "poll_answers"]) {
       const records = txApp.findRecordsByFilter(
         collection,
         "band = {:band}",

@@ -65,6 +65,8 @@ function checkedFields(record) {
   const name = record.collection().name;
   if (!record.collection().fields.getByName("field_revs")) return null;
   if (name === "setlists") return require(`${__hooks}/lib/set_dates.js`).CONTENT;
+  const calendar = require(`${__hooks}/lib/calendar.js`).CONTENT;
+  if (calendar[name]) return calendar[name];
   if (name === "song_versions") return require(`${__hooks}/lib/versions.js`).CONTENT;
   return null;
 }

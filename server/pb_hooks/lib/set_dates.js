@@ -66,6 +66,8 @@ const CONTENT = [
   "lineup_custom",
   "lineup_contacts",
   "archived",
+  "event",
+  "template",
 ];
 
 module.exports = { CONTENT, allDates, extraDates, validate, MAX_EXTRA_DATES };
