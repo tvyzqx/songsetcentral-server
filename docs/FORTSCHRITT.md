@@ -24,27 +24,28 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 
 **Nicht geprüft:** echte iPhones, Android-Geräte, Windows- und Mac-Rechner; automatisches https mit echter Domain; ARM-Paket auf echtem Gerät.
 
-- App: PR 3 gemergt (778c84d). Worktree `/opt/songsetcentral-zentrale` steht noch auf `feature/eigene-zentrale`; neue Arbeit auf einem neuen Zweig von `origin/main`
-- Server: `/opt/songsetcentral-server`, PR 1 gemergt; die unveränderte Übernahme ist der Stand vor diesem Merge
-- App-PR 2 (Akkord-Vereinfachung, Ordner `/opt/songsetcentral`): `main` eingearbeitet, Konflikt gelöst, 653 Tests grün; Merge nicht freigegeben
+- App: `main`, Repo öffentlich, Lizenz MIT mit Commons Clause. Worktree `/opt/songsetcentral-zentrale` (losgelöst auf `origin/main`); neue Arbeit auf einem neuen Zweig
+- Server: `main`, Repo öffentlich, Version 0.1.0 veröffentlicht. Image baut `.github/workflows/image.yml` beim Veröffentlichen
+- Zuletzt geprüft: App 653 Tests grün, Server 836 grün und 2 übersprungen, Zwei-Personen-Ablauf und PDF-Ansicht im Browser gegen das fertige Image
+- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.0), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst
 - Voller Serverlauf: `/root/arbeit-ssc-neutral/skripte/volltest.sh <name>` (braucht `zip` aus `/root/arbeit-ssc-neutral/werkzeug`, nicht installiert)
 - Vor dem Merge geprüft: App 4eb4b96 mit 646 Tests grün; Server seit dem Gesamtlauf nur Dokumente geändert, nicht erneut gelaufen
 - Umgebung: `. /opt/toolchains/env.sh`
 - Testserver: `/root/arbeit-ssc-neutral/skripte/testzentrale.sh <port> <name>` (nur 127.0.0.1), beenden mit `… <port> <name> stop`
 - Browser: `/root/arbeit-ssc-neutral/skripte/browser.sh <skript.js>` (läuft als `nobody`), Helfer `lib_b.js`; ganzer Ablauf mit frischer Zentrale: `e2e.sh b_e5.js`
 
-**Nächster Schritt:** Weg für einen TestFlight-Build schaffen: In `codemagic.yaml` der App sind signierter iOS-Bau und Upload auskommentiert (Freigabe 1 offen). Dann iPhone-Test nach `docs/IPHONE-TEST.md` (noch nicht gemacht) und gefundene Fehler beheben.
+**Nächster Schritt:** Zentrale unter https://ssc.t-velope.cc/setup einrichten, Xcode-Cloud-Workflow in Xcode anlegen (App-Eintrag und App-ID gibt es, `ios/ci_scripts/ci_post_clone.sh` liegt bereit, noch kein Lauf), dann iPhone-Test nach `docs/IPHONE-TEST.md`.
 
-**Freigaben (Stand 2026-12-25):**
+**Freigaben (Stand 2026-12-25, alle erteilt):**
 
 | Nr. | Freigabe | Stand |
 |---|---|---|
-| 1 | TestFlight-Build | offen |
-| 2 | Server-PR 1 und App-PR 3 mergen | erteilt, erledigt |
-| 3 | Server-Repo, Pakete und Docker-Image veröffentlichen | offen; vorher Lizenz für das App-Repo wählen |
-| 4 | Öffentliche Web-App oder eigene Zentrale auf dem VPS | offen |
-| 5 | Issue bei setDING (langsame Zugriffsregeln, verlorene gleichzeitige Änderungen) | offen |
+| 1 | TestFlight-Build | vorbereitet; der erste Workflow muss in Xcode angelegt werden |
+| 2 | Server-PR 1, App-PR 2 und 3 mergen | erledigt |
+| 3 | Server-Repo, Pakete und Docker-Image veröffentlichen | erledigt; das Image in ghcr.io muss noch im Browser auf „Public“ gestellt werden |
+| 4 | Web-App und Zentrale auf dem VPS | läuft, Einrichtung offen |
+| 5 | Fehler bei setDING melden | erledigt: setDING/setDING#1958. Die langsamen Zugriffsregeln betrafen nur unser erweitertes Schema, nicht das Original (81 ms bei 100 Personen) |
 
-**Offen (klein):** Installationsskript und Startdateien nur deutsch; Echtzeit nicht genutzt (Abgleich jede Minute); Chinesisch/Japanisch/Koreanisch fehlen in der Webversion; Audio, Video und Links werden nicht geteilt; eigene Lizenz für das App-Repo fehlt (nötig, bevor das Paket mit der Web-App öffentlich wird).
+**Offen (klein):** Installationsskript und Startdateien nur deutsch; Echtzeit nicht genutzt (Abgleich jede Minute); Chinesisch/Japanisch/Koreanisch fehlen in der Webversion; Audio, Video und Links werden nicht geteilt; kein Mailversand auf der Live-Zentrale („Passwort vergessen“ geht dort nicht).
 
 Bleibt liegen: Testskripte `/root/arbeit-ssc-neutral/skripte`, fertige Pakete `/root/arbeit-ssc-neutral/pakete`, `zip` in `/root/arbeit-ssc-neutral/werkzeug`, PocketBase in `/root/.cache/songsetcentral`, Testbrowser `/tmp/ssc-browser`. Es laufen keine Testdienste oder Container.
