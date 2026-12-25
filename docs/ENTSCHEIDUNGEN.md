@@ -19,3 +19,9 @@
 | 15 | Vorgabe für neue Fassungen: „Alle“ nur bei Band, sonst „Nur Leitung“; „Fest“ ist keine Vorgabe | eine neue Fassung, die sofort gesperrt ist, nützt niemandem |
 | 16 | Erste Fassung einer Gruppe wird automatisch Standard; „kein Standard“ (= Original) bleibt wählbar | weniger Handgriffe |
 | 17 | Migrationen ohne Rückweg | vor jedem Update läuft eine Sicherung, zurück heißt Wiederherstellen |
+| 18 | App: eigene Datei-Ablage mit kurzen Schlüsseln (`<Bereich>/<Name>`), ein Bereich je Zentrale; im Browser in der Datenbank | absolute Pfade ändern sich auf iOS mit jedem Update; „Zentrale entfernen“ löscht genau einen Bereich |
+| 19 | App: lokale `id` bleibt ein einzelner Schlüssel, zusätzlich eindeutig (`server_id`, `remote_id`) | erfüllt 4b, ohne jede Verknüpfung in der App umzubauen; auch zwei Zentralen aus derselben Sicherung stören sich nicht |
+| 20 | Eigener Text und eigene Noten einer Fassung stehen so da, wie gespielt wird; die Transposition gilt nur für Inhalt vom Stück | sonst würde doppelt transponiert |
+| 21 | Passt ein Ablauf nicht mehr zu Text oder Noten, wird er nicht angewendet, sondern gemeldet | nie still falsch |
+| 22 | Notenänderung bei Stücken mit Originaldatei legt eine eigene Fassung an | das Original bleibt Hauptfassung |
+| 23 | Browser-Tests laufen als `nobody` mit einem vorhandenen Chromium ohne dessen eigene Sandbox, nur gegen 127.0.0.1 | die Sandbox startet auf dem VPS nicht (AppArmor); es wird nur eigener Code geladen |
