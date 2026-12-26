@@ -1,6 +1,22 @@
 # Fortschritt
 
-**Status: in Arbeit seit 2026-12-26 (Rundgang-Ergebnisse, Kapo und Tonart, Songliste mit Alphabet, 0.1.6 vorbereiten)** – zuvor: Zweig `server-ausbau` in `main`, erster TestFlight-Build angenommen; veröffentlicht und live ist weiter 0.1.5
+**Status: in Arbeit seit 2026-12-26** (0.1.6 fertig vorbereitet, wartet auf Freigaben; veröffentlicht und live ist weiter 0.1.5)
+
+**0.1.6 vorbereitet (2026-12-26, nicht veröffentlicht, nicht live):** App b264715 und Server auf `main`.
+
+| Thema | Geprüft |
+|---|---|
+| Tonart und Schritte zusammen, beide änderbar; „Als Fassung speichern“ | `key_capo_test.dart`, Browser (`b_k16.js`) |
+| Kapo bei Text und Akkorden, Bühne, Liederheft | dieselben; Liederheft nur Code, nicht als PDF angesehen |
+| Falsche Tonart in der Notenansicht nach erneutem Öffnen | behoben, eigener Test |
+| Songliste nach Titel oder Interpret, Trennlinien, Sprung | `song_letters_test.dart` mit 401 Songs, auch 320 Pixel und doppelte Schrift; Browser |
+| Einladung mit Ablauf und Höchstzahl, „Konto im Browser verwalten“ | `servers_test.dart` gegen echte Zentrale, Browser |
+
+- Gesamtläufe: App 881 grün, 2 übersprungen. Server 950 grün mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.5 grün (`merge-lauf.sh 0.1.6 v016`).
+- Über Kreuz: App aus Build 5 gegen die neue Zentrale 80 grün. Neue App gegen 0.1.5: 79 grün, einer erwartbar rot, weil 0.1.5 Ablauf und Höchstzahl übergeht; die App fragt dort nicht danach.
+- Keine Änderung an der Datenbank der App (Schema 8) und keine neuen Migrationen.
+- **Nicht geprüft:** echtes iPhone mit diesem Stand.
+- Offen bei Thomas: Freigabe für Veröffentlichung und Einspielen, [Datenschutz-Entwurf](entwuerfe/datenschutz-0.1.6.md), neuer TestFlight-Build, F1 bis F3 in der [Prüfliste](PRUEFLISTE.md). Text zur Veröffentlichung: [Entwurf](entwuerfe/release-0.1.6.md).
 
 | Etappe | Stand | Beleg |
 |---|---|---|
