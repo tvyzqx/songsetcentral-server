@@ -26,6 +26,7 @@ onBootstrap((e) => {
     require(`${__hooks}/lib/revisions.js`).start(e.app);
     // The backup before an update was made too early for its second copy.
     if (saved) require(`${__hooks}/lib/backup_copies.js`).later(e.app, saved);
+    require(`${__hooks}/lib/operator.js`).started(e.app);
     require(`${__hooks}/lib/setup.js`).announce(e.app);
   }
 });
