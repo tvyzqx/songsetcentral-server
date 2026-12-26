@@ -1,12 +1,22 @@
 # Prüfliste für 0.1.5
 
 Ein Rundgang für alles, was seit 0.1.4 offen ist, nach Situationen sortiert. Hier steht nur, was Tests nicht zeigen können oder was
-Geschmackssache ist. Ergebnisse gab es bis zum 26.12.2026 noch keine; Punkte aus 0.1.4 sind übernommen und zusammengelegt.
+Geschmackssache ist. Punkte aus 0.1.4 sind übernommen und zusammengelegt.
 
 **Vorbereitung**
 - TestFlight-Build auf iPhone und iPad, ein Computer mit https://ssc.t-velope.cc.
 - Den Ordner [`docs/pruefung`](pruefung) in „Dateien“ auf dem iPhone. Alles darin ist gemeinfrei oder selbst erzeugt.
 - Bei Fehlern bitte Nummer, Bildschirmfoto und Uhrzeit notieren.
+
+## Ergebnisse aus Build 5 (2026-12-26)
+
+Drei Beobachtungen von Thomas, sonst keine. Alle drei sind behoben und brauchen einen neuen TestFlight-Build. Der übrige Rundgang ist noch offen.
+
+| Nr. | Beobachtung | Jetzt | Bitte ansehen |
+|---|---|---|---|
+| F1 | Kapo ließ sich bei Text und Akkorden nicht einstellen | Song → „Ohne Kapo“ antippen; der Klang bleibt, die Griffe ändern sich. Auch auf der Bühne und im Liederheft; bleibt je Song gespeichert | Song in G, Kapo 2: Griffe wie in F |
+| F2 | Beim Transponieren war die neue Tonart nicht zu sehen und nicht wählbar | Tonart und Schritte stehen zusammen, beide lassen sich ändern. „Als Fassung speichern“ behält die Tonart, sonst öffnet der Song im Original | Song in G, Tonart A wählen: „+2“; einmal als Fassung speichern und neu öffnen |
+| F3 | Songs nach Titel und Interpret, Trennlinien, Sprung im Alphabet | Knopf A–Z neben der Suche oder eine Trennlinie antippen | Trifft der Finger die Buchstaben gut? Reicht der Platz neben der Suche? |
 
 ## Die 15 wichtigsten Punkte (rund 45 Minuten)
 

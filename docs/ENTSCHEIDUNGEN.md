@@ -102,3 +102,9 @@
 | 98 | Anfragegrenzen: Angemeldete bekommen eigene, höhere (3000 je 10 s, 500 neue Einträge je 5 s); für Gäste bleiben die alten, Konten anlegen 20 statt 5 je Minute. Geänderte Grenzen fasst das Update nicht an | im Lasttest mit 50 Personen hinter einer Adresse lehnte die Zentrale sonst 60 von 100 gleichzeitigen Antworten ab |
 | 99 | Die Zentrale liefert die Web-App fertig gepackt aus und verbietet Zwischenspeichern ohne Rückfrage (`private, no-cache`) | 5,5 statt 15 MB beim ersten Aufruf ohne vorgeschalteten Server; Cloudflare setzte sonst vier Stunden, und eine alte App träfe auf neue Dateien |
 | 100 | Auf der Bühne wird nur gezeichnet, wenn sich etwas bewegt | sie zeichnete dauernd 60 Bilder je Sekunde, auch im Stillstand; das kostete Akku |
+| 101 | Der Kapo ändert nur die Griffe, nie Klang oder Tonart. Er bleibt je Song auf dem Gerät | Wahl von Thomas; so rechneten Bühne und Noten schon |
+| 102 | Ein Song öffnet in seiner eigenen Tonart, außer es gibt eine Fassung: dann mit der zuletzt gewählten. Transponieren wird nicht gemerkt, lässt sich aber als eigene Fassung speichern | Vorgabe von Thomas; nichts ändert sich unbemerkt |
+| 103 | Trennlinien und Sprung nur bei Sortierung nach Titel oder Interpret. Ä steht bei A, Zeichen am Anfang zählen nicht, Zahlen stehen am Ende, Songs ohne Interpret zuletzt | bei „Zuletzt bearbeitet“ hätten Buchstaben keinen Sinn |
+| 104 | Keine Buchstabenleiste am Rand, sondern Trennlinie und Knopf | Wahl von Thomas; nimmt der Liste keinen Platz |
+| 105 | Ablauf und Höchstzahl einer Einladung fragt die App nur bei einer Zentrale ab 0.1.6 | ältere übergehen die Angaben still; die App verspräche etwas Falsches |
+| 106 | Prüfliste Server B bis E: keine weitere Kopie der Sicherungen, Protokoll 90 Tage, Anmelde-Mail bleibt, Schlüssel für Webseiten anfangs aus | Wahl von Thomas am 2026-12-26 |

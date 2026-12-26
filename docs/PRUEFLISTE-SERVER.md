@@ -11,12 +11,12 @@ Der Zweig ist seit dem 2026-12-26 in `main`. Alles gilt erst, wenn die nächste 
 | 2 | Betreiberzugang anlegen (Befehl `superuser upsert`, Passwort in den Passwortspeicher) und `/operator` öffnen | Seite zeigt Version, Sicherung, Platz; keine Namen oder Titel | |
 | 3 | Dort „Jetzt prüfen“ | Keine Fehler. Cloudflare steht davor: Proxy, große Dateien und Echtzeit müssen „in Ordnung“ sein | |
 | 4 | Dort „Testmail an mich“, danach in der App „Passwort vergessen“ mit deinem Konto | Beide Mails kommen an, nicht im Spam, sehen auf dem iPhone gut aus, hell und dunkel | |
-| 5 | Zweite Kopie einrichten (Entscheidung B) und „Jetzt sichern“ | „Zweite Kopie“ ist grün | |
-| 6 | Schlüssel mit `backup-key` anzeigen und im Passwortspeicher ablegen | Ohne ihn sind die Kopien wertlos | |
+| 5 | Entfällt durch Entscheidung B | Die Warnung zur zweiten Kopie bleibt und ist in Ordnung | entfällt |
+| 6 | Entfällt durch Entscheidung B | Ohne zweite Kopie wird der Schlüssel nicht gebraucht | entfällt |
 | 7 | „Wiederherstellung proben“ | „Gelungen“ mit der richtigen Zahl an Konten und Stücken | |
 | 8 | `/account` auf dem iPhone: anmelden, Daten herunterladen, ZIP öffnen | ZIP öffnet sich in „Dateien“, Inhalt ist verständlich | |
 | 9 | „Überall abmelden“ | App meldet auf jedem Gerät, dass man sich neu anmelden muss; nichts geht verloren | |
-| 10 | Einladung für eine Person erstellen, Link auf einem zweiten Gerät benutzen, dann noch einmal mit einem anderen Konto | Beim zweiten Mal: Einladung aufgebraucht, verständliche Meldung in der App | |
+| 10 | In der App eine Einladung für eine Person erstellen (Gruppe → Einladen → Höchstens 1), Link auf einem zweiten Gerät benutzen, dann noch einmal mit einem anderen Konto | Beim zweiten Mal: Einladung aufgebraucht, verständliche Meldung in der App | |
 
 ## Weitere Punkte
 
@@ -31,29 +31,33 @@ Der Zweig ist seit dem 2026-12-26 in `main`. Alles gilt erst, wenn die nächste 
 
 ## Entscheidungen
 
+B bis E am 2026-12-26 von Thomas entschieden, überall die Empfehlung. Alles ist schon so eingestellt.
+
 **A. Zusammenführen.** Der Zweig ändert nur den Server; ältere Apps arbeiten weiter.
 - [ ] Mit 0.1.5 zusammen veröffentlichen
 - [x] Als eigene Version direkt danach (**Empfehlung**: so weißt du bei einem Fehler, woher er kommt)
 
 **B. Wohin geht die zweite Kopie der Sicherungen von ssc.t-velope.cc?**
-- [ ] Nirgends zusätzlich: Der Server wird nachts schon als Ganzes woanders gesichert (**Empfehlung**; `diagnose` zeigt dann weiter eine Warnung)
+- [x] Nirgends zusätzlich: Der Server wird nachts schon als Ganzes woanders gesichert (**Empfehlung**; `diagnose` zeigt dann weiter eine Warnung)
 - [ ] Ordner auf einem zweiten eigenen Server
 - [ ] Online-Speicher (S3), kostet meist extra
 
 **C. Protokoll für Admins: wie lange?**
-- [ ] 90 Tage (**Empfehlung**, so eingestellt)
+- [x] 90 Tage (**Empfehlung**, so eingestellt)
 - [ ] 30 Tage
 - [ ] gar nicht (`SSC_AUDIT_DAYS=0`)
 
 **D. E-Mail bei Anmeldung an einem neuen Gerät.** PocketBase verschickt sie, sobald E-Mail eingerichtet ist; jetzt auf Deutsch und Englisch.
-- [ ] Behalten (**Empfehlung**)
+- [x] Behalten (**Empfehlung**)
 - [ ] Abschalten
 
 **E. Schlüssel für Webseiten**
-- [ ] Anbieten, anfangs aus (**Empfehlung**, so gebaut)
+- [x] Anbieten, anfangs aus (**Empfehlung**, so gebaut)
 - [ ] Ganz weglassen
 
-## Nötige Änderungen an der App (nicht gemacht, nur beschrieben)
+## Nötige Änderungen an der App
+
+Die ersten beiden sind seit dem 2026-12-26 gebaut; Zentralen vor 0.1.6 bekommen die alte Einladung ohne Rückfrage.
 
 | Was | Warum |
 |---|---|
@@ -61,7 +65,9 @@ Der Zweig ist seit dem 2026-12-26 in `main`. Alles gilt erst, wenn die nächste 
 | Beim Einladen Ablauf (`days`) und Höchstzahl (`max_uses`) anbieten | der Server kann es, die App fragt es noch nicht; ohne Angabe gilt wie bisher 7 Tage, beliebig viele |
 | Später: Protokoll und Speicher je Gruppe in der App anzeigen | Sammlung `audit_log` und `/api/ssc/organizations/{id}/storage/groups` sind da |
 
-## Nötige Änderungen an der Datenschutzerklärung (nicht gemacht)
+## Nötige Änderungen an der Datenschutzerklärung
+
+Entwurf de/en zum Freigeben: [`entwuerfe/datenschutz-0.1.6.md`](entwuerfe/datenschutz-0.1.6.md). Punkt 3 entfällt durch Entscheidung B.
 
 1. **Protokoll:** Die Zentrale hält fest, wer Rollen ändert, Personen einlädt oder entfernt und Inhalte löscht. Das sehen die Admins der Organisation. Speicherdauer 90 Tage; beim Löschen des Kontos wird der Name sofort entfernt.
 2. **Auskunft:** Jeder kann seine Daten selbst unter `/account` herunterladen.
