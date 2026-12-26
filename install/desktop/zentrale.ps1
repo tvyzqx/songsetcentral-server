@@ -91,4 +91,4 @@ $opener = Start-Job -ArgumentList $port, $address -ScriptBlock {
     } catch { Start-Sleep -Milliseconds 500 }
   }
 }
-& $program serve "--http=0.0.0.0:$port" "--hooksWatch=false" "--publicDir=$(Join-Path $here 'pb_public')" @flags
+& $program serve "--http=0.0.0.0:$port" "--hooksWatch=false" "--automigrate=false" "--publicDir=$(Join-Path $here 'pb_public')" @flags

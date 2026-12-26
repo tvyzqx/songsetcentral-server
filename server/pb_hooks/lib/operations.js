@@ -139,6 +139,25 @@ function checkSettingsKey(encryptionEnv, serving) {
   if (problem) throw new Error(`SongSetCentral cannot start: ${problem}`);
 }
 
+/// Whether [text] is a schedule of five parts: minute, hour, day, month,
+/// weekday, each "*", a number, a range, a list or with a step.
+function isCron(text) {
+  const limits = [[0, 59], [0, 23], [1, 31], [1, 12], [0, 6]];
+  const parts = text.split(" ");
+  return parts.length === 5 && parts.every((part, i) =>
+    part.split(",").every((piece) => {
+      const m = /^(?:\*|(\d+)(?:-(\d+))?)(?:\/(\d+))?$/.exec(piece);
+      if (!m) return false;
+      const [low, high] = limits[i];
+      const from = m[1] === undefined ? low : Number(m[1]);
+      const to = m[2] === undefined ? from : Number(m[2]);
+      // PocketBase takes steps for "*" and ranges only.
+      if (m[3] !== undefined && m[1] !== undefined && m[2] === undefined) return false;
+      const step = m[3] === undefined ? 1 : Number(m[3]);
+      return from >= low && to <= high && from <= to && step >= 1 && step <= high;
+    }));
+}
+
 /// Refuses to serve with an invalid configuration, with a message that names
 /// what is wrong, makes the key for stored invitation links when there is
 /// none, and logs the effective storage limit.
@@ -151,6 +170,16 @@ function checkConfiguration() {
   const personalText = personal === null ? "off" : `${personal / MB} MB`;
   console.log(`Personal PDFs per person and organization: ${personalText}`);
   require(`${__hooks}/lib/limits.js`).checkConfiguration();
+  // Wrong settings for the second copy show at the start, not at night.
+  const trial = ($os.getenv("SSC_BACKUP_TEST_CRON") || "").trim();
+  if (trial !== "" && trial !== "off" && !isCron(trial)) {
+    throw new Error(`SSC_BACKUP_TEST_CRON "${trial}" is not a valid cron expression.`);
+  }
+  const copies = require(`${__hooks}/lib/backup_copies.js`);
+  require(`${__hooks}/lib/audit.js`).days();
+  copies.encrypts();
+  copies.keep();
+  for (const target of copies.targets()) console.log(`Second copy of backups: ${target.name}`);
 }
 
 /// Applies the backup schedule to PocketBase's own automatic backups
@@ -327,6 +356,7 @@ function healthcheck(url) {
 module.exports = {
   command,
   serving,
+  isCron,
   backupConfig,
   orgStorageLimitBytes,
   personalStorageLimitBytes,

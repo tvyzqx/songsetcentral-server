@@ -1,0 +1,5 @@
+# Caddy holt das Zertifikat selbst und setzt X-Forwarded-For selbst; was Besucher darin mitschicken, verwirft es.
+# Caddy gets the certificate and sets X-Forwarded-For by itself; it drops what visitors send in it.
+{$SSC_DOMAIN} {
+	reverse_proxy songsetcentral:8090
+}

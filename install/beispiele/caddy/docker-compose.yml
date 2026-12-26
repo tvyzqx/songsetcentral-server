@@ -1,0 +1,69 @@
+# SongSetCentral hinter Caddy / behind Caddy. Das https-Zertifikat kommt von selbst.
+#
+#   echo "SSC_DOMAIN=chor.example.org" > .env
+#   docker compose up -d
+#
+# Die Domain muss auf diesen Computer zeigen, die Ports 80 und 443 müssen aus dem Internet erreichbar sein.
+# The domain has to point to this computer, and ports 80 and 443 have to be reachable from the internet.
+services:
+  songsetcentral:
+    image: ghcr.io/tvyzqx/songsetcentral-server:${SSC_VERSION:-latest}
+    restart: unless-stopped
+    environment:
+      SSC_URL: https://${SSC_DOMAIN:?Trage deine Domain als SSC_DOMAIN in die Datei .env ein}
+      SSC_TRUSTED_PROXY_HEADER: X-Forwarded-For
+      # Tägliche Sicherung um 3 Uhr, die letzten 14 bleiben.
+      SSC_BACKUP_CRON: ${SSC_BACKUP_CRON:-0 3 * * *}
+      SSC_BACKUP_KEEP: ${SSC_BACKUP_KEEP:-14}
+      # E-Mail für vergessene Passwörter (freiwillig).
+      SSC_SMTP_HOST: ${SSC_SMTP_HOST:-}
+      SSC_SMTP_PORT: ${SSC_SMTP_PORT:-}
+      SSC_SMTP_USER: ${SSC_SMTP_USER:-}
+      SSC_SMTP_PASSWORD: ${SSC_SMTP_PASSWORD:-}
+      SSC_MAIL_FROM: ${SSC_MAIL_FROM:-}
+      # Links auf Impressum und Datenschutz (freiwillig).
+      SSC_IMPRINT_URL: ${SSC_IMPRINT_URL:-}
+      SSC_PRIVACY_URL: ${SSC_PRIVACY_URL:-}
+      # Zweite Kopie der Sicherungen, verschlüsselt: Ordner (dazu die Zeile unter volumes) oder Online-Speicher (S3).
+      SSC_BACKUP_DIR: ${SSC_BACKUP_DIR:-}
+      SSC_BACKUP_S3_ENDPOINT: ${SSC_BACKUP_S3_ENDPOINT:-}
+      SSC_BACKUP_S3_BUCKET: ${SSC_BACKUP_S3_BUCKET:-}
+      SSC_BACKUP_S3_REGION: ${SSC_BACKUP_S3_REGION:-}
+      SSC_BACKUP_S3_PREFIX: ${SSC_BACKUP_S3_PREFIX:-}
+      SSC_BACKUP_S3_KEY: ${SSC_BACKUP_S3_KEY:-}
+      SSC_BACKUP_S3_SECRET: ${SSC_BACKUP_S3_SECRET:-}
+      SSC_BACKUP_COPY_KEEP: ${SSC_BACKUP_COPY_KEEP:-}
+      SSC_BACKUP_TEST_CRON: ${SSC_BACKUP_TEST_CRON:-}
+      SSC_AUDIT_DAYS: ${SSC_AUDIT_DAYS:-}
+      # Sprache der Befehle: de oder en.
+      SSC_LANG: ${SSC_LANG:-}
+      TZ: ${TZ:-Europe/Berlin}
+    # Nur lesbar, ohne Sonderrechte; geschrieben wird nur in die beiden Volumes.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - data:/songsetcentral/pb_data
+      - keys:/songsetcentral/keys
+      # Mit SSC_BACKUP_DIR=/copies, zum Beispiel ein eingehängter Ordner eines NAS (Besitzer 65532):
+      # - /mnt/nas/songsetcentral:/copies
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SSC_DOMAIN: ${SSC_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+
+volumes:
+  data:
+  keys:
+  caddy:

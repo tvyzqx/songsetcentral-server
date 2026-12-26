@@ -1,0 +1,142 @@
+# Running the server
+
+[Auf Deutsch](betrieb.de.md) · [Installation](installation.en.md) · [Moving](umzug.en.md) · [Emergency](notfall.en.md)
+
+Once it is set up, the server needs little: a look at the operator's page now and then, and an update.
+
+Every command in this guide starts with what fits your installation:
+
+| | Every command starts with | Example |
+|---|---|---|
+| Linux | `sudo songsetcentral` | `sudo songsetcentral diagnose` |
+| Docker | `./zentrale.sh` (put the [file](../../install/zentrale.sh) next to the compose file) | `./zentrale.sh diagnose` |
+| Mac | `"./Start SongSetCentral.command"` | `"./Start SongSetCentral.command" diagnose` |
+| Windows | `"Start SongSetCentral.bat"` | `"Start SongSetCentral.bat" diagnose` |
+
+## The operator's page
+
+Open `https://your-address/operator`. It shows the version, disk space, backups, email and errors, but nothing from the
+groups: no names, titles or scores.
+
+The access is separate from your SongSetCentral account. Create it once:
+
+- Linux: `sudo songsetcentral admin YOUR@MAIL`
+- Docker: `docker compose exec songsetcentral /songsetcentral/pocketbase superuser upsert YOUR@MAIL PASSWORD`
+
+It also opens the administration of the database. Use a long password and keep it to yourself.
+
+## Finding out what is wrong
+
+**Check now** on the operator's page or the command `diagnose` looks at the address, https, proxy, large files, realtime,
+email, write access, space and clock. Every finding says what to do.
+
+![The check with three notes and their solutions](bilder/pruefung-en.png)
+
+## Backups
+
+Every night at 3 a backup is made, and the last 14 stay. **It is on the same computer.** So set up a second copy that is
+somewhere else:
+
+**A folder**, for example a mounted folder of a NAS or a USB disk:
+
+```
+SSC_BACKUP_DIR=/mnt/nas/songsetcentral
+```
+
+With Docker also turn on the line under `volumes` in the compose file. The server has to be able to write in the folder.
+Linux: `sudo chown songsetcentral: FOLDER`, and the service needs permission for it:
+`sudo systemctl edit songsetcentral`, with `[Service]` and `ReadWritePaths=FOLDER`.
+
+**An online storage (S3)**, for example at Hetzner, Backblaze or on a second NAS:
+
+```
+SSC_BACKUP_S3_ENDPOINT=https://s3.example.org
+SSC_BACKUP_S3_BUCKET=my-bucket
+SSC_BACKUP_S3_KEY=…
+SSC_BACKUP_S3_SECRET=…
+```
+
+Both together work, too. If a copy fails, the server tries again every hour and shows it on the operator's page.
+
+**The key.** The copies are encrypted. The server makes the key with the first copy. Show it with `backup-key` and write it
+down, best on paper or in a password manager. **Without it the copies are worthless, and it is not stored with them.**
+
+**The trial.** Every Sunday the server restores the latest backup into an empty folder, from the second copy if there is one,
+and checks everything. Right now: **Try a restore** or `trial-restore`.
+
+![The backups on the operator's page](bilder/sicherungen-en.png)
+
+## Updating and going back
+
+| | New version | Back to the version before |
+|---|---|---|
+| Linux | `sudo songsetcentral update` | `sudo songsetcentral rollback` |
+| Docker | `./zentrale.sh update` | `./zentrale.sh rollback` |
+| Mac, Windows | download the new package, stop the old server, start the new one | restore the backup `before_update_…`, then start the old package |
+
+Before every update the server makes a backup by itself. `rollback` takes the program and the data back to the state before the
+update. **What was changed since then is missing on the server.** It stays in the backup `before_rollback_…`, and changes that
+devices have not sent yet stay there.
+
+## Accounts
+
+- **Account page** for everybody: `https://your-address/account`. People change their password there, sign out all devices and
+  download their data as a ZIP file.
+- **Forgot the password, but no email:** `password-link ADDRESS` shows a link that is valid for 30 minutes. Give it only to this
+  person.
+- **Testing email:** `test-mail YOUR@MAIL` or the button on the operator's page. If the mail server does not accept a message, the
+  server keeps trying for a day.
+
+## Administration of an organization
+
+On the account page admins also see their organization, and group leaders their group:
+
+- **Invitations** with an end and a maximum number: create, look up, revoke
+- **Storage** by group
+- **Log:** who changed roles, invited, removed or deleted. It is deleted after 90 days
+- **Access for your own website:** see below
+
+![The administration with invitations and log](bilder/verwaltung-en.png)
+
+## Dates on your own website
+
+An admin turns the access on, and a leader creates a key for dates, sets or song titles. The server never gives out texts,
+scores, notes or names of people with it. Example:
+
+```html
+<ul id="dates"></ul>
+<script>
+  fetch("https://your-address/api/ssc/read/events", { headers: { "X-SSC-Key": "ssc_…" } })
+    .then((r) => r.json())
+    .then(({ items }) => {
+      for (const t of items) {
+        const li = document.createElement("li");
+        li.textContent = new Date(t.starts_at).toLocaleString("en-GB") + " " + t.title + ", " + t.location;
+        document.getElementById("dates").append(li);
+      }
+    });
+</script>
+```
+
+The key is then in the source of your website. That is fine, because it only opens what could be on a poster as well. Revoke it
+when you no longer want it.
+
+## Saving space
+
+Equal files take up space only once; the server sees to that every night (right now: `dedupe`). Deleted things stay in the trash
+for 30 days.
+
+## Settings for running the server
+
+The [installation guide](installation.en.md#7-settings) says where they are.
+
+| Setting | Meaning | Default |
+|---|---|---|
+| `SSC_BACKUP_DIR` | folder for the second copy | off |
+| `SSC_BACKUP_S3_ENDPOINT`, `_BUCKET`, `_KEY`, `_SECRET`, `_REGION`, `_PREFIX` | online storage for the second copy | off |
+| `SSC_BACKUP_COPY_KEEP` | copies kept per target | `30` |
+| `SSC_BACKUP_ENCRYPT` | `off` turns off the encryption of the copies | `on` |
+| `SSC_BACKUP_KEY` | your own key instead of the made one, at least 16 characters | is made |
+| `SSC_BACKUP_TEST_CRON` | time of the trial, `off` turns it off | `41 4 * * 0` |
+| `SSC_AUDIT_DAYS` | the log is kept this many days, `0` writes none | `90` |
+| `SSC_LANG` | language of the commands, `de` or `en` | the system's |

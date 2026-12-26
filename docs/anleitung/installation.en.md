@@ -1,5 +1,7 @@
 # Set up your own server
 
+[Auf Deutsch](installation.de.md) · [Running it](betrieb.en.md) · [Moving](umzug.en.md) · [Emergency](notfall.en.md)
+
 The server connects the SongSetCentral apps of your band, choir or club. It runs on your own computer or server.
 The app also works entirely without it; you only need it for sharing.
 
@@ -30,7 +32,8 @@ a public address without https.
 
 ### Docker
 
-1. Create a folder and save [`docker-compose.yml`](../../install/docker-compose.yml) in it.
+1. Create a folder and save [`docker-compose.yml`](../../install/docker-compose.yml) and
+   [`zentrale.sh`](../../install/zentrale.sh) in it (for a NAS: [this compose file](../../install/beispiele/nas/docker-compose.yml)).
 2. Start: `docker compose up -d`
 3. Show the one-time code: `docker compose logs songsetcentral`
 
@@ -84,6 +87,8 @@ The server runs as long as the window is open.
 2. Enter the one-time code, then the name of your organization, the first group and your account.
 3. Send the invitation link to the others or show them the QR code.
 
+![The setup page](bilder/setup-en.png)
+
 Connect your own app under **Groups → +** with the same address and your account.
 
 In your own Wi-Fi: give the computer a fixed address in the router. If it changes anyway, set the new one with the
@@ -94,26 +99,27 @@ In your own Wi-Fi: give the computer a fixed address in the router. If it change
 Every night at 3:00 a backup with all data and files is made, the last 14 are kept. If the computer is off at night,
 back up by hand. Before every update the server makes a backup by itself.
 
-**Copy the `backups` folder to another device regularly.** If the computer breaks, the backups are lost with it
-otherwise. A backup contains all scores and accounts, so keep it safe.
+**Set up a second copy on another device.** If the computer breaks, the backups are lost with it otherwise. With
+`SSC_BACKUP_DIR` (folder) or `SSC_BACKUP_S3_…` (online storage) the server does it by itself, encrypted: see
+[Running the server](betrieb.en.md#backups). A backup contains all scores and accounts, so keep it safe.
 
 | | Back up now | Restore | `backups` folder in |
 |---|---|---|---|
 | Linux | `sudo songsetcentral backup` | `sudo songsetcentral restore NAME` | `/var/lib/songsetcentral/pb_data` |
-| Docker | `docker compose exec songsetcentral /songsetcentral/pocketbase backup` | `docker compose stop && docker compose run --rm songsetcentral restore NAME && docker compose up -d` | volume `data`, copy it out: `docker compose cp songsetcentral:/songsetcentral/pb_data/backups .` |
+| Docker | `./zentrale.sh backup` | `./zentrale.sh restore NAME` | volume `data`, copy it out: `docker compose cp songsetcentral:/songsetcentral/pb_data/backups .` |
 | Mac (Terminal, in the server's folder) | `"./Start SongSetCentral.command" backup` | stop the server, then `"./Start SongSetCentral.command" restore NAME` | `~/Library/Application Support/SongSetCentral-Zentrale/pb_data` |
 | Windows | `"Start SongSetCentral.bat" backup` | stop the server, then `Restore backup.bat` | `%LOCALAPPDATA%\SongSetCentral-Zentrale\pb_data` |
 
-Moving to a new computer: install there, put the backup into the `backups` folder and restore it. All accounts,
-groups and scores are back.
+Moving to a new computer: [its own guide](umzug.en.md). If something is broken: [Emergency](notfall.en.md).
 
 ## 6. Update
 
 - **Linux:** `sudo songsetcentral update`
-- **Docker:** `docker compose pull && docker compose up -d`
+- **Docker:** `./zentrale.sh update`
 - **Mac, Windows:** download the new package, stop the old server, start the new one. The data is kept separately.
 
-If something goes wrong: start the old version again and restore the backup `before_update_…`.
+If something goes wrong, `sudo songsetcentral rollback` or `./zentrale.sh rollback` brings the old version back with its data.
+Mac and Windows: restore the backup `before_update_…`, then start the old package.
 
 ## 7. Settings
 
@@ -129,6 +135,7 @@ next to the compose file, then `docker compose up -d`. Mac and Windows: a file `
 | `SSC_ORG_STORAGE_LIMIT_MB` | storage per organization, `off` for no limit | `1024` |
 | `SSC_BACKUP_CRON`, `SSC_BACKUP_KEEP` | time and number of the backups, `off` turns them off | `0 3 * * *`, `14` |
 | `SSC_TRUSTED_PROXY_HEADER` | the header your proxy names the visitors' address in | `none` |
+| `SSC_BACKUP_DIR`, `SSC_BACKUP_S3_…` and others | second copy, trial, log: see [Running the server](betrieb.en.md#settings-for-running-the-server) | off |
 | `SSC_LOG_DAYS` | access logs with IP addresses are kept this many days | `7` |
 
 With Docker, the compose file only passes on the settings it lists. Add others there under `environment`. The mail
@@ -139,6 +146,10 @@ it; **without this key a backup can then no longer be restored.** Keep it in a s
 
 The server then only listens on `127.0.0.1:8090` (Linux: `--proxy`, Docker: `SSC_LISTEN=127.0.0.1`). The proxy has to
 offer https, let files of up to 25 MB pass and set the visitors' address itself.
+
+Ready-made examples with Docker, each complete in one folder: [Caddy](../../install/beispiele/caddy) (the easiest, https by
+itself), [nginx](../../install/beispiele/nginx) (with your own certificate), [Traefik](../../install/beispiele/traefik).
+The command `diagnose` checks afterwards whether everything is right. For a proxy you have already:
 
 ```text
 # Caddyfile, with SSC_TRUSTED_PROXY_HEADER=X-Forwarded-For
@@ -154,6 +165,8 @@ location / {
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
     client_max_body_size 25m;
+    proxy_buffering off;          # changes arrive at once
+    proxy_read_timeout 360s;
 }
 ```
 
@@ -167,7 +180,8 @@ address `https://…` in the setup.
 | Other devices do not reach the address | Same Wi-Fi (not the guest Wi-Fi)? Firewall of the computer: allow port 8090 in the private network. iPhone: turn on **Settings → Apps → SongSetCentral → Local Network**. |
 | The invitation link starts with `127.0.0.1` | The wrong address was entered in the setup. Linux: `sudo songsetcentral address http://192.168.1.20:8090`. Docker: set `SSC_URL`. Mac/Windows: `… address http://…` and restart. |
 | Lost the code | It is in the log at every start until the server is set up. |
-| Forgot the password, no mail | Linux: `sudo songsetcentral admin YOUR@MAIL` creates access to the admin UI at `/_/`. Open **users** there and set a new password. Docker: `docker compose exec songsetcentral /songsetcentral/pocketbase superuser upsert MAIL PASSWORD`. |
+| Forgot the password, no mail | `sudo songsetcentral password-link ADDRESS` or `./zentrale.sh password-link ADDRESS` shows a link with which the person sets a new password. |
+| Something else is wrong | `sudo songsetcentral diagnose` or `./zentrale.sh diagnose` checks everything and says what to do. |
 | No certificate | Does the domain point to the computer? Are ports 80 and 443 forwarded in the router? |
 
 ## Scores and copyright

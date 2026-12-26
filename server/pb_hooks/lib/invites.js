@@ -18,6 +18,8 @@
 // account and puts the account in its place in every lineup.
 
 const VALID_DAYS = 7;
+const MAX_DAYS = 90;
+const MAX_USES = 1000;
 const TOKEN_LENGTH = 32;
 
 function isOrgAdmin(app, userId, orgId) {
@@ -79,10 +81,11 @@ function isPersonal(invite) {
 }
 
 /// "valid", "expired", "revoked" or "used" (founder and personal
-/// invitations).
+/// invitations, and links that reached their number of uses).
 function status(invite) {
   if (invite.getBool("revoked")) return "revoked";
   if ((isFounder(invite) || isPersonal(invite)) && invite.getString("used_by")) return "used";
+  if (invite.getInt("max_uses") > 0 && invite.getInt("uses") >= invite.getInt("max_uses")) return "used";
   if (invite.getDateTime("expires").unix() < new DateTime().unix()) return "expired";
   return "valid";
 }
@@ -184,8 +187,8 @@ function redactTokenLog(e) {
   }
 }
 
-function expiry() {
-  return new Date(Date.now() + VALID_DAYS * 24 * 60 * 60 * 1000)
+function expiry(days) {
+  return new Date(Date.now() + (days || VALID_DAYS) * 24 * 60 * 60 * 1000)
     .toISOString()
     .replace("T", " ");
 }
@@ -264,11 +267,36 @@ function create(e) {
       });
     }
   }
-  const issued = issue(e.app, {
-    organization: orgId,
-    band: bandId,
-    contact: contactId,
-    created_by: userId,
+  // Both optional: older apps send neither and get what they always got.
+  const number = (name, max) => {
+    const value = body[name];
+    if (value === undefined || value === null || value === "") return 0;
+    if (!Number.isInteger(Number(value)) || Number(value) < 1 || Number(value) > max) {
+      throw new BadRequestError(`Between 1 and ${max}.`, {
+        [name]: new ValidationError(`invalid_${name}`, `Between 1 and ${max}.`),
+      });
+    }
+    return Number(value);
+  };
+  const days = number("days", MAX_DAYS);
+  const maxUses = number("max_uses", MAX_USES);
+  let issued = null;
+  e.app.runInTransaction((txApp) => {
+    issued = issue(txApp, {
+      organization: orgId,
+      band: bandId,
+      contact: contactId,
+      created_by: userId,
+      max_uses: maxUses,
+    }, days);
+    const band = bandId ? txApp.findRecordById("bands", bandId) : null;
+    require(`${__hooks}/lib/audit.js`).add(txApp, {
+      organization: orgId,
+      actor: userId,
+      action: "invite_created",
+      band: band ? band.getString("name") : "",
+      details: { days: days || VALID_DAYS, max_uses: maxUses },
+    });
   });
   return e.json(200, {
     id: issued.id,
@@ -278,15 +306,16 @@ function create(e) {
   });
 }
 
-/// Saves a new invitation with [fields] and returns its id, token and expiry.
-function issue(app, fields) {
+/// Saves a new invitation with [fields], valid for [days] (7), and returns
+/// its id, token and expiry.
+function issue(app, fields, days) {
   const token = newToken();
   const invite = new Record(app.findCollectionByNameOrId("invites"));
   for (const name of Object.keys(fields)) {
     if (fields[name]) invite.set(name, fields[name]);
   }
   setToken(invite, token);
-  invite.set("expires", expiry());
+  invite.set("expires", expiry(days));
   app.save(invite);
   return { id: invite.id, token: token, expires: invite.getDateTime("expires").string() };
 }
@@ -517,6 +546,14 @@ function redeem(e) {
   const orgId = invite.getString("organization");
   let alreadyMember = false;
   e.app.runInTransaction((txApp) => {
+    // Read again: the last use may have gone to somebody else meanwhile.
+    const fresh = txApp.findRecordById("invites", invite.id);
+    const now = status(fresh);
+    if (now !== "valid") {
+      throw new ApiError(410, "The invitation is " + now + ".", {
+        token: new ValidationError(now, "The invitation is " + now + "."),
+      });
+    }
     let membership = null;
     try {
       membership = txApp.findFirstRecordByFilter(
@@ -543,6 +580,17 @@ function redeem(e) {
     }
     const band = bandOf(txApp, invite);
     if (band && joinBand(txApp, userId, band.id)) alreadyMember = false;
+    if (!alreadyMember) {
+      fresh.set("uses", fresh.getInt("uses") + 1);
+      txApp.save(fresh);
+      require(`${__hooks}/lib/audit.js`).add(txApp, {
+        organization: orgId,
+        actor: userId,
+        person: userId,
+        action: "member_joined",
+        band: band ? band.name : "",
+      });
+    }
     if (isPersonal(invite)) linkContact(txApp, invite, userId);
   });
   const org = e.app.findRecordById("organizations", orgId);

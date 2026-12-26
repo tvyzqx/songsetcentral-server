@@ -117,7 +117,7 @@ String formatRule(String? rule) {
 void main() {
   test('the effective API rules and fields match the golden file '
       '(#1201; `make rules-golden` updates it)', () async {
-    final pb = await PocketBase.start();
+    final pb = await PocketBase.start(fresh: true);
     addTearDown(pb.stop);
     final r = await pb.superuser.send('GET', '/api/collections?perPage=500');
     r.expectStatus(200);

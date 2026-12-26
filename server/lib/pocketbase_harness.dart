@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 
@@ -104,11 +105,15 @@ class PocketBase {
   /// With [migrationsBefore] (a migration file name) only the older
   /// migrations run, so a test can create data in the old schema and then
   /// [upgrade] to apply the rest.
+  ///
+  /// With [fresh] the server makes its database itself instead of taking the
+  /// prepared one, in which only the cost of password hashes differs.
   static Future<PocketBase> start({
     Map<String, String>? environment,
     String? publicDir,
     bool rateLimits = false,
     String? migrationsBefore,
+    bool fresh = false,
   }) async {
     environment = {
       'SSC_REGISTRATION': 'open',
@@ -143,6 +148,13 @@ class PocketBase {
       // encrypted once `SSC_SETTINGS_KEY` is in the environment.
       '--encryptionEnv=SSC_SETTINGS_KEY',
     ];
+    // An empty server is the same for every test: take the one that was
+    // migrated once. Older schemas and encrypted settings are made here.
+    final prepared =
+        !fresh &&
+        migrationsBefore == null &&
+        (environment['SSC_SETTINGS_KEY'] ?? '').isEmpty;
+    if (prepared) await _copyTemplate(root, binary, data);
     return _launch(
       binary: binary,
       dir: dir,
@@ -152,7 +164,97 @@ class PocketBase {
       workingDirectory: null,
       environment: environment,
       rateLimits: rateLimits,
+      prepared: prepared,
     );
+  }
+
+  /// Copies the data directory of an empty, migrated server with the
+  /// superuser to [data]. It is made once for these migrations and this
+  /// binary and kept in the temporary directory; test files run in parallel,
+  /// so it appears under its name only when it is complete.
+  static Future<void> _copyTemplate(
+    String root,
+    String binary,
+    String data,
+  ) async {
+    final migrations =
+        Directory(
+            '$root/server/pb_migrations',
+          ).listSync().whereType<File>().toList()
+          ..sort((a, b) => a.path.compareTo(b.path));
+    final hash = sha256.convert([
+      // The number changes with what is prepared below.
+      ...utf8.encode('2 $binary ${File(binary).lengthSync()}'),
+      for (final f in migrations) ...[
+        ...utf8.encode(f.uri.pathSegments.last),
+        ...f.readAsBytesSync(),
+      ],
+    ]);
+    final template = Directory(
+      '${Directory.systemTemp.path}/songsetcentral-template-'
+      '${'$hash'.substring(0, 16)}',
+    );
+    if (!template.existsSync()) {
+      final work = await Directory.systemTemp.createTemp(
+        'songsetcentral-template-new-',
+      );
+      final flags = [
+        '--dir',
+        '${work.path}/data',
+        '--migrationsDir',
+        '$root/server/pb_migrations',
+      ];
+      await _upsertSuperuser(binary, flags, null, const {});
+      // The migrations of the repository run with the first command that
+      // needs them.
+      final up = await Process.run(binary, ['migrate', 'up', ...flags]);
+      if (up.exitCode != 0) throw StateError('migrating failed: ${up.stderr}');
+      // Every person of every test signs up and in; with the real cost of the
+      // password hash that was most of the time of a test run.
+      final cheap = await Process.run('sqlite3', [
+        '${work.path}/data/data.db',
+        "UPDATE _collections SET fields = (SELECT json_group_array(json("
+            "CASE WHEN json_extract(value, '\$.type') = 'password' "
+            "THEN json_set(value, '\$.cost', 4) ELSE value END)) "
+            "FROM json_each(fields)) WHERE type = 'auth'",
+      ]);
+      if (cheap.exitCode != 0) throw StateError('${cheap.stderr}');
+      try {
+        await Directory('${work.path}/data').rename(template.path);
+      } on FileSystemException {
+        // Another test file was faster.
+      }
+      await work.delete(recursive: true);
+    }
+    Directory(data).createSync(recursive: true);
+    for (final f in template.listSync().whereType<File>()) {
+      f.copySync('$data/${f.uri.pathSegments.last}');
+    }
+  }
+
+  static Future<void> _upsertSuperuser(
+    String binary,
+    List<String> flags,
+    String? workingDirectory,
+    Map<String, String> environment,
+  ) async {
+    final upsert = await Process.run(
+      binary,
+      [
+        'superuser',
+        'upsert',
+        _superuserEmail,
+        _superuserPassword,
+        ..._without(flags, ['--hooksDir', '--publicDir', '--http']),
+        // With the server's environment: encrypted settings need their key
+        // (issue #1621).
+      ],
+      workingDirectory: workingDirectory,
+      environment: environment,
+    );
+    if (upsert.exitCode != 0) {
+      throw StateError('superuser upsert failed: ${upsert.stderr}');
+    }
   }
 
   /// Starts an installed server the way its service does: [binary] with the
@@ -247,23 +349,10 @@ class PocketBase {
     required String? workingDirectory,
     required Map<String, String> environment,
     required bool rateLimits,
+    bool prepared = false,
   }) async {
-    final upsert = await Process.run(
-      binary,
-      [
-        'superuser',
-        'upsert',
-        _superuserEmail,
-        _superuserPassword,
-        ..._without(flags, ['--hooksDir', '--publicDir', '--http']),
-        // With the server's environment: encrypted settings need their key
-        // (issue #1621).
-      ],
-      workingDirectory: workingDirectory,
-      environment: environment,
-    );
-    if (upsert.exitCode != 0) {
-      throw StateError('superuser upsert failed: ${upsert.stderr}');
+    if (!prepared) {
+      await _upsertSuperuser(binary, flags, workingDirectory, environment);
     }
 
     // The port is free when chosen, but another process (the other tests run
@@ -325,7 +414,14 @@ class PocketBase {
         'serve',
         '--dev=false',
         '--hooksWatch=false',
-        ..._without(flags, ['--http', '--dev', '--hooksWatch']),
+        // A changed collection must not write a migration into the repository.
+        '--automigrate=false',
+        ..._without(flags, [
+          '--automigrate',
+          '--http',
+          '--dev',
+          '--hooksWatch',
+        ]),
         '--http',
         '127.0.0.1:$port',
       ],
@@ -374,7 +470,7 @@ class PocketBase {
           error: StateError('PocketBase did not start:\n$log'),
         );
       }
-      await Future<void>.delayed(const Duration(milliseconds: 100));
+      await Future<void>.delayed(const Duration(milliseconds: 20));
     }
   }
 
@@ -398,6 +494,7 @@ class PocketBase {
       _binaryPath,
       [
         ...args,
+        '--dev=false',
         // As for `migrate down`: never restart on a hooks change (#1240).
         '--hooksWatch=false',
         ..._without(_flags, ['--publicDir', '--http', '--hooksWatch']),
@@ -406,6 +503,9 @@ class PocketBase {
       workingDirectory: _workingDirectory,
     );
   }
+
+  /// Ends the server like a power cut: no time to finish anything.
+  void kill() => _process?.kill(ProcessSignal.sigkill);
 
   Future<void> stop() async {
     _process?.kill();

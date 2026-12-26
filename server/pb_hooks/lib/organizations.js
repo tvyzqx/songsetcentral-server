@@ -78,6 +78,8 @@ function purge(app, org) {
       ["events", "band.organization = {:org}"],
       ["memberships", "band.organization = {:org}"],
       ["invites", "organization = {:org}"],
+      ["audit_log", "organization = {:org}"],
+      ["read_keys", "band.organization = {:org}"],
       ["contacts", "organization = {:org}"],
       ["bands", "organization = {:org}"],
       ["songs", "organization = {:org}"],

@@ -1,0 +1,100 @@
+# Schnittstelle der Zentrale / The server's interface
+
+Erzeugt mit `make api-docs` aus dem laufenden Server, nicht von Hand ändern. Der Test `api_description_test.dart` vergleicht
+beides. Für Werkzeuge: [`openapi.json`](openapi.json). Alle Regeln im Wortlaut: [`rules.txt`](../../server/test/golden/rules.txt).
+
+Generated from the running server with `make api-docs`; do not edit. A test compares both.
+
+- Anmelden / sign in: `POST /api/collections/users/auth-with-password` mit `identity`, `password`; das `token` kommt danach in die Kopfzeile `Authorization`.
+- Abgleich / sync: `GET /api/collections/<name>/records?sort=revision&filter=revision>N` liefert alles, was nach Stand N geändert wurde. Gelöschtes bleibt mit `deleted` sichtbar.
+- Ändern / change: `revision` mitschicken, auf der die Änderung beruht. `409` nennt die Felder, die inzwischen jemand anderes geändert hat.
+- Fehler / errors: `{status, message, data: {feld: {code, message}}}`.
+
+## Eigene Adressen / Own routes
+
+| | Adresse | Wer | Was |
+|---|---|---|---|
+| GET | `/api/ssc/config` | alle / everybody | Facts about the server the app needs before signing in: version, registration, links. |
+| POST | `/api/ssc/setup` | alle / everybody | Sets up an empty server, once, with the one-time code from its log. |
+| POST | `/api/ssc/invites` | angemeldet / signed in | Creates an invitation link (organization admins; group leaders for their group). `days` 1–90 (7), `max_uses` 1–1000 (no limit). |
+| GET | `/api/ssc/invites/{id}/link` | angemeldet / signed in | Shows an active link again to those who manage it. |
+| GET | `/api/ssc/invites/{token}` | alle / everybody | Whom an invitation leads to, and its state: valid, expired, revoked, used. |
+| POST | `/api/ssc/invites/{token}/redeem` | angemeldet / signed in | Joins with an invitation. |
+| GET | `/api/ssc/lineup` | angemeldet / signed in | People who can be put into the lineup of a set. |
+| GET | `/api/ssc/lineup/{set}/emails` | angemeldet / signed in | Mail addresses of the lineup, for those who plan the set. |
+| POST | `/api/ssc/organizations/{id}/people/{user}/name` | angemeldet / signed in | An admin corrects the name of a member. |
+| GET | `/api/ssc/organizations/{id}/storage` | angemeldet / signed in | Used storage and limit, for those who upload. |
+| GET | `/api/ssc/organizations/{id}/storage/groups` | angemeldet / signed in | Used storage by group, for admins. |
+| GET | `/api/ssc/organizations/{id}/personal-storage` | angemeldet / signed in | Storage of the person’s own PDFs. |
+| POST | `/api/ssc/organization-requests` | alle / everybody | Asks the operator for a new organization, if the server takes requests. |
+| GET | `/api/ssc/organization-requests/mine` | angemeldet / signed in | The person’s own request. |
+| DELETE | `/api/ssc/organization-requests/mine` | angemeldet / signed in | Withdraws it. |
+| POST | `/api/ssc/organization-requests/sweep` | Betreiber / operator | Removes old requests now. |
+| GET | `/api/ssc/calendar-link` | angemeldet / signed in | Whether the person has an address for calendar apps, and since when. |
+| POST | `/api/ssc/calendar-link` | angemeldet / signed in | Creates the address for calendar apps; an earlier one stops working. It is in the answer once. |
+| DELETE | `/api/ssc/calendar-link` | angemeldet / signed in | Ends the address. |
+| GET | `/calendar/{file}` | alle / everybody | The person’s dates as an iCalendar file; whoever knows the address can read it. |
+| GET | `/api/ssc/account/data` | angemeldet / signed in | Everything the server knows about the person, with the addresses of their own files. |
+| POST | `/api/ssc/account/sign-out-everywhere` | angemeldet / signed in | Ends every session of the person, this one too. |
+| POST | `/api/ssc/read-keys` | angemeldet / signed in | Creates a read-only key for a group’s website (leaders, after an admin set `organizations.read_keys`). The key is in the answer once. |
+| POST | `/api/ssc/read-keys/{id}/revoke` | angemeldet / signed in | Ends a key for good. |
+| GET | `/api/ssc/read/{what}` | alle / everybody | `events`, `setlists` or `songs` of a group as JSON, with a key in the header `X-SSC-Key`. At most 60 requests a minute per key. |
+| GET | `/api/ssc/operator/status` | Betreiber / operator | Version, disk space, backups, mail and errors; no names or contents. |
+| POST | `/api/ssc/operator/{action}` | Betreiber / operator | `backup`, `trial-restore`, `diagnose` or `test-mail`. |
+| POST | `/api/ssc/diagnose/echo` | alle / everybody | Only for the running check itself; 404 for everybody else. |
+| POST | `/api/ssc/trash/purge` | Betreiber / operator | Empties the trash now, or one deleted group or closed organization. |
+| GET | `/invite/{token}` | alle / everybody | Page of an invitation link. |
+| GET | `/reset-password/{token}` | alle / everybody | Page to choose a new password. |
+| POST | `/reset-password/{token}` | alle / everybody | Saves it. |
+| GET | `/confirm-email/{token}` | alle / everybody | Page to confirm a mail address. |
+| POST | `/confirm-email/{token}` | alle / everybody | Confirms it. |
+| GET | `/organization-request/{token}` | alle / everybody | Page on which the operator decides about a request. |
+| POST | `/organization-request/{token}` | alle / everybody | The decision. |
+| GET | `/account` | alle / everybody | Page for one’s own account and the administration of groups. |
+| GET | `/operator` | alle / everybody | Page for the operator. |
+| GET | `/pages/{file}` | alle / everybody | Files of these pages. |
+| GET | `/setup` | alle / everybody | Page to set up an empty server. |
+| GET | `/setup/{file}` | alle / everybody | Files of this page. |
+| GET | `/.well-known/assetlinks.json` | alle / everybody | Links open the Android app. |
+| GET | `/.well-known/apple-app-site-association` | alle / everybody | Links open the iOS app. |
+
+## Sammlungen / Collections
+
+„–“: nur der Betreiber. Wer genau, entscheiden die Regeln und die Prüfungen in `server/pb_hooks`.
+"–": the operator only. The rules and the checks in `server/pb_hooks` decide who exactly.
+
+| Sammlung | Lesen | Anlegen | Ändern | Löschen | Felder |
+|---|---|---|---|---|---|
+| `annotations` | ja | ja | ja | – | id, user, song, attachment, data, revision, updated_by, deleted, created, updated |
+| `attachments` | ja | ja | ja | – | id, organization, song, name, file, pages, size_bytes, revision, updated_by, deleted, created, updated, deleted_at, purged, kind, sha256 |
+| `audit_log` | ja | – | – | – | id, organization, action, actor, actor_name, person, person_name, band_name, details, created |
+| `bands` | ja | ja | ja | ja | id, name, revision, updated_by, deleted, created, updated, organization, deleted_at, purged, stale_after_months, kind, version_policy |
+| `calendar_links` | – | – | – | – | id, user, lang, created, updated |
+| `contacts` | ja | ja | ja | – | id, organization, first_name, last_name, nickname, linked_user, created_by, revision, updated_by, deleted, deleted_at, created, updated |
+| `event_replies` | ja | ja | ja | – | id, band, user, event, rehearsal, status, note, revision, updated_by, deleted, created, updated |
+| `events` | ja | ja | ja | – | id, band, title, type, starts_at, ends_at, location, meeting_point, contact, clothing, equipment, travel, parking, catering, notes, revision, updated_by, deleted, created, updated, deleted_at, purged, cast |
+| `group_marks` | ja | ja | ja | – | id, band, song, attachment, data, revision, updated_by, deleted, created, updated |
+| `invites` | ja | – | ja | – | id, organization, expires, revoked, created_by, created, updated, founder_name, used_by, band, contact, max_uses, uses |
+| `memberships` | ja | ja | ja | – | id, user, band, role, revision, updated_by, deleted, created, updated |
+| `org_memberships` | ja | – | ja | – | id, user, organization, role, revision, updated_by, deleted, created, updated, invite |
+| `org_requests` | – | – | – | – | id, name, note, user, requester_name, email, locale, status, reason, token_hash, requested_at, decided_at, created, updated |
+| `organizations` | ja | ja | ja | ja | id, name, revision, updated_by, deleted, created, updated, deleted_at, purged, storage_limit_mb, read_keys |
+| `overlays` | ja | ja | ja | – | id, user, song, data, revision, updated_by, deleted, created, updated, midi, midi_programs |
+| `personal_attachments` | ja | ja | ja | – | id, user, song, organization, name, file, pages, size_bytes, revision, updated_by, deleted, deleted_at, purged, created, updated |
+| `poll_answers` | ja | ja | ja | – | id, band, user, poll, answers, revision, updated_by, deleted, created, updated |
+| `polls` | ja | ja | ja | – | id, band, title, options, closed, revision, updated_by, deleted, created, updated, deleted_at, purged |
+| `post_reads` | ja | ja | ja | – | id, band, user, post, status, revision, updated_by, deleted, created, updated |
+| `posts` | ja | ja | ja | – | id, band, title, body, pinned, posted_at, created_by, revision, updated_by, deleted, created, updated, deleted_at, purged |
+| `read_keys` | ja | – | – | – | id, band, name, scopes, created_by, expires, revoked, last_used, created |
+| `rehearsals` | ja | ja | ja | – | id, band, title, starts_at, event, agenda, goals, follow_up, tasks, revision, updated_by, deleted, created, updated, deleted_at, purged, plan |
+| `setlists` | ja | ja | ja | – | id, band, name, gig_date, venue, items, revision, updated_by, deleted, created, updated, deleted_at, purged, origin, lineup, lineup_custom, lineup_contacts, extra_dates, archived, event, template, cast |
+| `song_media` | ja | ja | ja | – | id, organization, band, song, kind, name, url, file, size_bytes, sha256, created_by, revision, updated_by, deleted, created, updated, deleted_at, purged |
+| `song_reports` | ja | ja | ja | – | id, song, organization, author, category, comment, location, screenshot, status, resolution, resolved_by, resolved_at, revision, updated_by, deleted, purged, created, updated, screenshot_bytes |
+| `song_shares` | ja | ja | ja | – | id, organization, song, band, all_groups, revision, updated_by, deleted, created, updated |
+| `song_version_history` | ja | – | – | – | id, version, revision, data, changed_by, created |
+| `song_versions` | ja | ja | ja | – | id, band, song, name, song_key, transpose, tempo, time_signature, style, sequence, sequence_base, notes, chordpro, score_file, edit_policy, is_default, created_by, revision, updated_by, deleted, created, updated, deleted_at, purged, joined |
+| `songs` | ja | ja | ja | – | id, organization, title, chordpro, revision, updated_by, deleted, created, updated, created_by, deleted_at, purged, work_id, language, content_revision, review_state, review_reason, reviewed_by, reviewed_at, version_label, meta |
+| `stage_sessions` | ja | ja | ja | – | id, band, leader, song, set, item, place, active, step, created, updated |
+| `user_settings` | ja | ja | ja | – | id, user, data, revision, updated_by, deleted, created, updated |
+| `users` | ja | ja | ja | ja | id, email, emailVisibility, verified, name, created, updated, first_name, last_name, nickname |
+| `version_files` | ja | ja | – | – | id, organization, song, version, file, size_bytes, sha256, created_by, deleted, purged, created, updated |

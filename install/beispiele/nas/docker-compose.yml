@@ -1,0 +1,63 @@
+# SongSetCentral auf einem NAS (Synology, QNAP, UGREEN, TrueNAS und andere mit Docker oder Container Manager).
+# On a NAS (Synology, QNAP, UGREEN, TrueNAS and others with Docker or Container Manager).
+#
+# 1. Ordner für die Kopien der Sicherungen anlegen und unten bei „copies“ eintragen, am besten auf einer
+#    anderen Platte oder einem Ordner, den das NAS auf ein zweites Gerät spiegelt. Er muss für alle beschreibbar
+#    sein (Synology: Rechte „Everyone: Lesen/Schreiben“) oder dem Benutzer 65532 gehören.
+# 2. Diese Datei als neues Projekt einfügen und starten. Adresse und Einmal-Code stehen im Protokoll.
+#
+# 1. Create a folder for the copies of the backups and enter it below at "copies", best on another disk or in a
+#    folder the NAS mirrors to a second device. Everybody has to be able to write in it (Synology: permission
+#    "Everyone: read/write"), or it belongs to user 65532.
+# 2. Paste this file as a new project and start it. The address and the one-time code are in the log.
+services:
+  songsetcentral:
+    image: ghcr.io/tvyzqx/songsetcentral-server:${SSC_VERSION:-latest}
+    restart: unless-stopped
+    ports:
+      - "${SSC_LISTEN:-0.0.0.0}:${SSC_PORT:-8090}:8090"
+    environment:
+      # Öffentliche Adresse, zum Beispiel https://chor.example.org. Leer: die aus der Einrichtung.
+      SSC_URL: ${SSC_URL:-}
+      SSC_TRUSTED_PROXY_HEADER: ${SSC_TRUSTED_PROXY_HEADER:-none}
+      # Tägliche Sicherung um 3 Uhr, die letzten 14 bleiben.
+      SSC_BACKUP_CRON: ${SSC_BACKUP_CRON:-0 3 * * *}
+      SSC_BACKUP_KEEP: ${SSC_BACKUP_KEEP:-14}
+      # E-Mail für vergessene Passwörter (freiwillig).
+      SSC_SMTP_HOST: ${SSC_SMTP_HOST:-}
+      SSC_SMTP_PORT: ${SSC_SMTP_PORT:-}
+      SSC_SMTP_USER: ${SSC_SMTP_USER:-}
+      SSC_SMTP_PASSWORD: ${SSC_SMTP_PASSWORD:-}
+      SSC_MAIL_FROM: ${SSC_MAIL_FROM:-}
+      # Links auf Impressum und Datenschutz (freiwillig).
+      SSC_IMPRINT_URL: ${SSC_IMPRINT_URL:-}
+      SSC_PRIVACY_URL: ${SSC_PRIVACY_URL:-}
+      # Zweite Kopie der Sicherungen, verschlüsselt: Ordner (dazu die Zeile unter volumes) oder Online-Speicher (S3).
+      SSC_BACKUP_DIR: ${SSC_BACKUP_DIR:-/copies}
+      SSC_BACKUP_S3_ENDPOINT: ${SSC_BACKUP_S3_ENDPOINT:-}
+      SSC_BACKUP_S3_BUCKET: ${SSC_BACKUP_S3_BUCKET:-}
+      SSC_BACKUP_S3_REGION: ${SSC_BACKUP_S3_REGION:-}
+      SSC_BACKUP_S3_PREFIX: ${SSC_BACKUP_S3_PREFIX:-}
+      SSC_BACKUP_S3_KEY: ${SSC_BACKUP_S3_KEY:-}
+      SSC_BACKUP_S3_SECRET: ${SSC_BACKUP_S3_SECRET:-}
+      SSC_BACKUP_COPY_KEEP: ${SSC_BACKUP_COPY_KEEP:-}
+      SSC_BACKUP_TEST_CRON: ${SSC_BACKUP_TEST_CRON:-}
+      SSC_AUDIT_DAYS: ${SSC_AUDIT_DAYS:-}
+      # Sprache der Befehle: de oder en.
+      SSC_LANG: ${SSC_LANG:-}
+      TZ: ${TZ:-Europe/Berlin}
+    # Nur lesbar, ohne Sonderrechte; geschrieben wird nur in die beiden Volumes.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - data:/songsetcentral/pb_data
+      - keys:/songsetcentral/keys
+      - ${SSC_COPIES:-/volume1/songsetcentral-kopien}:/copies
+
+volumes:
+  data:
+  keys:

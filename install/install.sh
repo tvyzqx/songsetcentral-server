@@ -138,6 +138,8 @@ SSC_BACKUP_KEEP="14"
 #SSC_SMTP_USER="chor@example.org"
 #SSC_SMTP_PASSWORD=""
 #SSC_MAIL_FROM="chor@example.org"
+# $(t "Zweite, verschlüsselte Kopie der Sicherungen (empfohlen), Anleitung: betrieb.de.md:" "Second, encrypted copy of the backups (recommended), guide: betrieb.en.md:")
+#SSC_BACKUP_DIR="/mnt/nas/songsetcentral"
 # $(t "Links auf Impressum und Datenschutz (freiwillig):" "Links to the legal notice and the privacy policy (optional):")
 #SSC_IMPRINT_URL="https://example.org/impressum"
 #SSC_PRIVACY_URL="https://example.org/datenschutz"
