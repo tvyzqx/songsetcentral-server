@@ -1,8 +1,8 @@
 # Fortschritt
 
-**Status: in Arbeit seit 2026-12-26** (0.1.6 fertig vorbereitet, wartet auf Freigaben; veröffentlicht und live ist weiter 0.1.5)
+**Status: frei** (2026-12-26 nachts: 0.1.6 veröffentlicht und live, Datenschutzerklärung angepasst, TestFlight-Build 6 gestartet)
 
-**0.1.6 vorbereitet (2026-12-26, nicht veröffentlicht, nicht live):** App b264715 und Server auf `main`.
+**0.1.6 veröffentlicht und live (2026-12-26):** App b264715 und Server auf `main`.
 
 | Thema | Geprüft |
 |---|---|
@@ -16,7 +16,9 @@
 - Über Kreuz: App aus Build 5 gegen die neue Zentrale 80 grün. Neue App gegen 0.1.5: 79 grün, einer erwartbar rot, weil 0.1.5 Ablauf und Höchstzahl übergeht; die App fragt dort nicht danach.
 - Keine Änderung an der Datenbank der App (Schema 8) und keine neuen Migrationen.
 - **Nicht geprüft:** echtes iPhone mit diesem Stand.
-- Offen bei Thomas: Freigabe für Veröffentlichung und Einspielen, [Datenschutz-Entwurf](entwuerfe/datenschutz-0.1.6.md), neuer TestFlight-Build, F1 bis F3 in der [Prüfliste](PRUEFLISTE.md). Text zur Veröffentlichung: [Entwurf](entwuerfe/release-0.1.6.md).
+- Live geprüft: Daten unverändert, Web-App bytegleich mit dem getesteten Bau, `/account` und `/operator` erreichbar. Sicherung davor: `/var/backups/umzug/2026-12-26/ssc-0.1.6/daten.tgz`, die eigene der Zentrale und `docker-compose.yml.bak-2026-12-26-0.1.6`. Das Image in ghcr.io ist weiter privat, live läuft das lokal aus dem Release gebaute.
+- Offen bei Thomas: Build 6 auf dem iPhone, F1 bis F3 und der übrige Rundgang in der [Prüfliste](PRUEFLISTE.md), die [Prüfliste für den Server](PRUEFLISTE-SERVER.md), ghcr-Image auf „Public“.
+- Später als eigenes Thema: Live-Rückmeldung beim Singen und Stimmumfang.
 
 | Etappe | Stand | Beleg |
 |---|---|---|
@@ -41,11 +43,11 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 **Nicht geprüft:** echte iPhones, Android-Geräte, Windows- und Mac-Rechner; automatisches https mit echter Domain; ARM-Paket auf echtem Gerät.
 
 - App: `main`, Repo öffentlich, Lizenz MIT mit Commons Clause. Worktree `/opt/songsetcentral-zentrale` (losgelöst auf `origin/main`); neue Arbeit auf einem neuen Zweig
-- Server: `main`, Repo öffentlich, Version 0.1.5 veröffentlicht (2026-12-26). Image baut `.github/workflows/image.yml` beim Veröffentlichen
+- Server: `main`, Repo öffentlich, Version 0.1.6 veröffentlicht (2026-12-26). Image baut `.github/workflows/image.yml` beim Veröffentlichen
 - Zweig `feature/rechtslinks` in **beiden** Repos (2026-12-25, inzwischen in `main`, für 0.1.1): Links auf Impressum und Datenschutz über `SSC_IMPRINT_URL` und `SSC_PRIVACY_URL`, sichtbar bei Anmeldung, unter Profil, auf Einrichtungs-, Einladungs- und Passwortseite. Gesamtläufe: App 658 grün, Server 839 grün und 2 übersprungen; im Browser bei Desktop- und Handybreite geprüft (`b_recht.js`, `b_recht2.js`)
 - Geprüft für 0.1.1: Server 839 grün; Aktualisierung von 0.1.0 mit Daten als Paket und als Image grün (`upgrade_test`, die zwei sonst übersprungenen Tests; Umgebungsvariablen `SSC_TEST_PREVIOUS_BUNDLE`, `SSC_TEST_BUNDLE`, `SSC_TEST_PREVIOUS_IMAGE`, `SSC_TEST_IMAGE`); alle Seiten im Browser mit `design.sh` ohne Fehler; App-Code seit dem Lauf mit 681 Tests unverändert
 - Zuvor geprüft (0.1.0): App 653 Tests grün, Server 836 grün und 2 übersprungen, Zwei-Personen-Ablauf und PDF-Ansicht im Browser gegen das fertige Image
-- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.5, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. **Solange das Image in ghcr.io privat ist**, kann der VPS es nicht laden: vor dem Stoppen lokal aus dem Release-Paket bauen (`BUNDLE=… IMAGE=ghcr.io/tvyzqx/songsetcentral-server:<version> tool/server-dist/build-image.sh`), dann `docker compose up -d --pull never`
+- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.6, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. **Solange das Image in ghcr.io privat ist**, kann der VPS es nicht laden: vor dem Stoppen lokal aus dem Release-Paket bauen (`BUNDLE=… IMAGE=ghcr.io/tvyzqx/songsetcentral-server:<version> tool/server-dist/build-image.sh`), dann `docker compose up -d --pull never`
 - Voller Serverlauf: `/root/arbeit-ssc-neutral/skripte/volltest.sh <name>` (braucht `zip` aus `/root/arbeit-ssc-neutral/werkzeug`, nicht installiert)
 - Vor dem Merge geprüft: App 4eb4b96 mit 646 Tests grün; Server seit dem Gesamtlauf nur Dokumente geändert, nicht erneut gelaufen
 - Umgebung: `. /opt/toolchains/env.sh`

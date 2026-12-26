@@ -1,7 +1,7 @@
-# Datenschutzerklärung: Änderungen für 0.1.6 (Entwurf)
+# Datenschutzerklärung: Änderungen für 0.1.6 (veröffentlicht)
 
-**Entwurf vom 2026-12-26, noch nicht freigegeben und nicht veröffentlicht.** Baut auf [`datenschutz-0.1.5.md`](datenschutz-0.1.5.md) auf; alles andere
-bleibt, wie es ist. Quelle der veröffentlichten Fassung: Homepage-Repo, `src/pages/[lang]/songsetcentral/privacy.astro`. Erst zusammen mit 0.1.6 veröffentlichen.
+**Freigegeben und veröffentlicht am 2026-12-26.** Baut auf [`datenschutz-0.1.5.md`](datenschutz-0.1.5.md) auf; alles andere
+bleibt, wie es ist. Quelle der veröffentlichten Fassung: Homepage-Repo, `src/pages/[lang]/songsetcentral/privacy.astro`.
 
 Anlass: Kontoseite im Browser, Protokoll für Admins, Mail bei neuer Anmeldung, Schlüssel für Webseiten.
 Entscheidungen vom 2026-12-26: keine weitere Kopie der Sicherungen, Protokoll 90 Tage, Anmelde-Mail bleibt, Schlüssel für Webseiten anfangs aus.
@@ -50,7 +50,7 @@ Die App greift seit Build 5 nicht mehr auf den Kalender des Geräts zu; das Kale
 
 Es gibt keinen zusätzlichen Ort. Die Angaben zu Contabo, Hetzner und den Fristen bleiben.
 
-## Vor dem Veröffentlichen prüfen
+## Hinweise
 
 - Reicht das berechtigte Interesse als Rechtsgrundlage für das Protokoll? 90 Tage sind kurz genug, um das zu begründen.
 - Prüfsumme je Gerät: Das macht PocketBase, auf dem die Zentrale beruht, selbst. Aussage beruht auf dessen Verhalten, nicht auf eigenem Code.

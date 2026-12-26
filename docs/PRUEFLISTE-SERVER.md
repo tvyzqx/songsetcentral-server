@@ -1,7 +1,7 @@
 # Prüfliste für den Server
 
 Nur was Tests nicht zeigen können oder was du entscheiden musst. Der [Serverlauf](SERVERLAUF.md) nennt, was schon geprüft ist.
-Der Zweig ist seit dem 2026-12-26 in `main`. Alles gilt erst, wenn die nächste Version veröffentlicht und auf https://ssc.t-velope.cc eingespielt ist.
+Der Zweig ist seit dem 2026-12-26 in `main`. Seit 0.1.6 (2026-12-26) live auf https://ssc.t-velope.cc.
 
 ## Die 10 wichtigsten Punkte (rund 30 Minuten)
 
@@ -67,7 +67,7 @@ Die ersten beiden sind seit dem 2026-12-26 gebaut; Zentralen vor 0.1.6 bekommen 
 
 ## Nötige Änderungen an der Datenschutzerklärung
 
-Entwurf de/en zum Freigeben: [`entwuerfe/datenschutz-0.1.6.md`](entwuerfe/datenschutz-0.1.6.md). Punkt 3 entfällt durch Entscheidung B.
+Erledigt, veröffentlicht am 2026-12-26: [`entwuerfe/datenschutz-0.1.6.md`](entwuerfe/datenschutz-0.1.6.md). Punkt 3 entfällt durch Entscheidung B.
 
 1. **Protokoll:** Die Zentrale hält fest, wer Rollen ändert, Personen einlädt oder entfernt und Inhalte löscht. Das sehen die Admins der Organisation. Speicherdauer 90 Tage; beim Löschen des Kontos wird der Name sofort entfernt.
 2. **Auskunft:** Jeder kann seine Daten selbst unter `/account` herunterladen.
