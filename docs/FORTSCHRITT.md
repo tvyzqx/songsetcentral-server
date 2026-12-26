@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (dritter langer Lauf am 2026-12-26 beendet; 0.1.5 ist veröffentlicht und live)
+**Status: in Arbeit seit 2026-12-26 18:01** (Xcode-Cloud-Fehler, Prüfliste, Zweig server-ausbau; davor: dritter langer Lauf am 2026-12-26 beendet; 0.1.5 ist veröffentlicht und live)
 
 | Etappe | Stand | Beleg |
 |---|---|---|
