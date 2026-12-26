@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: in Arbeit seit 2026-12-27** (Fassungen für Setlisten, Kapo als Vorgabe der Fassung, wird 0.1.7) – zuvor: 0.1.6 veröffentlicht und live, TestFlight-Build 6 angenommen
+**Status: in Arbeit seit 2026-12-26** (Fassungen für Setlisten, Kapo als Vorgabe der Fassung, wird 0.1.7) – zuvor: 0.1.6 veröffentlicht und live, TestFlight-Build 6 angenommen
 
 **0.1.6 veröffentlicht und live (2026-12-26):** App b264715 und Server auf `main`.
 

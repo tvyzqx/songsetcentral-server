@@ -108,3 +108,10 @@
 | 104 | Keine Buchstabenleiste am Rand, sondern Trennlinie und Knopf | Wahl von Thomas; nimmt der Liste keinen Platz |
 | 105 | Ablauf und Höchstzahl einer Einladung fragt die App nur bei einer Zentrale ab 0.1.6 | ältere übergehen die Angaben still; die App verspräche etwas Falsches |
 | 106 | Prüfliste Server B bis E: keine weitere Kopie der Sicherungen, Protokoll 90 Tage, Anmelde-Mail bleibt, Schlüssel für Webseiten anfangs aus | Wahl von Thomas am 2026-12-26 |
+| 107 | Jeder Song einer Setliste bekommt beim Hinzufügen eine eigene Fassung. Sie beginnt so, wie der Song gerade gespielt wird | Vorgabe von Thomas; Änderungen für einen Auftritt berühren die Bibliothek nicht |
+| 108 | Die Fassung trägt nur das Kennzeichen `in_set`; zu welcher Setliste sie gehört, sagt deren Eintrag | ein einziger Verweis kann sich nicht widersprechen, und die Reihenfolge beim Abgleich ist egal |
+| 109 | Setlisten-Fassungen ändert, wer die Setlisten der Gruppe bearbeitet, auch Planer in Chören. Sie werden nie Standard der Gruppe | Wahl von Thomas; sonst öffnete die Bibliothek mit der Fassung eines Auftritts |
+| 110 | Der Kapo gehört als Vorgabe zur Fassung; wer anders spielt, stellt ihn auf dem eigenen Gerät um (ergänzt 101) | Vorgabe von Thomas: einmal einstellen, alle beginnen damit |
+| 111 | Vorhandene Einträge werden nicht umgewandelt; sie bekommen ihre Fassung beim ersten Öffnen | die App ist noch nicht in Benutzung, das macht am wenigsten Arbeit |
+| 112 | Striche auf den Noten gelten auch in der Setliste, solange deren Fassung keine eigenen Noten hat | sonst wären sie beim Auftritt weg |
+| 113 | Fassungen, die keine Setliste mehr nennt, löscht die Zentrale nach 30 Tagen endgültig | so lange lässt sich eine Setliste aus dem Papierkorb holen |

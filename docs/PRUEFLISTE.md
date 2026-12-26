@@ -17,6 +17,7 @@ Drei Beobachtungen von Thomas, sonst keine. Alle drei sind behoben und brauchen 
 | F1 | Kapo ließ sich bei Text und Akkorden nicht einstellen | Song → „Ohne Kapo“ antippen; der Klang bleibt, die Griffe ändern sich. Auch auf der Bühne und im Liederheft; bleibt je Song gespeichert | Song in G, Kapo 2: Griffe wie in F |
 | F2 | Beim Transponieren war die neue Tonart nicht zu sehen und nicht wählbar | Tonart und Schritte stehen zusammen, beide lassen sich ändern. „Als Fassung speichern“ behält die Tonart, sonst öffnet der Song im Original | Song in G, Tonart A wählen: „+2“; einmal als Fassung speichern und neu öffnen |
 | F3 | Songs nach Titel und Interpret, Trennlinien, Sprung im Alphabet | Knopf A–Z neben der Suche oder eine Trennlinie antippen | Trifft der Finger die Buchstaben gut? Reicht der Platz neben der Suche? |
+| F4 | Fassung je Song in der Setliste, Kapo als Vorgabe (ab 0.1.7, neuer Build nötig) | In der Setliste auf den Song tippen; alles lässt sich ändern wie in der Bibliothek | Song hinzufügen, Tonart und Kapo ändern, „Für alle übernehmen“. In der Bibliothek ist der Song unverändert, unter „Fassungen“ steht die Setliste und führt hin |
 
 ## Die 15 wichtigsten Punkte (rund 45 Minuten)
 
