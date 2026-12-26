@@ -108,15 +108,17 @@ Anna leitet die Gruppe, Bert ist Mitglied.
 
 ## Entscheidungen für dich
 
+Am 2026-12-26 hat Thomas die Empfehlungen übernommen (☑). Offen sind nur noch die mit ☐, bis sie am iPhone zu sehen waren.
+
 | | Frage | Empfehlung |
 |---|---|---|
-| ☐ | Klang beim Abspielen: einfache Töne lassen, oder eine Klangdatei mit echten Instrumenten (rund 30 MB, freie Lizenz)? | Erst A5 anhören; für das Üben reichen die Töne |
-| ☐ | Datenschutzerklärung nach den Entwürfen [0.1.4](entwuerfe/datenschutz-0.1.4.md) und [0.1.5](entwuerfe/datenschutz-0.1.5.md) ändern | Ja, vor den ersten fremden Konten |
-| ☐ | Dürfen in einem Chor alle Mitglieder Aufnahmen teilen? Heute dort nur die Leitung, in Bands alle | So lassen, bis jemand fragt |
-| ☐ | Dürfen Mitglieder selbst Termine vorschlagen? Heute nur Leitung und Planer | Erst einmal nein |
-| ☐ | „Gelesen“ sehen nur die Leitung und man selbst. Soll es die ganze Gruppe sehen? | Nein |
-| ☐ | Soll die kombinierte Fassung beim Geben gleich Standard der Gruppe werden? Heute wählt das die Leitung | Nein, das Original zuerst |
-| ☐ | Soll ein Song mit Text und Noten immer mit „Kombiniert“ aufgehen? Heute nur, wenn er zusammengeführt wurde | So lassen |
+| ☑ | Klang beim Abspielen: einfache Töne lassen, oder eine Klangdatei mit echten Instrumenten (rund 30 MB, freie Lizenz)? | Erst A5 anhören; für das Üben reichen die Töne |
+| ☑ | Datenschutzerklärung nach den Entwürfen [0.1.4](entwuerfe/datenschutz-0.1.4.md) und [0.1.5](entwuerfe/datenschutz-0.1.5.md) ändern | Ja; am 2026-12-26 veröffentlicht |
+| ☑ | Dürfen in einem Chor alle Mitglieder Aufnahmen teilen? Heute dort nur die Leitung, in Bands alle | So lassen, bis jemand fragt |
+| ☑ | Dürfen Mitglieder selbst Termine vorschlagen? Heute nur Leitung und Planer | Erst einmal nein |
+| ☑ | „Gelesen“ sehen nur die Leitung und man selbst. Soll es die ganze Gruppe sehen? | Nein |
+| ☑ | Soll die kombinierte Fassung beim Geben gleich Standard der Gruppe werden? Heute wählt das die Leitung | Nein, das Original zuerst |
+| ☑ | Soll ein Song mit Text und Noten immer mit „Kombiniert“ aufgehen? Heute nur, wenn er zusammengeführt wurde | So lassen |
 | ☐ | Bühne mit Noten: Weiß auf Schwarz als Vorgabe? | Ja, nach E5 entscheiden |
-| ☐ | Tippen am Rand blättert auch bei Text | Behalten |
+| ☑ | Tippen am Rand blättert auch bei Text | Behalten |
 | ☐ | App-Symbol wählen, Store-Texte ansehen (App-Repo, `docs/entwuerfe`) | Geschmackssache; ohne Wahl bleibt das jetzige Symbol |

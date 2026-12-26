@@ -1,6 +1,6 @@
-# Datenschutzerklärung: Änderungen für 0.1.3 (Entwurf)
+# Datenschutzerklärung: Änderungen für 0.1.3 (veröffentlicht)
 
-**Nicht ausgerollt.** Quelle der veröffentlichten Fassung: Homepage-Repo, `src/pages/[lang]/songsetcentral/privacy.astro`.
+**Freigegeben und veröffentlicht am 2026-12-26.** Quelle der veröffentlichten Fassung: Homepage-Repo, `src/pages/[lang]/songsetcentral/privacy.astro`.
 Nur diese drei Abschnitte ändern sich; danach das Datum anpassen.
 
 ## 1. „Ohne Konto: alles bleibt auf deinem Gerät“, zweiter Satz mit Aufzählung

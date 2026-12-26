@@ -1,6 +1,6 @@
-# Datenschutzerklärung: Änderungen für 0.1.4 (Entwurf)
+# Datenschutzerklärung: Änderungen für 0.1.4 (veröffentlicht)
 
-**Nicht ausgerollt.** Baut auf [`datenschutz-0.1.3.md`](datenschutz-0.1.3.md) auf und ersetzt dort Abschnitt 1; die Abschnitte 2 und 3
+**Freigegeben und veröffentlicht am 2026-12-26.** Baut auf [`datenschutz-0.1.3.md`](datenschutz-0.1.3.md) auf und ersetzt dort Abschnitt 1; die Abschnitte 2 und 3
 gelten weiter. Quelle der veröffentlichten Fassung: Homepage-Repo, `src/pages/[lang]/songsetcentral/privacy.astro`.
 
 Anlass: Termine, Proben, Umfragen und eigene Stift-Anmerkungen gehen seit 0.1.4 zur Zentrale, wenn man sie für eine Gruppe
