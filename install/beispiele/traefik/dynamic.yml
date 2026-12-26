@@ -1,0 +1,13 @@
+http:
+  routers:
+    songsetcentral:
+      rule: Host(`{{ env "SSC_DOMAIN" }}`)
+      entryPoints: [websecure]
+      service: songsetcentral
+      tls:
+        certResolver: letsencrypt
+  services:
+    songsetcentral:
+      loadBalancer:
+        servers:
+          - url: http://songsetcentral:8090

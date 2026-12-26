@@ -99,6 +99,8 @@ function run(app, name) {
       }
     }
     command(base, ["restore", "trial"]);
+    // A backup of an older version gets the changes a start would make.
+    command(base, ["migrate", "up"]);
     const text = command(base, ["check", "json"]);
     const line = text.split("\n").filter((l) => l.indexOf('{"counts"') >= 0)[0];
     if (!line) throw new Error("The check of the restored data gave no result.");

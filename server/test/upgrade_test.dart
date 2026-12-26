@@ -28,13 +28,23 @@ final _pdf = utf8.encode(
 
 /// What the previous release wrote, checked on the new one.
 class _Seed {
-  _Seed(this.songId, this.title, this.filePath, this.email, this.adminId);
+  _Seed(
+    this.songId,
+    this.title,
+    this.filePath,
+    this.email,
+    this.adminId,
+    this.others,
+  );
 
   final String songId;
   final String title;
   final String filePath;
   final String email;
   final String adminId;
+
+  /// Records of every other kind the old version knew, as it returned them.
+  final List<(String, Map<String, dynamic>)> others;
 
   static Future<_Seed> write(PocketBase pb) async {
     final f = await BandFixture.create(pb);
@@ -55,6 +65,64 @@ class _Seed {
       contentType: 'application/pdf',
     );
     upload.expectStatus(200);
+    final others = <(String, Map<String, dynamic>)>[];
+    Future<Map<String, dynamic>?> add(
+      Client client,
+      String collection,
+      Map<String, dynamic> body,
+    ) async {
+      final r = await client.post(collection, {'id': uuid(), ...body});
+      if (r.status == 404) return null; // Not in this version yet.
+      r.expectStatus(200);
+      others.add((collection, r.json));
+      return r.json;
+    }
+
+    final version = await add(f.admin, 'song_versions', {
+      'band': f.id,
+      'song': song['id'],
+      'name': 'Kurz',
+      'chordpro': '[D]Kurz',
+      'transpose': 2,
+    });
+    await add(f.admin, 'setlists', {
+      'band': f.id,
+      'name': 'Fest',
+      'gig_date': '2027-01-01 18:00:00.000Z',
+      'items': [
+        {
+          'id': uuid(),
+          'type': 'song',
+          'song': song['id'],
+          'version': version?['id'],
+        },
+      ],
+    });
+    await add(f.member, 'annotations', {
+      'user': f.member.id,
+      'song': song['id'],
+      'data': {'text': 'Atmen'},
+    });
+    final event = await add(f.admin, 'events', {
+      'band': f.id,
+      'title': 'Konzert',
+      'starts_at': '2027-01-01 18:00:00.000Z',
+    });
+    if (event != null) {
+      await add(f.member, 'event_replies', {
+        'band': f.id,
+        'user': f.member.id,
+        'event': event['id'],
+        'status': 'yes',
+      });
+      await add(f.admin, 'polls', {
+        'band': f.id,
+        'title': 'Wann?',
+        'options': [
+          {'id': 'a', 'text': 'Montag'},
+        ],
+      });
+    }
     final user = await pb.superuser.view('users', f.admin.id);
     return _Seed(
       song['id'] as String,
@@ -62,6 +130,7 @@ class _Seed {
       '/api/files/attachments/${upload.json['id']}/${upload.json['file']}',
       user.json['email'] as String,
       f.admin.id,
+      others,
     );
   }
 
@@ -73,6 +142,15 @@ class _Seed {
     final song = await pb.superuser.view('songs', songId);
     song.expectStatus(200);
     expect(song.json['title'], title);
+
+    // Every field of every record is what it was.
+    for (final (collection, before) in others) {
+      final after = await pb.superuser.view(collection, before['id'] as String);
+      after.expectStatus(200);
+      for (final key in before.keys) {
+        expect(after.json[key], before[key], reason: '$collection.$key');
+      }
+    }
 
     final auth = await pb.guest.send(
       'POST',
@@ -161,6 +239,16 @@ void main() {
       pb = await start();
       addTearDown(pb.stop);
       await seed.check(pb, next.version);
+      // The backup from before the update can really be restored, and the
+      // data has no broken references.
+      for (final (command, expected) in [
+        (['trial-restore'], 'trial restore ok: before_update_'),
+        (['check'], 'Everything is fine'),
+      ]) {
+        final r = await pb.command(command);
+        expect(r.exitCode, 0, reason: '${r.stdout}${r.stderr}');
+        expect('${r.stdout}', contains(expected));
+      }
     },
     skip: previousBundle.isEmpty
         ? 'needs SSC_TEST_PREVIOUS_BUNDLE (tool/server-dist/release-test.sh)'
