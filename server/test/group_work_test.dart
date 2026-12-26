@@ -288,6 +288,9 @@ void main() {
           {'cast': <Object>[], 'revision': r.json['revision']});
       expect(cleared.json['lineup_custom'], isFalse);
       expect(cleared.json['lineup'], isEmpty);
+      final empty = await planner.patch('setlists', r.json['id'],
+          {'cast': '', 'revision': cleared.json['revision']});
+      empty.expectStatus(200);
     });
 
     test('only people of the organization, and only a list', () async {

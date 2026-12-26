@@ -16,9 +16,11 @@ function isUser(e) {
   return !!(e.auth && e.auth.collection().name === "users");
 }
 
+/// Apps clear a field with an empty text.
 function json(record, field) {
   try {
-    return JSON.parse(record.getString(field) || "null");
+    const value = JSON.parse(record.getString(field) || "null");
+    return value === "" ? null : value;
   } catch (_) {
     return null;
   }
