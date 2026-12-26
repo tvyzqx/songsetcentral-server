@@ -6,7 +6,7 @@
 #   ./zentrale.sh rollback         zurück zur Version davor, mit ihren Daten / back to the version before, with its data
 #   ./zentrale.sh backup           jetzt sichern / back up now
 #   ./zentrale.sh backups          Sicherungen auflisten / list backups
-#   ./zentrale.sh restore NAME     Sicherung zurückspielen / restore a backup
+#   ./zentrale.sh restore NAME     Sicherung zurückspielen, auch eine Datei.zip / restore a backup, also a file.zip
 #   ./zentrale.sh diagnose         prüfen, was nicht stimmt / find out what is wrong
 #   ./zentrale.sh logs             letzte Meldungen / latest messages
 #   ./zentrale.sh <…>              jeder andere Befehl der Zentrale / every other command of the server
@@ -36,6 +36,11 @@ version() {
   id="$(docker compose ps -aq "$service" | head -n 1)"
   [ -n "$id" ] || return 0
   docker inspect -f '{{index .Config.Labels "org.opencontainers.image.version"}}' "$id"
+}
+# Eine Datei dieses Computers für die Zentrale lesbar in ihren Ordner backups legen.
+bring() {
+  chmod a+r "$1" 2>/dev/null || true
+  docker compose cp "$1" "$service:/songsetcentral/pb_data/backups/$2" >/dev/null
 }
 start() { docker compose up -d --wait "$service"; }
 running() { docker compose exec -T "$service" "$program" "$@" --encryptionEnv=SSC_SETTINGS_KEY --dev=false; }
@@ -85,10 +90,24 @@ case "${1:-}" in
     ;;
   restore)
     [ $# -gt 1 ] || fail "Name der Sicherung fehlt, siehe: ./zentrale.sh backups" "The name of the backup is missing, see: ./zentrale.sh backups"
+    name="$2"
+    if [ -f "$name" ]; then
+      name="$(basename "$name" .zip | tr 'A-Z' 'a-z' | sed 's/[^a-z0-9_-]\{1,\}/_/g')"
+      running backup before_restore >/dev/null
+      bring "$2" "$name.zip"
+    fi
     docker compose stop "$service"
     # Was auch geschieht, die Zentrale läuft danach wieder.
     trap 'docker compose up -d "$service"' EXIT
-    stopped restore "$2"
+    stopped restore "$name"
+    ;;
+  org-import)
+    [ $# -gt 1 ] && [ -f "$2" ] || fail "Die Datei fehlt: ./zentrale.sh org-import DATEI.tar" "The file is missing: ./zentrale.sh org-import FILE.tar"
+    # Legt den Ordner backups an, falls es ihn noch nicht gibt.
+    running backup before_import >/dev/null
+    bring "$2" import.tar
+    shift 2
+    running org-import /songsetcentral/pb_data/backups/import.tar "$@"
     ;;
   logs) docker compose logs --tail 100 "$service" ;;
   "" | help | -h | --help) sed -n '5,13s/^# \{0,1\}//p' "$0" ;;

@@ -1,0 +1,142 @@
+# Die Zentrale betreiben
+
+[In English](betrieb.en.md) · [Installation](installation.de.md) · [Umzug](umzug.de.md) · [Notfall](notfall.de.md)
+
+Einmal eingerichtet, braucht die Zentrale wenig: ab und zu ein Blick auf die Betreiberseite und ein Update.
+
+In dieser Anleitung steht vor jedem Befehl, was zu deiner Installation passt:
+
+| | So beginnt jeder Befehl | Beispiel |
+|---|---|---|
+| Linux | `sudo songsetcentral` | `sudo songsetcentral diagnose` |
+| Docker | `./zentrale.sh` ([Datei](../../install/zentrale.sh) neben die Compose-Datei legen) | `./zentrale.sh diagnose` |
+| Mac | `"./SongSetCentral starten.command"` | `"./SongSetCentral starten.command" diagnose` |
+| Windows | `"SongSetCentral starten.bat"` | `"SongSetCentral starten.bat" diagnose` |
+
+## Betreiberseite
+
+Öffne `https://deine-adresse/operator`. Sie zeigt Version, Speicherplatz, Sicherungen, E-Mail und Fehler, aber nichts aus
+den Gruppen: keine Namen, Titel oder Noten.
+
+Der Zugang ist ein eigener, nicht dein SongSetCentral-Konto. Einmal anlegen:
+
+- Linux: `sudo songsetcentral admin DEINE@MAIL`
+- Docker: `docker compose exec songsetcentral /songsetcentral/pocketbase superuser upsert DEINE@MAIL PASSWORT`
+
+Mit diesem Zugang kommt man auch in die Verwaltung der Datenbank. Nimm ein langes Passwort und gib es nicht weiter.
+
+## Prüfen, was nicht stimmt
+
+**Jetzt prüfen** auf der Betreiberseite oder der Befehl `diagnose` sieht nach Adresse, https, Proxy, großen Dateien,
+Echtzeit, E-Mail, Schreibrechten, Platz und Uhrzeit. Zu jedem Fund steht dort, was zu tun ist.
+
+![Die Prüfung mit drei Hinweisen und ihren Lösungen](bilder/pruefung-de.png)
+
+## Sicherungen
+
+Jede Nacht um 3 Uhr entsteht eine Sicherung, die letzten 14 bleiben. **Sie liegt auf demselben Computer.** Richte deshalb
+eine zweite Kopie ein, die woanders liegt:
+
+**Ordner**, zum Beispiel ein eingehängter Ordner eines NAS oder eine USB-Platte:
+
+```
+SSC_BACKUP_DIR=/mnt/nas/songsetcentral
+```
+
+Bei Docker zusätzlich die Zeile unter `volumes` in der Compose-Datei einschalten. Der Ordner muss für die Zentrale beschreibbar sein.
+Linux: `sudo chown songsetcentral: ORDNER`, und der Dienst braucht die Erlaubnis dafür:
+`sudo systemctl edit songsetcentral`, darin `[Service]` und `ReadWritePaths=ORDNER`.
+
+**Online-Speicher (S3)**, zum Beispiel bei Hetzner, Backblaze oder auf einem zweiten NAS:
+
+```
+SSC_BACKUP_S3_ENDPOINT=https://s3.example.org
+SSC_BACKUP_S3_BUCKET=mein-bucket
+SSC_BACKUP_S3_KEY=…
+SSC_BACKUP_S3_SECRET=…
+```
+
+Beides zusammen geht auch. Klappt eine Kopie nicht, versucht die Zentrale es jede Stunde neu und zeigt es auf der Betreiberseite.
+
+**Der Schlüssel.** Die Kopien sind verschlüsselt. Den Schlüssel erzeugt die Zentrale bei der ersten Kopie. Zeige ihn mit
+`backup-key` an und schreib ihn auf, am besten auf Papier oder in einen Passwortspeicher. **Ohne ihn sind die Kopien wertlos,
+und auf den Kopien selbst steht er nicht.**
+
+**Die Probe.** Jeden Sonntag spielt die Zentrale die letzte Sicherung in einen leeren Ordner zurück, von der zweiten Kopie,
+wenn es eine gibt, und prüft alles. Sofort: **Wiederherstellung proben** oder `trial-restore`.
+
+![Die Sicherungen auf der Betreiberseite](bilder/sicherungen-de.png)
+
+## Aktualisieren und zurück
+
+| | Neue Version | Zurück zur Version davor |
+|---|---|---|
+| Linux | `sudo songsetcentral update` | `sudo songsetcentral rollback` |
+| Docker | `./zentrale.sh update` | `./zentrale.sh rollback` |
+| Mac, Windows | neues Paket laden, alte Zentrale beenden, neue starten | altes Paket starten, vorher die Sicherung `before_update_…` zurückspielen |
+
+Vor jedem Update sichert die Zentrale von selbst. `rollback` bringt Programm und Daten auf den Stand von vor dem Update.
+**Was seitdem geändert wurde, fehlt dann in der Zentrale.** Es bleibt in der Sicherung `before_rollback_…`, und auf den
+Geräten bleiben noch nicht gesendete Änderungen erhalten.
+
+## Konten
+
+- **Kontoseite** für alle: `https://deine-adresse/account`. Dort ändert jeder sein Passwort, meldet alle Geräte ab und lädt seine
+  Daten als ZIP herunter.
+- **Passwort vergessen, aber kein E-Mail-Versand:** `password-link ADRESSE` zeigt einen Link, der 30 Minuten gilt. Gib ihn nur
+  dieser Person.
+- **E-Mail testen:** `test-mail DEINE@MAIL` oder der Knopf auf der Betreiberseite. Nimmt der Mailserver eine Nachricht nicht an,
+  versucht die Zentrale es einen Tag lang weiter.
+
+## Verwaltung einer Organisation
+
+Admins sehen auf der Kontoseite zusätzlich ihre Organisation, Gruppenleitungen ihre Gruppe:
+
+- **Einladungen** mit Ablauf und Höchstzahl erstellen, ansehen, widerrufen
+- **Speicher** je Gruppe
+- **Protokoll:** wer Rollen geändert, eingeladen, entfernt oder gelöscht hat. Nach 90 Tagen wird es gelöscht
+- **Zugang für die eigene Webseite:** siehe unten
+
+![Die Verwaltung mit Einladungen und Protokoll](bilder/verwaltung-de.png)
+
+## Termine auf der eigenen Webseite
+
+Ein Admin schaltet den Zugang ein, die Leitung erstellt einen Schlüssel für Termine, Setlisten oder Songtitel. Texte, Noten,
+Notizen und Namen von Personen gibt die Zentrale damit nie heraus. Beispiel:
+
+```html
+<ul id="termine"></ul>
+<script>
+  fetch("https://deine-adresse/api/ssc/read/events", { headers: { "X-SSC-Key": "ssc_…" } })
+    .then((r) => r.json())
+    .then(({ items }) => {
+      for (const t of items) {
+        const li = document.createElement("li");
+        li.textContent = new Date(t.starts_at).toLocaleString("de-DE") + " " + t.title + ", " + t.location;
+        document.getElementById("termine").append(li);
+      }
+    });
+</script>
+```
+
+Der Schlüssel steht dann im Quelltext deiner Webseite. Das ist in Ordnung, weil er nur Angaben öffnet, die auch auf einem Plakat
+stehen könnten. Willst du ihn nicht mehr, widerrufe ihn.
+
+## Platz sparen
+
+Gleiche Dateien belegen den Platz nur einmal; das erledigt die Zentrale jede Nacht (sofort: `dedupe`). Gelöschtes bleibt 30 Tage
+im Papierkorb.
+
+## Einstellungen für den Betrieb
+
+Wo sie stehen, sagt die [Installation](installation.de.md#7-einstellungen).
+
+| Einstellung | Bedeutung | Standard |
+|---|---|---|
+| `SSC_BACKUP_DIR` | Ordner für die zweite Kopie | aus |
+| `SSC_BACKUP_S3_ENDPOINT`, `_BUCKET`, `_KEY`, `_SECRET`, `_REGION`, `_PREFIX` | Online-Speicher für die zweite Kopie | aus |
+| `SSC_BACKUP_COPY_KEEP` | so viele Kopien bleiben je Ziel | `30` |
+| `SSC_BACKUP_ENCRYPT` | `off` schaltet die Verschlüsselung der Kopien ab | `on` |
+| `SSC_BACKUP_TEST_CRON` | Zeitpunkt der Probe, `off` schaltet sie ab | `41 4 * * 0` |
+| `SSC_AUDIT_DAYS` | so viele Tage bleibt das Protokoll, `0` schreibt keines | `90` |
+| `SSC_LANG` | Sprache der Befehle, `de` oder `en` | wie das System |

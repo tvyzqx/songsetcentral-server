@@ -25,7 +25,14 @@ $app.rootCmd.addCommand(new Command({
   silenceUsage: true,
   runE: (cmd, args) => {
     if (!(args || [])[0]) throw new Error("Usage: org-import <file.tar> [link-accounts]");
-    const r = require(`${__hooks}/lib/transfer.js`).importFrom($app, args[0], args[1] === "link-accounts");
+    let r = null;
+    try {
+      r = require(`${__hooks}/lib/transfer.js`).importFrom($app, args[0], args[1] === "link-accounts");
+    } finally {
+      // The copy zentrale.sh brought into the container: it is full of
+      // personal data and nobody could delete it there.
+      if (args[0] === `${$app.dataDir()}/backups/import.tar`) $os.remove(args[0]);
+    }
     console.log(
       `imported: ${r.name}, ${r.records} records, ${r.files} files, ${r.created} new accounts, ${r.linked} existing ones` +
         (r.dropped ? `, ${r.dropped} records of people who left were not taken over` : ""),

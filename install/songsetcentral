@@ -23,6 +23,8 @@ songsetcentral rollback           Zurück zur Version davor, mit ihren Daten
 songsetcentral diagnose           Prüfen, was nicht stimmt, mit Lösungen
 songsetcentral check [repair]     Daten und Dateien prüfen (und reparieren)
 songsetcentral trial-restore      Letzte Sicherung zur Probe zurückspielen
+songsetcentral org-export NAME    Eine Organisation in eine Datei schreiben
+songsetcentral org-import DATEI   Eine Organisation von einer anderen Zentrale übernehmen
 songsetcentral backup-key         Schlüssel der verschlüsselten Kopien zeigen
 songsetcentral password-link MAIL Link für ein neues Passwort, ohne E-Mail
 songsetcentral address <https://> Adresse für Einladungslinks ändern
@@ -41,6 +43,8 @@ songsetcentral rollback           Back to the version before, with its data
 songsetcentral diagnose           Find out what is wrong and what to do
 songsetcentral check [repair]     Check data and files (and repair them)
 songsetcentral trial-restore      Restore the latest backup on trial
+songsetcentral org-export NAME    Write one organization into a file
+songsetcentral org-import FILE    Take over an organization from another server
 songsetcentral backup-key         Show the key of the encrypted copies
 songsetcentral password-link MAIL Link for a new password, without email
 songsetcentral address <https://> Change the address of invitation links
@@ -104,6 +108,16 @@ case "${1:-}" in
     # Whatever happens, the server comes back.
     trap 'systemctl start songsetcentral' EXIT
     pb restore "$name"
+    ;;
+  org-import)
+    [ $# -gt 1 ] && [ -f "$2" ] || { t "Die Datei fehlt: songsetcentral org-import DATEI.tar" "The file is missing: songsetcentral org-import FILE.tar" >&2; exit 1; }
+    # The server's user cannot read everywhere.
+    install -d -o songsetcentral -g songsetcentral -m 700 "$DATA/pb_data/backups"
+    copy="$DATA/pb_data/backups/import-$$.tar"
+    trap 'rm -f "$copy"' EXIT
+    install -o songsetcentral -g songsetcentral -m 600 "$2" "$copy"
+    shift 2
+    pb org-import "$copy" "$@"
     ;;
   update) exec bash "$CURRENT/install/install.sh" --update ;;
   rollback)

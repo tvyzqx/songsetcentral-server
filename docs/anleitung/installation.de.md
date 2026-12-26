@@ -1,5 +1,7 @@
 # Eine eigene Zentrale einrichten
 
+[In English](installation.en.md) · [Betrieb](betrieb.de.md) · [Umzug](umzug.de.md) · [Notfall](notfall.de.md)
+
 Die Zentrale verbindet die SongSetCentral-Apps deiner Band, deines Chors oder deines Vereins. Sie läuft auf
 deinem eigenen Computer oder Server. Die App funktioniert auch ganz ohne sie; du brauchst sie nur zum Teilen.
 
@@ -30,7 +32,8 @@ sich deshalb, eine öffentliche Adresse ohne https zu benutzen.
 
 ### Docker
 
-1. Lege einen Ordner an und speichere [`docker-compose.yml`](../../install/docker-compose.yml) hinein.
+1. Lege einen Ordner an und speichere [`docker-compose.yml`](../../install/docker-compose.yml) und
+   [`zentrale.sh`](../../install/zentrale.sh) hinein (für ein NAS: [diese Compose-Datei](../../install/beispiele/nas/docker-compose.yml)).
 2. Starte: `docker compose up -d`
 3. Zeige den Einmal-Code: `docker compose logs songsetcentral`
 
@@ -84,6 +87,8 @@ Die Zentrale läuft, solange das Fenster offen ist.
 2. Gib den Einmal-Code ein, dann den Namen eurer Organisation, die erste Gruppe und dein Konto.
 3. Schicke den Einladungslink an die anderen oder zeige ihnen den QR-Code.
 
+![Die Einrichtungsseite](bilder/setup-de.png)
+
 Verbinde deine eigene App unter **Gruppen → +** mit derselben Adresse und deinem Konto.
 
 Im eigenen WLAN: Gib dem Computer im Router eine feste Adresse. Ändert sie sich trotzdem, passt du sie mit dem
@@ -94,26 +99,27 @@ Befehl `address` an (siehe unten); die anderen verbinden ihre App dann mit der n
 Jede Nacht um 3 Uhr entsteht eine Sicherung mit allen Daten und Dateien, die letzten 14 bleiben. Läuft der
 Computer nachts nicht, sichere von Hand. Vor jedem Update sichert die Zentrale von selbst.
 
-**Kopiere den Ordner `backups` regelmäßig auf ein anderes Gerät.** Geht der Computer kaputt, sind sonst auch die
-Sicherungen weg. Eine Sicherung enthält alle Noten und Konten, bewahre sie sicher auf.
+**Richte eine zweite Kopie auf einem anderen Gerät ein.** Geht der Computer kaputt, sind sonst auch die Sicherungen weg.
+Mit `SSC_BACKUP_DIR` (Ordner) oder `SSC_BACKUP_S3_…` (Online-Speicher) macht die Zentrale das selbst, verschlüsselt: siehe
+[Betrieb](betrieb.de.md#sicherungen). Eine Sicherung enthält alle Noten und Konten, bewahre sie sicher auf.
 
 | | Jetzt sichern | Zurückspielen | Ordner `backups` in |
 |---|---|---|---|
 | Linux | `sudo songsetcentral backup` | `sudo songsetcentral restore NAME` | `/var/lib/songsetcentral/pb_data` |
-| Docker | `docker compose exec songsetcentral /songsetcentral/pocketbase backup` | `docker compose stop && docker compose run --rm songsetcentral restore NAME && docker compose up -d` | Volume `data`, herausholen: `docker compose cp songsetcentral:/songsetcentral/pb_data/backups .` |
+| Docker | `./zentrale.sh backup` | `./zentrale.sh restore NAME` | Volume `data`, herausholen: `docker compose cp songsetcentral:/songsetcentral/pb_data/backups .` |
 | Mac (Terminal, im Ordner der Zentrale) | `"./SongSetCentral starten.command" backup` | Zentrale beenden, dann `"./SongSetCentral starten.command" restore NAME` | `~/Library/Application Support/SongSetCentral-Zentrale/pb_data` |
 | Windows | `"SongSetCentral starten.bat" backup` | Zentrale beenden, dann `Sicherung zurueckspielen.bat` | `%LOCALAPPDATA%\SongSetCentral-Zentrale\pb_data` |
 
-Umzug auf einen neuen Computer: dort installieren, die Sicherung in den Ordner `backups` legen und zurückspielen.
-Alle Konten, Gruppen und Noten sind wieder da.
+Umzug auf einen neuen Computer: [eigene Anleitung](umzug.de.md). Wenn etwas kaputt ist: [Notfall](notfall.de.md).
 
 ## 6. Aktualisieren
 
 - **Linux:** `sudo songsetcentral update`
-- **Docker:** `docker compose pull && docker compose up -d`
+- **Docker:** `./zentrale.sh update`
 - **Mac, Windows:** neues Paket laden, alte Zentrale beenden, neue starten. Die Daten liegen getrennt und bleiben.
 
-Geht etwas schief: alte Version wieder starten und die Sicherung `before_update_…` zurückspielen.
+Geht etwas schief, bringt `sudo songsetcentral rollback` oder `./zentrale.sh rollback` die alte Version samt Daten zurück.
+Mac und Windows: die Sicherung `before_update_…` zurückspielen, dann das alte Paket starten.
 
 ## 7. Einstellungen
 
@@ -129,6 +135,7 @@ Linux: `/etc/songsetcentral/songsetcentral.env`, danach `sudo systemctl restart 
 | `SSC_ORG_STORAGE_LIMIT_MB` | Speicher je Organisation, `off` ohne Grenze | `1024` |
 | `SSC_BACKUP_CRON`, `SSC_BACKUP_KEEP` | Zeitpunkt und Anzahl der Sicherungen, `off` schaltet sie ab | `0 3 * * *`, `14` |
 | `SSC_TRUSTED_PROXY_HEADER` | Kopfzeile, in der dein Proxy die Adresse der Besucher nennt | `none` |
+| `SSC_BACKUP_DIR`, `SSC_BACKUP_S3_…` und andere | zweite Kopie, Probe, Protokoll: siehe [Betrieb](betrieb.de.md#einstellungen-für-den-betrieb) | aus |
 | `SSC_LOG_DAYS` | so viele Tage bleiben Zugriffsprotokolle mit IP-Adressen | `7` |
 
 Bei Docker reicht die Compose-Datei nur die Einstellungen weiter, die in ihr stehen. Ergänze weitere dort unter
@@ -140,6 +147,10 @@ zurückspielen.** Bewahre ihn getrennt auf.
 
 Die Zentrale hört dann nur auf `127.0.0.1:8090` (Linux: `--proxy`, Docker: `SSC_LISTEN=127.0.0.1`). Der Proxy muss
 https anbieten, Dateien bis 25 MB durchlassen und die Adresse der Besucher selbst setzen.
+
+Fertige Beispiele mit Docker, jeweils alles in einem Ordner: [Caddy](../../install/beispiele/caddy) (am einfachsten, https von
+selbst), [nginx](../../install/beispiele/nginx) (mit eigenem Zertifikat), [Traefik](../../install/beispiele/traefik).
+Ob alles stimmt, prüft danach der Befehl `diagnose`. Für einen vorhandenen Proxy:
 
 ```text
 # Caddyfile, dazu SSC_TRUSTED_PROXY_HEADER=X-Forwarded-For
@@ -155,6 +166,8 @@ location / {
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
     client_max_body_size 25m;
+    proxy_buffering off;          # Änderungen kommen sofort an
+    proxy_read_timeout 360s;
 }
 ```
 
@@ -168,7 +181,8 @@ Einrichtung die öffentliche Adresse `https://…` ein.
 | Andere Geräte erreichen die Adresse nicht | Gleiches WLAN (kein Gast-WLAN)? Firewall des Computers: Port 8090 im privaten Netz erlauben. iPhone: **Einstellungen → Apps → SongSetCentral → Lokales Netzwerk** einschalten. |
 | Einladungslink beginnt mit `127.0.0.1` | Bei der Einrichtung stand die falsche Adresse. Linux: `sudo songsetcentral address http://192.168.1.20:8090`. Docker: `SSC_URL` setzen. Mac/Windows: `… address http://…` und neu starten. |
 | Code verlegt | Er steht bei jedem Start im Protokoll, bis die Zentrale eingerichtet ist. |
-| Passwort vergessen, kein E-Mail-Versand | Linux: `sudo songsetcentral admin DEINE@MAIL` legt einen Zugang zur Verwaltung unter `/_/` an. Dort **users** öffnen und ein neues Passwort setzen. Docker: `docker compose exec songsetcentral /songsetcentral/pocketbase superuser upsert MAIL PASSWORT`. |
+| Passwort vergessen, kein E-Mail-Versand | `sudo songsetcentral password-link ADRESSE` oder `./zentrale.sh password-link ADRESSE` zeigt einen Link, mit dem die Person ein neues Passwort festlegt. |
+| Etwas anderes stimmt nicht | `sudo songsetcentral diagnose` oder `./zentrale.sh diagnose` prüft alles und sagt, was zu tun ist. |
 | Zertifikat kommt nicht | Zeigt die Domain auf den Computer? Sind Port 80 und 443 im Router weitergeleitet? |
 
 ## Noten und Rechte
