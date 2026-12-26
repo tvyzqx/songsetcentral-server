@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (2026-12-26 nachts: 0.1.7 veröffentlicht und live, TestFlight-Build 7 gestartet)
+**Status: frei** (2026-12-26 nachts: 0.1.7 veröffentlicht und live, TestFlight-Build 7 angenommen)
 
 **0.1.7 veröffentlicht und live (2026-12-26):** App a1f028e und Server auf `main`.
 
