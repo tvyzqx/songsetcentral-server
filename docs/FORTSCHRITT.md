@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (0.1.4 veröffentlicht und live seit 2026-12-25 23:38; bei „in Arbeit seit …“ keine zweite Sitzung beginnen)
+**Status: in Arbeit seit 2026-12-26 06:22** (dritter langer Lauf, Ziel 0.1.5; 0.1.4 ist veröffentlicht und live; keine zweite Sitzung beginnen)
 
 | Etappe | Stand | Beleg |
 |---|---|---|
