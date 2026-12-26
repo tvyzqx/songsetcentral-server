@@ -28,6 +28,9 @@ Was nur ein Mensch prüfen oder entscheiden kann, steht in der [Prüfliste](PRUE
 | 21 | Dauer der Testläufe | fertig | Voller Lauf mit zwei Testdateien gleichzeitig: 3:29 statt 6:05 Minuten, obwohl es 938 statt 869 Tests sind (Stand mit der parallelen Sitzung zusammen). Leere Datenbank und billigerer Passwort-Hash nur im Test |
 | 22 | Anleitungen | fertig | Betrieb, Umzug, Notfall neu, Installation angepasst, de/en, mit Bildern; Links geprüft |
 
+**Schlusslauf 2026-12-26:** 918 Tests grün, keiner übersprungen (mit Paket und Image), Analyse ohne Meldung; danach Update von 0.1.0 bis
+0.1.4 als Paket und Image grün. `origin/main` war dabei unverändert enthalten, stand aber auf „in Arbeit“: nicht auf `main` gepusht.
+
 ## Beim Prüfen gefunden und behoben
 
 | Fund | Folge vorher |
