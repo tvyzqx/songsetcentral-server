@@ -6,6 +6,7 @@ library;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:http/http.dart' as http;
 import 'package:songsetcentral_server/pocketbase_harness.dart';
@@ -15,8 +16,16 @@ import 'support/device.dart';
 import 'support/dist.dart';
 import 'support/fixtures.dart';
 
+/// Letters at random: a backup of these files is not much smaller than they are.
+String _noise(int size) {
+  final random = Random(size);
+  return String.fromCharCodes([
+    for (var i = 0; i < size; i++) 97 + random.nextInt(26),
+  ]);
+}
+
 List<int> _pdf(int size) => utf8.encode(
-  '%PDF-1.4\n1 0 obj << /Type /Catalog /X (${'x' * size}) >> endobj\ntrailer << /Root 1 0 R >>\n%%EOF\n',
+  '%PDF-1.4\n1 0 obj << /Type /Catalog /X (${_noise(size)}) >> endobj\ntrailer << /Root 1 0 R >>\n%%EOF\n',
 );
 
 void main() {

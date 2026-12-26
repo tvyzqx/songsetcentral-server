@@ -146,11 +146,20 @@ void main() {
       expect(r.headers.value('location'), startsWith('https://$_domain'));
 
       // 10 MB arrive: the server answers itself (404, no token), no proxy 413.
-      final big = await send(
-        'POST',
-        '/api/ssc/diagnose/echo',
-        body: List.filled(10 << 20, 120),
-      );
+      // It may answer before everything is sent, and the connection then ends
+      // while this side still writes; ask again until the answer is seen.
+      var big = (0, '');
+      for (var i = 0; i < 10 && big.$1 == 0; i++) {
+        try {
+          big = await send(
+            'POST',
+            '/api/ssc/diagnose/echo',
+            body: List.filled(10 << 20, 120),
+          );
+        } on IOException {
+          // Cut off while writing.
+        }
+      }
       expect(big.$1, 404);
       expect(big.$2, contains("wasn't found"));
 

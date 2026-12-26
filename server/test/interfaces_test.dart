@@ -23,6 +23,10 @@ const _open = [
   '/reset-password/{token}',
   '/confirm-email/{token}',
   '/calendar/{file}',
+  // Empty pages; what they show comes from the API after signing in.
+  '/account',
+  '/operator',
+  '/pages/{file}',
 ];
 
 void main() {

@@ -645,6 +645,8 @@ class Client {
     'version_files',
     'stage_sessions',
     'calendar_links',
+    'audit_log',
+    'read_keys',
   };
 
   /// Lists all records visible to this client, optionally filtered; synced
