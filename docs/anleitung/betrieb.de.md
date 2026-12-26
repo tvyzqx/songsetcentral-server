@@ -137,6 +137,7 @@ Wo sie stehen, sagt die [Installation](installation.de.md#7-einstellungen).
 | `SSC_BACKUP_S3_ENDPOINT`, `_BUCKET`, `_KEY`, `_SECRET`, `_REGION`, `_PREFIX` | Online-Speicher für die zweite Kopie | aus |
 | `SSC_BACKUP_COPY_KEEP` | so viele Kopien bleiben je Ziel | `30` |
 | `SSC_BACKUP_ENCRYPT` | `off` schaltet die Verschlüsselung der Kopien ab | `on` |
+| `SSC_BACKUP_KEY` | eigener Schlüssel statt des erzeugten, mindestens 16 Zeichen | wird erzeugt |
 | `SSC_BACKUP_TEST_CRON` | Zeitpunkt der Probe, `off` schaltet sie ab | `41 4 * * 0` |
 | `SSC_AUDIT_DAYS` | so viele Tage bleibt das Protokoll, `0` schreibt keines | `90` |
 | `SSC_LANG` | Sprache der Befehle, `de` oder `en` | wie das System |

@@ -8,6 +8,7 @@ const WAIT = [1, 5, 15, 60, 180, 360, 720];
 /// A mail that could not be sent for this long is of no use any more.
 const GIVE_UP = 24 * 60 * 60;
 const STATE = "mail";
+const BUSY = "sscMailRetry";
 
 const TEXTS = {
   de: {
@@ -205,6 +206,19 @@ function waiting(app) {
 /// Every minute: the mails that are due, oldest first. Stops at the first
 /// that fails: the others would fail, too.
 function retry(app) {
+  // A mail server that hangs: the run of the next minute must not send the
+  // same mails a second time.
+  const busy = Number(app.store().get(BUSY) || 0);
+  if (busy > Date.now() - 10 * 60 * 1000) return;
+  app.store().set(BUSY, Date.now());
+  try {
+    sendDue(app);
+  } finally {
+    app.store().remove(BUSY);
+  }
+}
+
+function sendDue(app) {
   const due = arrayOf(new DynamicModel({ kind: "", user: "", email: "" }));
   app.db().newQuery("SELECT kind, user, email FROM ssc_mail_queue WHERE next <= {:now} ORDER BY created LIMIT 50")
     .bind({ now: now() }).all(due);

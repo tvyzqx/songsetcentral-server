@@ -136,6 +136,7 @@ The [installation guide](installation.en.md#7-settings) says where they are.
 | `SSC_BACKUP_S3_ENDPOINT`, `_BUCKET`, `_KEY`, `_SECRET`, `_REGION`, `_PREFIX` | online storage for the second copy | off |
 | `SSC_BACKUP_COPY_KEEP` | copies kept per target | `30` |
 | `SSC_BACKUP_ENCRYPT` | `off` turns off the encryption of the copies | `on` |
+| `SSC_BACKUP_KEY` | your own key instead of the made one, at least 16 characters | is made |
 | `SSC_BACKUP_TEST_CRON` | time of the trial, `off` turns it off | `41 4 * * 0` |
 | `SSC_AUDIT_DAYS` | the log is kept this many days, `0` writes none | `90` |
 | `SSC_LANG` | language of the commands, `de` or `en` | the system's |

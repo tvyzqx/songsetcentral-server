@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-setDING is developed on `main` and released from there. Security fixes go into the
+The server is developed on `main` and released from there. Security fixes go into the
 next release; older releases get no fixes.
 
 | Version | Supported |
@@ -11,14 +11,14 @@ next release; older releases get no fixes.
 | Older releases | No, update to the newest release |
 
 A self-hosted server is supported in the newest release of the server bundle or
-Docker image; the app tells people when a newer version is available.
+Docker image.
 
 ## Reporting a vulnerability
 
 Please do **not** open a public issue for a vulnerability.
 
 Report it privately through GitHub: open the repository's
-[Security tab](https://github.com/setDING/setDING/security) and choose
+[Security tab](https://github.com/tvyzqx/songsetcentral-server/security) and choose
 **Report a vulnerability** (GitHub's private vulnerability reporting). Only the
 maintainers see the report.
 
@@ -30,8 +30,7 @@ Helpful in a report:
   example a plain member of an organization),
 - what an attacker gains.
 
-Please test only against your own installation (the server runs locally with
-`make dev`, or from the self-hosting bundle), not against servers and data of other
+Please test only against your own installation, not against servers and data of other
 people.
 
 ## What to expect
