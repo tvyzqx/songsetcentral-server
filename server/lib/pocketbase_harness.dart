@@ -488,6 +488,9 @@ class PocketBase {
     );
   }
 
+  /// Ends the server like a power cut: no time to finish anything.
+  void kill() => _process?.kill(ProcessSignal.sigkill);
+
   Future<void> stop() async {
     _process?.kill();
     await _process?.exitCode;
