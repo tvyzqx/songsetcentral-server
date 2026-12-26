@@ -18,7 +18,10 @@ onRecordDeleteRequest((e) => {
     e.record.set("deleted", true);
     e.record.set("deleted_at", new DateTime());
     e.record.set("updated_by", require(`${__hooks}/lib/sync.js`).requestUserId(e));
-    e.app.runInTransaction((txApp) => txApp.save(e.record));
+    // Who deletes is noted here and not in audit.pb.js: this handler ends the
+    // chain, and the files of the hooks are loaded in no fixed order.
+    require(`${__hooks}/lib/audit.js`).during(e, () =>
+      e.app.runInTransaction((txApp) => txApp.save(e.record)));
   }
   return e.noContent(204);
 }, "organizations");

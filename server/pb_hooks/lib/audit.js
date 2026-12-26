@@ -95,7 +95,7 @@ function title(app, record) {
       return record.getString("name");
     }
   }
-  const field = ["songs", "events", "rehearsals", "polls"].includes(name) ? "title" : "name";
+  const field = ["songs", "events", "rehearsals", "polls", "posts"].includes(name) ? "title" : "name";
   return record.getString(field);
 }
 

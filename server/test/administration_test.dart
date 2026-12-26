@@ -63,6 +63,15 @@ void main() {
           'revision': now.json['revision'],
         })).expectStatus(200);
       }
+      final post = await leader.post('posts', {
+        'id': uuid(),
+        'band': f.id,
+        'title': 'Probe fällt aus',
+      });
+      post.expectStatus(200);
+      (await leader.patch('posts', post.json['id'] as String, {
+        'deleted': true,
+      })).expectStatus(200);
       final set = await leader.post('setlists', {
         'id': uuid(),
         'band': f.id,
@@ -99,12 +108,20 @@ void main() {
         'Admin restored songs Abendlied',
         'Admin deleted songs Abendlied',
         'Admin purged songs Abendlied',
+        'Leader deleted posts Probe fällt aus',
         // The set, the memberships and the invitations of the group go with
         // it and are not listed one by one.
         'Admin deleted bands The Band',
         'Admin member_removed Member',
       ]);
       expect(log.first['band_name'], 'The Band');
+
+      // Closing the organization: only the operator can still read it.
+      (await f.admin.delete('organizations', f.orgId)).expectStatus(204);
+      expect(
+        (await entries(pb.superuser, f)).map(line),
+        contains('Admin deleted organizations The Band'),
+      );
     });
 
     test('is for the admins of this organization only, and nobody writes '

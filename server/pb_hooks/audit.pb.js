@@ -8,7 +8,7 @@ onRecordCreateRequest((e) => require(`${__hooks}/lib/audit.js`).during(e, () => 
 onRecordUpdateRequest((e) => require(`${__hooks}/lib/audit.js`).during(e, () => e.next()),
   "memberships", "org_memberships", "bands", "organizations", "invites", "songs", "setlists", "attachments",
   "song_versions", "events", "rehearsals", "polls", "posts", "song_media");
-onRecordDeleteRequest((e) => require(`${__hooks}/lib/audit.js`).during(e, () => e.next()), "bands", "organizations");
+// Deleting groups and organizations: in bands.pb.js and organizations.pb.js.
 
 onRecordCreateExecute((e) => {
   e.next();
