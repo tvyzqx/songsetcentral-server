@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (2026-12-26 abends: Zweig `server-ausbau` in `main`, erster TestFlight-Build angenommen; veröffentlicht und live ist weiter 0.1.5)
+**Status: in Arbeit seit 2026-12-26 (Rundgang-Ergebnisse, Kapo und Tonart, Songliste mit Alphabet, 0.1.6 vorbereiten)** – zuvor: Zweig `server-ausbau` in `main`, erster TestFlight-Build angenommen; veröffentlicht und live ist weiter 0.1.5
 
 | Etappe | Stand | Beleg |
 |---|---|---|
