@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: in Arbeit seit 2026-12-26 06:22** (dritter langer Lauf, Ziel 0.1.5; 0.1.4 ist veröffentlicht und live; keine zweite Sitzung beginnen)
+**Status: frei** (dritter langer Lauf am 2026-12-26 beendet; 0.1.5 ist veröffentlicht und live)
 
 | Etappe | Stand | Beleg |
 |---|---|---|
@@ -25,11 +25,11 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 **Nicht geprüft:** echte iPhones, Android-Geräte, Windows- und Mac-Rechner; automatisches https mit echter Domain; ARM-Paket auf echtem Gerät.
 
 - App: `main`, Repo öffentlich, Lizenz MIT mit Commons Clause. Worktree `/opt/songsetcentral-zentrale` (losgelöst auf `origin/main`); neue Arbeit auf einem neuen Zweig
-- Server: `main`, Repo öffentlich, Version 0.1.4 veröffentlicht (2026-12-25). Image baut `.github/workflows/image.yml` beim Veröffentlichen
+- Server: `main`, Repo öffentlich, Version 0.1.5 veröffentlicht (2026-12-26). Image baut `.github/workflows/image.yml` beim Veröffentlichen
 - Zweig `feature/rechtslinks` in **beiden** Repos (2026-12-25, inzwischen in `main`, für 0.1.1): Links auf Impressum und Datenschutz über `SSC_IMPRINT_URL` und `SSC_PRIVACY_URL`, sichtbar bei Anmeldung, unter Profil, auf Einrichtungs-, Einladungs- und Passwortseite. Gesamtläufe: App 658 grün, Server 839 grün und 2 übersprungen; im Browser bei Desktop- und Handybreite geprüft (`b_recht.js`, `b_recht2.js`)
 - Geprüft für 0.1.1: Server 839 grün; Aktualisierung von 0.1.0 mit Daten als Paket und als Image grün (`upgrade_test`, die zwei sonst übersprungenen Tests; Umgebungsvariablen `SSC_TEST_PREVIOUS_BUNDLE`, `SSC_TEST_BUNDLE`, `SSC_TEST_PREVIOUS_IMAGE`, `SSC_TEST_IMAGE`); alle Seiten im Browser mit `design.sh` ohne Fehler; App-Code seit dem Lauf mit 681 Tests unverändert
 - Zuvor geprüft (0.1.0): App 653 Tests grün, Server 836 grün und 2 übersprungen, Zwei-Personen-Ablauf und PDF-Ansicht im Browser gegen das fertige Image
-- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.4, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. **Solange das Image in ghcr.io privat ist**, kann der VPS es nicht laden: vor dem Stoppen lokal aus dem Release-Paket bauen (`BUNDLE=… IMAGE=ghcr.io/tvyzqx/songsetcentral-server:<version> tool/server-dist/build-image.sh`), dann `docker compose up -d --pull never`
+- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.5, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. **Solange das Image in ghcr.io privat ist**, kann der VPS es nicht laden: vor dem Stoppen lokal aus dem Release-Paket bauen (`BUNDLE=… IMAGE=ghcr.io/tvyzqx/songsetcentral-server:<version> tool/server-dist/build-image.sh`), dann `docker compose up -d --pull never`
 - Voller Serverlauf: `/root/arbeit-ssc-neutral/skripte/volltest.sh <name>` (braucht `zip` aus `/root/arbeit-ssc-neutral/werkzeug`, nicht installiert)
 - Vor dem Merge geprüft: App 4eb4b96 mit 646 Tests grün; Server seit dem Gesamtlauf nur Dokumente geändert, nicht erneut gelaufen
 - Umgebung: `. /opt/toolchains/env.sh`
@@ -43,7 +43,7 @@ Nachgeprüft am 2026-12-25: Zentrale noch nicht eingerichtet (0 Benutzer), Image
 **Danach, der Reihe nach:**
 
 1. „Passwort vergessen“ auf der Live-Zentrale mit dem eigenen Konto testen. Der Versand ist eingerichtet (eigenes Postfach, Port 465), aber es ging noch keine E-Mail hinaus.
-2. Geänderte Datenschutzerklärung freigeben, **vor den ersten fremden Konten** (Entwürfe `docs/entwuerfe/datenschutz-0.1.3.md` und `datenschutz-0.1.4.md`): Die veröffentlichte Fassung sagt noch, Termine, Umfragen und Anmerkungen blieben auf dem Gerät, und nennt für „Konto löschen“ den Weg per E-Mail.
+2. Geänderte Datenschutzerklärung freigeben, **vor den ersten fremden Konten** (Entwürfe `docs/entwuerfe/datenschutz-0.1.3.md`, `-0.1.4.md` und `-0.1.5.md`): Die veröffentlichte Fassung sagt noch, Termine, Umfragen und Anmerkungen blieben auf dem Gerät, und nennt für „Konto löschen“ den Weg per E-Mail.
 
 Erledigt am 2026-12-25: Datenschutzerklärung (de/en) freigegeben und veröffentlicht, feste Adresse https://t-velope.cc/songsetcentral/privacy/ (leitet nach Browsersprache weiter; Quelle im Homepage-Repo `src/pages/[lang]/songsetcentral/privacy.astro`); 0.1.1 veröffentlicht und live.
 
@@ -97,6 +97,29 @@ Erledigt am 2026-12-25: Datenschutzerklärung (de/en) freigegeben und veröffent
 - Sicherung vor dem Update: `/var/backups/umzug/2026-12-25/ssc-0.1.4/daten.tgz`, dazu die eigene der Zentrale (`before_update_…_from_0_1_3.zip`) und `docker-compose.yml.bak-2026-12-25-0.1.4`.
 - Neue Helfer: `web-schnell.sh`, `b_a1.js` bis `b_a6.js`, `b_design14.js` (ersetzt `b_design.js`), `design-lang.sh`.
 
+**Dritter langer Lauf (2026-12-26, 0.1.5 veröffentlicht und live):** alle 24 Themen fertig. Was nur ein Mensch prüfen kann, steht in der [Prüfliste](PRUEFLISTE.md).
+
+| Nr. | Thema | Geprüft |
+|---|---|---|
+| 1–3 | Zusammengeführte Noten, Aufnahmen und Links, Striche für alle | `group_work_test.dart` (Server und App), `sync/group_work_sync_test.dart`, Browser zu zweit (`b_d2.js`; die Fassung „Kombiniert“ zu einem fremden Original nur in Tests) |
+| 4–6 | Pinnwand, Besetzung, Probenplan | dieselben Tests, Browser zu zweit (`b_b1.js`, `b_d2.js`) |
+| 7–8 | Erinnerungen, Kalender-Datei und Abo-Adresse | Tests; Browser für die Adresse samt Sperren; **Erinnerung auf echtem Gerät nicht geprüft** |
+| 9–12 | Strophen, Mitlaufen, Schleife, Übespur, Instrumente | `practice_playback_test.dart`, Browser (`b_b2.js`); **Klang nur gemessen, nicht gehört** |
+| 13–15 | Import, Fotos, Liederheft | `text_import_test.dart`, `import_more_test.dart`, Browser (`b_b2.js`), PDF angesehen |
+| 16 | Gemeinsam blättern | `sync/stage_live_test.dart`, Browser zu zweit, 50 Personen im Lasttest |
+| 17–18 | Pedal und Tasten, Notizen, PDF-Seiten | `stage_extras_test.dart`, Browser (`b_d1.js`, `b_d3.js`); **echtes Pedal nicht geprüft** |
+| 19 | Vollsicherung | `full_backup_test.dart` mit Inhalt in jeder Tabelle, Browser: Sicherung auf zweitem Gerät zurückgespielt |
+| 20–22 | Zuletzt gespielt, Tastenkürzel und Escape, Beispielsongs | `everyday_test.dart`, Browser (`b_d1.js`, `b_d3.js`) |
+| 23 | Startzeit und Akku | `b_zeit.js`: 4 Mbit und langsames Gerät 40 → 17 s, zweiter Aufruf 22 → 4,5 s; Bühne im Stillstand 60 → 0 Bilder je Sekunde |
+| 24 | 50 Personen, Sicherheitsdurchsicht | `skripte/last50.dart`: vorher 60 von 100 gleichzeitigen Antworten abgelehnt, jetzt keine; Umblättern im Mittel 25 ms, 95 % unter 60 ms. `interfaces_test.dart` prüft jede Sammlung und jede Adresse von außen |
+
+- Gesamtläufe auf dem veröffentlichten Stand: App 869 grün (51a791c), Server 901 grün (7e308d7); je 2 übersprungen. Update 0.1.3 → 0.1.5 und 0.1.4 → 0.1.5 mit Daten als Paket und Image grün. App 0.1.4 gegen die neue Zentrale (68) und neue App gegen Zentrale 0.1.4 (69) grün. `design.sh b_design14.js`, `b_b1.js`, `b_b2.js`, `b_d2.js` ohne Konsolenfehler.
+- Datenbank der App: Schema 8 (altes Schema 7 in `test/support/schema_v7.sql`). Server-Migrationen `1800600000_group_work`, `1800700000_rate_limits`.
+- Beim Prüfen gefunden und behoben: Abspielen und Metronom im Browser waren stumm; Striche der Leitung kamen erst nach bis zu einer Minute an; Mitglieder sahen einen Löschknopf, der nichts durfte; ein gedrehtes Foto wurde gequetscht; eigene Aufnahmen gingen verloren, wenn ein Gruppensong zeitweise entzogen wurde.
+- Einmal im Browser gesehen und nicht wieder aufgetreten: „Sync failed … SqliteException(1)“ beim Lesen der Songs. Ursache unbekannt; der nächste Abgleich lief normal.
+- Sicherung vor dem Update: `/var/backups/umzug/2026-12-26/ssc-0.1.5/daten.tgz`, dazu die eigene der Zentrale und `docker-compose.yml.bak-2026-12-26-0.1.5`.
+- Neue Helfer: `b_b1.js`, `b_b2.js`, `b_d1.js` bis `b_d3.js`, `b_zeit.js`, `b_live15.js`, `last50.dart` (nach `server/` kopieren und dort starten), `kreuz.sh` (alte App gegen neue Zentrale und umgekehrt).
+
 **Neues Design (2026-12-25, seit 2026-12-25 in `main`, samt `feature/rechtslinks`):**
 
 - Vorlage von Thomas umgesetzt; Regeln, Abweichungen und Vorschläge: `docs/DESIGN.md` im App-Repo. Kein neues Paket, keine Änderung an Datenbank, Abgleich oder Server
@@ -115,6 +138,6 @@ Erledigt am 2026-12-25: Datenschutzerklärung (de/en) freigegeben und veröffent
 | 4 | Web-App und Zentrale auf dem VPS | läuft, Einrichtung offen |
 | 5 | Fehler bei setDING melden | erledigt: setDING/setDING#1958. Die langsamen Zugriffsregeln betrafen nur unser erweitertes Schema, nicht das Original (81 ms bei 100 Personen) |
 
-**Offen (klein):** Audio, Video und Links werden nicht geteilt; zusammengeführte Noten bleiben auf dem Gerät, jedes Gerät führt selbst zusammen; im Browser schließt Escape das Blatt „Ansicht und Tonart“ nicht, wenn die Vorlesefunktion an ist (schon in 0.1.3 so, „Schließen“ geht).
+**Offen (klein):** die Vollsicherung liegt beim Erstellen ganz im Arbeitsspeicher (bei sehr vielen großen Aufnahmen am iPhone beobachten)
 
 Bleibt liegen: Testskripte `/root/arbeit-ssc-neutral/skripte`, fertige Pakete `/root/arbeit-ssc-neutral/pakete`, `zip` in `/root/arbeit-ssc-neutral/werkzeug`, PocketBase in `/root/.cache/songsetcentral`, Testbrowser `/tmp/ssc-browser`. Es laufen keine Testdienste oder Container.
