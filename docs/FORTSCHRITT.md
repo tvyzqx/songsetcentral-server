@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (2026-12-26 nachts: 0.1.6 veröffentlicht und live, Datenschutzerklärung angepasst, TestFlight-Build 6 gestartet)
+**Status: frei** (2026-12-26 nachts: 0.1.6 veröffentlicht und live, Datenschutzerklärung angepasst, TestFlight-Build 6 angenommen)
 
 **0.1.6 veröffentlicht und live (2026-12-26):** App b264715 und Server auf `main`.
 
