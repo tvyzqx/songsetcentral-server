@@ -1,8 +1,8 @@
 # Fortschritt
 
-**Status: in Arbeit seit 2026-12-26** (0.1.7 fertig vorbereitet, wartet auf Freigabe; veröffentlicht und live ist 0.1.6)
+**Status: frei** (2026-12-26 nachts: 0.1.7 veröffentlicht und live, TestFlight-Build 7 gestartet)
 
-**0.1.7 vorbereitet (2026-12-26, nicht veröffentlicht, nicht live):** App a1f028e und Server auf `main`.
+**0.1.7 veröffentlicht und live (2026-12-26):** App a1f028e und Server auf `main`.
 
 | Thema | Geprüft |
 |---|---|
@@ -14,7 +14,8 @@
 
 - Gesamtläufe: App 893 grün, 2 übersprungen. Server 961 grün mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.6 grün (`merge-lauf.sh 0.1.7 v017`).
 - Datenbank der App: Schema 9 (altes Schema 8 in `test/support/schema_v8.sql`). Server-Migration `1801000000_set_versions`.
-- **Nicht geprüft:** echtes iPhone; App aus Build 6 gegen 0.1.7; Verhalten der neuen App gegen 0.1.6 (deshalb Zentrale zuerst einspielen).
+- **Nicht geprüft:** echtes iPhone; neue App gegen eine Zentrale 0.1.6.
+- App aus Build 6 gegen 0.1.7: 80 Abgleich-Tests grün. Live: Daten unverändert, Web-App bytegleich mit dem getesteten Bau. Sicherung davor: `/var/backups/umzug/2026-12-26/ssc-0.1.7/daten.tgz`, die eigene der Zentrale und `docker-compose.yml.bak-2026-12-26-0.1.7`.
 
 **0.1.6 veröffentlicht und live (2026-12-26):** App b264715 und Server auf `main`.
 
@@ -57,11 +58,11 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 **Nicht geprüft:** echte iPhones, Android-Geräte, Windows- und Mac-Rechner; automatisches https mit echter Domain; ARM-Paket auf echtem Gerät.
 
 - App: `main`, Repo öffentlich, Lizenz MIT mit Commons Clause. Worktree `/opt/songsetcentral-zentrale` (losgelöst auf `origin/main`); neue Arbeit auf einem neuen Zweig
-- Server: `main`, Repo öffentlich, Version 0.1.6 veröffentlicht (2026-12-26). Image baut `.github/workflows/image.yml` beim Veröffentlichen
+- Server: `main`, Repo öffentlich, Version 0.1.7 veröffentlicht (2026-12-26). Image baut `.github/workflows/image.yml` beim Veröffentlichen
 - Zweig `feature/rechtslinks` in **beiden** Repos (2026-12-25, inzwischen in `main`, für 0.1.1): Links auf Impressum und Datenschutz über `SSC_IMPRINT_URL` und `SSC_PRIVACY_URL`, sichtbar bei Anmeldung, unter Profil, auf Einrichtungs-, Einladungs- und Passwortseite. Gesamtläufe: App 658 grün, Server 839 grün und 2 übersprungen; im Browser bei Desktop- und Handybreite geprüft (`b_recht.js`, `b_recht2.js`)
 - Geprüft für 0.1.1: Server 839 grün; Aktualisierung von 0.1.0 mit Daten als Paket und als Image grün (`upgrade_test`, die zwei sonst übersprungenen Tests; Umgebungsvariablen `SSC_TEST_PREVIOUS_BUNDLE`, `SSC_TEST_BUNDLE`, `SSC_TEST_PREVIOUS_IMAGE`, `SSC_TEST_IMAGE`); alle Seiten im Browser mit `design.sh` ohne Fehler; App-Code seit dem Lauf mit 681 Tests unverändert
 - Zuvor geprüft (0.1.0): App 653 Tests grün, Server 836 grün und 2 übersprungen, Zwei-Personen-Ablauf und PDF-Ansicht im Browser gegen das fertige Image
-- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.6, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. **Solange das Image in ghcr.io privat ist**, kann der VPS es nicht laden: vor dem Stoppen lokal aus dem Release-Paket bauen (`BUNDLE=… IMAGE=ghcr.io/tvyzqx/songsetcentral-server:<version> tool/server-dist/build-image.sh`), dann `docker compose up -d --pull never`
+- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.7, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. **Solange das Image in ghcr.io privat ist**, kann der VPS es nicht laden: vor dem Stoppen lokal aus dem Release-Paket bauen (`BUNDLE=… IMAGE=ghcr.io/tvyzqx/songsetcentral-server:<version> tool/server-dist/build-image.sh`), dann `docker compose up -d --pull never`
 - Voller Serverlauf: `/root/arbeit-ssc-neutral/skripte/volltest.sh <name>` (braucht `zip` aus `/root/arbeit-ssc-neutral/werkzeug`, nicht installiert)
 - Vor dem Merge geprüft: App 4eb4b96 mit 646 Tests grün; Server seit dem Gesamtlauf nur Dokumente geändert, nicht erneut gelaufen
 - Umgebung: `. /opt/toolchains/env.sh`
