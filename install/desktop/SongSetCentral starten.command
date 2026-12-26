@@ -46,4 +46,4 @@ t "SongSetCentral-Zentrale $(cat "$HERE/VERSION"): $address" "SongSetCentral ser
 t "Daten und Sicherungen: $DATA" "Data and backups: $DATA"
 t "Beenden: dieses Fenster schließen oder Ctrl+C." "To stop it: close this window or press Ctrl+C."
 command -v caffeinate >/dev/null && caffeinate -i -w $$ &
-exec "$HERE/pocketbase" serve "--http=0.0.0.0:$PORT" --hooksWatch=false "--publicDir=$HERE/pb_public" "${FLAGS[@]}"
+exec "$HERE/pocketbase" serve "--http=0.0.0.0:$PORT" --hooksWatch=false --automigrate=false "--publicDir=$HERE/pb_public" "${FLAGS[@]}"

@@ -398,7 +398,9 @@ class PocketBase {
         'serve',
         '--dev=false',
         '--hooksWatch=false',
-        ..._without(flags, ['--http', '--dev', '--hooksWatch']),
+        // A changed collection must not write a migration into the repository.
+        '--automigrate=false',
+        ..._without(flags, ['--automigrate', '--http', '--dev', '--hooksWatch']),
         '--http',
         '127.0.0.1:$port',
       ],

@@ -13,6 +13,7 @@ services:
       - ${SSC_DOMAIN:?Trage deine Domain als SSC_DOMAIN in die Datei .env ein}
       - --dev=false
       - --hooksWatch=false
+      - --automigrate=false
       - --encryptionEnv=SSC_SETTINGS_KEY
     ports:
       - "80:80"

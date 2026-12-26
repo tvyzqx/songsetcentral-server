@@ -17,6 +17,7 @@ ExecStart=/opt/songsetcentral/current/pocketbase serve $SSC_SERVE \
   --dir=/var/lib/songsetcentral/pb_data \
   --hooksDir=/opt/songsetcentral/current/pb_hooks \
   --hooksWatch=false \
+  --automigrate=false \
   --migrationsDir=/opt/songsetcentral/current/pb_migrations \
   --publicDir=/opt/songsetcentral/current/pb_public
 Restart=always

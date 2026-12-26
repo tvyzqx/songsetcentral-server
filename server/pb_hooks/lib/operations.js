@@ -151,6 +151,11 @@ function checkConfiguration() {
   const personalText = personal === null ? "off" : `${personal / MB} MB`;
   console.log(`Personal PDFs per person and organization: ${personalText}`);
   require(`${__hooks}/lib/limits.js`).checkConfiguration();
+  // Wrong settings for the second copy show at the start, not at night.
+  const copies = require(`${__hooks}/lib/backup_copies.js`);
+  copies.encrypts();
+  copies.keep();
+  for (const target of copies.targets()) console.log(`Second copy of backups: ${target.name}`);
 }
 
 /// Applies the backup schedule to PocketBase's own automatic backups

@@ -37,4 +37,4 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --start-interval=2s 
 # encrypted when SSC_SETTINGS_KEY is set (issue #1621); every command
 # needs the flag then, also the health check.
 ENTRYPOINT ["/songsetcentral/pocketbase"]
-CMD ["serve", "--dev=false", "--encryptionEnv=SSC_SETTINGS_KEY", "--http=0.0.0.0:8090", "--dir=/songsetcentral/pb_data", "--hooksDir=/songsetcentral/pb_hooks", "--hooksWatch=false", "--migrationsDir=/songsetcentral/pb_migrations", "--publicDir=/songsetcentral/pb_public"]
+CMD ["serve", "--dev=false", "--encryptionEnv=SSC_SETTINGS_KEY", "--http=0.0.0.0:8090", "--dir=/songsetcentral/pb_data", "--hooksDir=/songsetcentral/pb_hooks", "--hooksWatch=false", "--automigrate=false", "--migrationsDir=/songsetcentral/pb_migrations", "--publicDir=/songsetcentral/pb_public"]
