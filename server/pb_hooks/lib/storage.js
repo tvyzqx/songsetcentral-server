@@ -38,9 +38,12 @@ function usage(app, orgId) {
   const versions = hasCollection(app, "version_files")
     ? sum("version_files", "file", "size_bytes")
     : { used: 0, live: 0 };
+  const media = hasCollection(app, "song_media")
+    ? sum("song_media", "file", "size_bytes")
+    : { used: 0, live: 0 };
   return {
-    used: attachments.used + personal.used + screenshots.used + versions.used,
-    live: attachments.live + personal.live + screenshots.live + versions.live,
+    used: attachments.used + personal.used + screenshots.used + versions.used + media.used,
+    live: attachments.live + personal.live + screenshots.live + versions.live + media.live,
   };
 }
 

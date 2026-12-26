@@ -1,16 +1,16 @@
 /// <reference path="../pb_data/types.d.ts" />
 
-// Dates, rehearsals and polls of a group; the logic is in lib/calendar.js.
+// Dates, rehearsals, polls and posts of a group; the logic is in lib/calendar.js.
 
 onRecordCreateRequest((e) => {
   require(`${__hooks}/lib/calendar.js`).checkReply(e);
   e.next();
-}, "event_replies", "poll_answers");
+}, "event_replies", "poll_answers", "post_reads");
 
 onRecordUpdateRequest((e) => {
   require(`${__hooks}/lib/calendar.js`).checkReply(e);
   e.next();
-}, "event_replies", "poll_answers");
+}, "event_replies", "poll_answers", "post_reads");
 
 onRecordCreateRequest((e) => {
   require(`${__hooks}/lib/calendar.js`).checkPoll(e.record);
@@ -44,11 +44,11 @@ onRecordUpdateRequest((e) => {
     require(`${__hooks}/lib/fields.js`).checkConflict(e, content[e.record.collection().name]);
     e.next();
   });
-}, "events", "rehearsals", "polls");
+}, "events", "rehearsals", "polls", "posts");
 
 // Who came and what they answered goes for good with a purged date.
 onRecordUpdateExecute((e) => {
   const purging = e.record.getBool("purged") && !e.record.original().getBool("purged");
   e.next();
   if (purging) require(`${__hooks}/lib/calendar.js`).deleteReplies(e.app, e.record);
-}, "events", "rehearsals", "polls");
+}, "events", "rehearsals", "polls", "posts");

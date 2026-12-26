@@ -543,6 +543,8 @@ class Client {
     'invites',
     'org_requests',
     'version_files',
+    'stage_sessions',
+    'calendar_links',
   };
 
   /// Lists all records visible to this client, optionally filtered; synced

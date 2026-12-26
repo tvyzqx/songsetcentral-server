@@ -57,7 +57,7 @@ onRecordUpdateExecute((e) => {
   const deletedAt = e.record.original().getInt("revision");
   e.next();
   if (!deleting && !restoring) return;
-  for (const collection of ["overlays", "song_versions", "annotations", "song_reports"]) {
+  for (const collection of ["overlays", "song_versions", "annotations", "song_reports", "song_media", "group_marks"]) {
     const records = e.app.findRecordsByFilter(
       collection,
       deleting ? "song = {:song} && deleted = false" : "song = {:song} && deleted = true && revision > {:since}",

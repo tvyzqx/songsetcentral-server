@@ -11,7 +11,7 @@ const RETENTION_DAYS = 30;
 /// are also purged with their song. Personal PDFs (ADR-0083) are purged by
 /// their owner the same way.
 const PURGEABLE = ["songs", "setlists", "attachments", "personal_attachments", "song_versions",
-  "events", "rehearsals", "polls"];
+  "events", "rehearsals", "polls", "posts", "song_media"];
 
 /// Keeps `deleted_at` and `purged` consistent for a write request of a user:
 /// `deleted_at` is taken from the client when the record is deleted (it may
@@ -64,8 +64,9 @@ function clearContent(record) {
     record.set("lineup_contacts", []);
     record.set("lineup_custom", false);
   }
-  if (name === "attachments" || name === "personal_attachments") record.set("file", "");
-  if (["events", "rehearsals", "polls"].includes(name)) require(`${__hooks}/lib/calendar.js`).clear(record);
+  if (["attachments", "personal_attachments", "song_media"].includes(name)) record.set("file", "");
+  if (name === "song_media") record.set("url", "");
+  if (["events", "rehearsals", "polls", "posts"].includes(name)) require(`${__hooks}/lib/calendar.js`).clear(record);
   if (name === "song_versions") require(`${__hooks}/lib/versions.js`).clear(record);
 }
 
@@ -106,7 +107,7 @@ function purgeTrash(app) {
   }
   // Personal PDFs of people who left the organization (ADR-0083).
   purged += purgeLeftPersonal(app, cutoff);
-  for (const name of ["attachments", "personal_attachments", "setlists", "song_versions", "songs", "events", "rehearsals", "polls"]) {
+  for (const name of ["attachments", "personal_attachments", "song_media", "setlists", "song_versions", "songs", "events", "rehearsals", "polls", "posts"]) {
     const records = app.findRecordsByFilter(
       name,
       "deleted = true && purged = false && deleted_at != '' && deleted_at < {:cutoff}",
@@ -137,7 +138,7 @@ function purgeTrash(app) {
 /// the song, and brings them back with it), so they are purged with it.
 function purgeAttachmentsOf(app, song) {
   let count = 0;
-  for (const collection of ["attachments", "personal_attachments"]) {
+  for (const collection of ["attachments", "personal_attachments", "song_media"]) {
     const records = app.findRecordsByFilter(
       collection,
       "song = {:song} && purged = false",
@@ -153,6 +154,7 @@ function purgeAttachmentsOf(app, song) {
       }
       record.set("purged", true);
       record.set("file", "");
+      if (collection === "song_media") record.set("url", "");
       app.runInTransaction((txApp) => txApp.save(record));
     }
     count += records.length;

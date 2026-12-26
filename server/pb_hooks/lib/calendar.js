@@ -5,13 +5,14 @@
 const CONTENT = {
   events: [
     "title", "type", "starts_at", "ends_at", "location", "meeting_point", "contact",
-    "clothing", "equipment", "travel", "parking", "catering", "notes",
+    "clothing", "equipment", "travel", "parking", "catering", "notes", "cast",
   ],
-  rehearsals: ["title", "starts_at", "event", "agenda", "goals", "follow_up", "tasks"],
+  rehearsals: ["title", "starts_at", "event", "agenda", "goals", "follow_up", "tasks", "plan"],
   polls: ["title", "options", "closed"],
+  posts: ["title", "body", "pinned"],
 };
 
-const TARGETS = { event: "events", rehearsal: "rehearsals", poll: "polls" };
+const TARGETS = { event: "events", rehearsal: "rehearsals", poll: "polls", post: "posts" };
 
 function refuse(field, code, message) {
   throw new BadRequestError(message, { [field]: new ValidationError(code, message) });
@@ -38,7 +39,7 @@ function sameBand(app, record, field) {
 /// A reply or an answer: to exactly one thing of the band that is still there.
 function checkReply(e) {
   const record = e.record;
-  const fields = record.collection().name === "poll_answers" ? ["poll"] : ["event", "rehearsal"];
+  const fields = { poll_answers: ["poll"], post_reads: ["post"] }[record.collection().name] || ["event", "rehearsal"];
   const set = fields.filter((f) => record.getString(f) !== "");
   if (set.length !== 1) refuse(fields[0], "one_target", "Reply to one date.");
   const target = sameBand(e.app, record, set[0]);
@@ -70,8 +71,10 @@ function clear(record) {
   for (const field of CONTENT[record.collection().name]) {
     // Required fields keep a sign.
     if (field === "title") record.set(field, "–");
-    else if (field === "options" || field === "tasks") record.set(field, []);
+    else if (field === "options" || field === "tasks" || field === "cast") record.set(field, []);
+    else if (field === "plan") record.set(field, null);
     else if (field === "closed") record.set(field, true);
+    else if (field === "pinned") record.set(field, false);
     else if (!(field === "starts_at" && record.collection().name === "events")) record.set(field, "");
   }
 }
@@ -81,7 +84,7 @@ function deleteReplies(app, record) {
   const name = record.collection().name;
   const field = Object.keys(TARGETS).find((f) => TARGETS[f] === name);
   const replies = app.findRecordsByFilter(
-    name === "polls" ? "poll_answers" : "event_replies", `${field} = {:id}`, "", 0, 0, { id: record.id },
+    { polls: "poll_answers", posts: "post_reads" }[name] || "event_replies", `${field} = {:id}`, "", 0, 0, { id: record.id },
   );
   for (const reply of replies) app.delete(reply);
 }

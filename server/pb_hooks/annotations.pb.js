@@ -1,6 +1,7 @@
 /// <reference path="../pb_data/types.d.ts" />
 
-// Personal freehand annotations (ADR-0032): an update merges the sent strokes
+// Personal freehand annotations (ADR-0032), and the marks of the leaders for
+// their group (`group_marks`): an update merges the sent strokes
 // into the stored ones by stroke ID (last writer wins per stroke), so two
 // devices that annotated the same song offline keep all strokes. Tombstones
 // of erased strokes (`{"deleted": true, "t": <ms>}`) are pruned 90 days
@@ -29,7 +30,7 @@ onRecordUpdateRequest((e) => {
   }
   e.record.set("data", merged);
   e.next();
-}, "annotations");
+}, "annotations", "group_marks");
 
 // Deleting an attachment removes the annotations of all users on it; a
 // restore (undo, #267) brings back the ones its deletion removed, as for
@@ -41,18 +42,20 @@ onRecordUpdateExecute((e) => {
   const deletedAt = e.record.original().getInt("revision");
   e.next();
   if (!deleting && !restoring) return;
-  const records = e.app.findRecordsByFilter(
-    "annotations",
-    deleting
-      ? "attachment = {:attachment} && deleted = false"
-      : "attachment = {:attachment} && deleted = true && revision > {:since}",
-    "",
-    0,
-    0,
-    { attachment: e.record.id, since: deletedAt },
-  );
-  for (const record of records) {
-    record.set("deleted", deleting);
-    e.app.save(record);
+  for (const collection of ["annotations", "group_marks"]) {
+    const records = e.app.findRecordsByFilter(
+      collection,
+      deleting
+        ? "attachment = {:attachment} && deleted = false"
+        : "attachment = {:attachment} && deleted = true && revision > {:since}",
+      "",
+      0,
+      0,
+      { attachment: e.record.id, since: deletedAt },
+    );
+    for (const record of records) {
+      record.set("deleted", deleting);
+      e.app.save(record);
+    }
   }
 }, "attachments");

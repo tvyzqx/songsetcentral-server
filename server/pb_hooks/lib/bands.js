@@ -2,7 +2,7 @@
 // handler in its own context, so handlers load this module with require().
 
 /// What carries its own `deleted_at` and goes and comes with the band.
-const TIMED = ["setlists", "events", "rehearsals", "polls"];
+const TIMED = ["setlists", "events", "rehearsals", "polls", "posts"];
 
 /// Soft-deletes what belongs to [band] when it is deleted: its sets (with
 /// the band's `deleted_at`, so the trash and the restore find them), its
@@ -20,7 +20,7 @@ function cascadeDelete(app, band) {
       app.save(record);
     }
   }
-  for (const collection of ["song_versions", "memberships"]) {
+  for (const collection of ["song_versions", "song_media", "group_marks", "memberships"]) {
     for (const record of active(app, collection, band.id)) {
       record.set("deleted", true);
       record.set("updated_by", by);
@@ -65,7 +65,7 @@ function cascadeRestore(app, band, deletedRevision, deletedAt) {
     }
   }
   const members = require(`${__hooks}/lib/members.js`);
-  for (const collection of ["song_versions", "memberships"]) {
+  for (const collection of ["song_versions", "song_media", "group_marks", "memberships"]) {
     const records = app.findRecordsByFilter(
       collection,
       "band = {:band} && deleted = true && revision > {:since}",
@@ -90,7 +90,7 @@ function purge(app, band) {
   band.set("purged", true);
   app.runInTransaction((txApp) => {
     txApp.save(band);
-    for (const collection of ["memberships", "song_versions", "song_shares", "event_replies", "poll_answers"]) {
+    for (const collection of ["memberships", "song_versions", "song_shares", "event_replies", "poll_answers", "post_reads", "song_media", "group_marks", "stage_sessions"]) {
       const records = txApp.findRecordsByFilter(
         collection,
         "band = {:band}",

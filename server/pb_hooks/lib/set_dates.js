@@ -68,6 +68,7 @@ const CONTENT = [
   "archived",
   "event",
   "template",
+  "cast",
 ];
 
 module.exports = { CONTENT, allDates, extraDates, validate, MAX_EXTRA_DATES };

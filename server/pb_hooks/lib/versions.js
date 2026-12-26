@@ -19,6 +19,7 @@ const CONTENT = [
   "notes",
   "chordpro",
   "score_file",
+  "joined",
 ];
 const HISTORY_KEEP = 20;
 
@@ -170,11 +171,14 @@ function defaultOnCreate(app, record) {
     return;
   }
   if (record.getBool("is_default")) return;
+  // Text and notes joined are shown beside the song, not instead of it.
+  if (record.getBool("joined")) return;
   const others = app.countRecords(
     "song_versions",
     $dbx.hashExp({
       band: record.getString("band"),
       song: record.getString("song"),
+      joined: false,
       deleted: false,
     }),
   );
@@ -204,6 +208,7 @@ function addHistory(app, record) {
   const data = {};
   for (const f of CONTENT) {
     if (f === "transpose" || f === "tempo") data[f] = record.getInt(f);
+    else if (f === "joined") data[f] = record.getBool(f);
     else if (f === "sequence") {
       try {
         data[f] = JSON.parse(record.getString(f) || "null");
