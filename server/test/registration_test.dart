@@ -343,6 +343,16 @@ void main() {
           '/invite/',
         ]),
       );
+      // A whole choir in one Wi-Fi is one address (tested with 50 people).
+      int most(String label, String audience) => (limits['rules'] as List)
+          .cast<Map<String, dynamic>>()
+          .singleWhere(
+            (x) => x['label'] == label && x['audience'] == audience,
+          )['maxRequests'] as int;
+      expect(most('/api/', '@auth'), 3000);
+      expect(most('/api/', '@guest'), 300);
+      expect(most('*:create', '@auth'), 500);
+      expect(most('*:create', '@guest'), 20);
     });
 
     // Each limit is reached through the API, per client behind the proxy
@@ -362,7 +372,7 @@ void main() {
       Future<int> users(String email) async =>
           (await pb.superuser.list('users', filter: 'email = "$email"')).length;
 
-      test('sign-up: 5 per minute', () async {
+      test('sign-up: 20 per minute', () async {
         Future<int> signUp(String ip, String email) async =>
             (await pb.guest.send(
               'POST',
@@ -377,16 +387,16 @@ void main() {
               headers: from(ip),
             )).status;
 
-        for (var i = 0; i < 5; i++) {
+        for (var i = 0; i < 20; i++) {
           expect(
             await signUp('203.0.113.10', 'limit$i@songsetcentral.test'),
             200,
           );
         }
-        expect(await signUp('203.0.113.10', 'limit5@songsetcentral.test'), 429);
-        expect(await users('limit5@songsetcentral.test'), 0);
-        expect(await signUp('203.0.113.11', 'limit6@songsetcentral.test'), 200);
-        expect(await users('limit6@songsetcentral.test'), 1);
+        expect(await signUp('203.0.113.10', 'limit20@songsetcentral.test'), 429);
+        expect(await users('limit20@songsetcentral.test'), 0);
+        expect(await signUp('203.0.113.11', 'limit21@songsetcentral.test'), 200);
+        expect(await users('limit21@songsetcentral.test'), 1);
       });
 
       test('invitation routes: 30 per minute each', () async {

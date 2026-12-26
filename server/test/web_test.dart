@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:songsetcentral_server/pocketbase_harness.dart';
@@ -19,6 +20,9 @@ void main() {
       '<body>$marker</body></html>',
     );
     File('${public.path}/main.dart.js').writeAsStringSync('// app');
+    File('${public.path}/big.js').writeAsStringSync('// the big one');
+    File('${public.path}/big.js.gz')
+        .writeAsBytesSync(gzip.encode(utf8.encode('// packed')));
     pb = await PocketBase.start(
       publicDir: public.path,
       environment: {
@@ -46,7 +50,7 @@ void main() {
     expect(r.raw.headers['cross-origin-opener-policy'], 'same-origin');
     expect(r.raw.headers['cross-origin-embedder-policy'], 'credentialless');
     // Revalidated on every load, so a deploy is visible at once (#121).
-    expect(r.raw.headers['cache-control'], 'no-cache');
+    expect(r.raw.headers['cache-control'], 'private, no-cache');
   }
 
   // #1196: security headers of the web client.
@@ -74,7 +78,7 @@ void main() {
     expect(r.raw.headers['content-security-policy'], isNull);
     expect(r.raw.headers['referrer-policy'], isNull);
     expect(r.raw.headers['cross-origin-embedder-policy'], isNull);
-    expect(r.raw.headers['cache-control'], isNot('no-cache'));
+    expect(r.raw.headers['cache-control'], isNot(contains('no-cache')));
   }
 
   test('serves the web build with security headers (#1196)', () async {
@@ -129,7 +133,36 @@ void main() {
     final health = await pb.guest.send('GET', '/api/health');
     health.expectStatus(200);
     expect(health.raw.headers['cross-origin-embedder-policy'], isNull);
-    expect(health.raw.headers['cache-control'], isNot('no-cache'));
+    expect(health.raw.headers['cache-control'], isNot(contains('no-cache')));
+  });
+
+  test('large files come compressed to those who take it', () async {
+    Future<Response> get(String encoding, [Map<String, String> more = const {}]) =>
+        pb.guest.send('GET', '/big.js',
+            headers: {'accept-encoding': encoding, ...more});
+    final packed = await get('gzip, br');
+    packed.expectStatus(200);
+    expect(packed.raw.body, '// packed', reason: 'unpacked by the client');
+    expect(packed.raw.headers['content-type'], startsWith('text/javascript'));
+    expect(packed.raw.headers['vary'], contains('Accept-Encoding'));
+    expectSecure(packed);
+    final modified = packed.raw.headers['last-modified']!;
+    (await get('gzip', {'if-modified-since': modified})).expectStatus(304);
+    expect((await get('identity')).raw.body, '// the big one');
+    expect((await get('gzip;q=0')).raw.body, '// the big one');
+    expect((await get('gzip', {'range': 'bytes=0-1'})).raw.body, '//');
+    // One without a packed one, and nothing outside.
+    expect(
+        (await pb.guest.send('GET', '/main.dart.js',
+                headers: {'accept-encoding': 'gzip'}))
+            .raw
+            .body,
+        '// app');
+    for (final path in ['/%2e%2e/etc/x.js', '/none.js']) {
+      final r = await pb.guest.send('GET', path,
+          headers: {'accept-encoding': 'gzip'});
+      expect(r.raw.headers['content-encoding'], isNull, reason: path);
+    }
   });
 
   test('the landing page offers the web client', () async {

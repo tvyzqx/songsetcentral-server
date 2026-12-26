@@ -77,6 +77,10 @@ cp -R "$SRC/server/pb_hooks" "$SRC/server/pb_migrations" "$dir/"
 rm -f "$dir/pb_hooks/ssc-version.txt" "$dir/pb_hooks/.gitkeep" "$dir/pb_migrations/.gitkeep"
 echo "$version" >"$dir/pb_hooks/ssc-version.txt"
 cp -R "$WEB_DIR" "$dir/pb_public"
+# Sent as they are to browsers that take it (pb_hooks/lib/web.js): a third of
+# the size for a central without a proxy in front.
+find "$dir/pb_public" -type f \( -name '*.js' -o -name '*.wasm' -o -name '*.ttf' \) \
+  -size +20k -exec gzip -9 -k -n -f {} +
 echo "$version" >"$dir/VERSION"
 cp "$SRC/LICENSE" "$dir/LICENSES/SongSetCentral-server.txt"
 # The web app has a license of its own (MIT with the Commons Clause).

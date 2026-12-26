@@ -12,11 +12,14 @@ function webUrl() {
   return ($os.getenv("SSC_WEB_URL") || "").trim().replace(/\/+$/, "");
 }
 
+function publicDir() {
+  return ($os.getenv("SSC_PUBLIC_DIR") || "").trim() || `${__hooks}/../pb_public`;
+}
+
 /// The web client's index.html, or null if no web build is installed.
 function index() {
-  const dir = ($os.getenv("SSC_PUBLIC_DIR") || "").trim() || `${__hooks}/../pb_public`;
   try {
-    return toString($os.readFile(dir + "/index.html"));
+    return toString($os.readFile(publicDir() + "/index.html"));
   } catch (_) {
     return null;
   }
@@ -73,9 +76,13 @@ function securityHeaders(h, csp) {
 ///   the IndexedDB fallback (ADR-0018); "credentialless" keeps cross-origin
 ///   resources without CORP headers working, browsers without it fall back
 ///   to IndexedDB;
-/// - "no-cache": Flutter web files keep their names between builds, so
+/// - "private, no-cache": Flutter web files keep their names between builds, so
 ///   browsers and Cloudflare must revalidate them (304 when unchanged)
 ///   instead of keeping an old build for hours after a deploy (#121).
+///   "private" because Cloudflare otherwise replaces it with its own four
+///   hours for scripts, and an old app would meet new workers;
+/// - the large files come compressed to browsers that take it: the release
+///   has a .gz beside them, so it costs no time here.
 function webHeaders(e) {
   const path = e.request.url.path || "";
   if (!path.startsWith("/api/") && !path.startsWith("/_/")) {
@@ -83,9 +90,41 @@ function webHeaders(e) {
     securityHeaders(h, CSP);
     h.set("Cross-Origin-Opener-Policy", "same-origin");
     h.set("Cross-Origin-Embedder-Policy", "credentialless");
-    h.set("Cache-Control", "no-cache");
+    h.set("Cache-Control", "private, no-cache");
+    const packed = compressed(e, path);
+    if (packed) {
+      h.set("Content-Type", packed.type);
+      h.set("Content-Encoding", "gzip");
+      h.set("Vary", "Accept-Encoding");
+      return e.fileFS($os.dirFS(publicDir()), packed.name);
+    }
   }
   return e.next();
+}
+
+const PACKED_TYPES = {
+  js: "text/javascript; charset=utf-8",
+  wasm: "application/wasm",
+  ttf: "font/ttf",
+};
+
+/// The .gz beside a file of the web client, or null.
+function compressed(e, path) {
+  const method = e.request.method;
+  if (method !== "GET" && method !== "HEAD") return null;
+  const ending = /^\/[A-Za-z0-9_\/.-]+\.(js|wasm|ttf)$/.exec(path);
+  if (!ending || path.includes("..")) return null;
+  const accepted = e.request.header.get("Accept-Encoding") || "";
+  if (!/\bgzip\b(?!\s*;\s*q=0(\.0*)?\s*(,|$))/.test(accepted)) return null;
+  // Only the whole file: a part of the .gz would be a part of something else.
+  if (e.request.header.get("Range")) return null;
+  const name = path.slice(1) + ".gz";
+  try {
+    if ($os.stat(publicDir() + "/" + name).isDir()) return null;
+  } catch (_) {
+    return null;
+  }
+  return { name: name, type: PACKED_TYPES[ending[1]] };
 }
 
 module.exports = { webUrl, index, available, securityHeaders, webHeaders };
