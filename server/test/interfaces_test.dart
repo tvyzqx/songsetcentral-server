@@ -68,10 +68,10 @@ void main() {
       'song': song['id'], 'organization': f.orgId, 'kind': 'link',
       'name': 'L', 'url': 'https://example.org/x', //
     });
-    await make('group_marks', {'song': song['id'], 'data': {}});
+    await make('group_marks', {'song': song['id'], 'data': <String, dynamic>{}});
     await make('stage_sessions', {'song': song['id'], 'active': true});
     (await f.member.post('annotations', {
-      'id': uuid(), 'user': f.member.id, 'song': song['id'], 'data': {}, //
+      'id': uuid(), 'user': f.member.id, 'song': song['id'], 'data': <String, dynamic>{}, //
     })).expectStatus(200);
     (await f.member.send('POST', '/api/ssc/calendar-link')).expectStatus(200);
   });
@@ -97,7 +97,7 @@ void main() {
           ('stranger', f.outsider),
         ]) {
           final r = await client.send('GET', '/api/collections/$name/records');
-          final got = r.status == 200 ? r.json['items'] as List : const [];
+          final got = r.status == 200 ? r.json['items'] as List : const <dynamic>[];
           for (final x in got.cast<Map<String, dynamic>>()) {
             expect(
               who == 'stranger' && x['id'] == f.outsider.id,

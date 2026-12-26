@@ -1,106 +1,122 @@
-# Prüfliste für 0.1.4
+# Prüfliste für 0.1.5
 
-Ein Rundgang, nach Situationen sortiert. Ersetzt `IPHONE-TEST.md` und enthält dessen offene Punkte.
-Hier steht nur, was Tests nicht zeigen können oder was Geschmackssache ist.
+Ein Rundgang für alles, was seit 0.1.4 offen ist, nach Situationen sortiert. Hier steht nur, was Tests nicht zeigen können oder was
+Geschmackssache ist. Ergebnisse gab es bis zum 26.12.2026 noch keine; Punkte aus 0.1.4 sind übernommen und zusammengelegt.
 
-**Vorbereitung:** TestFlight-Build auf iPhone und iPad, ein Computer mit https://ssc.t-velope.cc, und die Dateien aus
-[`docs/pruefung`](pruefung) in „Dateien“ auf dem iPhone. Bei Fehlern bitte Nummer, Bildschirmfoto und Uhrzeit notieren.
+**Vorbereitung**
+- TestFlight-Build auf iPhone und iPad, ein Computer mit https://ssc.t-velope.cc.
+- Den Ordner [`docs/pruefung`](pruefung) in „Dateien“ auf dem iPhone. Alles darin ist gemeinfrei oder selbst erzeugt.
+- Bei Fehlern bitte Nummer, Bildschirmfoto und Uhrzeit notieren.
 
-## Die 10 wichtigsten Punkte (rund 25 Minuten)
+## Die 15 wichtigsten Punkte (rund 45 Minuten)
 
 | Nr. | Kurz | Punkt |
 |---|---|---|
 | 1 | Alte Daten sind nach dem Update noch da | A1 |
-| 2 | Alle Prüfdateien auf einmal importieren: aus Paaren wird je ein Song | A3 |
-| 3 | „Kombiniert“ ist auf dem iPhone gut lesbar | A4 |
-| 4 | „Bitte ansehen“ mit dem Finger bedienen | A6 |
-| 5 | Einladung per QR-Code | C1 |
-| 6 | Termin anlegen, der andere sagt zu | C3 |
-| 7 | Noten auf der Bühne, blättern per Tipp und Pedal | E1, E2 |
-| 8 | PDF auf der Bühne, halbe Seiten | E3 |
-| 9 | Mit dem Pencil zeichnen, Strich erscheint auf dem iPhone | B1, B3 |
-| 10 | Konto löschen mit einem Testkonto | C9 |
+| 2 | Alles sichern und auf dem iPad zurückspielen | B6 |
+| 3 | Prüfdateien auf einmal importieren, aus Paaren wird je ein Song | A2 |
+| 4 | „Kombiniert“ ist auf dem iPhone gut lesbar | A3 |
+| 5 | Noten abspielen: Klang, laufender Takt, Schleife | A5 |
+| 6 | Notenblatt fotografieren, wird ein Song | A7 |
+| 7 | Erinnerung kommt wirklich an | A9 |
+| 8 | Mit dem Pencil zeichnen, Strich erscheint auf dem iPhone | B1, B2 |
+| 9 | Einladung per QR-Code | C1 |
+| 10 | Termin mit Zusage und Besetzung | C2 |
+| 11 | Aufnahme und Striche der Leitung kommen beim anderen an | C4, C5 |
+| 12 | Kalender-Abo auf dem iPhone | C7 |
+| 13 | Gemeinsam blättern, auch mit kurzem Netzausfall | E1, E2 |
+| 14 | Pedal und Tippen auf der Bühne | E3, E4 |
+| 15 | Konto löschen mit einem Testkonto | C10 |
 
 ## Schon automatisch geprüft (muss niemand wiederholen)
 
-- Rechte auf Termine, Proben, Umfragen, Antworten und Anmerkungen als Leitung, Planer, Mitglied, Fremder, andere Gruppe und ohne Anmeldung, direkt an der Schnittstelle
-- Abgleich zwischen mehreren Geräten, auch offline, mit Konflikten, und gegen eine Zentrale 0.1.3
-- Trennen eines zusammengeführten Songs ohne Verlust, beide Originaldateien byte-gleich
-- Silbentrennung und Zusammenführen an 24 gemeinfreien Liedern ([Zahlen](ZUSAMMENFUEHREN.md))
-- Jede Seite in sechs Größen, hell und dunkel, mit doppelter Schrift; Namen für die Vorlesefunktion, Tippflächen und Tabulatortaste
-- 1000 Songs und 100 Setlisten
+- **Rechte** auf Ansagen, Lesebestätigungen, Aufnahmen, Striche, Besetzung, Probenplan, Führen, Termine und Umfragen als Leitung, Planer, Mitglied, Fremder und ohne Anmeldung; dazu jede Sammlung und jede Adresse der Zentrale einmal von außen
+- **Abgleich** zwischen mehreren Geräten, auch offline, mit Konflikten und gegen eine Zentrale 0.1.4; Update von 0.1.3 und 0.1.4 mit Daten
+- **Vollsicherung** mit Inhalt in jeder Tabelle: auf leerem und auf benutztem Gerät, zweimal hintereinander
+- **Musik**: Wiederholungen, Auftakt, Bindungen, Vorzähler, Schleife, Übespur, B-, Es- und F-Instrumente
+- **Import** von ChordPro, Akkorden über dem Text, OpenSong, OnSong, ZIP; Fotos drehen und zuschneiden
+- **50 Personen gleichzeitig** hinter einer Internetadresse: alle Antworten kommen an, Umblättern braucht im Mittel 25 Millisekunden
+- **Jede Seite** in sechs Größen, hell und dunkel, mit doppelter Schrift; Namen für die Vorlesefunktion, Tippflächen, Tabulatortaste
+- Im Browser zu zweit: Pinnwand, Besetzung, Probenplan, Aufnahme, Striche, Kalender-Adresse, gemeinsam blättern; allein: Schleife, Übespur, Liederheft, Fotos, Tastenkürzel, Sicherung
 
 ## A. iPhone allein
 
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|
-| A1 | App über die alte Version installieren und öffnen | Alle Songs, Dateien und Setlisten sind da | |
-| A2 | Alle fünf Bereiche öffnen, Gerät drehen, unter Home → Zahnrad → Darstellung „Dunkel“ wählen | Uhrzeit und Akku lesbar, nichts abgeschnitten, Leiste unten frei vom Home-Balken | |
-| A3 | Songs → **+** → „Dateien wählen“, alle Dateien aus `docs/pruefung` auf einmal | Fortschritt läuft; am Ende „2 fertig, 1 bitte ansehen“; aus jedem „Paar“ ist ein Song geworden | |
-| A4 | „Alle meine Entchen“ → „Kombiniert“ | Noten, Text und Akkorde gut lesbar, Silben überdecken sich nicht | |
-| A5 | Dort oben auf die Ansicht tippen, alle vier ausprobieren, dann Kapo 3 | Blatt lässt die Noten dahinter erkennen; bei Kapo ändern sich nur die Akkorde | |
-| A6 | Songs → „Ein Song bitte ansehen“ → „Oh! Susanna“ | Springt zur blauen Stelle; Silbe antippen trifft gut; Pfeile schieben, Rückgängig geht; die Tastatur verdeckt die Felder nicht | |
-| A7 | Songs → „Stille Nacht“ → ChordPro, Noten, Kombiniert | Text steht in B, die Noten in C; die App sagt das und gleicht auf Wunsch an | |
-| A8 | Menü des Songs → „Wieder trennen“ | Wieder zwei Songs | |
-| A9 | „Hänschen klein.cho“ ein zweites Mal importieren | Frage: behalten, ersetzen, überspringen | |
-| A10 | Song öffnen, vom linken Rand wischen; ebenso in „Kombiniert“ ganz links | Seite folgt dem Finger und geht zurück, die Noten verschieben sich nicht | |
-| A11 | Song bearbeiten, etwas tippen, Pfeil oben links | Frage „Änderungen verwerfen?“ | |
-| A12 | Kombiniert → Ansicht → „Drucken oder als PDF teilen“ | Teilen-Menü öffnet sich, Notenblatt ist sauber gesetzt | |
-| A13 | Üben → „Üben“, Metronom an, beenden | Noten oder Text mit Uhr darunter, Sitzung steht im Verlauf | |
-| A14 | Bedienungshilfen → VoiceOver an, einen Song öffnen und auf die Bühne gehen | Alle Knöpfe werden sinnvoll vorgelesen | |
+| A1 | App über die alte Version installieren. Alle fünf Bereiche öffnen, Gerät drehen, unter Einstellungen → Darstellung „Dunkel“ wählen | Alle Songs, Dateien und Setlisten sind da; nichts abgeschnitten, Leiste unten frei vom Home-Balken | |
+| A2 | Songs → **+** → „Dateien wählen“: alle Dateien direkt in `pruefung`, ohne den Ordner `weitere` | Am Ende „1 bitte ansehen“; aus jedem „Paar“ ist ein Song geworden | |
+| A3 | „Alle meine Entchen“ → „Kombiniert“ → Ansicht: alle vier Ansichten, Kapo 3, dann „Mein Instrument steht in B“ | Silben überdecken sich nicht; Kapo ändert nur Akkorde, B auch die Noten. **B danach wieder ausschalten** | |
+| A4 | Songs → „bitte ansehen“ → „Oh! Susanna“, eine Silbe schieben. Danach „Stille Nacht“ öffnen | Antippen trifft gut, Tastatur verdeckt nichts; bei „Stille Nacht“ sagt die App, dass Text und Noten verschiedene Tonarten haben | |
+| A5 | „Amazing Grace“ → Noten → ▷. Dann daneben Tempo 70 %, Vorzähler an, Schleife über zwei Takte | **Ton ist zu hören** (auch bei Stummschalter?), der goldene Takt läuft genau mit, die Schleife hat keine Lücke | |
+| A6 | Menü neben ▷ → „Übespur“ → „Anhören“, dann „Als Audiodatei teilen“ | Eigene Stimme deutlich lauter; Datei geht z. B. in Nachrichten | |
+| A7 | Songs → **+** → „Notenblätter fotografieren“: zwei echte Seiten aufnehmen (oder die Fotos aus `weitere`), drehen, zuschneiden, vertauschen, speichern | Ecken lassen sich mit dem Finger gut greifen; die Seiten sind scharf und in der richtigen Reihenfolge | |
+| A8 | `weitere/Drei Lieder.zip` und `weitere/Unsicher …txt` importieren | Drei Songs; beim vierten fragt die App nach der Zeile „A“, die Ansicht ist verständlich | |
+| A9 | Einstellungen → Erinnerungen einschalten, Termin in gut einer Stunde anlegen, „1 Stunde vorher“ wählen, App schließen | Das iPhone fragt erst jetzt nach Mitteilungen; die Erinnerung kommt; Antippen öffnet den Termin | |
+| A10 | Vom linken Rand zurückwischen, auch in „Kombiniert“; danach einen Song bearbeiten und mit dem Pfeil verlassen | Seite folgt dem Finger, Noten verschieben sich nicht; Frage „Änderungen verwerfen?“ | |
+| A11 | Üben → „Üben“, Metronom an, nach zwei Minuten beenden | Noten oder Text mit Uhr, Sitzung steht im Verlauf | |
+| A12 | VoiceOver an: Song öffnen, „Ansicht und Tonart“, Bühne | Alle Knöpfe werden sinnvoll vorgelesen, das Blatt lässt sich schließen | |
 
 ## B. iPad mit Stift
 
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|
-| B1 | „Morgenlied“ → PDF → „Anmerken“, mit dem Pencil zeichnen | Strich liegt unter der Spitze, der Handballen stört nicht | |
-| B2 | Danach mit dem Finger ziehen | Seite bewegt sich, kein Strich | |
-| B3 | In den Noten eines **Gruppensongs** zeichnen, dann denselben Song auf dem iPhone öffnen (gleiches Konto) | Strich erscheint nach wenigen Sekunden am selben Takt; auf dem iPhone radiert, ist er auch auf dem iPad weg | |
-| B4 | iPad drehen | Strich sitzt am selben Takt | |
+| B1 | „Morgenlied“ → PDF → „Anmerken“, mit dem Pencil zeichnen, Handballen auflegen, danach mit dem Finger ziehen | Strich unter der Spitze, Handballen stört nicht, der Finger bewegt nur die Seite | |
+| B2 | In den Noten eines **Gruppensongs** zeichnen, iPad drehen, denselben Song auf dem iPhone öffnen (gleiches Konto) | Strich sitzt immer am selben Takt und ist nach Sekunden auf dem iPhone | |
+| B3 | „Morgenlied“ → PDF → „Seiten einrichten“: „Automatisch“, eine Seite doppelt einfügen, dann auf die Bühne | Ränder sind weg, Schrift größer; die Seite kommt zweimal; in der normalen Ansicht ist alles wie vorher | |
+| B4 | Songs auswählen → „Liederheft“, je Song Text, Noten oder PDF wählen, PDF erstellen und ausdrucken | Sieht gedruckt gut aus: Deckblatt, Inhalt, Seitenzahlen, Ränder | |
 | B5 | Songs, Setliste und „Kombiniert“ quer ansehen | Platz ist sinnvoll genutzt | |
+| B6 | Auf dem iPhone Einstellungen → Sicherung → „Alles sichern“, Datei per AirDrop aufs iPad, dort „Sicherung zurückspielen“ | Vorschau zeigt sinnvolle Zahlen; danach sind Songs, Dateien und Setlisten da, Vorhandenes ist unverändert | |
 
 ## C. Zu zweit
 
+Anna leitet die Gruppe, Bert ist Mitglied.
+
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|
-| C1 | Einladung am Computer öffnen, QR-Code mit der Kamera-App scannen | „In SongSetCentral öffnen“ startet die App, Konto anlegen, Gruppe erscheint | |
-| C2 | Gruppen → **+** → „QR-Code scannen“ in der App | Kamera öffnet, Code wird erkannt; Frage „Lokales Netzwerk“ kommt nur bei einer Zentrale im WLAN | |
-| C3 | Gruppen → Termine → **+**, Gruppe wählen; der andere sagt zu und schreibt eine Bemerkung | Zusage mit Name und Bemerkung erscheint nach Sekunden | |
-| C4 | Dasselbe mit einer Probe (mit Songs) und einer Umfrage | Alle sehen die Antworten; aus dem besten Vorschlag wird ein Termin | |
-| C5 | Im Flugmodus antworten, Flugmodus aus | Antwort kommt nach | |
-| C6 | Mehrere Songs auswählen (Songs → Menü) → „Einer Gruppe geben“ | Songs erscheinen beim anderen von selbst | |
-| C7 | Setliste löschen, Gruppe → Verwaltung → Papierkorb → wiederherstellen | Setliste ist bei beiden wieder da | |
-| C8 | App fünf Minuten im Hintergrund, der andere ändert etwas, zurück in die App | Änderung ist nach wenigen Sekunden da | |
-| C9 | Mit einem **Testkonto**: Einstellungen → Sicherheit → „Konto löschen“ | „Konto gelöscht“, Songs bleiben lesbar | |
+| C1 | Anna zeigt die Einladung am Computer, Bert scannt den QR-Code mit der Kamera-App; danach noch einmal in der App über Gruppen → **+** | „In SongSetCentral öffnen“ startet die App, Konto anlegen, Gruppe erscheint | |
+| C2 | Anna legt einen Termin an und trägt die Besetzung ein („Alle eintragen“); Bert sagt im Flugmodus zu, Flugmodus aus | Antwort kommt nach; Besetzung ist auf einen Blick verständlich | |
+| C3 | Anna schreibt eine Ansage, Bert tippt auf „Gelesen“ | Bert sieht sie auf Home; Anna sieht nach Sekunden, wer gelesen hat | |
+| C4 | Bert nimmt mit „Sprachmemos“ etwas auf, legt es bei einem Gruppensong unter „Dateien“ ab und teilt es. Anna hört es, dann im Flugmodus noch einmal | Fortschritt ist zu sehen; Ton stimmt; spielt auch ohne Netz | |
+| C5 | Anna zeichnet in den Noten über „Ebenen“ → „Für … zeichnen“, Bert zeichnet selbst und blendet beide Ebenen einzeln aus | Annas Striche sind bei Bert, seine nicht bei ihr. Ist „Ebenen“ leicht zu finden? | |
+| C6 | Probe mit drei Songs: Zeiten setzen, umsortieren, „Jetzt dran“ → „Weiter“; Bert legt die Songs in seine Übeliste | Bert sieht den Wechsel nach Sekunden. Hilft der Plan in einer echten Probe? | |
+| C7 | Bert: Gruppen → Termine → „Im Kalender abonnieren“, danach die Adresse sperren | iPhone-Kalender zeigt alle Termine mit richtiger Uhrzeit; nach dem Sperren keine neuen mehr | |
+| C8 | Anna führt einen eigenen Song zusammen und gibt die Fassung „Kombiniert“ der Gruppe; dazu mehrere Songs auf einmal | Bert sieht „Kombiniert“, ohne selbst zusammenzuführen; das Original ist noch da | |
+| C9 | Setliste löschen und aus Gruppe → Verwaltung → Papierkorb holen; App fünf Minuten im Hintergrund lassen, während der andere etwas ändert | Setliste ist bei beiden wieder da; die Änderung kommt nach wenigen Sekunden | |
+| C10 | Mit einem **Testkonto**: Einstellungen → Sicherheit → „Konto löschen“ | „Konto gelöscht“, Songs bleiben lesbar | |
 
 ## D. Am Computer
 
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|
-| D1 | https://ssc.t-velope.cc in Safari und Chrome öffnen | Lädt zügig, Noten sehen aus wie auf dem iPhone | |
-| D2 | Setliste → Ablaufplan als PDF, einmal mit einem Song in fremder Schrift | Deutsch beschriftet, alle Zeichen da | |
-| D3 | Setliste als Vorlage nutzen, daraus eine neue machen, mit einem Termin verbinden | Neue Setliste hat dieselben Einträge und steht beim Termin | |
-| D4 | „Passwort vergessen“ mit dem eigenen Konto | E-Mail kommt an, nicht im Spam | |
-| D5 | Hilfe lesen (Einstellungen → Hilfe) | Verständlich, nichts fehlt | |
+| D1 | https://ssc.t-velope.cc in Safari und Chrome öffnen, Noten ansehen und abspielen, zweites Mal öffnen | Beim zweiten Mal deutlich schneller; Noten wie auf dem iPhone, Ton ist da | |
+| D2 | **F1** drücken, die Kürzel ausprobieren: Alt + 1 bis 5, Strg/⌘ + K, Strg/⌘ + E, Strg/⌘ + S | Alles geht ohne Maus; kein Kürzel stört den Browser | |
+| D3 | Setliste mit vergangenem Datum anlegen, dann neue Setliste → „Songs hinzufügen“ → „Vorschläge“ | „2-mal, zuletzt am …“ ist richtig; sind die Vorschläge brauchbar? | |
+| D4 | Setliste → Ablaufplan als PDF; Setliste als Vorlage, daraus eine neue, mit einem Termin verbinden | Deutsch beschriftet; neue Setliste hat dieselben Einträge | |
+| D5 | „Passwort vergessen“ mit dem eigenen Konto | E-Mail kommt an, nicht im Spam | |
+| D6 | Mit leerer Bibliothek (neues Testkonto) starten, „Drei Beispielsongs laden“, unter **+** wieder löschen; Hilfe lesen | Guter erster Eindruck; Hilfe ist verständlich | |
 
 ## E. Auf der Bühne
 
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|
-| E1 | Song mit Noten → Vollbild, rechts und links tippen, in der Mitte tippen | Blättert um ganze Zeilen, keine ist durchgeschnitten; Mitte blendet die Bedienung aus | |
-| E2 | Fußpedal koppeln, blättern; dasselbe in einer Setliste | Pedal blättert in Text, Noten und PDF | |
-| E3 | „Morgenlied“ auf die Bühne, „Halbe Seiten“ einschalten, blättern | Oben kommt die nächste Seite, unten bleibt die alte; goldene Linie dazwischen | |
-| E4 | Weiß auf Schwarz und Schwarz auf Weiß im dunklen Raum | Was ist angenehmer? | |
-| E5 | Bildschirm bleibt an, Gerät liegt fünf Minuten | Kein Sperren | |
+| E1 | Anna: Bühne → Menü → „Für … führen“, blättert durch eine Setliste; Bert tippt auf Home auf „Folgen“ | Bert ist ohne spürbare Verzögerung an derselben Stelle, auch wenn sein Gerät größer oder kleiner ist | |
+| E2 | Bert blättert selbst und steigt wieder ein; dann bei Bert 20 Sekunden Flugmodus | „Du blätterst selbst“, „Wieder folgen“; ohne Netz bleibt sein Song stehen, danach geht es weiter | |
+| E3 | Song mit Noten: rechts, links und in der Mitte tippen; „Morgenlied“ mit „Halbe Seiten“ | Blättert um ganze Zeilen, keine ist durchgeschnitten; goldene Linie zwischen den Seitenhälften | |
+| E4 | Fußpedal koppeln, unter Einstellungen → „Fußpedal und Tasten“ testen und eine Taste umlegen, dann eine Setliste durchblättern | Testseite zeigt die Taste an; Pedal blättert in Text, Noten und PDF | |
+| E5 | Große Notiz anlegen („Kapo 2, leise anfangen“); Weiß auf Schwarz und Schwarz auf Weiß im dunklen Raum | Notiz ist aus zwei Metern lesbar. Welche Darstellung ist angenehmer? | |
+| E6 | Bühne 30 Minuten offen lassen, Akkustand vorher und nachher notieren | Bildschirm bleibt an, Gerät wird nicht warm | |
 
 ## Entscheidungen für dich
 
 | | Frage | Empfehlung |
 |---|---|---|
-| ☐ | Soll ein Song mit Text und Noten immer mit „Kombiniert“ aufgehen, auch ohne „So lese ich“? Heute nur, wenn er zusammengeführt wurde | So lassen |
-| ☐ | Bühne mit Noten: Weiß auf Schwarz als Vorgabe? | Ja, wie bisher |
-| ☐ | Tippen am Rand blättert jetzt auch bei Text; vorher blendete jeder Tipp die Bedienung ein | Behalten |
+| ☐ | Klang beim Abspielen: einfache Töne lassen, oder eine Klangdatei mit echten Instrumenten (rund 30 MB, freie Lizenz)? | Erst A5 anhören; für das Üben reichen die Töne |
+| ☐ | Datenschutzerklärung nach den Entwürfen [0.1.4](entwuerfe/datenschutz-0.1.4.md) und [0.1.5](entwuerfe/datenschutz-0.1.5.md) ändern | Ja, vor den ersten fremden Konten |
+| ☐ | Dürfen in einem Chor alle Mitglieder Aufnahmen teilen? Heute dort nur die Leitung, in Bands alle | So lassen, bis jemand fragt |
 | ☐ | Dürfen Mitglieder selbst Termine vorschlagen? Heute nur Leitung und Planer | Erst einmal nein |
-| ☐ | Soll die kombinierte Fassung automatisch an die Gruppe gehen? Heute bleibt sie auf dem Gerät, jedes Gerät kann selbst zusammenführen | Nach ersten Erfahrungen entscheiden |
-| ☐ | Datenschutzerklärung nach [Entwurf 0.1.4](entwuerfe/datenschutz-0.1.4.md) ändern | Ja, vor den ersten fremden Konten |
+| ☐ | „Gelesen“ sehen nur die Leitung und man selbst. Soll es die ganze Gruppe sehen? | Nein |
+| ☐ | Soll die kombinierte Fassung beim Geben gleich Standard der Gruppe werden? Heute wählt das die Leitung | Nein, das Original zuerst |
+| ☐ | Soll ein Song mit Text und Noten immer mit „Kombiniert“ aufgehen? Heute nur, wenn er zusammengeführt wurde | So lassen |
+| ☐ | Bühne mit Noten: Weiß auf Schwarz als Vorgabe? | Ja, nach E5 entscheiden |
+| ☐ | Tippen am Rand blättert auch bei Text | Behalten |
 | ☐ | App-Symbol wählen, Store-Texte ansehen (App-Repo, `docs/entwuerfe`) | Geschmackssache; ohne Wahl bleibt das jetzige Symbol |

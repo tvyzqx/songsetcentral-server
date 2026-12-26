@@ -80,3 +80,25 @@
 | 76 | „Ersetzen“ beim Import legt den bisherigen Inhalt als Fassung „Vor dem Ersetzen“ ab | nichts geht verloren |
 | 77 | Listen lesen Songs ohne den Noteninhalt | bei 1000 Songs las sonst jede Änderung alle Noten neu |
 | 78 | Tippen am Rand blättert auf der Bühne, die Mitte blendet die Bedienung ein und aus | Vorgabe „blättern per Tipp“; vorher schaltete jeder Tipp die Bedienung |
+| 79 | Aufnahmen und Links einer Gruppe liegen in einer eigenen Sammlung `song_media` (25 MB je Aufnahme), nicht bei den Dateien des Songs | ältere Apps hielten eine Aufnahme in `attachments` für ein Bild; so sehen sie sie gar nicht. Videos lehnen App und Zentrale ab |
+| 80 | Pinnwand und Striche für alle schreibt nur die Leitung. Besetzung, Probenplan und gemeinsames Blättern dürfen auch Planer. Aufnahmen gibt, wer Fassungen anlegen darf | Vorgabe bzw. dieselben Rechte wie bei Setlisten und Fassungen; keine neue Rechteart |
+| 81 | „Gelesen“ sehen nur die Person selbst und die Leitung | hilft beim Nachfragen, ohne dass sich Mitglieder gegenseitig kontrollieren |
+| 82 | Zusammengeführte Noten kommen als Fassung mit Merkmal `joined` zur Gruppe und werden nie von selbst Standard | das Original bleibt, was alle zuerst sehen, bis die Leitung es ändert |
+| 83 | Die Besetzung steht im Feld `cast`; bei Setlisten leitet die Zentrale daraus ihre vorhandene `lineup` ab | Aushilfen sehen so die Setliste, für die sie eingetragen sind, ohne zweite Rechteprüfung |
+| 84 | Der Probenplan steht im eigenen Feld `plan` neben den Aufgaben | eine ältere App ändert Aufgaben, ohne Zeiten und Reihenfolge zu löschen |
+| 85 | Kalender-Adresse: Die Zentrale speichert nur eine Prüfsumme und zeigt die Adresse einmal; eine neue sperrt die alte | wer die Datenbank oder eine Sicherung sieht, kennt keine Adresse |
+| 86 | Ausnahme von 58: Beim gemeinsamen Blättern wird der Inhalt der Echtzeit-Meldung direkt genutzt (`stage_sessions`, ein Datensatz je Gruppe, nie auf dem Gerät gespeichert) | Umblättern darf nicht auf einen Abgleich warten; es gibt nichts zusammenzuführen |
+| 87 | Klänge erzeugt die App selbst (einfache Töne) statt aus einer Klangdatei | im Repo lag nie eine Klangdatei, das Abspielen war deshalb stumm; eine gute freie Datei wäre 30 MB groß |
+| 88 | Übespur als WAV, einkanalig, 24 kHz | geht auf jedem Gerät ohne zusätzliches Paket; 3 Minuten sind rund 9 MB |
+| 89 | Die Stimmung des Instruments (B, Es, F, A) gilt für das ganze Gerät, nicht je Song | sie gehört zur Person, nicht zum Stück |
+| 90 | Beschnitt und Reihenfolge von PDF-Seiten gelten auf der Bühne und im Liederheft, nur auf diesem Gerät | die Datei bleibt unverändert, und Striche sitzen weiter richtig |
+| 91 | Unsichere Textzeilen beim Import: Der Song wird mit dem besten Vorschlag angelegt und steht unter „Bitte ansehen“ | nie still geraten, aber auch kein abgebrochener Import |
+| 92 | Fotos werden ohne neue Kompression in das PDF gelegt; Drehen und Beschnitt sind Angaben im PDF | keine Qualitätsverluste, schnell, kein neues Paket |
+| 93 | Erinnerungen werden bei jeder Änderung komplett neu geplant und sind anfangs aus | so bleibt nie eine veraltete stehen; Vorgabe |
+| 94 | Vollsicherung als ZIP. Zurückspielen ergänzt nur, was fehlt; „Alles ersetzen“ ist eine zweite, abgefragte Möglichkeit. Dateien, die die Zentrale hat, sind nicht enthalten; Passwörter und Anmeldungen nie | Vorgabe „ohne vorhandene Daten zu überschreiben“; die Dateien kommen nach dem Anmelden von selbst wieder |
+| 95 | Vorschläge für die nächste Setliste: oft gespielt mal Tage seit dem letzten Mal; der letzte Abend steht hinten | leicht zu verstehen und ohne weitere Angaben möglich; Zahl und Datum stehen dabei |
+| 96 | Tastenkürzel nur mit Strg, ⌘ oder Alt, dazu F1 und Escape. Sie drücken den Knopf gleichen Namens auf der Seite | einzelne Buchstaben stören beim Schreiben und mit Sprachsteuerung; jede neue Seite kann es ohne weiteren Code |
+| 97 | Nach einer Echtzeit-Meldung fragt die App nur noch die betroffenen Sammlungen ab (1 bis 6 statt 15 Anfragen) | 50 Personen im selben WLAN sind für die Zentrale eine einzige Adresse |
+| 98 | Anfragegrenzen: Angemeldete bekommen eigene, höhere (3000 je 10 s, 500 neue Einträge je 5 s); für Gäste bleiben die alten, Konten anlegen 20 statt 5 je Minute. Geänderte Grenzen fasst das Update nicht an | im Lasttest mit 50 Personen hinter einer Adresse lehnte die Zentrale sonst 60 von 100 gleichzeitigen Antworten ab |
+| 99 | Die Zentrale liefert die Web-App fertig gepackt aus und verbietet Zwischenspeichern ohne Rückfrage (`private, no-cache`) | 5,5 statt 15 MB beim ersten Aufruf ohne vorgeschalteten Server; Cloudflare setzte sonst vier Stunden, und eine alte App träfe auf neue Dateien |
+| 100 | Auf der Bühne wird nur gezeichnet, wenn sich etwas bewegt | sie zeichnete dauernd 60 Bilder je Sekunde, auch im Stillstand; das kostete Akku |
