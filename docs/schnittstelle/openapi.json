@@ -1,0 +1,5716 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "SongSetCentral server",
+  "version": "1",
+  "license": {
+   "name": "MIT",
+   "identifier": "MIT"
+  },
+  "description": "Generated from the server; see README.md."
+ },
+ "paths": {
+  "/.well-known/apple-app-site-association": {
+   "get": {
+    "summary": "Links open the iOS app.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/.well-known/assetlinks.json": {
+   "get": {
+    "summary": "Links open the Android app.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/account": {
+   "get": {
+    "summary": "Page for one’s own account and the administration of groups.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/collections/annotations/records": {
+   "get": {
+    "summary": "Lists the annotations one may see (page, perPage, sort, filter).",
+    "tags": [
+     "annotations"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id\n  && (song.organization != \"\"\n    && @request.auth.acc_orgs ~ song.organization)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of annotations.",
+    "tags": [
+     "annotations"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id\n  && (song.organization != \"\"\n    && @request.auth.acc_orgs ~ song.organization)\n  && (@request.body.attachment:isset = false\n    || @request.body.attachment = \"\"\n    || @request.body.attachment.song = @request.body.song)\n  && song.organization.deleted = false\n  && (song.all_groups = true\n    || @request.auth.acc_bands ?~ song.groups.id\n    || (song.organization != \"\"\n      && @request.auth.acc_org_manage ~ song.organization))",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/annotations"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/annotations/records/{id}": {
+   "get": {
+    "summary": "One of annotations.",
+    "tags": [
+     "annotations"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id\n  && (song.organization != \"\"\n    && @request.auth.acc_orgs ~ song.organization)",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of annotations.",
+    "tags": [
+     "annotations"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id\n  && (song.organization != \"\"\n    && @request.auth.acc_orgs ~ song.organization)\n  && @request.body.user:changed = false\n  && @request.body.song:changed = false\n  && @request.body.attachment:changed = false\n  && song.organization.deleted = false\n  && (song.all_groups = true\n    || @request.auth.acc_bands ?~ song.groups.id\n    || (song.organization != \"\"\n      && @request.auth.acc_org_manage ~ song.organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/annotations"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/attachments/records": {
+   "get": {
+    "summary": "Lists the attachments one may see (page, perPage, sort, filter).",
+    "tags": [
+     "attachments"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (organization != \"\"\n    && @request.auth.acc_orgs ~ organization)\n  && (organization.deleted = false\n    || (organization != \"\"\n      && @request.auth.acc_org_admin ~ organization))\n  && (song.all_groups = true\n    || @request.auth.acc_bands ?~ song.groups.id\n    || (song.organization != \"\"\n      && @request.auth.acc_org_manage ~ song.organization))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of attachments.",
+    "tags": [
+     "attachments"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && song.organization = organization\n  && (((organization != \"\"\n        && @request.auth.acc_org_admin ~ organization)\n      || (organization != \"\"\n        && @request.auth.acc_org_librarian ~ organization))\n    || ((song.created_by = @request.auth.id\n        && song.updated_by = @request.auth.id)\n      && (organization != \"\"\n        && @request.auth.acc_lead_orgs ~ organization)))\n  && organization.deleted = false\n  && (song.all_groups = true\n    || @request.auth.acc_bands ?~ song.groups.id\n    || (song.organization != \"\"\n      && @request.auth.acc_org_manage ~ song.organization))",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/attachments"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/attachments/records/{id}": {
+   "get": {
+    "summary": "One of attachments.",
+    "tags": [
+     "attachments"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (organization != \"\"\n    && @request.auth.acc_orgs ~ organization)\n  && (organization.deleted = false\n    || (organization != \"\"\n      && @request.auth.acc_org_admin ~ organization))\n  && (song.all_groups = true\n    || @request.auth.acc_bands ?~ song.groups.id\n    || (song.organization != \"\"\n      && @request.auth.acc_org_manage ~ song.organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of attachments.",
+    "tags": [
+     "attachments"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && @request.body.organization:changed = false\n  && @request.body.song:changed = false\n  && (((organization != \"\"\n        && @request.auth.acc_org_admin ~ organization)\n      || (organization != \"\"\n        && @request.auth.acc_org_librarian ~ organization))\n    || ((song.created_by = @request.auth.id\n        && song.updated_by = @request.auth.id)\n      && (organization != \"\"\n        && @request.auth.acc_lead_orgs ~ organization)\n      && @request.body.deleted:changed = false\n      && @request.body.purged:changed = false))\n  && organization.deleted = false\n  && (song.all_groups = true\n    || @request.auth.acc_bands ?~ song.groups.id\n    || (song.organization != \"\"\n      && @request.auth.acc_org_manage ~ song.organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/attachments"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/audit_log/records": {
+   "get": {
+    "summary": "Lists the audit_log one may see (page, perPage, sort, filter).",
+    "tags": [
+     "audit_log"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (organization != \"\"\n    && @request.auth.acc_org_admin ~ organization)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/audit_log/records/{id}": {
+   "get": {
+    "summary": "One of audit_log.",
+    "tags": [
+     "audit_log"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (organization != \"\"\n    && @request.auth.acc_org_admin ~ organization)",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/bands/records": {
+   "get": {
+    "summary": "Lists the bands one may see (page, perPage, sort, filter).",
+    "tags": [
+     "bands"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((id != \"\"\n      && @request.auth.acc_bands ~ id)\n    || (organization != \"\"\n      && @request.auth.acc_org_manage ~ organization))\n  && (organization.deleted = false\n    || (organization != \"\"\n      && @request.auth.acc_org_admin ~ organization))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of bands.",
+    "tags": [
+     "bands"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (@request.body.organization:isset = false\n    || @request.body.organization = \"\"\n    || (organization != \"\"\n      && @request.auth.acc_org_admin ~ organization))\n  && (organization = \"\"\n    || organization.deleted = false)",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/bands"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/bands/records/{id}": {
+   "get": {
+    "summary": "One of bands.",
+    "tags": [
+     "bands"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((id != \"\"\n      && @request.auth.acc_bands ~ id)\n    || (organization != \"\"\n      && @request.auth.acc_org_manage ~ organization))\n  && (organization.deleted = false\n    || (organization != \"\"\n      && @request.auth.acc_org_admin ~ organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of bands.",
+    "tags": [
+     "bands"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  (@request.auth.collectionName = \"users\"\n    && @request.body.organization:changed = false\n    && ((id != \"\"\n        && @request.auth.acc_band_admin ~ id)\n      || (organization != \"\"\n        && @request.auth.acc_org_admin ~ organization))\n    && @request.body.deleted_at:isset = false\n    && @request.body.purged:isset = false\n    && ((deleted = false\n        && @request.body.deleted:changed = false)\n      || (deleted = true\n        && purged = false\n        && @request.body.deleted = false\n        && (organization != \"\"\n          && @request.auth.acc_org_admin ~ organization)))\n    && organization.deleted = false)\n  || (@request.auth.collectionName = \"users\"\n    && deleted = false\n    && (id != \"\"\n      && @request.auth.acc_band_planner ~ id))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/bands"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "delete": {
+    "summary": "Deletes one of bands.",
+    "tags": [
+     "bands"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && deleted = false\n  && (organization != \"\"\n    && @request.auth.acc_org_admin ~ organization)",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/contacts/records": {
+   "get": {
+    "summary": "Lists the contacts one may see (page, perPage, sort, filter).",
+    "tags": [
+     "contacts"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (organization != \"\"\n    && @request.auth.acc_orgs ~ organization)\n  && (organization.deleted = false\n    || (organization != \"\"\n      && @request.auth.acc_org_admin ~ organization))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of contacts.",
+    "tags": [
+     "contacts"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && organization.deleted = false\n  && ((organization != \"\"\n      && @request.auth.acc_org_admin ~ organization)\n    || ((organization != \"\"\n        && @request.auth.acc_orgs ~ organization)\n      && (organization != \"\"\n        && @request.auth.acc_set_orgs ~ organization)))\n  && @request.body.linked_user:isset = false\n  && @request.body.created_by:isset = false\n  && @request.body.deleted_at:isset = false\n  && @request.body.deleted:isset = false",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/contacts"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/contacts/records/{id}": {
+   "get": {
+    "summary": "One of contacts.",
+    "tags": [
+     "contacts"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (organization != \"\"\n    && @request.auth.acc_orgs ~ organization)\n  && (organization.deleted = false\n    || (organization != \"\"\n      && @request.auth.acc_org_admin ~ organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of contacts.",
+    "tags": [
+     "contacts"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && organization.deleted = false\n  && deleted = false\n  && ((organization != \"\"\n      && @request.auth.acc_org_admin ~ organization)\n    || ((organization != \"\"\n        && @request.auth.acc_orgs ~ organization)\n      && (organization != \"\"\n        && @request.auth.acc_set_orgs ~ organization)))\n  && @request.body.linked_user:isset = false\n  && @request.body.created_by:isset = false\n  && @request.body.deleted_at:isset = false\n  && @request.body.organization:changed = false\n  && (@request.body.deleted:changed = false\n    || (@request.body.deleted = true\n      && (organization != \"\"\n        && @request.auth.acc_org_admin ~ organization)))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/contacts"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/event_replies/records": {
+   "get": {
+    "summary": "Lists the event_replies one may see (page, perPage, sort, filter).",
+    "tags": [
+     "event_replies"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_bands ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && (band.organization.deleted = false\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of event_replies.",
+    "tags": [
+     "event_replies"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id\n  && (band != \"\"\n    && @request.auth.acc_bands ~ band)\n  && band.deleted = false",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/event_replies"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/event_replies/records/{id}": {
+   "get": {
+    "summary": "One of event_replies.",
+    "tags": [
+     "event_replies"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_bands ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && (band.organization.deleted = false\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of event_replies.",
+    "tags": [
+     "event_replies"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id\n  && (band != \"\"\n    && @request.auth.acc_bands ~ band)\n  && band.deleted = false\n  && @request.body.user:changed = false\n  && @request.body.band:changed = false\n  && @request.body.event:changed = false\n  && @request.body.rehearsal:changed = false",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/event_replies"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/events/records": {
+   "get": {
+    "summary": "Lists the events one may see (page, perPage, sort, filter).",
+    "tags": [
+     "events"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_bands ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && (band.organization.deleted = false\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of events.",
+    "tags": [
+     "events"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_band_admin ~ band)\n    || (band != \"\"\n      && @request.auth.acc_band_planner ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && band.deleted = false",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/events"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/events/records/{id}": {
+   "get": {
+    "summary": "One of events.",
+    "tags": [
+     "events"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_bands ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && (band.organization.deleted = false\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of events.",
+    "tags": [
+     "events"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && @request.body.band:changed = false\n  && ((band != \"\"\n      && @request.auth.acc_band_admin ~ band)\n    || (band != \"\"\n      && @request.auth.acc_band_planner ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && band.deleted = false",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/events"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/invites/records": {
+   "get": {
+    "summary": "Lists the invites one may see (page, perPage, sort, filter).",
+    "tags": [
+     "invites"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && organization != \"\"\n  && ((organization != \"\"\n      && @request.auth.acc_org_admin ~ organization)\n    || (band != \"\"\n      && (band != \"\"\n        && @request.auth.acc_band_admin ~ band)))\n  && (organization.deleted = false\n    || (organization != \"\"\n      && @request.auth.acc_org_admin ~ organization))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/invites/records/{id}": {
+   "get": {
+    "summary": "One of invites.",
+    "tags": [
+     "invites"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && organization != \"\"\n  && ((organization != \"\"\n      && @request.auth.acc_org_admin ~ organization)\n    || (band != \"\"\n      && (band != \"\"\n        && @request.auth.acc_band_admin ~ band)))\n  && (organization.deleted = false\n    || (organization != \"\"\n      && @request.auth.acc_org_admin ~ organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of invites.",
+    "tags": [
+     "invites"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  (@request.auth.collectionName = \"users\"\n    && organization != \"\"\n    && ((organization != \"\"\n        && @request.auth.acc_org_admin ~ organization)\n      || (band != \"\"\n        && (band != \"\"\n          && @request.auth.acc_band_admin ~ band)))\n    && @request.body.organization:isset = false\n    && @request.body.band:isset = false\n    && @request.body.token_hash:isset = false\n    && @request.body.expires:isset = false\n    && @request.body.created_by:isset = false\n    && @request.body.founder_name:isset = false\n    && @request.body.used_by:isset = false\n    && @request.body.token_enc:isset = false\n    && organization.deleted = false\n    && @request.body.contact:isset = false)\n  && @request.body.max_uses:isset = false\n  && @request.body.uses:isset = false",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/invites"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/memberships/records": {
+   "get": {
+    "summary": "Lists the memberships one may see (page, perPage, sort, filter).",
+    "tags": [
+     "memberships"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (user = @request.auth.id\n    || (band != \"\"\n      && @request.auth.acc_bands ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && (band.organization.deleted = false\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of memberships.",
+    "tags": [
+     "memberships"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_band_admin ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && band.deleted = false",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/memberships"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/memberships/records/{id}": {
+   "get": {
+    "summary": "One of memberships.",
+    "tags": [
+     "memberships"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (user = @request.auth.id\n    || (band != \"\"\n      && @request.auth.acc_bands ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && (band.organization.deleted = false\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of memberships.",
+    "tags": [
+     "memberships"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && @request.body.user:changed = false\n  && @request.body.band:changed = false\n  && ((band != \"\"\n      && @request.auth.acc_band_admin ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization)\n    || (user = @request.auth.id\n      && deleted = false\n      && @request.body.role:changed = false\n      && @request.body.deleted = true))\n  && band.deleted = false",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/memberships"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/org_memberships/records": {
+   "get": {
+    "summary": "Lists the org_memberships one may see (page, perPage, sort, filter).",
+    "tags": [
+     "org_memberships"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (user = @request.auth.id\n    || (organization != \"\"\n      && @request.auth.acc_orgs ~ organization))\n  && (user = @request.auth.id\n    || organization.deleted = false\n    || (organization != \"\"\n      && @request.auth.acc_org_admin ~ organization))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/org_memberships/records/{id}": {
+   "get": {
+    "summary": "One of org_memberships.",
+    "tags": [
+     "org_memberships"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (user = @request.auth.id\n    || (organization != \"\"\n      && @request.auth.acc_orgs ~ organization))\n  && (user = @request.auth.id\n    || organization.deleted = false\n    || (organization != \"\"\n      && @request.auth.acc_org_admin ~ organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of org_memberships.",
+    "tags": [
+     "org_memberships"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && @request.body.user:changed = false\n  && @request.body.organization:changed = false\n  && ((organization != \"\"\n      && @request.auth.acc_org_admin ~ organization)\n    || (user = @request.auth.id\n      && deleted = false\n      && @request.body.role:changed = false\n      && @request.body.deleted = true))\n  && organization.deleted = false",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/org_memberships"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/organizations/records": {
+   "get": {
+    "summary": "Lists the organizations one may see (page, perPage, sort, filter).",
+    "tags": [
+     "organizations"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (id != \"\"\n    && @request.auth.acc_orgs ~ id)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of organizations.",
+    "tags": [
+     "organizations"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && @request.body.storage_limit_mb:isset = false",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/organizations"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/organizations/records/{id}": {
+   "get": {
+    "summary": "One of organizations.",
+    "tags": [
+     "organizations"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (id != \"\"\n    && @request.auth.acc_orgs ~ id)",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of organizations.",
+    "tags": [
+     "organizations"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (id != \"\"\n    && @request.auth.acc_org_admin ~ id)\n  && @request.body.deleted_at:isset = false\n  && @request.body.purged:isset = false\n  && ((deleted = false\n      && @request.body.deleted:changed = false)\n    || (deleted = true\n      && purged = false\n      && @request.body.deleted = false))\n  && @request.body.storage_limit_mb:isset = false",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/organizations"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "delete": {
+    "summary": "Deletes one of organizations.",
+    "tags": [
+     "organizations"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && deleted = false\n  && (id != \"\"\n    && @request.auth.acc_org_admin ~ id)",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/overlays/records": {
+   "get": {
+    "summary": "Lists the overlays one may see (page, perPage, sort, filter).",
+    "tags": [
+     "overlays"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id\n  && (song.organization != \"\"\n    && @request.auth.acc_orgs ~ song.organization)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of overlays.",
+    "tags": [
+     "overlays"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id\n  && (song.organization != \"\"\n    && @request.auth.acc_orgs ~ song.organization)\n  && song.organization.deleted = false\n  && (song.all_groups = true\n    || @request.auth.acc_bands ?~ song.groups.id\n    || (song.organization != \"\"\n      && @request.auth.acc_org_manage ~ song.organization))",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/overlays"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/overlays/records/{id}": {
+   "get": {
+    "summary": "One of overlays.",
+    "tags": [
+     "overlays"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id\n  && (song.organization != \"\"\n    && @request.auth.acc_orgs ~ song.organization)",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of overlays.",
+    "tags": [
+     "overlays"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id\n  && (song.organization != \"\"\n    && @request.auth.acc_orgs ~ song.organization)\n  && @request.body.user:changed = false\n  && @request.body.song:changed = false\n  && song.organization.deleted = false\n  && (song.all_groups = true\n    || @request.auth.acc_bands ?~ song.groups.id\n    || (song.organization != \"\"\n      && @request.auth.acc_org_manage ~ song.organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/overlays"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/personal_attachments/records": {
+   "get": {
+    "summary": "Lists the personal_attachments one may see (page, perPage, sort, filter).",
+    "tags": [
+     "personal_attachments"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id\n  && (organization != \"\"\n    && @request.auth.acc_orgs ~ organization)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of personal_attachments.",
+    "tags": [
+     "personal_attachments"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id\n  && (organization != \"\"\n    && @request.auth.acc_orgs ~ organization)\n  && @request.body.user = @request.auth.id\n  && song.organization = organization\n  && organization.deleted = false\n  && (song.all_groups = true\n    || @request.auth.acc_bands ?~ song.groups.id\n    || (song.organization != \"\"\n      && @request.auth.acc_org_manage ~ song.organization))",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/personal_attachments"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/personal_attachments/records/{id}": {
+   "get": {
+    "summary": "One of personal_attachments.",
+    "tags": [
+     "personal_attachments"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id\n  && (organization != \"\"\n    && @request.auth.acc_orgs ~ organization)",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of personal_attachments.",
+    "tags": [
+     "personal_attachments"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id\n  && (organization != \"\"\n    && @request.auth.acc_orgs ~ organization)\n  && @request.body.user:changed = false\n  && @request.body.song:changed = false\n  && @request.body.organization:changed = false\n  && organization.deleted = false\n  && (song.all_groups = true\n    || @request.auth.acc_bands ?~ song.groups.id\n    || (song.organization != \"\"\n      && @request.auth.acc_org_manage ~ song.organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/personal_attachments"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/poll_answers/records": {
+   "get": {
+    "summary": "Lists the poll_answers one may see (page, perPage, sort, filter).",
+    "tags": [
+     "poll_answers"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_bands ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && (band.organization.deleted = false\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of poll_answers.",
+    "tags": [
+     "poll_answers"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id\n  && (band != \"\"\n    && @request.auth.acc_bands ~ band)\n  && band.deleted = false",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/poll_answers"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/poll_answers/records/{id}": {
+   "get": {
+    "summary": "One of poll_answers.",
+    "tags": [
+     "poll_answers"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_bands ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && (band.organization.deleted = false\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of poll_answers.",
+    "tags": [
+     "poll_answers"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id\n  && (band != \"\"\n    && @request.auth.acc_bands ~ band)\n  && band.deleted = false\n  && @request.body.user:changed = false\n  && @request.body.band:changed = false\n  && @request.body.poll:changed = false",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/poll_answers"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/polls/records": {
+   "get": {
+    "summary": "Lists the polls one may see (page, perPage, sort, filter).",
+    "tags": [
+     "polls"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_bands ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && (band.organization.deleted = false\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of polls.",
+    "tags": [
+     "polls"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_band_admin ~ band)\n    || (band != \"\"\n      && @request.auth.acc_band_planner ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && band.deleted = false",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/polls"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/polls/records/{id}": {
+   "get": {
+    "summary": "One of polls.",
+    "tags": [
+     "polls"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_bands ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && (band.organization.deleted = false\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of polls.",
+    "tags": [
+     "polls"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && @request.body.band:changed = false\n  && ((band != \"\"\n      && @request.auth.acc_band_admin ~ band)\n    || (band != \"\"\n      && @request.auth.acc_band_planner ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && band.deleted = false",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/polls"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/read_keys/records": {
+   "get": {
+    "summary": "Lists the read_keys one may see (page, perPage, sort, filter).",
+    "tags": [
+     "read_keys"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_band_admin ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/read_keys/records/{id}": {
+   "get": {
+    "summary": "One of read_keys.",
+    "tags": [
+     "read_keys"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_band_admin ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/rehearsals/records": {
+   "get": {
+    "summary": "Lists the rehearsals one may see (page, perPage, sort, filter).",
+    "tags": [
+     "rehearsals"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_bands ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && (band.organization.deleted = false\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of rehearsals.",
+    "tags": [
+     "rehearsals"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_band_admin ~ band)\n    || (band != \"\"\n      && @request.auth.acc_band_planner ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && band.deleted = false",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/rehearsals"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/rehearsals/records/{id}": {
+   "get": {
+    "summary": "One of rehearsals.",
+    "tags": [
+     "rehearsals"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_bands ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && (band.organization.deleted = false\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of rehearsals.",
+    "tags": [
+     "rehearsals"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && @request.body.band:changed = false\n  && ((band != \"\"\n      && @request.auth.acc_band_admin ~ band)\n    || (band != \"\"\n      && @request.auth.acc_band_planner ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && band.deleted = false",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/rehearsals"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/setlists/records": {
+   "get": {
+    "summary": "Lists the setlists one may see (page, perPage, sort, filter).",
+    "tags": [
+     "setlists"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_bands ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && (band.organization.deleted = false\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of setlists.",
+    "tags": [
+     "setlists"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_band_admin ~ band)\n    || (band != \"\"\n      && @request.auth.acc_band_planner ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && band.deleted = false",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/setlists"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/setlists/records/{id}": {
+   "get": {
+    "summary": "One of setlists.",
+    "tags": [
+     "setlists"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && ((band != \"\"\n      && @request.auth.acc_bands ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && (band.organization.deleted = false\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of setlists.",
+    "tags": [
+     "setlists"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && @request.body.band:changed = false\n  && ((band != \"\"\n      && @request.auth.acc_band_admin ~ band)\n    || (band != \"\"\n      && @request.auth.acc_band_planner ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && band.deleted = false",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/setlists"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/song_reports/records": {
+   "get": {
+    "summary": "Lists the song_reports one may see (page, perPage, sort, filter).",
+    "tags": [
+     "song_reports"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (organization != \"\"\n    && @request.auth.acc_orgs ~ organization)\n  && (organization.deleted = false\n    || (organization != \"\"\n      && @request.auth.acc_org_admin ~ organization))\n  && (author = @request.auth.id\n    || (organization != \"\"\n      && @request.auth.acc_org_manage ~ organization)\n    || (organization != \"\"\n      && @request.auth.acc_set_orgs ~ organization))\n  && (song.all_groups = true\n    || @request.auth.acc_bands ?~ song.groups.id\n    || (song.organization != \"\"\n      && @request.auth.acc_org_manage ~ song.organization))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of song_reports.",
+    "tags": [
+     "song_reports"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (organization != \"\"\n    && @request.auth.acc_orgs ~ organization)\n  && organization.deleted = false\n  && song.organization = organization\n  && song.deleted = false\n  && (@request.body.author:isset = false\n    || @request.body.author = @request.auth.id)\n  && (@request.body.status:isset = false\n    || @request.body.status = \"open\")\n  && @request.body.resolution:isset = false\n  && @request.body.resolved_by:isset = false\n  && @request.body.resolved_at:isset = false\n  && @request.body.deleted:isset = false\n  && @request.body.purged:isset = false\n  && (song.all_groups = true\n    || @request.auth.acc_bands ?~ song.groups.id\n    || (song.organization != \"\"\n      && @request.auth.acc_org_manage ~ song.organization))",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/song_reports"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/song_reports/records/{id}": {
+   "get": {
+    "summary": "One of song_reports.",
+    "tags": [
+     "song_reports"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (organization != \"\"\n    && @request.auth.acc_orgs ~ organization)\n  && (organization.deleted = false\n    || (organization != \"\"\n      && @request.auth.acc_org_admin ~ organization))\n  && (author = @request.auth.id\n    || (organization != \"\"\n      && @request.auth.acc_org_manage ~ organization)\n    || (organization != \"\"\n      && @request.auth.acc_set_orgs ~ organization))\n  && (song.all_groups = true\n    || @request.auth.acc_bands ?~ song.groups.id\n    || (song.organization != \"\"\n      && @request.auth.acc_org_manage ~ song.organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of song_reports.",
+    "tags": [
+     "song_reports"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (organization != \"\"\n    && @request.auth.acc_orgs ~ organization)\n  && organization.deleted = false\n  && song.deleted = false\n  && @request.body.song:changed = false\n  && @request.body.organization:changed = false\n  && @request.body.author:changed = false\n  && @request.body.deleted:changed = false\n  && @request.body.purged:changed = false\n  && @request.body.resolved_by:isset = false\n  && @request.body.resolved_at:isset = false\n  && (author = @request.auth.id\n    || ((organization != \"\"\n        && @request.auth.acc_org_manage ~ organization)\n      || (song.created_by = @request.auth.id\n        && song.updated_by = @request.auth.id\n        && (organization != \"\"\n          && @request.auth.acc_lead_orgs ~ organization))))\n  && ((@request.body.category:changed = false\n      && @request.body.comment:changed = false\n      && @request.body.location:changed = false\n      && @request.body.screenshot:isset = false)\n    || (author = @request.auth.id\n      && status = \"open\"))\n  && (@request.body.resolution:changed = false\n    || ((organization != \"\"\n        && @request.auth.acc_org_manage ~ organization)\n      || (song.created_by = @request.auth.id\n        && song.updated_by = @request.auth.id\n        && (organization != \"\"\n          && @request.auth.acc_lead_orgs ~ organization))))\n  && (@request.body.status:changed = false\n    || (@request.body.status = \"withdrawn\"\n      && author = @request.auth.id\n      && status = \"open\")\n    || ((@request.body.status = \"open\"\n        || @request.body.status = \"resolved\")\n      && ((organization != \"\"\n          && @request.auth.acc_org_manage ~ organization)\n        || (song.created_by = @request.auth.id\n          && song.updated_by = @request.auth.id\n          && (organization != \"\"\n            && @request.auth.acc_lead_orgs ~ organization)))))\n  && (song.all_groups = true\n    || @request.auth.acc_bands ?~ song.groups.id\n    || (song.organization != \"\"\n      && @request.auth.acc_org_manage ~ song.organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/song_reports"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/song_shares/records": {
+   "get": {
+    "summary": "Lists the song_shares one may see (page, perPage, sort, filter).",
+    "tags": [
+     "song_shares"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (organization != \"\"\n    && @request.auth.acc_orgs ~ organization)\n  && (organization.deleted = false\n    || (organization != \"\"\n      && @request.auth.acc_org_admin ~ organization))\n  && (all_groups = true\n    || (band != \"\"\n      && @request.auth.acc_bands ~ band)\n    || (organization != \"\"\n      && @request.auth.acc_org_manage ~ organization))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of song_shares.",
+    "tags": [
+     "song_shares"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && organization.deleted = false\n  && song.organization = organization\n  && song.deleted = false\n  && @request.body.deleted:isset = false\n  && ((all_groups = true\n      && band = \"\")\n    || (all_groups = false\n      && band != \"\"\n      && band.organization = organization\n      && band.deleted = false))\n  && ((organization != \"\"\n      && @request.auth.acc_org_manage ~ organization)\n    || (all_groups = false\n      && (band != \"\"\n        && @request.auth.acc_band_admin ~ band)\n      && song.created_by = @request.auth.id\n      && song.updated_by = @request.auth.id))",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/song_shares"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/song_shares/records/{id}": {
+   "get": {
+    "summary": "One of song_shares.",
+    "tags": [
+     "song_shares"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (organization != \"\"\n    && @request.auth.acc_orgs ~ organization)\n  && (organization.deleted = false\n    || (organization != \"\"\n      && @request.auth.acc_org_admin ~ organization))\n  && (all_groups = true\n    || (band != \"\"\n      && @request.auth.acc_bands ~ band)\n    || (organization != \"\"\n      && @request.auth.acc_org_manage ~ organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of song_shares.",
+    "tags": [
+     "song_shares"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && organization.deleted = false\n  && @request.body.organization:changed = false\n  && @request.body.song:changed = false\n  && @request.body.band:changed = false\n  && @request.body.all_groups:changed = false\n  && ((organization != \"\"\n      && @request.auth.acc_org_manage ~ organization)\n    || (all_groups = false\n      && (band != \"\"\n        && @request.auth.acc_band_admin ~ band)\n      && song.created_by = @request.auth.id\n      && song.updated_by = @request.auth.id))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/song_shares"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/song_version_history/records": {
+   "get": {
+    "summary": "Lists the song_version_history one may see (page, perPage, sort, filter).",
+    "tags": [
+     "song_version_history"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && version.deleted = false\n  && (version.band.organization.deleted = false\n    || (version.band.organization != \"\"\n      && @request.auth.acc_org_admin ~ version.band.organization))\n  && ((version.band.organization != \"\"\n      && @request.auth.acc_org_admin ~ version.band.organization)\n    || ((version.band != \"\"\n        && @request.auth.acc_bands ~ version.band)\n      && (version.song.all_groups = true\n        || version.song.groups.id ?= version.band)))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/song_version_history/records/{id}": {
+   "get": {
+    "summary": "One of song_version_history.",
+    "tags": [
+     "song_version_history"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && version.deleted = false\n  && (version.band.organization.deleted = false\n    || (version.band.organization != \"\"\n      && @request.auth.acc_org_admin ~ version.band.organization))\n  && ((version.band.organization != \"\"\n      && @request.auth.acc_org_admin ~ version.band.organization)\n    || ((version.band != \"\"\n        && @request.auth.acc_bands ~ version.band)\n      && (version.song.all_groups = true\n        || version.song.groups.id ?= version.band)))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/song_versions/records": {
+   "get": {
+    "summary": "Lists the song_versions one may see (page, perPage, sort, filter).",
+    "tags": [
+     "song_versions"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (band.organization.deleted = false\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && ((band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization)\n    || ((band != \"\"\n        && @request.auth.acc_bands ~ band)\n      && (song.all_groups = true\n        || song.groups.id ?= band)))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of song_versions.",
+    "tags": [
+     "song_versions"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && band.deleted = false\n  && band.organization.deleted = false\n  && song.organization = band.organization\n  && song.deleted = false\n  && (song.all_groups = true\n    || song.groups.id ?= band)\n  && ((band != \"\"\n      && @request.auth.acc_bands ~ band)\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/song_versions"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/song_versions/records/{id}": {
+   "get": {
+    "summary": "One of song_versions.",
+    "tags": [
+     "song_versions"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (band.organization.deleted = false\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && ((band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization)\n    || ((band != \"\"\n        && @request.auth.acc_bands ~ band)\n      && (song.all_groups = true\n        || song.groups.id ?= band)))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of song_versions.",
+    "tags": [
+     "song_versions"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && band.deleted = false\n  && band.organization.deleted = false\n  && song.deleted = false\n  && @request.body.band:changed = false\n  && @request.body.song:changed = false\n  && @request.body.created_by:changed = false\n  && (band.organization.deleted = false\n    || (band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization))\n  && ((band.organization != \"\"\n      && @request.auth.acc_org_admin ~ band.organization)\n    || ((band != \"\"\n        && @request.auth.acc_bands ~ band)\n      && (song.all_groups = true\n        || song.groups.id ?= band)))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/song_versions"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/songs/records": {
+   "get": {
+    "summary": "Lists the songs one may see (page, perPage, sort, filter).",
+    "tags": [
+     "songs"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (organization != \"\"\n    && @request.auth.acc_orgs ~ organization)\n  && (organization.deleted = false\n    || (organization != \"\"\n      && @request.auth.acc_org_admin ~ organization))\n  && (all_groups = true\n    || @request.auth.acc_bands ?~ groups.id\n    || (organization != \"\"\n      && @request.auth.acc_org_manage ~ organization))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of songs.",
+    "tags": [
+     "songs"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (((organization != \"\"\n        && @request.auth.acc_org_admin ~ organization)\n      || (organization != \"\"\n        && @request.auth.acc_org_librarian ~ organization))\n    || (organization != \"\"\n      && @request.auth.acc_lead_orgs ~ organization))\n  && organization.deleted = false",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/songs"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/songs/records/{id}": {
+   "get": {
+    "summary": "One of songs.",
+    "tags": [
+     "songs"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (organization != \"\"\n    && @request.auth.acc_orgs ~ organization)\n  && (organization.deleted = false\n    || (organization != \"\"\n      && @request.auth.acc_org_admin ~ organization))\n  && (all_groups = true\n    || @request.auth.acc_bands ?~ groups.id\n    || (organization != \"\"\n      && @request.auth.acc_org_manage ~ organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of songs.",
+    "tags": [
+     "songs"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && @request.body.organization:changed = false\n  && @request.body.created_by:changed = false\n  && (((organization != \"\"\n        && @request.auth.acc_org_admin ~ organization)\n      || (organization != \"\"\n        && @request.auth.acc_org_librarian ~ organization))\n    || ((created_by = @request.auth.id\n        && updated_by = @request.auth.id)\n      && (organization != \"\"\n        && @request.auth.acc_lead_orgs ~ organization)\n      && @request.body.deleted:changed = false\n      && @request.body.purged:changed = false))\n  && organization.deleted = false\n  && (all_groups = true\n    || @request.auth.acc_bands ?~ groups.id\n    || (organization != \"\"\n      && @request.auth.acc_org_manage ~ organization))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/songs"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/user_settings/records": {
+   "get": {
+    "summary": "Lists the user_settings one may see (page, perPage, sort, filter).",
+    "tags": [
+     "user_settings"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of user_settings.",
+    "tags": [
+     "user_settings"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/user_settings"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/user_settings/records/{id}": {
+   "get": {
+    "summary": "One of user_settings.",
+    "tags": [
+     "user_settings"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of user_settings.",
+    "tags": [
+     "user_settings"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && user = @request.auth.id\n  && @request.body.user:changed = false",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/user_settings"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/users/records": {
+   "get": {
+    "summary": "Lists the users one may see (page, perPage, sort, filter).",
+    "tags": [
+     "users"
+    ],
+    "description": "Rule:\n\n  id = @request.auth.id\n  || (@collection.org_memberships:theirs.user ?= id\n    && @collection.org_memberships:theirs.deleted ?= false\n    && @request.auth.acc_orgs ?~ @collection.org_memberships:theirs.organization)",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of users.",
+    "tags": [
+     "users"
+    ],
+    "description": "Rule:\n\n  (@request.body.emailVisibility:isset = false\n    || @request.body.emailVisibility = false)",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/users"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/users/records/{id}": {
+   "get": {
+    "summary": "One of users.",
+    "tags": [
+     "users"
+    ],
+    "description": "Rule:\n\n  id = @request.auth.id\n  || (@collection.org_memberships:theirs.user ?= id\n    && @collection.org_memberships:theirs.deleted ?= false\n    && @request.auth.acc_orgs ?~ @collection.org_memberships:theirs.organization)",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Changes one of users.",
+    "tags": [
+     "users"
+    ],
+    "description": "Rule:\n\n  id = @request.auth.id\n  && (@request.body.emailVisibility:isset = false\n    || @request.body.emailVisibility = false)",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/users"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "delete": {
+    "summary": "Deletes one of users.",
+    "tags": [
+     "users"
+    ],
+    "description": "Rule:\n\n  id = @request.auth.id",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/version_files/records": {
+   "get": {
+    "summary": "Lists the version_files one may see (page, perPage, sort, filter).",
+    "tags": [
+     "version_files"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && version.purged = false\n  && (version.band.organization.deleted = false\n    || (version.band.organization != \"\"\n      && @request.auth.acc_org_admin ~ version.band.organization))\n  && ((version.band.organization != \"\"\n      && @request.auth.acc_org_admin ~ version.band.organization)\n    || ((version.band != \"\"\n        && @request.auth.acc_bands ~ version.band)\n      && (version.song.all_groups = true\n        || version.song.groups.id ?= version.band)))",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   },
+   "post": {
+    "summary": "Creates one of version_files.",
+    "tags": [
+     "version_files"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && version.deleted = false\n  && version.band.deleted = false\n  && organization.deleted = false\n  && version.band.organization = organization\n  && version.song = song\n  && song.deleted = false\n  && @request.body.deleted:isset = false\n  && @request.body.purged:isset = false\n  && (version.band.organization.deleted = false\n    || (version.band.organization != \"\"\n      && @request.auth.acc_org_admin ~ version.band.organization))\n  && ((version.band.organization != \"\"\n      && @request.auth.acc_org_admin ~ version.band.organization)\n    || ((version.band != \"\"\n        && @request.auth.acc_bands ~ version.band)\n      && (version.song.all_groups = true\n        || version.song.groups.id ?= version.band)))",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/version_files"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/collections/version_files/records/{id}": {
+   "get": {
+    "summary": "One of version_files.",
+    "tags": [
+     "version_files"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && version.purged = false\n  && (version.band.organization.deleted = false\n    || (version.band.organization != \"\"\n      && @request.auth.acc_org_admin ~ version.band.organization))\n  && ((version.band.organization != \"\"\n      && @request.auth.acc_org_admin ~ version.band.organization)\n    || ((version.band != \"\"\n        && @request.auth.acc_bands ~ version.band)\n      && (version.song.all_groups = true\n        || version.song.groups.id ?= version.band)))",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "Not found, not allowed or not valid."
+     }
+    }
+   }
+  },
+  "/api/ssc/account/data": {
+   "get": {
+    "summary": "Everything the server knows about the person, with the addresses of their own files.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/account/sign-out-everywhere": {
+   "post": {
+    "summary": "Ends every session of the person, this one too.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/config": {
+   "get": {
+    "summary": "Facts about the server the app needs before signing in: version, registration, links.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/diagnose/echo": {
+   "post": {
+    "summary": "Only for the running check itself; 404 for everybody else.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/invites": {
+   "post": {
+    "summary": "Creates an invitation link (organization admins; group leaders for their group). `days` 1–90 (7), `max_uses` 1–1000 (no limit).",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "organization": {},
+         "band": {},
+         "contact": {},
+         "days": {},
+         "max_uses": {}
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/invites/{id}/link": {
+   "get": {
+    "summary": "Shows an active link again to those who manage it.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/invites/{token}": {
+   "get": {
+    "summary": "Whom an invitation leads to, and its state: valid, expired, revoked, used.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "parameters": [
+     {
+      "name": "token",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/invites/{token}/redeem": {
+   "post": {
+    "summary": "Joins with an invitation.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "token",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/lineup": {
+   "get": {
+    "summary": "People who can be put into the lineup of a set.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/lineup/{set}/emails": {
+   "get": {
+    "summary": "Mail addresses of the lineup, for those who plan the set.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "set",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/operator/status": {
+   "get": {
+    "summary": "Version, disk space, backups, mail and errors; no names or contents.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "operator": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/operator/{action}": {
+   "post": {
+    "summary": "`backup`, `trial-restore`, `diagnose` or `test-mail`.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "operator": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "action",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "lang": {}
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/organization-requests": {
+   "post": {
+    "summary": "Asks the operator for a new organization, if the server takes requests.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/organization-requests/mine": {
+   "get": {
+    "summary": "The person’s own request.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   },
+   "delete": {
+    "summary": "Withdraws it.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/organization-requests/sweep": {
+   "post": {
+    "summary": "Removes old requests now.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "operator": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/organizations/{id}/people/{user}/name": {
+   "post": {
+    "summary": "An admin corrects the name of a member.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "user",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "first_name": {},
+         "last_name": {},
+         "nickname": {}
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/organizations/{id}/personal-storage": {
+   "get": {
+    "summary": "Storage of the person’s own PDFs.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/organizations/{id}/storage": {
+   "get": {
+    "summary": "Used storage and limit, for those who upload.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/organizations/{id}/storage/groups": {
+   "get": {
+    "summary": "Used storage by group, for admins.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/read-keys": {
+   "post": {
+    "summary": "Creates a read-only key for a group’s website (leaders, after an admin set `organizations.read_keys`). The key is in the answer once.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "band": {},
+         "name": {},
+         "scopes": {},
+         "days": {}
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/read-keys/{id}/revoke": {
+   "post": {
+    "summary": "Ends a key for good.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/read/{what}": {
+   "get": {
+    "summary": "`events`, `setlists` or `songs` of a group as JSON, with a key in the header `X-SSC-Key`. At most 60 requests a minute per key.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "parameters": [
+     {
+      "name": "what",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/setup": {
+   "post": {
+    "summary": "Sets up an empty server, once, with the one-time code from its log.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "code": {},
+         "organization": {},
+         "group": {},
+         "kind": {},
+         "first_name": {},
+         "last_name": {},
+         "email": {},
+         "password": {},
+         "address": {}
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/trash/purge": {
+   "post": {
+    "summary": "Empties the trash now, or one deleted group or closed organization.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "operator": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "collection": {},
+         "id": {}
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/confirm-email/{token}": {
+   "get": {
+    "summary": "Page to confirm a mail address.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "parameters": [
+     {
+      "name": "token",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   },
+   "post": {
+    "summary": "Confirms it.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "parameters": [
+     {
+      "name": "token",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/invite/{token}": {
+   "get": {
+    "summary": "Page of an invitation link.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "parameters": [
+     {
+      "name": "token",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/operator": {
+   "get": {
+    "summary": "Page for the operator.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/organization-request/{token}": {
+   "get": {
+    "summary": "Page on which the operator decides about a request.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "parameters": [
+     {
+      "name": "token",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   },
+   "post": {
+    "summary": "The decision.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "parameters": [
+     {
+      "name": "token",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/pages/{file}": {
+   "get": {
+    "summary": "Files of these pages.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/reset-password/{token}": {
+   "get": {
+    "summary": "Page to choose a new password.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "parameters": [
+     {
+      "name": "token",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   },
+   "post": {
+    "summary": "Saves it.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "parameters": [
+     {
+      "name": "token",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/setup": {
+   "get": {
+    "summary": "Page to set up an empty server.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/setup/{file}": {
+   "get": {
+    "summary": "Files of this page.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "user": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "Authorization",
+    "description": "Token of POST /api/collections/users/auth-with-password."
+   },
+   "operator": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "Authorization",
+    "description": "Token of POST /api/collections/_superusers/auth-with-password."
+   }
+  },
+  "schemas": {
+   "annotations": {
+    "type": "object",
+    "required": [
+     "id",
+     "user",
+     "song"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "user": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "song": {
+      "type": "string",
+      "description": "Id in songs."
+     },
+     "attachment": {
+      "type": "string",
+      "description": "Id in attachments."
+     },
+     "data": {},
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "attachments": {
+    "type": "object",
+    "required": [
+     "id",
+     "organization",
+     "song",
+     "name"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "organization": {
+      "type": "string",
+      "description": "Id in organizations."
+     },
+     "song": {
+      "type": "string",
+      "description": "Id in songs."
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 500
+     },
+     "file": {
+      "type": "string",
+      "description": "File name; upload as multipart/form-data."
+     },
+     "pages": {
+      "type": "integer"
+     },
+     "size_bytes": {
+      "type": "integer"
+     },
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "deleted_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "purged": {
+      "type": "boolean"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "score",
+       "other"
+      ]
+     },
+     "sha256": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^([0-9a-f]{64})?$"
+     }
+    }
+   },
+   "audit_log": {
+    "type": "object",
+    "required": [
+     "id",
+     "organization",
+     "action"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "organization": {
+      "type": "string",
+      "description": "Id in organizations."
+     },
+     "action": {
+      "type": "string",
+      "maxLength": 60
+     },
+     "actor": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "actor_name": {
+      "type": "string",
+      "maxLength": 300
+     },
+     "person": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "person_name": {
+      "type": "string",
+      "maxLength": 300
+     },
+     "band_name": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "details": {},
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "bands": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "organization"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "organization": {
+      "type": "string",
+      "description": "Id in organizations."
+     },
+     "deleted_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "purged": {
+      "type": "boolean"
+     },
+     "stale_after_months": {
+      "type": "integer"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "band",
+       "choir",
+       "orchestra",
+       "club",
+       "school",
+       "other"
+      ]
+     },
+     "version_policy": {
+      "type": "string",
+      "enum": [
+       "leaders",
+       "all"
+      ]
+     }
+    }
+   },
+   "contacts": {
+    "type": "object",
+    "required": [
+     "id",
+     "organization",
+     "first_name"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "organization": {
+      "type": "string",
+      "description": "Id in organizations."
+     },
+     "first_name": {
+      "type": "string",
+      "maxLength": 100
+     },
+     "last_name": {
+      "type": "string",
+      "maxLength": 100
+     },
+     "nickname": {
+      "type": "string",
+      "maxLength": 100
+     },
+     "linked_user": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "created_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "deleted_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "event_replies": {
+    "type": "object",
+    "required": [
+     "id",
+     "band",
+     "user",
+     "status"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "band": {
+      "type": "string",
+      "description": "Id in bands."
+     },
+     "user": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "event": {
+      "type": "string",
+      "description": "Id in events."
+     },
+     "rehearsal": {
+      "type": "string",
+      "description": "Id in rehearsals."
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "yes",
+       "maybe",
+       "no"
+      ]
+     },
+     "note": {
+      "type": "string",
+      "maxLength": 500
+     },
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "events": {
+    "type": "object",
+    "required": [
+     "id",
+     "band",
+     "title",
+     "starts_at"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "band": {
+      "type": "string",
+      "description": "Id in bands."
+     },
+     "title": {
+      "type": "string",
+      "maxLength": 500
+     },
+     "type": {
+      "type": "string",
+      "maxLength": 40
+     },
+     "starts_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "ends_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "location": {
+      "type": "string",
+      "maxLength": 500
+     },
+     "meeting_point": {
+      "type": "string",
+      "maxLength": 500
+     },
+     "contact": {
+      "type": "string",
+      "maxLength": 500
+     },
+     "clothing": {
+      "type": "string",
+      "maxLength": 1000
+     },
+     "equipment": {
+      "type": "string",
+      "maxLength": 1000
+     },
+     "travel": {
+      "type": "string",
+      "maxLength": 1000
+     },
+     "parking": {
+      "type": "string",
+      "maxLength": 1000
+     },
+     "catering": {
+      "type": "string",
+      "maxLength": 1000
+     },
+     "notes": {
+      "type": "string",
+      "maxLength": 5000
+     },
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "deleted_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "purged": {
+      "type": "boolean"
+     }
+    }
+   },
+   "invites": {
+    "type": "object",
+    "required": [
+     "id",
+     "expires"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "organization": {
+      "type": "string",
+      "description": "Id in organizations."
+     },
+     "expires": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "revoked": {
+      "type": "boolean"
+     },
+     "created_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "founder_name": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "used_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "band": {
+      "type": "string",
+      "description": "Id in bands."
+     },
+     "contact": {
+      "type": "string",
+      "description": "Id in contacts."
+     },
+     "max_uses": {
+      "type": "integer"
+     },
+     "uses": {
+      "type": "integer"
+     }
+    }
+   },
+   "memberships": {
+    "type": "object",
+    "required": [
+     "id",
+     "band",
+     "role"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "user": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "band": {
+      "type": "string",
+      "description": "Id in bands."
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "admin",
+       "planner",
+       "member"
+      ]
+     },
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "org_memberships": {
+    "type": "object",
+    "required": [
+     "id",
+     "organization",
+     "role"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "user": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "organization": {
+      "type": "string",
+      "description": "Id in organizations."
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "admin",
+       "librarian",
+       "member"
+      ]
+     },
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "invite": {
+      "type": "string",
+      "description": "Id in invites."
+     }
+    }
+   },
+   "org_requests": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "status"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "note": {
+      "type": "string",
+      "maxLength": 500
+     },
+     "user": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "requester_name": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "email": {
+      "type": "string",
+      "maxLength": 254
+     },
+     "locale": {
+      "type": "string",
+      "maxLength": 2
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "pending",
+       "approved",
+       "declined",
+       "expired"
+      ]
+     },
+     "reason": {
+      "type": "string",
+      "maxLength": 500
+     },
+     "token_hash": {
+      "type": "string",
+      "maxLength": 64
+     },
+     "requested_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "decided_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "organizations": {
+    "type": "object",
+    "required": [
+     "id",
+     "name"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "deleted_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "purged": {
+      "type": "boolean"
+     },
+     "storage_limit_mb": {
+      "type": "integer"
+     },
+     "read_keys": {
+      "type": "boolean"
+     }
+    }
+   },
+   "overlays": {
+    "type": "object",
+    "required": [
+     "id",
+     "user",
+     "song"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "user": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "song": {
+      "type": "string",
+      "description": "Id in songs."
+     },
+     "data": {},
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "midi": {},
+     "midi_programs": {}
+    }
+   },
+   "personal_attachments": {
+    "type": "object",
+    "required": [
+     "id",
+     "user",
+     "song",
+     "organization",
+     "name"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "user": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "song": {
+      "type": "string",
+      "description": "Id in songs."
+     },
+     "organization": {
+      "type": "string",
+      "description": "Id in organizations."
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 500
+     },
+     "file": {
+      "type": "string",
+      "description": "File name; upload as multipart/form-data."
+     },
+     "pages": {
+      "type": "integer"
+     },
+     "size_bytes": {
+      "type": "integer"
+     },
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "deleted_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "purged": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "poll_answers": {
+    "type": "object",
+    "required": [
+     "id",
+     "band",
+     "user",
+     "poll"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "band": {
+      "type": "string",
+      "description": "Id in bands."
+     },
+     "user": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "poll": {
+      "type": "string",
+      "description": "Id in polls."
+     },
+     "answers": {},
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "polls": {
+    "type": "object",
+    "required": [
+     "id",
+     "band",
+     "title"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "band": {
+      "type": "string",
+      "description": "Id in bands."
+     },
+     "title": {
+      "type": "string",
+      "maxLength": 500
+     },
+     "options": {},
+     "closed": {
+      "type": "boolean"
+     },
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "deleted_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "purged": {
+      "type": "boolean"
+     }
+    }
+   },
+   "read_keys": {
+    "type": "object",
+    "required": [
+     "id",
+     "band",
+     "name",
+     "scopes",
+     "expires"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "band": {
+      "type": "string",
+      "description": "Id in bands."
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 100
+     },
+     "scopes": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "events",
+        "setlists",
+        "songs"
+       ]
+      },
+      "maxItems": 3
+     },
+     "created_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "expires": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "revoked": {
+      "type": "boolean"
+     },
+     "last_used": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "rehearsals": {
+    "type": "object",
+    "required": [
+     "id",
+     "band",
+     "title"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "band": {
+      "type": "string",
+      "description": "Id in bands."
+     },
+     "title": {
+      "type": "string",
+      "maxLength": 500
+     },
+     "starts_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "event": {
+      "type": "string",
+      "description": "Id in events."
+     },
+     "agenda": {
+      "type": "string",
+      "maxLength": 5000
+     },
+     "goals": {
+      "type": "string",
+      "maxLength": 5000
+     },
+     "follow_up": {
+      "type": "string",
+      "maxLength": 5000
+     },
+     "tasks": {},
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "deleted_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "purged": {
+      "type": "boolean"
+     }
+    }
+   },
+   "setlists": {
+    "type": "object",
+    "required": [
+     "id",
+     "band",
+     "name"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "band": {
+      "type": "string",
+      "description": "Id in bands."
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 500
+     },
+     "gig_date": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "venue": {
+      "type": "string",
+      "maxLength": 500
+     },
+     "items": {},
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "deleted_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "purged": {
+      "type": "boolean"
+     },
+     "origin": {
+      "type": "string",
+      "maxLength": 64
+     },
+     "lineup": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "description": "Id in users."
+      },
+      "maxItems": 200
+     },
+     "lineup_custom": {
+      "type": "boolean"
+     },
+     "lineup_contacts": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "description": "Id in contacts."
+      },
+      "maxItems": 200
+     },
+     "extra_dates": {},
+     "archived": {
+      "type": "boolean"
+     },
+     "event": {
+      "type": "string",
+      "description": "Id in events."
+     },
+     "template": {
+      "type": "boolean"
+     }
+    }
+   },
+   "song_reports": {
+    "type": "object",
+    "required": [
+     "id",
+     "song",
+     "organization",
+     "category",
+     "status"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "song": {
+      "type": "string",
+      "description": "Id in songs."
+     },
+     "organization": {
+      "type": "string",
+      "description": "Id in organizations."
+     },
+     "author": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "chords",
+       "lyrics",
+       "key",
+       "sequence",
+       "tempo",
+       "formatting",
+       "sheet_music",
+       "other"
+      ]
+     },
+     "comment": {
+      "type": "string",
+      "maxLength": 1000
+     },
+     "location": {},
+     "screenshot": {
+      "type": "string",
+      "description": "File name; upload as multipart/form-data."
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "open",
+       "resolved",
+       "withdrawn"
+      ]
+     },
+     "resolution": {
+      "type": "string",
+      "maxLength": 1000
+     },
+     "resolved_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "resolved_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "purged": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "screenshot_bytes": {
+      "type": "integer"
+     }
+    }
+   },
+   "song_shares": {
+    "type": "object",
+    "required": [
+     "id",
+     "organization",
+     "song"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "organization": {
+      "type": "string",
+      "description": "Id in organizations."
+     },
+     "song": {
+      "type": "string",
+      "description": "Id in songs."
+     },
+     "band": {
+      "type": "string",
+      "description": "Id in bands."
+     },
+     "all_groups": {
+      "type": "boolean"
+     },
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "song_version_history": {
+    "type": "object",
+    "required": [
+     "id",
+     "version"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "version": {
+      "type": "string",
+      "description": "Id in song_versions."
+     },
+     "revision": {
+      "type": "integer"
+     },
+     "data": {},
+     "changed_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "song_versions": {
+    "type": "object",
+    "required": [
+     "id",
+     "band",
+     "song",
+     "name",
+     "edit_policy"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "band": {
+      "type": "string",
+      "description": "Id in bands."
+     },
+     "song": {
+      "type": "string",
+      "description": "Id in songs."
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "song_key": {
+      "type": "string",
+      "maxLength": 20
+     },
+     "transpose": {
+      "type": "integer"
+     },
+     "tempo": {
+      "type": "integer"
+     },
+     "time_signature": {
+      "type": "string",
+      "maxLength": 20
+     },
+     "style": {
+      "type": "string",
+      "maxLength": 100
+     },
+     "sequence": {},
+     "sequence_base": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "notes": {
+      "type": "string",
+      "maxLength": 10000
+     },
+     "chordpro": {
+      "type": "string",
+      "maxLength": 1000000
+     },
+     "score_file": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})?$"
+     },
+     "edit_policy": {
+      "type": "string",
+      "enum": [
+       "locked",
+       "leaders",
+       "all"
+      ]
+     },
+     "is_default": {
+      "type": "boolean"
+     },
+     "created_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "deleted_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "purged": {
+      "type": "boolean"
+     }
+    }
+   },
+   "songs": {
+    "type": "object",
+    "required": [
+     "id",
+     "organization",
+     "title"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "organization": {
+      "type": "string",
+      "description": "Id in organizations."
+     },
+     "title": {
+      "type": "string",
+      "maxLength": 500
+     },
+     "chordpro": {
+      "type": "string",
+      "maxLength": 1000000
+     },
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "created_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "purged": {
+      "type": "boolean"
+     },
+     "work_id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "language": {
+      "type": "string",
+      "maxLength": 8,
+      "pattern": "^(de|gsw|en|fr|it|es|pt|nl|other)$"
+     },
+     "content_revision": {
+      "type": "integer"
+     },
+     "review_state": {
+      "type": "string",
+      "enum": [
+       "to_review"
+      ]
+     },
+     "review_reason": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "reviewed_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "version_label": {
+      "type": "string",
+      "maxLength": 40,
+      "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+     },
+     "meta": {}
+    }
+   },
+   "user_settings": {
+    "type": "object",
+    "required": [
+     "id",
+     "user"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "user": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "data": {},
+     "revision": {
+      "type": "integer"
+     },
+     "updated_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "users": {
+    "type": "object",
+    "required": [
+     "id",
+     "email"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 15,
+      "pattern": "^[a-z0-9]+$"
+     },
+     "email": {
+      "type": "string",
+      "format": "email"
+     },
+     "emailVisibility": {
+      "type": "boolean"
+     },
+     "verified": {
+      "type": "boolean"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 255
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "first_name": {
+      "type": "string",
+      "maxLength": 100
+     },
+     "last_name": {
+      "type": "string",
+      "maxLength": 100
+     },
+     "nickname": {
+      "type": "string",
+      "maxLength": 100
+     }
+    }
+   },
+   "version_files": {
+    "type": "object",
+    "required": [
+     "id",
+     "organization",
+     "song",
+     "version",
+     "file"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "organization": {
+      "type": "string",
+      "description": "Id in organizations."
+     },
+     "song": {
+      "type": "string",
+      "description": "Id in songs."
+     },
+     "version": {
+      "type": "string",
+      "description": "Id in song_versions."
+     },
+     "file": {
+      "type": "string",
+      "description": "File name; upload as multipart/form-data."
+     },
+     "size_bytes": {
+      "type": "integer"
+     },
+     "sha256": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^([0-9a-f]{64})?$"
+     },
+     "created_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "deleted": {
+      "type": "boolean"
+     },
+     "purged": {
+      "type": "boolean"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   }
+  }
+ }
+}
