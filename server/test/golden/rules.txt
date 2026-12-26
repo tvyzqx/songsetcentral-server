@@ -144,6 +144,39 @@ fields:
   kind select maxSelect=1 values=[score, other]
   sha256 text max=64 pattern=^([0-9a-f]{64})?$
 
+## audit_log (base)
+
+listRule:
+  @request.auth.collectionName = "users"
+  && (organization != ""
+    && @request.auth.acc_org_admin ~ organization)
+
+viewRule:
+  @request.auth.collectionName = "users"
+  && (organization != ""
+    && @request.auth.acc_org_admin ~ organization)
+
+createRule:
+  null
+
+updateRule:
+  null
+
+deleteRule:
+  null
+
+fields:
+  id text autogeneratePattern=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} max=36 min=36 pattern=^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ primaryKey=true required=true system=true
+  organization relation cascadeDelete=true collectionId=organizations maxSelect=1 required=true
+  action text max=60 required=true
+  actor relation collectionId=users maxSelect=1
+  actor_name text max=300
+  person relation collectionId=users maxSelect=1
+  person_name text max=300
+  band_name text max=200
+  details json maxSize=4000
+  created autodate onCreate=true
+
 ## bands (base)
 
 listRule:
@@ -446,23 +479,25 @@ createRule:
   null
 
 updateRule:
-  @request.auth.collectionName = "users"
-  && organization != ""
-  && ((organization != ""
-      && @request.auth.acc_org_admin ~ organization)
-    || (band != ""
-      && (band != ""
-        && @request.auth.acc_band_admin ~ band)))
-  && @request.body.organization:isset = false
-  && @request.body.band:isset = false
-  && @request.body.token_hash:isset = false
-  && @request.body.expires:isset = false
-  && @request.body.created_by:isset = false
-  && @request.body.founder_name:isset = false
-  && @request.body.used_by:isset = false
-  && @request.body.token_enc:isset = false
-  && organization.deleted = false
-  && @request.body.contact:isset = false
+  (@request.auth.collectionName = "users"
+    && organization != ""
+    && ((organization != ""
+        && @request.auth.acc_org_admin ~ organization)
+      || (band != ""
+        && (band != ""
+          && @request.auth.acc_band_admin ~ band)))
+    && @request.body.organization:isset = false
+    && @request.body.band:isset = false
+    && @request.body.token_hash:isset = false
+    && @request.body.expires:isset = false
+    && @request.body.created_by:isset = false
+    && @request.body.founder_name:isset = false
+    && @request.body.used_by:isset = false
+    && @request.body.token_enc:isset = false
+    && organization.deleted = false
+    && @request.body.contact:isset = false)
+  && @request.body.max_uses:isset = false
+  && @request.body.uses:isset = false
 
 deleteRule:
   null
@@ -481,6 +516,8 @@ fields:
   band relation collectionId=bands maxSelect=1
   token_enc text hidden=true
   contact relation collectionId=contacts maxSelect=1
+  max_uses number max=1000 onlyInt=true
+  uses number onlyInt=true
 
 ## memberships (base)
 
@@ -673,6 +710,7 @@ fields:
   deleted_at date
   purged bool
   storage_limit_mb number onlyInt=true
+  read_keys bool
 
 ## overlays (base)
 
@@ -903,6 +941,43 @@ fields:
   deleted_at date
   purged bool
   field_revs json hidden=true maxSize=5000
+
+## read_keys (base)
+
+listRule:
+  @request.auth.collectionName = "users"
+  && ((band != ""
+      && @request.auth.acc_band_admin ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+
+viewRule:
+  @request.auth.collectionName = "users"
+  && ((band != ""
+      && @request.auth.acc_band_admin ~ band)
+    || (band.organization != ""
+      && @request.auth.acc_org_admin ~ band.organization))
+
+createRule:
+  null
+
+updateRule:
+  null
+
+deleteRule:
+  null
+
+fields:
+  id text autogeneratePattern=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} max=36 min=36 pattern=^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ primaryKey=true required=true system=true
+  band relation cascadeDelete=true collectionId=bands maxSelect=1 required=true
+  name text max=100 required=true
+  scopes select maxSelect=3 required=true values=[events, setlists, songs]
+  key_hash text hidden=true required=true
+  created_by relation collectionId=users maxSelect=1
+  expires date required=true
+  revoked bool
+  last_used date
+  created autodate onCreate=true
 
 ## rehearsals (base)
 

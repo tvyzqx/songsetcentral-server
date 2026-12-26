@@ -8,7 +8,6 @@ import 'package:songsetcentral_server/fake_smtp.dart';
 import 'package:songsetcentral_server/pocketbase_harness.dart';
 import 'package:test/test.dart';
 
-
 Future<String> _sql(PocketBase pb, String text) async {
   final r = await Process.run('sqlite3', ['${pb.dataDir}/data.db', text]);
   expect(r.exitCode, 0, reason: '${r.stderr}');

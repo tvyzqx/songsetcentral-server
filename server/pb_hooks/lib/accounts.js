@@ -38,6 +38,7 @@ function soleAdminOf(app, userId) {
 /// Private data (personal adjustments, annotations, personal settings)
 /// cascades when PocketBase deletes the record.
 function prepareDeletion(app, userId) {
+  require(`${__hooks}/lib/audit.js`).accountDeleted(app, userId);
   for (const m of app.findRecordsByFilter(
     "org_memberships", "user = {:user} && deleted = false", "", 0, 0, { user: userId },
   )) {

@@ -90,6 +90,8 @@ function latestClientVersion() {
 /// after a realtime event is checked anyway.
 function checked(path) {
   if (path === "/api/ssc/config") return false;
+  // Websites, not apps (lib/read_keys.js).
+  if (path.startsWith("/api/ssc/read/")) return false;
   if (path.startsWith("/api/collections/_superusers/")) return false;
   return path.startsWith("/api/collections/") || path.startsWith("/api/ssc/");
 }

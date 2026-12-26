@@ -26,5 +26,25 @@ onRecordUpdateRequest((e) => {
 routerAdd("GET", "/api/ssc/organizations/{id}/storage", (e) =>
   require(`${__hooks}/lib/storage.js`).storage(e), $apis.requireAuth("users"));
 
+routerAdd("GET", "/api/ssc/organizations/{id}/storage/groups", (e) =>
+  require(`${__hooks}/lib/storage.js`).storageOfGroups(e), $apis.requireAuth("users"));
+
+// Equal files share their place on the disk (lib/dedupe.js).
+cronAdd("ssc_dedupe", "37 2 * * *", () => {
+  const r = require(`${__hooks}/lib/dedupe.js`).run($app);
+  if (r.linked > 0) $app.logger().info("Equal files share their place now", "files", r.linked, "bytes", r.bytes);
+});
+
+//   pocketbase dedupe                 the same now
+$app.rootCmd.addCommand(new Command({
+  use: "dedupe",
+  short: "Stores equal files only once (SongSetCentral)",
+  silenceUsage: true,
+  runE: () => {
+    const r = require(`${__hooks}/lib/dedupe.js`).run($app);
+    console.log(`files checked: ${r.checked}, now shared: ${r.linked}, saved: ${(r.bytes / 1048576).toFixed(1)} MB`);
+  },
+}));
+
 routerAdd("GET", "/api/ssc/organizations/{id}/personal-storage", (e) =>
   require(`${__hooks}/lib/storage.js`).personalStorage(e), $apis.requireAuth("users"));

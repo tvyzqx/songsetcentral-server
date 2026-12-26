@@ -196,6 +196,56 @@ function storage(e) {
   });
 }
 
+/// GET /api/ssc/organizations/{id}/storage/groups: what every group uses, for
+/// the organization's admins. A song shared with two groups counts for both,
+/// so the groups can add up to more than the total. Everyone else gets 404.
+function storageOfGroups(e) {
+  const orgId = e.request.pathValue("id");
+  const admin = e.app.countRecords(
+    "org_memberships", $dbx.hashExp({ organization: orgId, user: e.auth.id, role: "admin", deleted: false }),
+  ) > 0;
+  let org = null;
+  try {
+    org = e.app.findRecordById("organizations", orgId);
+  } catch (_) {
+    org = null;
+  }
+  if (!admin || !org || org.getBool("deleted")) throw new NotFoundError("The requested resource wasn't found.");
+  const sum = (sql, bind) => {
+    const row = new DynamicModel({ bytes: 0, n: 0 });
+    e.app.db().newQuery(sql).bind({ org: orgId, ...(bind || {}) }).one(row);
+    return { bytes: Number(row.bytes), n: Number(row.n) };
+  };
+  const files = "SELECT COALESCE(SUM(a.size_bytes), 0) AS bytes, COUNT(DISTINCT s.id) AS n FROM songs s " +
+    "LEFT JOIN attachments a ON a.song = s.id AND a.deleted = FALSE AND a.file != '' " +
+    "WHERE s.organization = {:org} AND s.deleted = FALSE AND ";
+  const versions = "SELECT COALESCE(SUM(f.size_bytes), 0) AS bytes, COUNT(*) AS n FROM version_files f " +
+    "JOIN song_versions v ON v.id = f.version WHERE f.organization = {:org} AND v.band = {:band}";
+  const groups = e.app
+    .findRecordsByFilter("bands", "organization = {:org} && deleted = false", "name", 0, 0, { org: orgId })
+    .map((band) => {
+      const own = sum(files + "s.all_groups = FALSE AND EXISTS (SELECT 1 FROM json_each(s.groups) g WHERE g.value = {:band})", { band: band.id });
+      const extra = sum(versions, { band: band.id });
+      return { id: band.id, name: band.getString("name"), songs: own.n, song_bytes: own.bytes, version_bytes: extra.bytes };
+    });
+  const all = sum(files + "s.all_groups = TRUE");
+  const none = sum(files + "s.all_groups = FALSE AND s.groups IN ('', '[]')");
+  const personal = sum(
+    "SELECT COALESCE(SUM(size_bytes), 0) AS bytes, COUNT(*) AS n FROM personal_attachments " +
+      "WHERE organization = {:org} AND purged = FALSE AND file != ''",
+  );
+  const { used, live } = usage(e.app, orgId);
+  return e.json(200, {
+    used_bytes: used,
+    limit_bytes: limitBytes(e.app, orgId),
+    trash_bytes: used - live,
+    all_groups: { songs: all.n, song_bytes: all.bytes },
+    no_group: { songs: none.n, song_bytes: none.bytes },
+    personal_bytes: personal.bytes,
+    groups,
+  });
+}
+
 /// GET /api/ssc/organizations/{id}/personal-storage (ADR-0083): the
 /// storage the caller's personal PDFs use in the organization and the limit
 /// per person, for every member of the organization (substitutes included).
@@ -262,6 +312,7 @@ module.exports = {
   checkUpload,
   mayUpload,
   storage,
+  storageOfGroups,
   personalStorage,
   checkScreenshot,
 };
