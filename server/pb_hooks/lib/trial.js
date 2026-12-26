@@ -36,6 +36,8 @@ function command(dir, args) {
     `--migrationsDir=${flag("migrationsDir", `${__hooks}/../pb_migrations`)}`,
     `--encryptionEnv=${flag("encryptionEnv", "")}`,
   );
+  // Its own key directory: nothing of the running server may change.
+  cmd.env = Array.from(cmd.environ()).concat([`SSC_KEY_DIR=${dir}/keys`, "SSC_TRIAL=1"]);
   let output = "";
   try {
     output = toString(cmd.combinedOutput());

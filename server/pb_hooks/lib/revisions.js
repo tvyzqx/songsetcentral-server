@@ -60,6 +60,15 @@ function start(app) {
   return raised;
 }
 
+/// Right after the command `restore`: raised here, because the server that
+/// starts next may be an older version that does not notice (rollback).
+function restored(app) {
+  if ($os.getenv("SSC_TRIAL")) return; // Only a trial (lib/trial.js).
+  if (app.countRecords("users") > 0) app.runInTransaction((txApp) => raise(txApp));
+  if (state().ready(app)) renew(app);
+  else keys().remove(FILE);
+}
+
 /// Adds the same number to every revision, so their order stays.
 function raise(app) {
   const row = new DynamicModel({ revision: 0 });
@@ -91,4 +100,4 @@ function raise(app) {
     .bind({ to: Number(row.revision) + add }).execute();
 }
 
-module.exports = { start, renew, raise };
+module.exports = { start, restored, renew, raise };

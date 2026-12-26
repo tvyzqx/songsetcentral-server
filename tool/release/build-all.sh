@@ -18,10 +18,12 @@ fi
 rm -rf "$OUT"
 mkdir -p "$OUT"
 export OUT WEB_DIR
+export APP_LOCK="${APP_LOCK:-${APP_DIR:+$APP_DIR/pubspec.lock}}"
 for platform in linux-amd64 linux-arm64 macos-arm64 macos-amd64 windows-amd64; do
   PLATFORM=$platform "$ROOT/tool/server-dist/build-bundle.sh"
 done
-cp "$ROOT/install/install.sh" "$ROOT/install/docker-compose.yml" "$ROOT/install/docker-compose.https.yml" "$OUT/"
+cp "$ROOT/install/install.sh" "$ROOT/install/docker-compose.yml" "$ROOT/install/docker-compose.https.yml" "$ROOT/install/zentrale.sh" "$OUT/"
+tar -xzOf "$OUT"/*-linux-amd64.tar.gz --wildcards '*/LICENSES/sbom.cdx.json' >"$OUT/sbom.cdx.json"
 if [ "${IMAGE:-0}" = 1 ]; then
   BUNDLE="$(ls "$OUT"/*-linux-amd64.tar.gz)" IMAGE="${IMAGE_NAME:-}" "$ROOT/tool/server-dist/build-image.sh"
 fi

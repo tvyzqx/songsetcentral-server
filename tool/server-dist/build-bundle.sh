@@ -9,7 +9,7 @@
 #       pb_public/        the web app
 #       install/          Linux: install.sh with the service and the command
 #       SongSetCentral starten.*   macOS and Windows: start by double-click
-#       VERSION, LICENSES/
+#       VERSION, LICENSES/ (with sbom.cdx.json, the list of all parts)
 #
 # and (re)writes SHA256SUMS for all bundles in the output directory.
 #
@@ -19,6 +19,7 @@
 #   OUT             output directory (default: build/server-dist)
 #   WEB_DIR         the web app's build, required (`flutter build web` in the
 #                   app repository, see tool/release/build-all.sh)
+#   APP_LOCK        the app's pubspec.lock, for the versions in the list of parts
 #   SERVER_VERSION  version (default: tool/release/version-stamp.sh)
 #   PB_VERSION      PocketBase version (default: PB_VERSION in the Makefile)
 #
@@ -77,12 +78,20 @@ cp -R "$SRC/server/pb_hooks" "$SRC/server/pb_migrations" "$dir/"
 rm -f "$dir/pb_hooks/ssc-version.txt" "$dir/pb_hooks/.gitkeep" "$dir/pb_migrations/.gitkeep"
 echo "$version" >"$dir/pb_hooks/ssc-version.txt"
 cp -R "$WEB_DIR" "$dir/pb_public"
+# Flutter ships four ways to draw; the build names the one it uses. The files
+# of the others and the debug symbols are never loaded (20 MB).
+if grep -q '"renderer":"canvaskit"' "$dir/pb_public/flutter_bootstrap.js" 2>/dev/null &&
+  ! grep -qE '"renderer":"(skwasm|wimp)' "$dir/pb_public/flutter_bootstrap.js"; then
+  find "$dir/pb_public/canvaskit" -type f \( -name 'skwasm*' -o -name 'wimp*' -o -name '*.symbols' \) -delete
+fi
 echo "$version" >"$dir/VERSION"
 cp "$SRC/LICENSE" "$dir/LICENSES/SongSetCentral-server.txt"
 # The web app has a license of its own (MIT with the Commons Clause).
 cp "$SRC/tool/server-dist/LICENSE-app.txt" "$dir/LICENSES/SongSetCentral-app.txt"
 cp "$SRC/THIRD_PARTY_NOTICES.md" "$dir/LICENSES/"
 cp "$(dirname "$pb")/LICENSE.md" "$dir/LICENSES/PocketBase.md"
+# Everything the bundle consists of, for security scanners (CycloneDX).
+python3 "$ROOT/tool/release/sbom.py" "$dir" "$PB_VERSION" "${APP_LOCK:-}" >"$dir/LICENSES/sbom.cdx.json"
 # Readable for every user (the image runs the server as another user than
 # the files' owner), writable only for the owner, whatever the sources had.
 chmod -R u+rwX,go+rX,go-w "$dir"

@@ -103,6 +103,7 @@ function restore(app, name) {
   }
   if (done === file) {
     $os.remove(marker);
+    require(`${__hooks}/lib/revisions.js`).restored(app);
     return `restored: ${file}`;
   }
   try {
