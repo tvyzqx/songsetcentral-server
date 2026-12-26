@@ -1,6 +1,20 @@
 # Fortschritt
 
-**Status: in Arbeit seit 2026-12-26** (Fassungen für Setlisten, Kapo als Vorgabe der Fassung, wird 0.1.7) – zuvor: 0.1.6 veröffentlicht und live, TestFlight-Build 6 angenommen
+**Status: in Arbeit seit 2026-12-26** (0.1.7 fertig vorbereitet, wartet auf Freigabe; veröffentlicht und live ist 0.1.6)
+
+**0.1.7 vorbereitet (2026-12-26, nicht veröffentlicht, nicht live):** App a1f028e und Server auf `main`.
+
+| Thema | Geprüft |
+|---|---|
+| Fassung je Song in der Setliste, bearbeitbar wie in der Bibliothek, Weg hin und zurück | `set_versions_test.dart`, `versions_sync_test.dart` gegen echte Zentrale, Browser zu zweit (`b_set17.js`) |
+| Kapo als Vorgabe der Fassung, eigene Abweichung | dieselben, als Mitglied und als Planer |
+| Rechte auf Setlisten-Fassungen | `versions_test.dart` in sieben Rollen |
+| Konflikt nach dem Löschen einer Fassung, die in einer Setliste stand | behoben, im Abgleich-Test |
+| Aufräumen nicht mehr genutzter Fassungen nach 30 Tagen | `trash_test.dart` |
+
+- Gesamtläufe: App 893 grün, 2 übersprungen. Server 961 grün mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.6 grün (`merge-lauf.sh 0.1.7 v017`).
+- Datenbank der App: Schema 9 (altes Schema 8 in `test/support/schema_v8.sql`). Server-Migration `1801000000_set_versions`.
+- **Nicht geprüft:** echtes iPhone; App aus Build 6 gegen 0.1.7; Verhalten der neuen App gegen 0.1.6 (deshalb Zentrale zuerst einspielen).
 
 **0.1.6 veröffentlicht und live (2026-12-26):** App b264715 und Server auf `main`.
 
