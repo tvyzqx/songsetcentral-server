@@ -69,6 +69,12 @@ function run(app, name) {
     const backup = name || newest(app);
     if (!backup) throw new Error("There is no backup yet.");
     result.backup = backup;
+    // The trial must not take the room the running server needs.
+    const free = require(`${__hooks}/lib/disk.js`).free(app.dataDir());
+    const size = Number($os.stat(`${app.dataDir()}/backups/${backup}`).size());
+    if (free !== null && free < 3 * size + 200 * 1024 * 1024) {
+      throw new Error(`Not enough free disk space for a trial (${Math.floor(free / 1048576)} MB).`);
+    }
     $os.mkdirAll(`${base}/backups`, 0o700);
     // From the second place when it has this backup: that is the one that
     // counts when the computer is gone.

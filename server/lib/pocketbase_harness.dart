@@ -105,11 +105,15 @@ class PocketBase {
   /// With [migrationsBefore] (a migration file name) only the older
   /// migrations run, so a test can create data in the old schema and then
   /// [upgrade] to apply the rest.
+  ///
+  /// With [fresh] the server makes its database itself instead of taking the
+  /// prepared one, in which only the cost of password hashes differs.
   static Future<PocketBase> start({
     Map<String, String>? environment,
     String? publicDir,
     bool rateLimits = false,
     String? migrationsBefore,
+    bool fresh = false,
   }) async {
     environment = {
       'SSC_REGISTRATION': 'open',
@@ -147,6 +151,7 @@ class PocketBase {
     // An empty server is the same for every test: take the one that was
     // migrated once. Older schemas and encrypted settings are made here.
     final prepared =
+        !fresh &&
         migrationsBefore == null &&
         (environment['SSC_SETTINGS_KEY'] ?? '').isEmpty;
     if (prepared) await _copyTemplate(root, binary, data);
@@ -203,6 +208,16 @@ class PocketBase {
       // needs them.
       final up = await Process.run(binary, ['migrate', 'up', ...flags]);
       if (up.exitCode != 0) throw StateError('migrating failed: ${up.stderr}');
+      // Every person of every test signs up and in; with the real cost of the
+      // password hash that was most of the time of a test run.
+      final cheap = await Process.run('sqlite3', [
+        '${work.path}/data/data.db',
+        "UPDATE _collections SET fields = (SELECT json_group_array(json("
+            "CASE WHEN json_extract(value, '\$.type') = 'password' "
+            "THEN json_set(value, '\$.cost', 4) ELSE value END)) "
+            "FROM json_each(fields)) WHERE type = 'auth'",
+      ]);
+      if (cheap.exitCode != 0) throw StateError('${cheap.stderr}');
       try {
         await Directory('${work.path}/data').rename(template.path);
       } on FileSystemException {

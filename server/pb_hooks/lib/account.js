@@ -71,13 +71,21 @@ function data(e) {
         result.records[collection.name] = own;
         for (const r of own) addFiles(result.files, collection, r);
       } else if (field.maxSelect <= 1) {
-        for (const r of find(app, collection.name, `${field.name} = {:user}`, { user: userId })) {
+        // Only these columns: a librarian may have made thousands of songs.
+        const title = titleField(collection);
+        const list = arrayOf(new DynamicModel({ id: "", title: "", created: "" }));
+        app
+          .db()
+          .newQuery(
+            `SELECT id, ${title ? `substr([[${title}]], 1, 200)` : "''"} AS title, ` +
+              `${collection.fields.getByName("created") ? "created" : "''"} AS created ` +
+              `FROM {{${collection.name}}} WHERE [[${field.name}]] = {:user}`,
+          )
+          .bind({ user: userId })
+          .all(list);
+        for (const r of list) {
           result.contributions.push({
-            collection: collection.name,
-            id: r.id,
-            as: field.name,
-            title: titleFor(collection, r),
-            created: r.getString("created"),
+            collection: collection.name, id: r.id, as: field.name, title: r.title, created: r.created,
           });
         }
       }
@@ -94,13 +102,11 @@ function data(e) {
   return e.json(200, result);
 }
 
-/// Enough to recognize it; entries of the log only say what they are.
-function titleFor(collection, record) {
-  if (collection.name === "audit_log") return record.getString("action");
-  for (const name of ["title", "name"]) {
-    if (collection.fields.getByName(name)) return record.getString(name).substring(0, 200);
-  }
-  return "";
+/// The column to recognize a record by; entries of the log only say what
+/// they are.
+function titleField(collection) {
+  if (collection.name === "audit_log") return "action";
+  return ["title", "name"].filter((name) => collection.fields.getByName(name))[0] || "";
 }
 
 function addFiles(files, collection, record) {

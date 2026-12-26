@@ -413,7 +413,7 @@ Generated from the running server with `make api-docs`; do not edit. A test comp
 
 void main() {
   late PocketBase pb;
-  setUpAll(() async => pb = await PocketBase.start());
+  setUpAll(() async => pb = await PocketBase.start(fresh: true));
   tearDownAll(() => pb.stop());
 
   test('every route is described, and nothing that is gone', () {
