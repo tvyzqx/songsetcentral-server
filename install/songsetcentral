@@ -56,10 +56,10 @@ value() { sed -n "s/^$1=//p" "$ENV" | tail -n 1 | tr -d '"'; }
 # The server's own program with the server's directories and user.
 pb() {
   # The commands need the same settings as the service (backup copies, mail).
-  while IFS='=' read -r name content; do
-    case "$name" in SSC_[A-Z0-9_]*) ;; *) continue ;; esac
+  while IFS='=' read -r setting content; do
+    case "$setting" in SSC_[A-Z0-9_]*) ;; *) continue ;; esac
     content="${content#\"}"
-    export "$name=${content%\"}"
+    export "$setting=${content%\"}"
   done <"$ENV"
   export SSC_KEY_DIR=$DATA/keys SSC_LANG="$([ "$german" = 1 ] && echo de || echo en)"
   cd /

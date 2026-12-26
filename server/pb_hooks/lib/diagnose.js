@@ -141,7 +141,7 @@ function network(app, add) {
     const why = reason(err);
     const key = /no such host|server misbehaving/i.test(why) ? "dns"
       : /x509|certificate|tls/i.test(why) ? "certificate"
-      : /refused/i.test(why) ? "refused" : "unreachable";
+      : /refused/i.test(why) ? "refused" : home ? "unreachableHome" : "unreachable";
     return add("error", "https", key, { url, error: why });
   }
   if (answer.statusCode !== 200 || !answer.json || answer.json.echo !== true) {
