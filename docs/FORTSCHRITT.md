@@ -40,6 +40,8 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 
 Nachgeprüft am 2026-12-25: Zentrale noch nicht eingerichtet (0 Benutzer), Image in ghcr.io noch nicht öffentlich, bei Apple kein Xcode-Cloud-Produkt und kein Build. Den ersten Workflow kann nur Xcode anlegen, nicht die Schnittstelle.
 
+**Offener Zweig `server-ausbau`** (andere Sitzung vom 2026-12-26, 22 Themen am Server, noch nicht auf `main`): `docs/SERVERLAUF.md` dort beschreibt das Zusammenführen. Gegen 0.1.5 am 2026-12-26 probeweise verglichen: Konflikte nur in `server/test/golden/rules.txt` und `tool/server-dist/build-bundle.sh` (dort gehört der neue Schritt hinzu, der die `.gz`-Dateien anlegt). Danach voller Lauf und Update-Tests von 0.1.5.
+
 **Danach, der Reihe nach:**
 
 1. „Passwort vergessen“ auf der Live-Zentrale mit dem eigenen Konto testen. Der Versand ist eingerichtet (eigenes Postfach, Port 465), aber es ging noch keine E-Mail hinaus.
