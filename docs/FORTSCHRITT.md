@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: in Arbeit seit 2026-12-26 18:01** (Xcode-Cloud-Fehler, Prüfliste, Zweig server-ausbau; davor: dritter langer Lauf am 2026-12-26 beendet; 0.1.5 ist veröffentlicht und live)
+**Status: frei** (2026-12-26 abends: Zweig `server-ausbau` in `main`, erster TestFlight-Build angenommen; veröffentlicht und live ist weiter 0.1.5)
 
 | Etappe | Stand | Beleg |
 |---|---|---|
@@ -36,9 +36,11 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 - Testserver: `/root/arbeit-ssc-neutral/skripte/testzentrale.sh <port> <name>` (nur 127.0.0.1), beenden mit `… <port> <name> stop`
 - Browser: `/root/arbeit-ssc-neutral/skripte/browser.sh <skript.js>` (läuft als `nobody`), Helfer `lib_b.js`; ganzer Ablauf mit frischer Zentrale: `e2e.sh b_e5.js`
 
-**Nächster Schritt:** Zentrale unter https://ssc.t-velope.cc/setup einrichten, Xcode-Cloud-Workflow in Xcode anlegen (App-Eintrag und App-ID gibt es, `ios/ci_scripts/ci_post_clone.sh` liegt bereit, noch kein Lauf), dann Rundgang nach [`docs/PRUEFLISTE.md`](PRUEFLISTE.md).
+**Nächster Schritt:** Zentrale unter https://ssc.t-velope.cc/setup einrichten, App aus TestFlight laden (Build 5, App-Commit 84bfd9c), Rundgang nach
+[`docs/PRUEFLISTE.md`](PRUEFLISTE.md). Danach die Server-Version mit `server-ausbau` veröffentlichen, nur mit Freigabe.
 
-Nachgeprüft am 2026-12-25: Zentrale noch nicht eingerichtet (0 Benutzer), Image in ghcr.io noch nicht öffentlich, bei Apple kein Xcode-Cloud-Produkt und kein Build. Den ersten Workflow kann nur Xcode anlegen, nicht die Schnittstelle.
+Geprüft für `main` am 2026-12-26: Server 950 Tests grün, keiner übersprungen, mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.5 grün;
+App 869 grün, 2 übersprungen. Das Image in ghcr.io war zuletzt noch nicht öffentlich (Stand 2026-12-25).
 
 **Zweig `server-ausbau` zusammengeführt (2026-12-26, noch nicht veröffentlicht):** 22 Themen am Server (Betreiberseite, Kontoseite, zweite
 verschlüsselte Sicherung, Rückkehr, Umzug, Protokoll …), beschrieben in [`SERVERLAUF.md`](SERVERLAUF.md). Paket entfernt erst ungenutzte
