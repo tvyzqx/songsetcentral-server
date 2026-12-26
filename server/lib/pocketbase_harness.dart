@@ -478,6 +478,7 @@ class PocketBase {
       _binaryPath,
       [
         ...args,
+        '--dev=false',
         // As for `migrate down`: never restart on a hooks change (#1240).
         '--hooksWatch=false',
         ..._without(_flags, ['--publicDir', '--http', '--hooksWatch']),

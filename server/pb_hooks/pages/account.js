@@ -75,7 +75,7 @@
         group_created: "Gruppe angelegt", renamed: `${kind(d)} umbenannt: „${d.from}“ → „${d.to}“`,
         read_keys_on: "Zugang für Webseiten eingeschaltet", read_keys_off: "Zugang für Webseiten ausgeschaltet",
         read_key_created: `Schlüssel „${d.title}“ erstellt`, read_key_revoked: `Schlüssel „${d.title}“ widerrufen`,
-        account_deleted: "Konto gelöscht", exported: "Organisation exportiert",
+        account_deleted: "Konto gelöscht", exported: "Organisation exportiert", imported: "Organisation von einer anderen Zentrale übernommen",
       })[e.action] || e.action,
     },
     en: {
@@ -139,7 +139,7 @@
         group_created: "created the group", renamed: `renamed ${kind(d)} “${d.from}” to “${d.to}”`,
         read_keys_on: "turned on access for websites", read_keys_off: "turned off access for websites",
         read_key_created: `created key “${d.title}”`, read_key_revoked: `revoked key “${d.title}”`,
-        account_deleted: "deleted their account", exported: "exported the organization",
+        account_deleted: "deleted their account", exported: "exported the organization", imported: "took over the organization from another server",
       })[e.action] || e.action,
     },
   };
