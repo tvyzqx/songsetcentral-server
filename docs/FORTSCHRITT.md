@@ -40,12 +40,23 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 
 Nachgeprüft am 2026-12-25: Zentrale noch nicht eingerichtet (0 Benutzer), Image in ghcr.io noch nicht öffentlich, bei Apple kein Xcode-Cloud-Produkt und kein Build. Den ersten Workflow kann nur Xcode anlegen, nicht die Schnittstelle.
 
-**Offener Zweig `server-ausbau`** (andere Sitzung vom 2026-12-26, 22 Themen am Server, noch nicht auf `main`): `docs/SERVERLAUF.md` dort beschreibt das Zusammenführen. Gegen 0.1.5 am 2026-12-26 probeweise verglichen: Konflikte nur in `server/test/golden/rules.txt` und `tool/server-dist/build-bundle.sh` (dort gehört der neue Schritt hinzu, der die `.gz`-Dateien anlegt). Danach voller Lauf und Update-Tests von 0.1.5.
+**Zweig `server-ausbau` zusammengeführt (2026-12-26, noch nicht veröffentlicht):** 22 Themen am Server (Betreiberseite, Kontoseite, zweite
+verschlüsselte Sicherung, Rückkehr, Umzug, Protokoll …), beschrieben in [`SERVERLAUF.md`](SERVERLAUF.md). Paket entfernt erst ungenutzte
+Teile der Web-App, dann entstehen die `.gz`. Lauf für Paket, Image, alle Tests und Updates von jeder Version:
+`/root/arbeit-ssc-neutral/skripte/merge-lauf.sh <version> <name>` (vorher `app-voll.sh`, es nimmt dessen Web-App).
+Vor dem Veröffentlichen: Entscheidungen B bis E in [`PRUEFLISTE-SERVER.md`](PRUEFLISTE-SERVER.md) und die dort genannten Zusätze zur Datenschutzerklärung.
+
+**Xcode Cloud (2026-12-26):** Zwei Ursachen behoben: `cmake` fehlte (für `flutter_soloud`), und Apple verlangte wegen des ungenutzten Pakets
+`add_2_calendar` eine Begründung für den Kalenderzugriff. Außerdem sind Kamera, Mikrofon, Mitteilungen und Bluetooth im Podfile eingeschaltet;
+ohne das hätte iOS jede Anfrage abgelehnt. Ablehnungen von Apple stehen unter `asc builds uploads list --app 6777057339`.
+
+**Alter Zweig `wip/lokal-stand-juni-2026` (App):** bleibt liegen. Live-Rückmeldung beim Singen und Stimmumfang-Verlauf werden später als
+eigenes Thema neu eingebaut (Entscheidung 2026-12-26), nicht zusammengeführt. Alle anderen alten Zweige sind in `main` enthalten.
 
 **Danach, der Reihe nach:**
 
 1. „Passwort vergessen“ auf der Live-Zentrale mit dem eigenen Konto testen. Der Versand ist eingerichtet (eigenes Postfach, Port 465), aber es ging noch keine E-Mail hinaus.
-2. Geänderte Datenschutzerklärung freigeben, **vor den ersten fremden Konten** (Entwürfe `docs/entwuerfe/datenschutz-0.1.3.md`, `-0.1.4.md` und `-0.1.5.md`): Die veröffentlichte Fassung sagt noch, Termine, Umfragen und Anmerkungen blieben auf dem Gerät, und nennt für „Konto löschen“ den Weg per E-Mail.
+2. Erledigt am 2026-12-26: Datenschutzerklärung auf dem Stand 0.1.5 (de/en) veröffentlicht.
 
 Erledigt am 2026-12-25: Datenschutzerklärung (de/en) freigegeben und veröffentlicht, feste Adresse https://t-velope.cc/songsetcentral/privacy/ (leitet nach Browsersprache weiter; Quelle im Homepage-Repo `src/pages/[lang]/songsetcentral/privacy.astro`); 0.1.1 veröffentlicht und live.
 

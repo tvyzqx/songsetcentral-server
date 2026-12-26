@@ -40,6 +40,8 @@ Was nur ein Mensch prüfen oder entscheiden kann, steht in der [Prüfliste](PRUE
 | E-Mail über eine Anmeldung an einem neuen Gerät und „Passwort vergessen“ nur auf Englisch | jetzt Deutsch, Englisch oder beides |
 | `restore` mit dem vollen Namen einer Kopie hätte endlos wiederhergestellt (eigener Fehler, vor dem Pushen auf main gefunden) | behoben und im Test |
 | Ein falscher Zeitplan für die Probe ließ den Server mit einem Absturz enden | jetzt eine klare Meldung |
+| Das Protokoll vermerkte gelöschte Gruppen und geschlossene Organisationen nur nach etwa jedem zweiten Serverstart: PocketBase lädt die Hook-Dateien in zufälliger Reihenfolge, und das Löschen gibt nicht weiter (beim Zusammenführen gefunden) | die Person wird im Löschweg selbst vermerkt; 30 Serverstarts geprüft |
+| Gelöschte Ansagen der Pinnwand ohne Titel im Protokoll | behoben und im Test |
 | Namen gelöschter Konten im neuen Protokoll | werden beim Löschen des Kontos entfernt |
 
 ## Entscheidungen
@@ -66,6 +68,8 @@ Was nur ein Mensch prüfen oder entscheiden kann, steht in der [Prüfliste](PRUE
 | S18 | Traefik-Beispiel ohne Docker-Schnittstelle | wer sie hat, hat Verwalterrechte auf dem Computer |
 
 ## Zusammenführen mit der parallelen Sitzung
+
+**Erledigt am 2026-12-26 mit `main` (0.1.5).** Der folgende Text beschreibt den Stand davor.
 
 Am 2026-12-26 mittags stand `FORTSCHRITT.md` auf `main` auf „in Arbeit“, deshalb liegt alles auf dem Zweig `server-ausbau`.
 Eine Probe mit dem örtlichen Stand der anderen Sitzung (Commit 3f2d732, noch nicht auf GitHub) war mit 938 Tests grün. Nötig war nur:

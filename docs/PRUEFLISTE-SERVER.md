@@ -1,7 +1,7 @@
 # Prüfliste für den Server
 
 Nur was Tests nicht zeigen können oder was du entscheiden musst. Der [Serverlauf](SERVERLAUF.md) nennt, was schon geprüft ist.
-Alles gilt erst, wenn der Zweig `server-ausbau` veröffentlicht und auf https://ssc.t-velope.cc eingespielt ist.
+Der Zweig ist seit dem 2026-12-26 in `main`. Alles gilt erst, wenn die nächste Version veröffentlicht und auf https://ssc.t-velope.cc eingespielt ist.
 
 ## Die 10 wichtigsten Punkte (rund 30 Minuten)
 
@@ -33,7 +33,7 @@ Alles gilt erst, wenn der Zweig `server-ausbau` veröffentlicht und auf https://
 
 **A. Zusammenführen.** Der Zweig ändert nur den Server; ältere Apps arbeiten weiter.
 - [ ] Mit 0.1.5 zusammen veröffentlichen
-- [ ] Als eigene Version direkt danach (**Empfehlung**: so weißt du bei einem Fehler, woher er kommt)
+- [x] Als eigene Version direkt danach (**Empfehlung**: so weißt du bei einem Fehler, woher er kommt)
 
 **B. Wohin geht die zweite Kopie der Sicherungen von ssc.t-velope.cc?**
 - [ ] Nirgends zusätzlich: Der Server wird nachts schon als Ganzes woanders gesichert (**Empfehlung**; `diagnose` zeigt dann weiter eine Warnung)
