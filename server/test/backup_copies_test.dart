@@ -229,6 +229,7 @@ void main() {
         ({'SSC_BACKUP_S3_BUCKET': 'x'}, 'SSC_BACKUP_S3_ENDPOINT is missing'),
         ({'SSC_BACKUP_ENCRYPT': 'vielleicht'}, 'SSC_BACKUP_ENCRYPT'),
         ({'SSC_BACKUP_COPY_KEEP': '0'}, 'SSC_BACKUP_COPY_KEEP'),
+        ({'SSC_BACKUP_TEST_CRON': '99 4 * * 0'}, 'SSC_BACKUP_TEST_CRON "99'),
         (
           {'SSC_BACKUP_TEST_CRON': 'sonntags'},
           'SSC_BACKUP_TEST_CRON "sonntags"',
