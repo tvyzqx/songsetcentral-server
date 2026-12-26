@@ -792,6 +792,99 @@ void main() {
     },
   );
 
+  group('a version made for a set', () {
+    const editors = {'org admin', 'leader', 'planner'};
+
+    Future<Map<String, dynamic>> inSet() async {
+      final r = await post(
+        roles['planner']!,
+        data: {'in_set': true, 'capo': 2, 'edit_policy': 'all'},
+      );
+      r.expectStatus(200);
+      return r.json;
+    }
+
+    for (final role in [
+      'org admin',
+      'leader',
+      'planner',
+      'librarian',
+      'member',
+      'leader of another group',
+      'outsider',
+    ]) {
+      final may = editors.contains(role);
+      test('$role ${may ? 'makes, changes and deletes' : 'only reads'} '
+          'it', () async {
+        final made = await post(roles[role]!, data: {'in_set': true});
+        expect(made.status, may ? 200 : anyOf(400, 403), reason: '$made');
+        final v = await inSet();
+        final changed = await roles[role]!.patch('song_versions', v['id'], {
+          'capo': 3,
+          'transpose': 2,
+          'revision': v['revision'],
+        });
+        expect(changed.status, may ? 200 : anyOf(403, 404));
+        expect((await stored(v['id']))['capo'], may ? 3 : 2);
+        final gone = await roles[role]!.patch('song_versions', v['id'], {
+          'deleted': true,
+        });
+        expect(gone.status, may ? 200 : anyOf(403, 404));
+      });
+    }
+
+    test('is never the default, and does not keep others from it', () async {
+      final g = await BandFixture.create(pb);
+      final song = (await g.createSong(g.admin))['id'];
+      Future<Map<String, dynamic>> add(Map<String, dynamic> data) async {
+        final r = await g.admin.post('song_versions', {
+          'id': uuid(),
+          'band': g.id,
+          'song': song,
+          'name': 'V',
+          ...data,
+        });
+        r.expectStatus(200);
+        return r.json;
+      }
+
+      final set = await add({'in_set': true, 'is_default': true});
+      expect(set['is_default'], isFalse);
+      (await g.admin.patch('song_versions', set['id'], {
+        'is_default': true,
+      })).expectStatus(200);
+      expect((await stored(set['id']))['is_default'], isFalse);
+      expect((await add({}))['is_default'], isTrue);
+    });
+
+    test('stays one, and another version does not become one', () async {
+      final v = await inSet();
+      expect(v['edit_policy'], 'leaders');
+      final other = await version('leaders');
+      for (final (id, to) in [(v['id'], false), (other['id'], true)]) {
+        await f.admin.patch('song_versions', id, {'in_set': to});
+        expect((await stored(id))['in_set'], !to);
+      }
+      // So a planner does not get at the group's other versions this way.
+      (await roles['planner']!.patch('song_versions', other['id'], {
+        'in_set': true,
+        'tempo': 90,
+        'revision': other['revision'],
+      })).expectStatus(403);
+    });
+
+    test('keeps the capo in its history', () async {
+      final v = await inSet();
+      final h = await pb.superuser.list(
+        'song_version_history',
+        filter: 'version = "${v['id']}"',
+      );
+      expect((h.single['data'] as Map)['capo'], 2);
+      final wrong = await post(f.admin, data: {'capo': 12});
+      wrong.expectStatus(400);
+    });
+  });
+
   test('nobody moves a version to another group or song', () async {
     final v = await version('all');
     for (final change in [

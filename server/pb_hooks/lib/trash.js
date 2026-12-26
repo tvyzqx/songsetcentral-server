@@ -130,6 +130,7 @@ function purgeTrash(app) {
       purged++;
     }
   }
+  purged += require(`${__hooks}/lib/versions.js`).purgeUnused(app, cutoff.string());
   return purged;
 }
 

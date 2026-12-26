@@ -20,6 +20,7 @@ const CONTENT = [
   "chordpro",
   "score_file",
   "joined",
+  "capo",
 ];
 const HISTORY_KEEP = 20;
 
@@ -58,11 +59,22 @@ function defaultPolicy(band) {
   );
 }
 
+/// Who may edit the group's sets may also edit the versions made for them.
+function editsSets(app, band, userId) {
+  return require(`${__hooks}/lib/lineup.js`).editsSets(app, band, userId);
+}
+
 /// The person who may change the content of [version] at all: nobody while
 /// it is locked, the leaders, or every member.
 function requireEditor(app, version, band, userId) {
   const policy = version.getString("edit_policy");
   if (policy === "locked") forbidden("locked", "The version is locked.");
+  if (version.getBool("in_set")) {
+    if (!editsSets(app, band, userId)) {
+      forbidden("set_editors_only", "Only who edits the group's sets changes this version.");
+    }
+    return;
+  }
   if (policy !== "all" && !isLeader(app, band, userId)) {
     forbidden("leaders_only", "Only the group's leaders change this version.");
   }
@@ -81,13 +93,19 @@ function checkCreate(e) {
   const band = e.app.findRecordById("bands", record.getString("band"));
   const policy = defaultPolicy(band);
   const leader = isLeader(e.app, band, e.auth.id);
-  if (!leader && policy !== "all") {
+  const inSet = record.getBool("in_set");
+  if (inSet) {
+    if (!editsSets(e.app, band, e.auth.id)) {
+      forbidden("set_editors_only", "Only who edits the group's sets creates versions for them.");
+    }
+  } else if (!leader && policy !== "all") {
     forbidden("leaders_only", "Only the group's leaders create versions.");
   }
   if (record.getBool("deleted")) {
     throw new BadRequestError("A new version cannot be deleted.");
   }
-  if (!leader || record.getString("edit_policy") === "") record.set("edit_policy", policy);
+  if (inSet) record.set("edit_policy", "leaders");
+  else if (!leader || record.getString("edit_policy") === "") record.set("edit_policy", policy);
   record.set("created_by", e.auth.id);
 }
 
@@ -99,6 +117,7 @@ function checkUpdate(e) {
     checkScoreFile(e.app, record);
   }
   if (!isUser(e)) return;
+  record.set("in_set", original.getBool("in_set"));
   const userId = e.auth.id;
   const band = e.app.findRecordById("bands", record.getString("band"));
   // Deleting for good clears the content (trash.js).
@@ -113,7 +132,10 @@ function checkUpdate(e) {
     forbidden("leaders_only", "Only the group's leaders change who may edit.");
   }
   if (deletedChanged) {
-    if (!isLeader(e.app, band, userId)) {
+    const may = original.getBool("in_set")
+      ? editsSets(e.app, band, userId)
+      : isLeader(e.app, band, userId);
+    if (!may) {
       forbidden("leaders_only", "Only the group's leaders delete and restore versions.");
     }
     if (original.getString("edit_policy") === "locked") {
@@ -121,7 +143,9 @@ function checkUpdate(e) {
     }
     if (record.getBool("deleted")) record.set("is_default", false);
   }
-  if (defaultChanged && !deletedChanged) {
+  if (original.getBool("in_set")) {
+    record.set("is_default", false);
+  } else if (defaultChanged && !deletedChanged) {
     if (defaultPolicy(band) !== "all" && !isLeader(e.app, band, userId)) {
       forbidden("leaders_only", "Only the group's leaders choose the default version.");
     }
@@ -166,7 +190,8 @@ function checkFileUpload(e) {
 
 /// The first version of a song in a group is its default.
 function defaultOnCreate(app, record) {
-  if (record.getBool("deleted")) {
+  // The version of a set is played in that set, nowhere else.
+  if (record.getBool("deleted") || record.getBool("in_set")) {
     record.set("is_default", false);
     return;
   }
@@ -179,6 +204,7 @@ function defaultOnCreate(app, record) {
       band: record.getString("band"),
       song: record.getString("song"),
       joined: false,
+      in_set: false,
       deleted: false,
     }),
   );
@@ -207,7 +233,7 @@ function keepOneDefault(app, record) {
 function addHistory(app, record) {
   const data = {};
   for (const f of CONTENT) {
-    if (f === "transpose" || f === "tempo") data[f] = record.getInt(f);
+    if (f === "transpose" || f === "tempo" || f === "capo") data[f] = record.getInt(f);
     else if (f === "joined") data[f] = record.getBool(f);
     else if (f === "sequence") {
       try {
@@ -265,6 +291,31 @@ function purgeOfSong(app, songId) {
   return records.length;
 }
 
+/// Versions of sets that no set names any more (the entry or the whole set is
+/// gone for good) and nobody changed since [cutoff].
+function purgeUnused(app, cutoff) {
+  const records = app.findRecordsByFilter(
+    "song_versions", "in_set = true && purged = false && updated < {:cutoff}", "", 0, 0, { cutoff },
+  );
+  let count = 0;
+  for (const record of records) {
+    const used = app.countRecords(
+      "setlists",
+      $dbx.exp("band = {:band} AND purged = FALSE AND instr(items, {:id}) > 0", {
+        band: record.getString("band"), id: record.id,
+      }),
+    );
+    if (used > 0) continue;
+    record.set("deleted", true);
+    if (record.getString("deleted_at") === "") record.set("deleted_at", new DateTime());
+    record.set("purged", true);
+    clear(record);
+    app.runInTransaction((txApp) => txApp.save(record));
+    count++;
+  }
+  return count;
+}
+
 function clear(record) {
   for (const f of ["chordpro", "notes", "score_file", "sequence_base"]) record.set(f, "");
   record.set("sequence", null);
@@ -303,6 +354,7 @@ module.exports = {
   addHistory,
   purgeContent,
   purgeOfSong,
+  purgeUnused,
   clear,
   sweepFiles,
 };

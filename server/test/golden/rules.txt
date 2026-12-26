@@ -1772,6 +1772,8 @@ fields:
   purged bool
   field_revs json hidden=true maxSize=5000
   joined bool
+  in_set bool
+  capo number max=11 onlyInt=true
 
 ## songs (base)
 

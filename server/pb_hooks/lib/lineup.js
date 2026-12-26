@@ -272,4 +272,4 @@ function lineupEmails(e) {
   return e.json(200, { people: result, contacts: contacts });
 }
 
-module.exports = { validate, substituteSets, lineupEmails };
+module.exports = { editsSets, validate, substituteSets, lineupEmails };

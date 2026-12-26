@@ -70,6 +70,56 @@ void main() {
     expect(at.difference(DateTime.now()).inMinutes.abs(), lessThan(5));
   });
 
+  test('versions of sets go when no set names them any more', () async {
+    final f = await BandFixture.create(pb);
+    final song = await f.createSong(f.admin);
+    Future<String> version({bool inSet = true}) async {
+      final r = await f.admin.post('song_versions', {
+        'id': uuid(),
+        'band': f.id,
+        'song': song['id'],
+        'name': 'Gig',
+        'chordpro': 'text',
+        'in_set': inSet,
+      });
+      r.expectStatus(200);
+      return r.json['id'] as String;
+    }
+
+    final [used, inTrash, unused, fresh] = [
+      for (var i = 0; i < 4; i++) await version(),
+    ];
+    final own = await version(inSet: false);
+    for (final (id, deleted) in [(used, false), (inTrash, true)]) {
+      (await f.admin.post('setlists', {
+        'id': uuid(),
+        'band': f.id,
+        'name': 'Gig',
+        'deleted': deleted,
+        'items': [
+          {'id': uuid(), 'type': 'song', 'song': song['id'], 'version': id},
+        ],
+      })).expectStatus(200);
+    }
+    final r = await Process.run('sqlite3', [
+      '${pb.dataDir}/data.db',
+      "UPDATE song_versions SET updated = '2020-01-01 00:00:00.000Z' WHERE id != '$fresh'",
+    ]);
+    expect(r.exitCode, 0, reason: '${r.stderr}');
+    await purge();
+    expect(
+      {
+        for (final id in [used, inTrash, unused, fresh, own])
+          id: (await pb.superuser.view('song_versions', id)).json['purged'],
+      },
+      {used: false, inTrash: false, unused: true, fresh: false, own: false},
+    );
+    expect(
+      (await pb.superuser.view('song_versions', unused)).json['chordpro'],
+      '',
+    );
+  });
+
   test('clients cannot set purged', () async {
     final f = await BandFixture.create(pb);
     final song = await f.createSong(f.admin);

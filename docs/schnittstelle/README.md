@@ -92,7 +92,7 @@ Generated from the running server with `make api-docs`; do not edit. A test comp
 | `song_reports` | ja | ja | ja | – | id, song, organization, author, category, comment, location, screenshot, status, resolution, resolved_by, resolved_at, revision, updated_by, deleted, purged, created, updated, screenshot_bytes |
 | `song_shares` | ja | ja | ja | – | id, organization, song, band, all_groups, revision, updated_by, deleted, created, updated |
 | `song_version_history` | ja | – | – | – | id, version, revision, data, changed_by, created |
-| `song_versions` | ja | ja | ja | – | id, band, song, name, song_key, transpose, tempo, time_signature, style, sequence, sequence_base, notes, chordpro, score_file, edit_policy, is_default, created_by, revision, updated_by, deleted, created, updated, deleted_at, purged, joined |
+| `song_versions` | ja | ja | ja | – | id, band, song, name, song_key, transpose, tempo, time_signature, style, sequence, sequence_base, notes, chordpro, score_file, edit_policy, is_default, created_by, revision, updated_by, deleted, created, updated, deleted_at, purged, joined, in_set, capo |
 | `songs` | ja | ja | ja | – | id, organization, title, chordpro, revision, updated_by, deleted, created, updated, created_by, deleted_at, purged, work_id, language, content_revision, review_state, review_reason, reviewed_by, reviewed_at, version_label, meta |
 | `stage_sessions` | ja | ja | ja | – | id, band, leader, song, set, item, place, active, step, created, updated |
 | `user_settings` | ja | ja | ja | – | id, user, data, revision, updated_by, deleted, created, updated |
