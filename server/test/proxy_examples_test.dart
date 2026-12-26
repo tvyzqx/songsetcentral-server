@@ -145,23 +145,16 @@ void main() {
       expect(r.statusCode, inInclusiveRange(301, 308));
       expect(r.headers.value('location'), startsWith('https://$_domain'));
 
-      // 10 MB arrive: the server answers itself (404, no token), no proxy 413.
-      // It may answer before everything is sent, and the connection then ends
-      // while this side still writes; ask again until the answer is seen.
-      var big = (0, '');
-      for (var i = 0; i < 10 && big.$1 == 0; i++) {
-        try {
-          big = await send(
-            'POST',
-            '/api/ssc/diagnose/echo',
-            body: List.filled(10 << 20, 120),
-          );
-        } on IOException {
-          // Cut off while writing.
-        }
-      }
-      expect(big.$1, 404);
-      expect(big.$2, contains("wasn't found"));
+      // 10 MB arrive: the server reads them and answers itself that this is
+      // no mail address; a proxy would say 413. (An address that answers
+      // without reading would cut the connection while this side writes.)
+      final big = await send(
+        'POST',
+        '/api/collections/users/request-password-reset',
+        body: jsonEncode({'email': 'x' * (10 << 20)}),
+      );
+      expect(big.$1, 400, reason: big.$2);
+      expect(big.$2, contains('"email"'));
 
       // Realtime says something at once, although the answer never ends.
       final line = await (await http.getUrl(
