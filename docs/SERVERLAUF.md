@@ -25,7 +25,7 @@ Was nur ein Mensch prüfen oder entscheiden kann, steht in der [Prüfliste](PRUE
 | 18 | Zufallstest | fertig | `sync_fuzz_test.dart`: 3 Startwerte im normalen Lauf, 10 weitere mit je 100 Schritten einzeln |
 | 19 | Beschreibung der Schnittstelle | fertig | [`docs/schnittstelle`](schnittstelle/README.md), `api_description_test.dart`; neu erzeugen mit `make api-docs` |
 | 20 | Verbesserungen von setDING | nichts zu tun | Übernommen wurde Commit 8a9b01b2 vom 24.12.2026. Am 26.12. ist das der neueste Stand dort |
-| 21 | Dauer der Testläufe | fertig | Start eines Testservers 0,35 s statt 1,4 s |
+| 21 | Dauer der Testläufe | fertig | Voller Lauf mit zwei Testdateien gleichzeitig: 3:29 statt 6:05 Minuten, obwohl es 938 statt 869 Tests sind (Stand mit der parallelen Sitzung zusammen). Leere Datenbank und billigerer Passwort-Hash nur im Test |
 | 22 | Anleitungen | fertig | Betrieb, Umzug, Notfall neu, Installation angepasst, de/en, mit Bildern; Links geprüft |
 
 ## Beim Prüfen gefunden und behoben
@@ -35,6 +35,8 @@ Was nur ein Mensch prüfen oder entscheiden kann, steht in der [Prüfliste](PRUE
 | **Nach dem Zurückspielen einer Sicherung zählte die Zentrale beim alten Stand weiter** | Geräte, die schon weiter waren, hätten neue Änderungen still übersprungen. Jetzt holen alle Geräte die Daten einmal neu, auch nach `rollback` auf 0.1.4 |
 | Eine Änderung an Tabellen in der PocketBase-Verwaltung schreibt eine Datei in den Programmordner | im nur lesbaren Image ein Fehler, sonst eine Datei, die das nächste Update vergisst; jetzt abgeschaltet (`--automigrate=false`) |
 | E-Mail über eine Anmeldung an einem neuen Gerät und „Passwort vergessen“ nur auf Englisch | jetzt Deutsch, Englisch oder beides |
+| `restore` mit dem vollen Namen einer Kopie hätte endlos wiederhergestellt (eigener Fehler, vor dem Pushen auf main gefunden) | behoben und im Test |
+| Ein falscher Zeitplan für die Probe ließ den Server mit einem Absturz enden | jetzt eine klare Meldung |
 | Namen gelöschter Konten im neuen Protokoll | werden beim Löschen des Kontos entfernt |
 
 ## Entscheidungen
@@ -59,6 +61,18 @@ Was nur ein Mensch prüfen oder entscheiden kann, steht in der [Prüfliste](PRUE
 | S16 | Freier Platz im Container nur über eine Schreibprobe mit 64 MB | im Image gibt es kein Programm, das ihn nennt |
 | S17 | Aus dem Paket entfernt: Teile der Web-App, die sie nie lädt (andere Zeichenwege, Fehlersuchdaten) | 20 MB; die Liste der genutzten steht in `flutter_bootstrap.js`, nur dann wird entfernt |
 | S18 | Traefik-Beispiel ohne Docker-Schnittstelle | wer sie hat, hat Verwalterrechte auf dem Computer |
+
+## Zusammenführen mit der parallelen Sitzung
+
+Am 2026-12-26 mittags stand `FORTSCHRITT.md` auf `main` auf „in Arbeit“, deshalb liegt alles auf dem Zweig `server-ausbau`.
+Eine Probe mit dem örtlichen Stand der anderen Sitzung (Commit 3f2d732, noch nicht auf GitHub) war mit 938 Tests grün. Nötig war nur:
+
+1. `git merge origin/main`; Konflikt in `server/test/golden/rules.txt`: eine Seite nehmen, dann `make rules-golden` und den Unterschied lesen.
+2. In `server/test/api_description_test.dart` die neuen Adressen beschreiben (`GET`, `POST`, `DELETE /api/ssc/calendar-link`, `GET /calendar/{file}`), dann `make api-docs`.
+3. Voller Lauf, dazu die Tests mit Images (`skripte/paket.sh`, `skripte/updates.sh`).
+
+Speicher je Gruppe, Protokoll und Umzug kennen Aufnahmen (`song_media`) und Pinnwand (`posts`) schon; Kalender-Adressen und
+gemeinsames Blättern ziehen absichtlich nicht mit um.
 
 ## Migrationen
 

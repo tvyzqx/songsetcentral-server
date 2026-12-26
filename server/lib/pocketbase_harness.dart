@@ -183,7 +183,8 @@ class PocketBase {
           ).listSync().whereType<File>().toList()
           ..sort((a, b) => a.path.compareTo(b.path));
     final hash = sha256.convert([
-      ...utf8.encode('$binary ${File(binary).lengthSync()}'),
+      // The number changes with what is prepared below.
+      ...utf8.encode('2 $binary ${File(binary).lengthSync()}'),
       for (final f in migrations) ...[
         ...utf8.encode(f.uri.pathSegments.last),
         ...f.readAsBytesSync(),

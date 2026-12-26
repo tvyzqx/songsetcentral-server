@@ -152,6 +152,8 @@ function checkConfiguration() {
   console.log(`Personal PDFs per person and organization: ${personalText}`);
   require(`${__hooks}/lib/limits.js`).checkConfiguration();
   // Wrong settings for the second copy show at the start, not at night.
+  const wrongCron = $app.store().get("sscWrongTrialCron");
+  if (wrongCron) throw new Error(`SSC_BACKUP_TEST_CRON "${wrongCron}" is not a valid cron expression.`);
   const copies = require(`${__hooks}/lib/backup_copies.js`);
   require(`${__hooks}/lib/audit.js`).days();
   copies.encrypts();

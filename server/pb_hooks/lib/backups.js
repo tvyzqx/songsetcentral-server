@@ -85,7 +85,12 @@ function created(app, name) {
   const revisions = require(`${__hooks}/lib/revisions.js`);
   // Not for a database that has no table for it yet (before an update).
   if (!require(`${__hooks}/lib/state.js`).ready(app)) return;
-  revisions.renew(app);
+  try {
+    revisions.renew(app);
+  } catch (err) {
+    // The backup is made; only this note about it does not fit any more.
+    console.error(`The mark of the data was not renewed: ${err}`);
+  }
   require(`${__hooks}/lib/backup_copies.js`).copy(app, name);
 }
 
@@ -93,7 +98,8 @@ function created(app, name) {
 /// files in place and starts the same command again; the marker tells that
 /// second run that the work is done.
 function restore(app, name) {
-  const file = fileName(name);
+  // What was asked for; the second run gets the same words.
+  const wanted = fileName(name);
   const marker = `${app.dataDir()}/backups/.restored`;
   let done = "";
   try {
@@ -101,19 +107,19 @@ function restore(app, name) {
   } catch (_) {
     done = "";
   }
-  if (done === file) {
+  if (done === wanted) {
     $os.remove(marker);
     require(`${__hooks}/lib/revisions.js`).restored(app);
-    return `restored: ${file}`;
+    return `restored: ${wanted}`;
   }
+  let file = wanted;
   try {
     $os.stat(`${app.dataDir()}/backups/${file}`);
   } catch (_) {
-    const found = require(`${__hooks}/lib/backup_copies.js`).fetch(app, String(name));
-    if (!found) throw new Error(`There is no backup ${file} in ${app.dataDir()}/backups.`);
-    if (found !== file) return restore(app, found);
+    file = require(`${__hooks}/lib/backup_copies.js`).fetch(app, String(name));
+    if (!file) throw new Error(`There is no backup ${wanted} in ${app.dataDir()}/backups.`);
   }
-  $os.writeFile(marker, file, 0o600);
+  $os.writeFile(marker, wanted, 0o600);
   try {
     app.restoreBackup(new Context(), file);
   } catch (err) {

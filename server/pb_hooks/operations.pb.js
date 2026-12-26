@@ -147,11 +147,16 @@ cronAdd("ssc_backup_copy_retry", "*/10 * * * *", () => {
   // SSC_BACKUP_TEST_CRON, Sundays at 04:41 by default.
   const raw = ($os.getenv("SSC_BACKUP_TEST_CRON") || "").trim();
   if (raw !== "off") {
-    cronAdd("ssc_trial_restore", raw || "41 4 * * 0", () => {
-      // A server without a single backup has nothing to try.
-      if (require(`${__hooks}/lib/backups.js`).list($app).length === 0) return;
-      require(`${__hooks}/lib/trial.js`).run($app);
-    });
+    try {
+      cronAdd("ssc_trial_restore", raw || "41 4 * * 0", () => {
+        // A server without a single backup has nothing to try.
+        if (require(`${__hooks}/lib/backups.js`).list($app).length === 0) return;
+        require(`${__hooks}/lib/trial.js`).run($app);
+      });
+    } catch (_) {
+      // Said clearly at the start (lib/operations.js), not as a crash here.
+      $app.store().set("sscWrongTrialCron", raw);
+    }
   }
 }
 

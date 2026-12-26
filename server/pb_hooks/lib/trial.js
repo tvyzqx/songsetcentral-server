@@ -7,12 +7,6 @@
 
 const STATE = "trial_restore";
 const DIR = ".trial";
-const DEFAULT_CRON = "41 4 * * 0";
-
-function cron() {
-  const raw = ($os.getenv("SSC_BACKUP_TEST_CRON") || "").trim();
-  return raw === "" ? DEFAULT_CRON : raw === "off" ? "" : raw;
-}
 
 /// The value of a flag this process was started with, or [fallback].
 function flag(name, fallback) {
@@ -128,4 +122,4 @@ function run(app, name) {
   return result;
 }
 
-module.exports = { STATE, cron, run };
+module.exports = { STATE, run };

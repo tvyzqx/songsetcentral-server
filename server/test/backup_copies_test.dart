@@ -160,7 +160,8 @@ void main() {
         expect(set.exitCode, 0, reason: '${set.stderr}');
         final r = await other.command([
           'restore',
-          'auto_20260103_030000',
+          // The copy's own name, as `backups` and the folder show it.
+          copies[1],
         ], environment: otherEnv);
         expect(r.exitCode, 0, reason: '${r.stdout}${r.stderr}');
         expect('${r.stdout}', contains('restored:'));
@@ -228,6 +229,10 @@ void main() {
         ({'SSC_BACKUP_S3_BUCKET': 'x'}, 'SSC_BACKUP_S3_ENDPOINT is missing'),
         ({'SSC_BACKUP_ENCRYPT': 'vielleicht'}, 'SSC_BACKUP_ENCRYPT'),
         ({'SSC_BACKUP_COPY_KEEP': '0'}, 'SSC_BACKUP_COPY_KEEP'),
+        (
+          {'SSC_BACKUP_TEST_CRON': 'sonntags'},
+          'SSC_BACKUP_TEST_CRON "sonntags"',
+        ),
       ]) {
         await expectLater(
           PocketBase.start(environment: env),
