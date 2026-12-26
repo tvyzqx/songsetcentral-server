@@ -8,11 +8,11 @@ Alles gilt erst, wenn der Zweig `server-ausbau` veröffentlicht und auf https://
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|
 | 1 | Nach dem Update die App auf iPhone und iPad öffnen | Alles ist da, der Abgleich läuft, nichts ist doppelt | |
-| 2 | Betreiberzugang anlegen (Befehl `superuser upsert`, Passwort in Vaultwarden) und `/operator` öffnen | Seite zeigt Version, Sicherung, Platz; keine Namen oder Titel | |
+| 2 | Betreiberzugang anlegen (Befehl `superuser upsert`, Passwort in den Passwortspeicher) und `/operator` öffnen | Seite zeigt Version, Sicherung, Platz; keine Namen oder Titel | |
 | 3 | Dort „Jetzt prüfen“ | Keine Fehler. Cloudflare steht davor: Proxy, große Dateien und Echtzeit müssen „in Ordnung“ sein | |
 | 4 | Dort „Testmail an mich“, danach in der App „Passwort vergessen“ mit deinem Konto | Beide Mails kommen an, nicht im Spam, sehen auf dem iPhone gut aus, hell und dunkel | |
 | 5 | Zweite Kopie einrichten (Entscheidung B) und „Jetzt sichern“ | „Zweite Kopie“ ist grün | |
-| 6 | Schlüssel mit `backup-key` anzeigen und in Vaultwarden legen | Ohne ihn sind die Kopien wertlos | |
+| 6 | Schlüssel mit `backup-key` anzeigen und im Passwortspeicher ablegen | Ohne ihn sind die Kopien wertlos | |
 | 7 | „Wiederherstellung proben“ | „Gelungen“ mit der richtigen Zahl an Konten und Stücken | |
 | 8 | `/account` auf dem iPhone: anmelden, Daten herunterladen, ZIP öffnen | ZIP öffnet sich in „Dateien“, Inhalt ist verständlich | |
 | 9 | „Überall abmelden“ | App meldet auf jedem Gerät, dass man sich neu anmelden muss; nichts geht verloren | |
@@ -36,9 +36,9 @@ Alles gilt erst, wenn der Zweig `server-ausbau` veröffentlicht und auf https://
 - [ ] Als eigene Version direkt danach (**Empfehlung**: so weißt du bei einem Fehler, woher er kommt)
 
 **B. Wohin geht die zweite Kopie der Sicherungen von ssc.t-velope.cc?**
-- [ ] Nirgends zusätzlich: restic sichert den VPS schon nachts zur Storage Box (**Empfehlung**, dann zeigt `diagnose` weiter eine Warnung)
-- [ ] Ordner auf dem Heimserver über Tailscale
-- [ ] S3-Speicher bei Hetzner (kostet extra)
+- [ ] Nirgends zusätzlich: Der Server wird nachts schon als Ganzes woanders gesichert (**Empfehlung**; `diagnose` zeigt dann weiter eine Warnung)
+- [ ] Ordner auf einem zweiten eigenen Server
+- [ ] Online-Speicher (S3), kostet meist extra
 
 **C. Protokoll für Admins: wie lange?**
 - [ ] 90 Tage (**Empfehlung**, so eingestellt)
