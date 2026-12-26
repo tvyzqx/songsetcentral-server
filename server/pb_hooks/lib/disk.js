@@ -73,7 +73,7 @@ function usage(app) {
     database: ["data.db", "data.db-wal", "auxiliary.db", "auxiliary.db-wal"].reduce((n, f) => n + sizeOf(`${dir}/${f}`), 0),
     files:
       sum("attachments", "size_bytes") + sum("personal_attachments", "size_bytes") +
-      sum("version_files", "size_bytes") + sum("song_reports", "screenshot_bytes"),
+      sum("version_files", "size_bytes") + sum("song_media", "size_bytes") + sum("song_reports", "screenshot_bytes"),
     backups,
     free: free(dir),
   };

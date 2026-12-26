@@ -7,7 +7,7 @@ onRecordCreateRequest((e) => require(`${__hooks}/lib/audit.js`).during(e, () => 
   "memberships", "org_memberships", "bands");
 onRecordUpdateRequest((e) => require(`${__hooks}/lib/audit.js`).during(e, () => e.next()),
   "memberships", "org_memberships", "bands", "organizations", "invites", "songs", "setlists", "attachments",
-  "song_versions", "events", "rehearsals", "polls");
+  "song_versions", "events", "rehearsals", "polls", "posts", "song_media");
 onRecordDeleteRequest((e) => require(`${__hooks}/lib/audit.js`).during(e, () => e.next()), "bands", "organizations");
 
 onRecordCreateExecute((e) => {
@@ -30,7 +30,7 @@ onRecordUpdateExecute((e) => {
   const before = e.record.original();
   e.next();
   require(`${__hooks}/lib/audit.js`).trashed(e.app, e.record, before);
-}, "bands", "organizations", "songs", "setlists", "attachments", "song_versions", "events", "rehearsals", "polls");
+}, "bands", "organizations", "songs", "setlists", "attachments", "song_versions", "events", "rehearsals", "polls", "posts", "song_media");
 
 onRecordUpdateExecute((e) => {
   const before = e.record.original();

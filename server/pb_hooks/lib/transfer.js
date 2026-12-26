@@ -16,7 +16,7 @@
 
 const FORMAT = 1;
 const PAGE = 200;
-const SKIP = ["users", "invites", "read_keys", "audit_log", "org_requests"];
+const SKIP = ["users", "invites", "read_keys", "audit_log", "org_requests", "calendar_links", "stage_sessions"];
 // Belongs to a person, but is part of what the group does.
 const SHARED = ["org_memberships", "memberships", "event_replies", "poll_answers"];
 

@@ -216,8 +216,11 @@ function storageOfGroups(e) {
     e.app.db().newQuery(sql).bind({ org: orgId, ...(bind || {}) }).one(row);
     return { bytes: Number(row.bytes), n: Number(row.n) };
   };
+  // Files of songs: scores, and recordings where the server has them.
+  const kinds = ["attachments", "song_media"].filter((name) => hasCollection(e.app, name));
+  const stored = kinds.map((name) => `SELECT song, size_bytes FROM ${name} WHERE deleted = FALSE AND file != ''`).join(" UNION ALL ");
   const files = "SELECT COALESCE(SUM(a.size_bytes), 0) AS bytes, COUNT(DISTINCT s.id) AS n FROM songs s " +
-    "LEFT JOIN attachments a ON a.song = s.id AND a.deleted = FALSE AND a.file != '' " +
+    `LEFT JOIN (${stored}) a ON a.song = s.id ` +
     "WHERE s.organization = {:org} AND s.deleted = FALSE AND ";
   const versions = "SELECT COALESCE(SUM(f.size_bytes), 0) AS bytes, COUNT(*) AS n FROM version_files f " +
     "JOIN song_versions v ON v.id = f.version WHERE f.organization = {:org} AND v.band = {:band}";

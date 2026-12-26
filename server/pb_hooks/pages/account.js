@@ -4,8 +4,8 @@
   const me = SSC.session("users");
 
   const KINDS = {
-    de: { songs: "Stück", setlists: "Setliste", attachments: "Datei", song_versions: "Fassung", events: "Termin", rehearsals: "Probe", polls: "Umfrage", bands: "Gruppe", organizations: "Organisation" },
-    en: { songs: "song", setlists: "set", attachments: "file", song_versions: "version", events: "date", rehearsals: "rehearsal", polls: "poll", bands: "group", organizations: "organization" },
+    de: { songs: "Stück", setlists: "Setliste", attachments: "Datei", song_versions: "Fassung", events: "Termin", rehearsals: "Probe", polls: "Umfrage", posts: "Beitrag", song_media: "Aufnahme oder Link", bands: "Gruppe", organizations: "Organisation" },
+    en: { songs: "song", setlists: "set", attachments: "file", song_versions: "version", events: "date", rehearsals: "rehearsal", polls: "poll", posts: "post", song_media: "recording or link", bands: "group", organizations: "organization" },
   };
   const ROLES = {
     de: { admin: "Leitung", librarian: "Bibliothek", planner: "Planung", member: "Mitglied" },
