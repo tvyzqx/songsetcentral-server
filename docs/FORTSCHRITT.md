@@ -1,8 +1,10 @@
 # Fortschritt
 
-**Status: in Arbeit seit 2026-12-27 21:04** (Gleiche Lieder, Teil 1 von 4: [Konzept](GLEICHE-LIEDER.md))
+**Status: frei** (2026-12-27: 0.1.9 live, TestFlight-Build 9 angenommen; auf `main` liegt mehr, noch nicht veröffentlicht)
 
-**Auf `main`, noch nicht veröffentlicht (2026-12-27, gedacht als 0.1.10):** App a62759c. Thomas gibt die Veröffentlichung später frei.
+**Auf `main`, noch nicht veröffentlicht (2026-12-27, gedacht als 0.1.10):** App 15479e6, 936 Tests grün, 2 übersprungen. Thomas gibt die Veröffentlichung später frei. Der Serverlauf mit Paket, Image und Updates fehlt für diesen Stand noch.
+
+- **Gleiche Lieder, Teil 1 und 2 von 4** ([Konzept](GLEICHE-LIEDER.md)): Warnung beim Weitergeben (`same_song_test.dart`, `set_versions_test.dart`, `versions_sync_test.dart`); beim Verlassen einer Gruppe Kopien wählen, beim Bearbeiten vormerken (`leave_group_test.dart` gegen echte Zentrale, `keep_copies_test.dart`, Browser zu zweit mit `b_verlassen.js`). Kopien und Vormerkungen gelten nur auf dem Gerät, auf dem man verlässt. Offen: Teil 3 Bündeln mit Abzeichen, Teil 4 Zusammenlegen.
 
 - **Setliste nachträglich einer Gruppe geben,** verschoben oder kopiert, die App fragt jedes Mal (Wahl von Thomas). Songs, die der Gruppe fehlen, gehen mit; was jemand nicht weitergeben darf, wird vorher genannt. Geprüft: `versions_sync_test.dart` mit zwei Geräten gegen echte Zentrale, `set_versions_test.dart` mit Dialog und Rechten. App 930 grün, 2 übersprungen. Nicht geprüft: Browser, iPhone, Serverlauf mit diesem Stand.
 - Falle: `ref.read(streamProvider.future)` steht still, wenn niemand zuhört; siehe `_now` in `give_set_dialog.dart`.

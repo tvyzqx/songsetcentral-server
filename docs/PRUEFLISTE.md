@@ -36,6 +36,14 @@ Dazu kamen neun Wünsche. Sie sind gebaut und in TestFlight-Build 9. Am iPhone b
 | H5 | Üben → „Stimmumfang“ einsingen | Tiefster und höchster Ton stimmen (am Klavier prüfen), ein Knarren zählt nicht mit | |
 | H6 | Danach einen zu hohen Song öffnen, nur deine Stimme zeigen | Hinweis „… zu hoch für dich“, „Umstellen“ verschiebt sinnvoll | |
 
+## I. Gruppen und gleiche Songs (ab dem nächsten Build)
+
+| Nr. | Tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| I1 | Setliste „Nur für mich“ → Menü → „Einer Gruppe geben“, einmal verschieben, einmal kopieren | Beim anderen kommt sie mit Tonart, Kapo und Ansagen an | |
+| I2 | Song weitergeben, den die Gruppe schon hat | Eine verständliche Frage; „Vorhandenen nehmen“ gibt nichts doppelt | |
+| I3 | Mit einem Testkonto: Song vormerken, Gruppe verlassen, einen weiteren ankreuzen | Beide bleiben mit Noten und Dateien, der Rest ist weg | |
+
 ## Die 15 wichtigsten Punkte (rund 45 Minuten)
 
 | Nr. | Kurz | Punkt |
