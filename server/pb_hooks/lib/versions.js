@@ -198,6 +198,9 @@ function defaultOnCreate(app, record) {
   if (record.getBool("is_default")) return;
   // Text and notes joined are shown beside the song, not instead of it.
   if (record.getBool("joined")) return;
+  // In a private library a version is one of the person's own, to choose.
+  const band = app.findRecordById("bands", record.getString("band"));
+  if (app.findRecordById("organizations", band.getString("organization")).getBool("personal")) return;
   const others = app.countRecords(
     "song_versions",
     $dbx.hashExp({

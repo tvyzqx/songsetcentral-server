@@ -96,6 +96,15 @@ void main() {
     final mine = await start(f.member);
     final made = await song(f.member, mine);
     made.expectStatus(200);
+    // A version is one to choose, it does not replace the song.
+    final version = await f.member.post('song_versions', {
+      'id': uuid(),
+      'band': mine['band'],
+      'song': made.json['id'],
+      'name': 'Tief',
+    });
+    version.expectStatus(200);
+    expect(version.json['is_default'], isFalse);
     for (final other in [f.admin, f.outsider]) {
       expect(
         (await other.view(
