@@ -16,6 +16,9 @@ Generated from the running server with `make api-docs`; do not edit. A test comp
 |---|---|---|---|
 | GET | `/api/ssc/config` | alle / everybody | Facts about the server the app needs before signing in: version, registration, links. |
 | POST | `/api/ssc/setup` | alle / everybody | Sets up an empty server, once, with the one-time code from its log. |
+| GET | `/api/ssc/private-library` | angemeldet / signed in | Whether the person may have a private library, and theirs: organization, group, space, and until when it can still be read. |
+| POST | `/api/ssc/private-library` | angemeldet / signed in | Starts the person's private library, or answers with the one that is there. |
+| DELETE | `/api/ssc/private-library` | angemeldet / signed in | Deletes the person's private library from the server for good. |
 | POST | `/api/ssc/invites` | angemeldet / signed in | Creates an invitation link (organization admins; group leaders for their group). `days` 1–90 (7), `max_uses` 1–1000 (no limit). |
 | GET | `/api/ssc/invites/{id}/link` | angemeldet / signed in | Shows an active link again to those who manage it. |
 | GET | `/api/ssc/invites/{token}` | alle / everybody | Whom an invitation leads to, and its state: valid, expired, revoked, used. |
@@ -40,7 +43,7 @@ Generated from the running server with `make api-docs`; do not edit. A test comp
 | POST | `/api/ssc/read-keys/{id}/revoke` | angemeldet / signed in | Ends a key for good. |
 | GET | `/api/ssc/read/{what}` | alle / everybody | `events`, `setlists` or `songs` of a group as JSON, with a key in the header `X-SSC-Key`. At most 60 requests a minute per key. |
 | GET | `/api/ssc/operator/status` | Betreiber / operator | Version, disk space, backups, mail and errors; no names or contents. |
-| POST | `/api/ssc/operator/{action}` | Betreiber / operator | `backup`, `trial-restore`, `diagnose` or `test-mail`. |
+| POST | `/api/ssc/operator/{action}` | Betreiber / operator | `backup`, `trial-restore`, `diagnose`, `test-mail` or `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: "delete" removes those no longer allowed). |
 | POST | `/api/ssc/diagnose/echo` | alle / everybody | Only for the running check itself; 404 for everybody else. |
 | POST | `/api/ssc/trash/purge` | Betreiber / operator | Empties the trash now, or one deleted group or closed organization. |
 | GET | `/invite/{token}` | alle / everybody | Page of an invitation link. |
@@ -68,7 +71,7 @@ Generated from the running server with `make api-docs`; do not edit. A test comp
 | `annotations` | ja | ja | ja | – | id, user, song, attachment, data, revision, updated_by, deleted, created, updated |
 | `attachments` | ja | ja | ja | – | id, organization, song, name, file, pages, size_bytes, revision, updated_by, deleted, created, updated, deleted_at, purged, kind, sha256 |
 | `audit_log` | ja | – | – | – | id, organization, action, actor, actor_name, person, person_name, band_name, details, created |
-| `bands` | ja | ja | ja | ja | id, name, revision, updated_by, deleted, created, updated, organization, deleted_at, purged, stale_after_months, kind, version_policy |
+| `bands` | ja | ja | ja | ja | id, name, revision, updated_by, deleted, created, updated, organization, deleted_at, purged, stale_after_months, kind, version_policy, leave_copies, share_notice |
 | `calendar_links` | – | – | – | – | id, user, lang, created, updated |
 | `contacts` | ja | ja | ja | – | id, organization, first_name, last_name, nickname, linked_user, created_by, revision, updated_by, deleted, deleted_at, created, updated |
 | `event_replies` | ja | ja | ja | – | id, band, user, event, rehearsal, status, note, revision, updated_by, deleted, created, updated |
@@ -78,7 +81,7 @@ Generated from the running server with `make api-docs`; do not edit. A test comp
 | `memberships` | ja | ja | ja | – | id, user, band, role, revision, updated_by, deleted, created, updated |
 | `org_memberships` | ja | – | ja | – | id, user, organization, role, revision, updated_by, deleted, created, updated, invite |
 | `org_requests` | – | – | – | – | id, name, note, user, requester_name, email, locale, status, reason, token_hash, requested_at, decided_at, created, updated |
-| `organizations` | ja | ja | ja | ja | id, name, revision, updated_by, deleted, created, updated, deleted_at, purged, storage_limit_mb, read_keys |
+| `organizations` | ja | ja | ja | ja | id, name, revision, updated_by, deleted, created, updated, deleted_at, purged, storage_limit_mb, read_keys, private_libraries, personal, owner, private_until |
 | `overlays` | ja | ja | ja | – | id, user, song, data, revision, updated_by, deleted, created, updated, midi, midi_programs |
 | `personal_attachments` | ja | ja | ja | – | id, user, song, organization, name, file, pages, size_bytes, revision, updated_by, deleted, deleted_at, purged, created, updated |
 | `poll_answers` | ja | ja | ja | – | id, band, user, poll, answers, revision, updated_by, deleted, created, updated |

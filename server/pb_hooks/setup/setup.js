@@ -23,6 +23,10 @@
       addressTitle: "4. Adresse der Zentrale",
       address: "Adresse",
       addressHint: "Damit beginnen alle Einladungslinks. Meistens stimmt sie schon.",
+      privateTitle: "5. Private Bibliotheken",
+      privateLabel: "Wer darf eigene Stücke über diese Zentrale abgleichen?",
+      privateOff: "Niemand", privateOn: "Jede Person mit Konto", privateOrganizations: "Jede Organisation entscheidet für ihre Mitglieder",
+      privateHint: "Eine private Bibliothek bringt die eigenen Stücke auf alle Geräte einer Person. Andere sehen sie nicht. Du kannst das später unter /operator ändern.",
       warnLocal: "Diese Adresse funktioniert nur auf diesem Computer. Trage hier die Adresse ein, unter der andere Geräte ihn erreichen, zum Beispiel http://192.168.1.20:8090.",
       warnHttp: "Ohne https kann im selben WLAN jemand mitlesen. Für zu Hause ist das vertretbar. Aus dem Internet darf die Zentrale so nicht erreichbar sein.",
       submit: "Zentrale einrichten",
@@ -71,6 +75,10 @@
       addressTitle: "4. Address of the server",
       address: "Address",
       addressHint: "All invitation links start with it. It is usually right already.",
+      privateTitle: "5. Private libraries",
+      privateLabel: "Who may sync their own songs through this server?",
+      privateOff: "Nobody", privateOn: "Everybody with an account", privateOrganizations: "Each organization decides for its members",
+      privateHint: "A private library brings a person's own songs to all their devices. Nobody else sees them. You can change this later at /operator.",
       warnLocal: "This address only works on this computer. Enter the address other devices reach it at, for example http://192.168.1.20:8090.",
       warnHttp: "Without https, somebody in the same Wi-Fi can read along. That is acceptable at home. The server must not be reachable from the internet like this.",
       submit: "Set up the server",
@@ -170,7 +178,7 @@
     event.preventDefault();
     failure = "";
     for (const name of FIELDS) $(name).removeAttribute("aria-invalid");
-    const body = { kind: $("kind").value };
+    const body = { kind: $("kind").value, private_libraries: $("private_libraries").value };
     for (const name of FIELDS) {
       body[name] = name === "password" ? $(name).value : $(name).value.trim();
       if (!body[name]) return fail("blank", name);

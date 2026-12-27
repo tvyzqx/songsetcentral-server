@@ -25,6 +25,25 @@ The access is separate from your SongSetCentral account. Create it once:
 
 It also opens the administration of the database. Use a long password and keep it to yourself.
 
+## Private libraries
+
+With one, a person syncs their own songs between their devices. Nobody else sees them, not even the admins of their
+organizations. They are not encrypted: whoever runs the database can technically look inside.
+
+On the operator's page you choose who may have one:
+
+| Choice | What it does |
+|---|---|
+| Nobody (default) | no private libraries |
+| Everybody with an account | everybody can turn it on for themselves |
+| Each organization decides | the admins allow it for their members in the app, it is off at first. One organization that allows it is enough |
+
+It is always the person who turns it on. You set the space per person, 1 GB by default.
+
+When nobody allows it any more, the library can be read and synced to devices for 30 more days, then the server deletes it.
+Everything stays on the devices. **Delete now** does not wait for that. Older backups of the server still contain the songs
+until they are deleted themselves.
+
 ## Finding out what is wrong
 
 **Check now** on the operator's page or the command `diagnose` looks at the address, https, proxy, large files, realtime,

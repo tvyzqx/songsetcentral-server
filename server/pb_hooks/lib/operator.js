@@ -92,12 +92,13 @@ function status(e) {
     now: new Date().toISOString(),
     address: lib("invites").baseUrl(app),
     counts: {
-      organizations: count(app, "organizations", "deleted = FALSE"),
-      groups: count(app, "bands", "deleted = FALSE"),
+      organizations: count(app, "organizations", "deleted = FALSE AND personal = FALSE"),
+      groups: count(app, "bands", "deleted = FALSE AND organization NOT IN (SELECT id FROM organizations WHERE personal = TRUE)"),
       accounts: count(app, "users"),
       songs: count(app, "songs", "deleted = FALSE"),
     },
     disk: lib("disk").usage(app),
+    privateLibraries: lib("private").numbers(app),
     backups: {
       cron, keep,
       list: lib("backups").list(app).slice(0, 50),
@@ -132,6 +133,18 @@ function act(e) {
   }
   if (action === "diagnose") {
     return e.json(200, { checks: require(`${__hooks}/lib/diagnose.js`).run(app, langOf(e)) });
+  }
+  if (action === "private-libraries") {
+    // The switch, the space per person, or deleting at once what is no
+    // longer allowed.
+    const own = require(`${__hooks}/lib/private.js`);
+    const body = e.requestInfo().body || {};
+    let deleted = 0;
+    app.runInTransaction((txApp) => {
+      own.choose(txApp, { mode: body.mode, limitMb: body.limit_mb });
+      if (body.delete_now === true) deleted = own.removeEnding(txApp, body.confirm);
+    });
+    return e.json(200, { deleted, ...own.numbers(app) });
   }
   if (action === "test-mail") {
     // Only to the operator who is signed in.

@@ -74,6 +74,17 @@
       <p class="warning" id="address-warning" hidden></p>
     </fieldset>
 
+    <fieldset>
+      <legend data-t="privateTitle"></legend>
+      <label for="private_libraries" data-t="privateLabel"></label>
+      <select id="private_libraries" name="private_libraries" aria-describedby="private-hint">
+        <option value="off" data-t="privateOff"></option>
+        <option value="on" data-t="privateOn"></option>
+        <option value="organizations" data-t="privateOrganizations"></option>
+      </select>
+      <p class="hint" id="private-hint" data-t="privateHint"></p>
+    </fieldset>
+
     <p class="error" id="error" role="alert" hidden></p>
     <button type="submit" id="submit" data-t="submit"></button>
   </form>

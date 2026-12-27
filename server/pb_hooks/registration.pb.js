@@ -45,6 +45,9 @@ routerAdd("GET", "/api/ssc/config", (e) => {
     ...(legal.url("imprint") ? { imprintUrl: legal.url("imprint") } : {}),
     ...(legal.url("privacy") ? { privacyUrl: legal.url("privacy") } : {}),
     registration: reg.mode(),
+    // Who may have a private library; also tells the app that the server
+    // knows the switches of the groups.
+    privateLibraries: require(`${__hooks}/lib/private.js`).settings(e.app).mode,
     emailVerification: reg.emailVerification(e.app),
     // Lowest app version this server accepts (ADR-0029).
     minClientVersion: require(`${__hooks}/lib/compat.js`).minClientVersion(),

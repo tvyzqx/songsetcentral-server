@@ -136,6 +136,7 @@ function findOrganization(app, nameOrId) {
   if (found.length > 1) {
     throw new Error(`Several organizations have this name, use the id: ${found.map((o) => o.id).join(", ")}`);
   }
+  if (found[0].getBool("personal")) throw new Error("This is somebody's private library; only its person can take it along.");
   return found[0];
 }
 

@@ -250,6 +250,8 @@ fields:
   stale_after_months number max=36 onlyInt=true
   kind select maxSelect=1 values=[band, choir, orchestra, club, school, other]
   version_policy select maxSelect=1 values=[leaders, all]
+  leave_copies select maxSelect=1 values=[yes, no]
+  share_notice select maxSelect=1 values=[yes, no]
 
 ## calendar_links (base)
 
@@ -788,6 +790,9 @@ viewRule:
 createRule:
   @request.auth.collectionName = "users"
   && @request.body.storage_limit_mb:isset = false
+  && @request.body.personal:isset = false
+  && @request.body.owner:isset = false
+  && @request.body.private_until:isset = false
 
 updateRule:
   @request.auth.collectionName = "users"
@@ -801,6 +806,9 @@ updateRule:
       && purged = false
       && @request.body.deleted = false))
   && @request.body.storage_limit_mb:isset = false
+  && @request.body.personal:isset = false
+  && @request.body.owner:isset = false
+  && @request.body.private_until:isset = false
 
 deleteRule:
   @request.auth.collectionName = "users"
@@ -820,6 +828,10 @@ fields:
   purged bool
   storage_limit_mb number onlyInt=true
   read_keys bool
+  private_libraries bool
+  personal bool
+  owner relation collectionId=users maxSelect=1
+  private_until date
 
 ## overlays (base)
 

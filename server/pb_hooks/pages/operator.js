@@ -23,6 +23,14 @@
       trialOk: (r) => `Gelungen: ${r.counts.users} Konten, ${r.counts.songs} Stücke und ${r.counts.files} Dateien sind vollständig.`,
       mail: "E-Mail", mailOff: "Kein Postfach eingetragen. „Passwort vergessen“ funktioniert so nicht.", mailSent: "Zuletzt verschickt", mailFailed: "Zuletzt fehlgeschlagen", mailWaiting: "Warten auf einen neuen Versuch",
       mailTest: "Testmail an mich", mailTestOk: (m) => `Verschickt an ${m}. Sieh auch im Spam-Ordner nach.`,
+      own: "Private Bibliotheken", ownText: "Damit gleichen Personen ihre eigenen Stücke zwischen ihren Geräten ab. Andere sehen sie nicht. Wer die Datenbank verwaltet, kann technisch trotzdem hineinsehen.",
+      ownWho: "Wer darf das?", ownModes: { off: "Niemand", on: "Jede Person mit Konto", organizations: "Jede Organisation entscheidet" },
+      ownOrgs: "Der Schalter für die Organisationen steht in der App und ist anfangs aus. Es reicht, wenn eine Organisation es erlaubt.",
+      ownLimit: "Speicherplatz je Person (MB)", ownSave: "Speichern",
+      ownCount: "Bestand", ownCountText: (o) => `${o.count}, zusammen ${size(o.usedBytes)}`,
+      ownEnding: "Laufen aus", ownEndingText: (n) => `${n}. Sie lassen sich noch höchstens 30 Tage lesen und auf Geräte abgleichen, dann werden sie hier gelöscht.`,
+      ownDelete: "Sofort löschen", ownAsk: (n) => `${n} private Bibliotheken jetzt endgültig von der Zentrale löschen? Auf den Geräten bleibt, was dort schon abgeglichen ist. Ältere Sicherungen enthalten sie weiter.`,
+      ownWord: "LÖSCHEN", ownType: (w) => `Zur Bestätigung ${w} eingeben:`,
       errorsTitle: "Fehler", errorsText: "Probleme der Zentrale aus den letzten Tagen, ohne Namen und Inhalte.", noErrors: "Keine Fehler.", cWhat: "Was", cWhy: "Meldung", cCount: "Anzahl",
       reload: "Neu laden",
     },
@@ -45,13 +53,21 @@
       trialOk: (r) => `It worked: ${r.counts.users} accounts, ${r.counts.songs} songs and ${r.counts.files} files are complete.`,
       mail: "Email", mailOff: "No mailbox is configured. “Forgot password” does not work like this.", mailSent: "Last sent", mailFailed: "Last failure", mailWaiting: "Waiting for another try",
       mailTest: "Test mail to me", mailTestOk: (m) => `Sent to ${m}. Look in the spam folder, too.`,
+      own: "Private libraries", ownText: "With them people sync their own songs between their devices. Nobody else sees them. Whoever runs the database can technically look inside all the same.",
+      ownWho: "Who may?", ownModes: { off: "Nobody", on: "Everybody with an account", organizations: "Each organization decides" },
+      ownOrgs: "The switch for the organizations is in the app and off at first. One organization that allows it is enough.",
+      ownLimit: "Space per person (MB)", ownSave: "Save",
+      ownCount: "Contents", ownCountText: (o) => `${o.count}, together ${size(o.usedBytes)}`,
+      ownEnding: "Ending", ownEndingText: (n) => `${n}. They can be read and synced to devices for at most 30 more days, then they are deleted here.`,
+      ownDelete: "Delete now", ownAsk: (n) => `Delete ${n} private libraries from the server for good, now? What is on the devices already stays there. Older backups still contain them.`,
+      ownWord: "DELETE", ownType: (w) => `Type ${w} to confirm:`,
       errorsTitle: "Errors", errorsText: "Problems of the server in the last days, without names and contents.", noErrors: "No errors.", cWhat: "What", cWhy: "Message", cCount: "Count",
       reload: "Reload",
     },
   };
 
   const badge = (level, text) => h(`span.state.${level === "hint" ? "warn" : level}`, {}, text || t().levels[level]);
-  const post = (name) => me.api("POST", `/api/ssc/operator/${name}`, { lang: SSC.lang });
+  const post = (name, more) => me.api("POST", `/api/ssc/operator/${name}`, { lang: SSC.lang, ...more });
   const facts = (pairs) => h("dl", {}, pairs.filter(Boolean).map(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]).flat());
 
   async function draw(main) {
@@ -78,7 +94,7 @@
       h("section", {}, h("h2", {}, t().overview), facts([
         [t().version, s.version], [t().address, s.address], s.started && [t().since, date(s.started, true)], [t().counts, t().countsText(s.counts)],
       ])),
-      check(), backups(s.backups), disk(s.disk), mail(s.mail), errors(s.errors));
+      check(), backups(s.backups), disk(s.disk), own(s.privateLibraries), mail(s.mail), errors(s.errors));
   }
 
   /// EventSource sends no version header and needs none; PocketBase answers
@@ -140,6 +156,27 @@
     return h("section", {}, h("h2", {}, t().disk), facts([
       [t().free, d.free === null ? t().unknown : size(d.free)], [t().database, size(d.database)], [t().files, size(d.files)], [t().backups, size(d.backups)],
     ]));
+  }
+
+  function own(o) {
+    if (!o) return null;
+    const mode = h("select", { id: "own-mode" }, ["off", "on", "organizations"].map((m) => h("option", { value: m }, t().ownModes[m])));
+    mode.value = o.mode;
+    const limit = h("input", { id: "own-limit", type: "number", min: "1", max: "1048576", step: "1", value: String(o.limitMb) });
+    return h("section", {}, h("h2", {}, t().own), h("p.note", {}, t().ownText),
+      h("label", { for: "own-mode" }, t().ownWho), mode, h("p.note", {}, t().ownOrgs),
+      h("label", { for: "own-limit" }, t().ownLimit), limit,
+      h("div.row", {}, action(t().ownSave, async () => {
+        await post("private-libraries", { mode: mode.value, limit_mb: Number(limit.value) });
+        await SSC.refresh();
+      })),
+      facts([[t().ownCount, t().ownCountText(o)], o.ending > 0 && [t().ownEnding, [badge("warn", t().ownEndingText(o.ending))]]]),
+      o.ending > 0 && h("div.row", {}, action(t().ownDelete, async () => {
+        if (!confirm(t().ownAsk(o.ending))) return;
+        if ((prompt(t().ownType(t().ownWord)) || "").trim().toUpperCase() !== t().ownWord) return;
+        await post("private-libraries", { delete_now: true, confirm: "delete" });
+        await SSC.refresh();
+      }, "danger")));
   }
 
   function mail(m) {

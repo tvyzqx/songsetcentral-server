@@ -25,6 +25,25 @@ Der Zugang ist ein eigener, nicht dein SongSetCentral-Konto. Einmal anlegen:
 
 Mit diesem Zugang kommt man auch in die Verwaltung der Datenbank. Nimm ein langes Passwort und gib es nicht weiter.
 
+## Private Bibliotheken
+
+Damit gleicht eine Person ihre eigenen Stücke zwischen ihren Geräten ab. Andere sehen sie nicht, auch nicht die Admins ihrer
+Organisationen. Verschlüsselt sind sie nicht: Wer die Datenbank verwaltet, kann technisch hineinsehen.
+
+Auf der Betreiberseite wählst du, wer das darf:
+
+| Stufe | Wirkung |
+|---|---|
+| Niemand (Vorgabe) | keine privaten Bibliotheken |
+| Jede Person mit Konto | alle können es für sich einschalten |
+| Jede Organisation entscheidet | die Admins schalten es in der App für ihre Mitglieder frei, anfangs ist es aus. Es reicht, wenn eine Organisation es erlaubt |
+
+Eingeschaltet wird es immer von der Person selbst. Den Speicherplatz je Person legst du fest, vorgegeben ist 1 GB.
+
+Fällt die Erlaubnis weg, lässt sich die Bibliothek noch 30 Tage lesen und auf Geräte abgleichen, dann löscht die Zentrale sie.
+Auf den Geräten bleibt alles. Mit **Sofort löschen** wartest du die Frist nicht ab. Ältere Sicherungen der Zentrale enthalten
+die Stücke weiter, bis sie selbst gelöscht werden.
+
 ## Prüfen, was nicht stimmt
 
 **Jetzt prüfen** auf der Betreiberseite oder der Befehl `diagnose` sieht nach Adresse, https, Proxy, großen Dateien,

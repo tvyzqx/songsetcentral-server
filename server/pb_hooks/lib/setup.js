@@ -97,6 +97,11 @@ function run(e) {
   const address = ops.publicUrl() || cleanAddress(body.address);
   if (!address) throw invalid("address", "invalid_address", "Not an address.");
 
+  const own = require(`${__hooks}/lib/private.js`);
+  // Left out by scripts for an older version: off.
+  const mode = text("private_libraries") || "off";
+  if (own.MODES.indexOf(mode) < 0) throw invalid("private_libraries", "invalid_mode", "Not off, on or organizations.");
+
   const invites = require(`${__hooks}/lib/invites.js`);
   let invite = null;
   let email = "";
@@ -127,6 +132,7 @@ function run(e) {
     band.set("kind", text("kind"));
     band.set("updated_by", user.id);
     txApp.save(band);
+    own.choose(txApp, { mode });
     invite = invites.issue(txApp, { organization: org.id, band: band.id, created_by: user.id });
   });
   ops.saveAddress(e.app, address);

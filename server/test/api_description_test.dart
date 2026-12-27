@@ -38,7 +38,23 @@ const routes = <String, (Who, String, List<String>)>{
       'email',
       'password',
       'address',
+      'private_libraries',
     ],
+  ),
+  'GET /api/ssc/private-library': (
+    Who.user,
+    'Whether the person may have a private library, and theirs: organization, group, space, and until when it can still be read.',
+    [],
+  ),
+  'POST /api/ssc/private-library': (
+    Who.user,
+    'Starts the person\'s private library, or answers with the one that is there.',
+    [],
+  ),
+  'DELETE /api/ssc/private-library': (
+    Who.user,
+    'Deletes the person\'s private library from the server for good.',
+    [],
   ),
   'POST /api/ssc/invites': (
     Who.user,
@@ -150,8 +166,8 @@ const routes = <String, (Who, String, List<String>)>{
   ),
   'POST /api/ssc/operator/{action}': (
     Who.operator,
-    '`backup`, `trial-restore`, `diagnose` or `test-mail`.',
-    ['lang'],
+    '`backup`, `trial-restore`, `diagnose`, `test-mail` or `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: "delete" removes those no longer allowed).',
+    ['lang', 'mode', 'limit_mb', 'delete_now', 'confirm'],
   ),
   'POST /api/ssc/diagnose/echo': (
     Who.all,

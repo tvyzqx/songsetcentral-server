@@ -52,8 +52,13 @@ function usage(app, orgId) {
 /// server's.
 function limitBytes(app, orgId) {
   try {
-    const own = app.findRecordById("organizations", orgId).getInt("storage_limit_mb");
+    const org = app.findRecordById("organizations", orgId);
+    const own = org.getInt("storage_limit_mb");
     if (own > 0) return own * 1024 * 1024;
+    // A private library: what the operator gives each person.
+    if (org.getBool("personal")) {
+      return require(`${__hooks}/lib/private.js`).settings(app).limitMb * 1024 * 1024;
+    }
   } catch (_) {
     // Unknown organization: the server's limit.
   }

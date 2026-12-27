@@ -15,6 +15,8 @@ function soleAdminOf(app, userId) {
   );
   for (const m of mine) {
     const orgId = m.getString("organization");
+    // A private library goes with its person.
+    if (app.findRecordById("organizations", orgId).getBool("personal")) continue;
     const others = app.countRecords(
       "org_memberships",
       $dbx.hashExp({ organization: orgId, role: "admin", deleted: false }),
@@ -38,6 +40,9 @@ function soleAdminOf(app, userId) {
 /// Private data (personal adjustments, annotations, personal settings)
 /// cascades when PocketBase deletes the record.
 function prepareDeletion(app, userId) {
+  const own = require(`${__hooks}/lib/private.js`);
+  const library = own.of(app, userId);
+  if (library) own.remove(app, library);
   require(`${__hooks}/lib/audit.js`).accountDeleted(app, userId);
   for (const m of app.findRecordsByFilter(
     "org_memberships", "user = {:user} && deleted = false", "", 0, 0, { user: userId },

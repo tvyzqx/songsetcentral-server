@@ -1335,7 +1335,7 @@
       "user": []
      }
     ],
-    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && @request.body.storage_limit_mb:isset = false",
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && @request.body.storage_limit_mb:isset = false\n  && @request.body.personal:isset = false\n  && @request.body.owner:isset = false\n  && @request.body.private_until:isset = false",
     "requestBody": {
      "content": {
       "application/json": {
@@ -1396,7 +1396,7 @@
       "user": []
      }
     ],
-    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (id != \"\"\n    && @request.auth.acc_org_admin ~ id)\n  && @request.body.deleted_at:isset = false\n  && @request.body.purged:isset = false\n  && ((deleted = false\n      && @request.body.deleted:changed = false)\n    || (deleted = true\n      && purged = false\n      && @request.body.deleted = false))\n  && @request.body.storage_limit_mb:isset = false",
+    "description": "Rule:\n\n  @request.auth.collectionName = \"users\"\n  && (id != \"\"\n    && @request.auth.acc_org_admin ~ id)\n  && @request.body.deleted_at:isset = false\n  && @request.body.purged:isset = false\n  && ((deleted = false\n      && @request.body.deleted:changed = false)\n    || (deleted = true\n      && purged = false\n      && @request.body.deleted = false))\n  && @request.body.storage_limit_mb:isset = false\n  && @request.body.personal:isset = false\n  && @request.body.owner:isset = false\n  && @request.body.private_until:isset = false",
     "parameters": [
      {
       "name": "id",
@@ -3982,7 +3982,7 @@
   },
   "/api/ssc/operator/{action}": {
    "post": {
-    "summary": "`backup`, `trial-restore`, `diagnose` or `test-mail`.",
+    "summary": "`backup`, `trial-restore`, `diagnose`, `test-mail` or `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: \"delete\" removes those no longer allowed).",
     "tags": [
      "SongSetCentral"
     ],
@@ -4007,7 +4007,11 @@
        "schema": {
         "type": "object",
         "properties": {
-         "lang": {}
+         "lang": {},
+         "mode": {},
+         "limit_mb": {},
+         "delete_now": {},
+         "confirm": {}
         }
        }
       }
@@ -4270,6 +4274,74 @@
     }
    }
   },
+  "/api/ssc/private-library": {
+   "get": {
+    "summary": "Whether the person may have a private library, and theirs: organization, group, space, and until when it can still be read.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   },
+   "post": {
+    "summary": "Starts the person's private library, or answers with the one that is there.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   },
+   "delete": {
+    "summary": "Deletes the person's private library from the server for good.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
   "/api/ssc/read-keys": {
    "post": {
     "summary": "Creates a read-only key for a group’s website (leaders, after an admin set `organizations.read_keys`). The key is in the answer once.",
@@ -4389,7 +4461,8 @@
          "last_name": {},
          "email": {},
          "password": {},
-         "address": {}
+         "address": {},
+         "private_libraries": {}
         }
        }
       }
@@ -4980,6 +5053,20 @@
        "leaders",
        "all"
       ]
+     },
+     "leave_copies": {
+      "type": "string",
+      "enum": [
+       "yes",
+       "no"
+      ]
+     },
+     "share_notice": {
+      "type": "string",
+      "enum": [
+       "yes",
+       "no"
+      ]
      }
     }
    },
@@ -5559,6 +5646,20 @@
      },
      "read_keys": {
       "type": "boolean"
+     },
+     "private_libraries": {
+      "type": "boolean"
+     },
+     "personal": {
+      "type": "boolean"
+     },
+     "owner": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "private_until": {
+      "type": "string",
+      "format": "date-time"
      }
     }
    },

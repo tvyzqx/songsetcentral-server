@@ -92,6 +92,13 @@ function purge(app, org) {
     }
     org.set("name", "");
     org.set("purged", true);
+    // The person may start a new private library.
+    if (org.getBool("personal")) {
+      org.set("deleted", true);
+      if (org.getString("deleted_at") === "") org.set("deleted_at", new DateTime());
+      org.set("owner", "");
+      org.set("private_until", "");
+    }
     txApp.saveNoValidate(org);
   });
 }
