@@ -1,4 +1,4 @@
-# Prüfliste für 0.1.5
+# Prüfliste
 
 Ein Rundgang für alles, was seit 0.1.4 offen ist, nach Situationen sortiert. Hier steht nur, was Tests nicht zeigen können oder was
 Geschmackssache ist. Punkte aus 0.1.4 sind übernommen und zusammengelegt.
@@ -8,16 +8,22 @@ Geschmackssache ist. Punkte aus 0.1.4 sind übernommen und zusammengelegt.
 - Den Ordner [`docs/pruefung`](pruefung) in „Dateien“ auf dem iPhone. Alles darin ist gemeinfrei oder selbst erzeugt.
 - Bei Fehlern bitte Nummer, Bildschirmfoto und Uhrzeit notieren.
 
-## Ergebnisse aus Build 5 (2026-12-26)
+## Ergebnisse aus Build 7 (2026-12-27)
 
-Drei Beobachtungen von Thomas, sonst keine. Alle drei sind behoben und brauchen einen neuen TestFlight-Build. Der übrige Rundgang ist noch offen.
+F1 Kapo, F2 Tonart, F3 Songliste und F4 Fassung je Song in der Setliste: alle vier in Ordnung. Der Rundgang unten ist noch offen.
+Dazu kamen neun Wünsche. Sie sind gebaut und brauchen einen neuen TestFlight-Build. Am iPhone bitte ansehen:
 
-| Nr. | Beobachtung | Jetzt | Bitte ansehen |
+| Nr. | Neu | Bitte ansehen | Ergebnis |
 |---|---|---|---|
-| F1 | Kapo ließ sich bei Text und Akkorden nicht einstellen | Song → „Ohne Kapo“ antippen; der Klang bleibt, die Griffe ändern sich. Auch auf der Bühne und im Liederheft; bleibt je Song gespeichert | Song in G, Kapo 2: Griffe wie in F |
-| F2 | Beim Transponieren war die neue Tonart nicht zu sehen und nicht wählbar | Tonart und Schritte stehen zusammen, beide lassen sich ändern. „Als Fassung speichern“ behält die Tonart, sonst öffnet der Song im Original | Song in G, Tonart A wählen: „+2“; einmal als Fassung speichern und neu öffnen |
-| F3 | Songs nach Titel und Interpret, Trennlinien, Sprung im Alphabet | Knopf A–Z neben der Suche oder eine Trennlinie antippen | Trifft der Finger die Buchstaben gut? Reicht der Platz neben der Suche? |
-| F4 | Fassung je Song in der Setliste, Kapo als Vorgabe (ab 0.1.7, neuer Build nötig) | In der Setliste auf den Song tippen; alles lässt sich ändern wie in der Bibliothek | Song hinzufügen, Tonart und Kapo ändern, „Für alle übernehmen“. In der Bibliothek ist der Song unverändert, unter „Fassungen“ steht die Setliste und führt hin |
+| G1 | Neues Symbol, darunter „SongSet“; auf Home „SongSet Central“ | Homescreen hell, dunkel und getönt, Startbild | |
+| G2 | Tonart und Kapo als Zeichen mit Wert (♯♭ und Kapodaster) | Ist auf einen Blick klar, was gemeint ist? | |
+| G3 | Kein Fenster „Als Nächstes“ mehr; Ansagen stehen als Zeile über dem Song | Setliste mit Ansage abspielen | |
+| G4 | Rollen, während der Text läuft | Läuft er nach dem Loslassen von dort weiter? | |
+| G5 | Zwei Finger vergrößern Text, Noten und PDF | Fühlt es sich flüssig an, vor allem in den Noten? Wird beim Loslassen versehentlich geblättert? | |
+| G6 | Wisch nach links oder rechts wechselt den Song der Setliste | Auch auf Noten und PDF; stört es den Wisch vom Rand zurück? | |
+| G7 | Einstellungen → „Bühne“: Größe und Weiß auf Schwarz oder Schwarz auf Weiß | Passt 100 % als übliche Größe für Noten und Text zugleich? | |
+| G8 | Bildschirm bleibt auch nach dem Songwechsel an (vorher ein Fehler) | Zweiten Song einer Setliste länger als die Bildschirmsperre offen lassen | |
+| G9 | Stimmgerät und Intonation hören leise Töne besser | Leise singen oder Gitarre ohne Verstärker, bei etwas Lärm | |
 
 ## Die 15 wichtigsten Punkte (rund 45 Minuten)
 
@@ -130,6 +136,7 @@ Am 2026-12-26 hat Thomas die Empfehlungen übernommen (☑). Offen sind nur noch
 | ☑ | „Gelesen“ sehen nur die Leitung und man selbst. Soll es die ganze Gruppe sehen? | Nein |
 | ☑ | Soll die kombinierte Fassung beim Geben gleich Standard der Gruppe werden? Heute wählt das die Leitung | Nein, das Original zuerst |
 | ☑ | Soll ein Song mit Text und Noten immer mit „Kombiniert“ aufgehen? Heute nur, wenn er zusammengeführt wurde | So lassen |
-| ☐ | Bühne mit Noten: Weiß auf Schwarz als Vorgabe? | Ja, nach E5 entscheiden |
+| ☑ | Bühne: Weiß auf Schwarz als Vorgabe? | Ja, seit 2026-12-27; Schwarz auf Weiß steht unter Einstellungen → „Bühne“ |
 | ☑ | Tippen am Rand blättert auch bei Text | Behalten |
-| ☐ | App-Symbol wählen, Store-Texte ansehen (App-Repo, `docs/entwuerfe`) | Geschmackssache; ohne Wahl bleibt das jetzige Symbol |
+| ☑ | App-Symbol | Eigenes Symbol von Thomas, eingebaut am 2026-12-27 |
+| ☐ | Store-Texte ansehen (App-Repo, `docs/entwuerfe/appstore`) | Geschmackssache; die Bilder werden vor dem Store neu gemacht |
