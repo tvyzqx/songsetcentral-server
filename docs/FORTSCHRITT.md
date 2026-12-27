@@ -9,7 +9,13 @@
 - **Setliste nachträglich einer Gruppe geben,** verschoben oder kopiert, die App fragt jedes Mal (Wahl von Thomas). Songs, die der Gruppe fehlen, gehen mit; was jemand nicht weitergeben darf, wird vorher genannt. Geprüft: `versions_sync_test.dart` mit zwei Geräten gegen echte Zentrale, `set_versions_test.dart` mit Dialog und Rechten. App 930 grün, 2 übersprungen. Nicht geprüft: Browser, iPhone, Serverlauf mit diesem Stand.
 - Falle: `ref.read(streamProvider.future)` steht still, wenn niemand zuhört; siehe `_now` in `give_set_dialog.dart`.
 
-**Offener Fehler: Anmeldung über den Einladungslink auf dem iPhone (2026-12-27, Build 9).** Anmeldung und Einlösen beantwortet die Zentrale mit 200, danach kommt keine Anfrage mehr und die App zeigt nichts. Dasselbe Konto über die Adresse geht, der Schlüsselbund ist also nicht schuld. Im Browser tritt es nicht auf (`b_einladung_mitglied.js`). Ursache unbekannt. `_guard` in `connect_screen.dart` fängt nur `ServerException`, alles andere bleibt unsichtbar: zuerst sichtbar machen.
+**Anmeldung auf dem iPhone (Build 9), in App 795ae0f bearbeitet, Beweis erst mit Build 10:** Nach dem 200 der Zentrale kam keine Anfrage mehr. Laut Protokoll scheiterten auch fünf Anmeldungen über die Adresse, der Einladungslink ist also nicht die Ursache; wahrscheinlich waren es zwei Geräte, und auf einem klappte es nie. Verdacht, nicht bewiesen: Das Speichern im Schlüsselbund scheitert.
+
+- Jeder Fehler steht jetzt mit einer Kennung da (`connect_screen_test.dart`). Ein störender Eintrag wird ersetzt, ein stummer Speicher nach 10 Sekunden aufgegeben. Der Apple-Teil von `flutter_secure_storage` ist auf 0.4.3 festgelegt.
+- iOS und Android geben Einladungslinks nur noch an `app_links`; vorher verarbeitete Flutter sie zusätzlich.
+- App 943 grün, 2 übersprungen.
+
+**Drei Schalter an der Zentrale, auf `main`, nicht veröffentlicht:** private Bibliotheken (aus, an, Organisationen entscheiden), Kopien beim Verlassen und Hinweis beim Teilen je Gruppe. Migration `1801100000_private_libraries`, Logik in `lib/private.js`, `private_libraries_test.dart`. Server 962 grün, 8 übersprungen (brauchen Paket, Image oder Vorversion, laufen in `merge-lauf.sh`). Der App-Teil ist in Arbeit.
 
 **Geplant:** „Meine Bibliothek abgleichen“, Vorgaben und Umsetzung in [MEINE-BIBLIOTHEK.md](MEINE-BIBLIOTHEK.md). Noch nichts gebaut; das Bündeln (Gleiche Lieder, Teil 3) kommt zuerst.
 
@@ -41,7 +47,7 @@
 
 - Gesamtläufe: App 905 grün, 2 übersprungen. Server 961 grün mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.7 grün (`merge-lauf.sh 0.1.8 v018`).
 - Live: Daten unverändert, Web-App bytegleich mit dem getesteten Bau. Sicherung davor: `/var/backups/umzug/2026-12-27/ssc-0.1.8/daten.tgz`, die eigene der Zentrale und `docker-compose.yml.bak-2026-12-27-0.1.8`.
-- Das Image in ghcr.io ist weiter privat (geprüft am 2026-12-27), live läuft das lokal aus dem Release gebaute.
+- Das Image in ghcr.io ist weiter privat (geprüft am 2026-12-27, abends dann öffentlich gestellt), live läuft das lokal aus dem Release gebaute.
 - Symbol neu erzeugen: `/root/arbeit-ssc-neutral/icon-werk` (`trace.js`, `bild.js`), dann `flutter_launcher_icons` und `flutter_native_splash`.
 
 **0.1.7 veröffentlicht und live (2026-12-26):** App a1f028e und Server auf `main`.
@@ -104,17 +110,17 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 - Zweig `feature/rechtslinks` in **beiden** Repos (2026-12-25, inzwischen in `main`, für 0.1.1): Links auf Impressum und Datenschutz über `SSC_IMPRINT_URL` und `SSC_PRIVACY_URL`, sichtbar bei Anmeldung, unter Profil, auf Einrichtungs-, Einladungs- und Passwortseite. Gesamtläufe: App 658 grün, Server 839 grün und 2 übersprungen; im Browser bei Desktop- und Handybreite geprüft (`b_recht.js`, `b_recht2.js`)
 - Geprüft für 0.1.1: Server 839 grün; Aktualisierung von 0.1.0 mit Daten als Paket und als Image grün (`upgrade_test`, die zwei sonst übersprungenen Tests; Umgebungsvariablen `SSC_TEST_PREVIOUS_BUNDLE`, `SSC_TEST_BUNDLE`, `SSC_TEST_PREVIOUS_IMAGE`, `SSC_TEST_IMAGE`); alle Seiten im Browser mit `design.sh` ohne Fehler; App-Code seit dem Lauf mit 681 Tests unverändert
 - Zuvor geprüft (0.1.0): App 653 Tests grün, Server 836 grün und 2 übersprungen, Zwei-Personen-Ablauf und PDF-Ansicht im Browser gegen das fertige Image
-- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.9, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. **Solange das Image in ghcr.io privat ist**, kann der VPS es nicht laden: vor dem Stoppen lokal aus dem Release-Paket bauen (`BUNDLE=… IMAGE=ghcr.io/tvyzqx/songsetcentral-server:<version> tool/server-dist/build-image.sh`), dann `docker compose up -d --pull never`
+- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.9, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. Das Image in ghcr.io ist seit dem 2026-12-27 **öffentlich**: `docker compose pull && docker compose up -d` genügt. Geprüft auf dem VPS ohne Anmeldedaten: 0.1.0 bis 0.1.9 und `latest` sind abrufbar, 0.1.9 ließ sich laden. Live läuft 0.1.9 noch aus dem lokalen Bau; ab 0.1.10 das veröffentlichte Image nehmen. Bricht das Laden über IPv6 ab, hilft der Umweg in SERVER.md
 - Voller Serverlauf: `/root/arbeit-ssc-neutral/skripte/volltest.sh <name>` (braucht `zip` aus `/root/arbeit-ssc-neutral/werkzeug`, nicht installiert)
 - Vor dem Merge geprüft: App 4eb4b96 mit 646 Tests grün; Server seit dem Gesamtlauf nur Dokumente geändert, nicht erneut gelaufen
 - Umgebung: `. /opt/toolchains/env.sh`
 - Testserver: `/root/arbeit-ssc-neutral/skripte/testzentrale.sh <port> <name>` (nur 127.0.0.1), beenden mit `… <port> <name> stop`
 - Browser: `/root/arbeit-ssc-neutral/skripte/browser.sh <skript.js>` (läuft als `nobody`), Helfer `lib_b.js`; ganzer Ablauf mit frischer Zentrale: `e2e.sh b_e5.js`
 
-**Nächster Schritt:** Thomas prüft Build 9 am iPhone, Teil G und H der [Prüfliste](PRUEFLISTE.md) zuerst, dann der übrige Rundgang und die [Prüfliste für den Server](PRUEFLISTE-SERVER.md). Außerdem das Image in ghcr.io auf „Public“.
+**Nächster Schritt:** Thomas prüft Build 9 am iPhone, Teil G und H der [Prüfliste](PRUEFLISTE.md) zuerst, dann der übrige Rundgang und die [Prüfliste für den Server](PRUEFLISTE-SERVER.md). Das Image in ghcr.io ist seit dem 2026-12-27 öffentlich.
 
 Geprüft für `main` am 2026-12-26: Server 950 Tests grün, keiner übersprungen, mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.5 grün;
-App 869 grün, 2 übersprungen. Das Image in ghcr.io war zuletzt noch nicht öffentlich (Stand 2026-12-25).
+App 869 grün, 2 übersprungen. 
 
 **Zweig `server-ausbau` zusammengeführt (2026-12-26, noch nicht veröffentlicht):** 22 Themen am Server (Betreiberseite, Kontoseite, zweite
 verschlüsselte Sicherung, Rückkehr, Umzug, Protokoll …), beschrieben in [`SERVERLAUF.md`](SERVERLAUF.md). Paket entfernt erst ungenutzte
@@ -223,7 +229,7 @@ Erledigt am 2026-12-25: Datenschutzerklärung (de/en) freigegeben und veröffent
 |---|---|---|
 | 1 | TestFlight-Build | vorbereitet; der erste Workflow muss in Xcode angelegt werden |
 | 2 | Server-PR 1, App-PR 2 und 3 mergen | erledigt |
-| 3 | Server-Repo, Pakete und Docker-Image veröffentlichen | erledigt; das Image in ghcr.io muss noch im Browser auf „Public“ gestellt werden |
+| 3 | Server-Repo, Pakete und Docker-Image veröffentlichen | erledigt; das Image in ghcr.io ist seit dem 2026-12-27 öffentlich |
 | 4 | Web-App und Zentrale auf dem VPS | läuft, Einrichtung offen |
 | 5 | Fehler bei setDING melden | erledigt: setDING/setDING#1958. Die langsamen Zugriffsregeln betrafen nur unser erweitertes Schema, nicht das Original (81 ms bei 100 Personen) |
 
