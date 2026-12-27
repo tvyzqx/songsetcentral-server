@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (2026-12-27: 0.1.9 live, TestFlight-Build 9 angenommen; auf `main` liegt mehr, noch nicht veröffentlicht)
+**Status: in Arbeit seit 2026-12-27 22:07** (2026-12-27: 0.1.9 live, TestFlight-Build 9 angenommen; auf `main` liegt mehr, noch nicht veröffentlicht)
 
 **Auf `main`, noch nicht veröffentlicht (2026-12-27, gedacht als 0.1.10):** App 15479e6, 936 Tests grün, 2 übersprungen. Thomas gibt die Veröffentlichung später frei. Der Serverlauf mit Paket, Image und Updates fehlt für diesen Stand noch.
 
