@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (2026-12-27: 0.1.9 live, TestFlight-Build 9 angenommen; Setlisten zuweisen auf `main`, noch nicht veröffentlicht)
+**Status: in Arbeit seit 2026-12-27 21:04** (Gleiche Lieder, Teil 1 von 4: [Konzept](GLEICHE-LIEDER.md))
 
 **Auf `main`, noch nicht veröffentlicht (2026-12-27, gedacht als 0.1.10):** App a62759c. Thomas gibt die Veröffentlichung später frei.
 

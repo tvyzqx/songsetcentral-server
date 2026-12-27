@@ -115,3 +115,5 @@
 | 111 | Vorhandene Einträge werden nicht umgewandelt; sie bekommen ihre Fassung beim ersten Öffnen | die App ist noch nicht in Benutzung, das macht am wenigsten Arbeit |
 | 112 | Striche auf den Noten gelten auch in der Setliste, solange deren Fassung keine eigenen Noten hat | sonst wären sie beim Auftritt weg |
 | 113 | Fassungen, die keine Setliste mehr nennt, löscht die Zentrale nach 30 Tagen endgültig | so lange lässt sich eine Setliste aus dem Papierkorb holen |
+| 114 | Gleiche Lieder werden gebündelt, nicht vermischt; jede Ausgabe bleibt sichtbar. Beim Verlassen einer Gruppe wählt man Kopien, Vorgemerktes bleibt immer ([Konzept](GLEICHE-LIEDER.md)) | Vorgabe von Thomas: nichts Verstecktes, das man später hervorholen muss |
+| 115 | Wer entfernt wird, behält keine Kopien, auch nichts Vorgemerktes | eine Gruppe muss ihre Noten zurückziehen können |
