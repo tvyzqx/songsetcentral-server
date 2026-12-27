@@ -11,7 +11,7 @@
 
 **Offener Fehler: Anmeldung über den Einladungslink auf dem iPhone (2026-12-27, Build 9).** Anmeldung und Einlösen beantwortet die Zentrale mit 200, danach kommt keine Anfrage mehr und die App zeigt nichts. Dasselbe Konto über die Adresse geht, der Schlüsselbund ist also nicht schuld. Im Browser tritt es nicht auf (`b_einladung_mitglied.js`). Ursache unbekannt. `_guard` in `connect_screen.dart` fängt nur `ServerException`, alles andere bleibt unsichtbar: zuerst sichtbar machen.
 
-**Wunsch, Plan offen:** „Meine Bibliothek abgleichen“ – persönliche Songs und Setlisten auf allen eigenen Geräten, ohne Gruppe. Bis dahin hilft eine Gruppe nur mit sich selbst.
+**Geplant:** „Meine Bibliothek abgleichen“, Vorgaben und Umsetzung in [MEINE-BIBLIOTHEK.md](MEINE-BIBLIOTHEK.md). Noch nichts gebaut; das Bündeln (Gleiche Lieder, Teil 3) kommt zuerst.
 
 **0.1.9 veröffentlicht und live (2026-12-27):** Mitsingen und Stimmumfang, App ca9923d und Server auf `main`, TestFlight-Build 9.
 

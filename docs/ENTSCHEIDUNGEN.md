@@ -117,3 +117,5 @@
 | 113 | Fassungen, die keine Setliste mehr nennt, löscht die Zentrale nach 30 Tagen endgültig | so lange lässt sich eine Setliste aus dem Papierkorb holen |
 | 114 | Gleiche Lieder werden gebündelt, nicht vermischt; jede Ausgabe bleibt sichtbar. Beim Verlassen einer Gruppe wählt man Kopien, Vorgemerktes bleibt immer ([Konzept](GLEICHE-LIEDER.md)) | Vorgabe von Thomas: nichts Verstecktes, das man später hervorholen muss |
 | 115 | Wer entfernt wird, behält keine Kopien, auch nichts Vorgemerktes | eine Gruppe muss ihre Noten zurückziehen können |
+| 116 | Persönliche Songs lassen sich über eine Zentrale abgleichen, wenn Betreiber **und** Person es einschalten; Vorgabe aus, ohne Verschlüsselung ([Konzept](MEINE-BIBLIOTHEK.md)) | Vorgabe von Thomas: privat bequem, Vereine schalten es nicht ein |
+| 117 | Eine private Bibliothek ist eine eigene Organisation mit einem Mitglied, keine Gruppe im Verein | Admins und Bibliothekare sähen sonst alle Stücke |
