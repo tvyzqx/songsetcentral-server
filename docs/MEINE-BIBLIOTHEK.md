@@ -1,4 +1,4 @@
-# Meine Bibliothek abgleichen
+# Private Bibliothek abgleichen
 
 Vorgaben von Thomas am 2026-12-27, am selben Abend um die drei Stufen ergänzt. Noch nichts davon ist gebaut.
 
@@ -15,7 +15,7 @@ Vorgaben von Thomas am 2026-12-27, am selben Abend um die drei Stufen ergänzt. 
    wenn der Betreiber ausschaltet, eine Organisation ausschaltet oder jemand sie verlässt, und keine andere es erlaubt.
    **Sofort löschen** (doppelte Bestätigung) kann nur der Betreiber.
 4. **Keine Verschlüsselung** vor dem Betreiber.
-5. Technisch wie eine Gruppe, in der App heißt sie „Meine“.
+5. Technisch wie eine Gruppe, in der App heißt sie „Private Bibliothek“ und erscheint nie als Gruppe; ihre Songs heißen weiter „Nur ich“.
 6. **Organisationen sehen private Bibliotheken nicht.** Den Speicherplatz je Person legt der Betreiber fest.
 7. **Der Server setzt das alles durch,** nicht nur die App.
 8. Wer keine Zentrale hat oder keine nutzen will, bekommt einen **Abgleich über WebDAV**.
@@ -33,6 +33,10 @@ Vorgaben von Thomas am 2026-12-27, am selben Abend um die drei Stufen ergänzt. 
 ## Umsetzung in der App
 - „Meine“ erscheint nicht als Gruppe, sondern ist die eigene Bibliothek. Persönliche Songs, Fassungen, Setlisten, Dateien und Anmerkungen gehören dazu, neue automatisch.
 - **Eine Heimat:** Bei mehreren Zentralen wählt die Person eine. Umziehen geht, danach wird die alte geleert.
+- **Nichts verlieren, nichts doppelt pflegen** (Thomas, 2026-12-27): Gibt man einen privaten Song an eine Gruppe, bekommt sie eine eigene Ausgabe, die private bleibt.
+  Beide sind **automatisch gebündelt**. Eigene Änderungen gelten für beide, wenn man den Song der Gruppe ändern darf; beim Speichern steht dabei „Gilt auch für …“,
+  je Song abschaltbar. Eigene Fassungen und die eigene Tonart bleiben getrennt. Ändern **andere** den Song der Gruppe, bleibt die private Ausgabe, wie sie ist,
+  und am Song steht ein Hinweis mit „Übernehmen“.
 - **Weitergeben an eine Gruppe:** Ein Stück gehört genau einer Organisation. Aus „Meine“ in eine Gruppe entsteht deshalb eine zweite Ausgabe; beide werden gleich
   gebündelt ([Gleiche Lieder](GLEICHE-LIEDER.md), Teil 3) und stehen als ein Eintrag da. Teil 3 kommt darum zuerst.
 - Erstes Einschalten auf einem zweiten Gerät mit vorhandenen Songs: gleiche Songs erkennen (`same_song.dart`) und einmal gesammelt fragen, nichts still verdoppeln.

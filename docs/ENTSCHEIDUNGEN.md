@@ -123,3 +123,5 @@
 | 119 | Fällt die Erlaubnis weg, bleiben 30 Tage zum Lesen und Abgleichen; sofort löschen kann nur der Betreiber | Vorgabe von Thomas; niemand verliert etwas durch den Schalter eines anderen |
 | 120 | Je Gruppe legt die Leitung fest, ob beim Verlassen Kopien bleiben dürfen: Band ja, sonst nein. Bei Nein zählen auch frühere Vormerkungen nicht (schränkt 114 ein) | Vorgabe von Thomas; Chöre und Vereine haben die Noten oft nur geliehen oder gekauft |
 | 121 | Je Gruppe ein Hinweis „Darfst du das teilen?“ beim Weitergeben: Band aus, sonst an | Vorgabe von Thomas |
+| 122 | Private Bibliothek und Bündeln entstehen zusammen, nicht nacheinander; die Schalter erscheinen erst mit der Funktion | Wahl von Thomas; ein Schalter ohne Wirkung nützt niemandem |
+| 123 | Ein privater Song und seine Ausgabe in einer Gruppe sind automatisch gebündelt und werden zusammen gepflegt; Änderungen anderer übernimmt man mit einem Tipp | Vorgabe von Thomas: eigene Lieder nicht verlieren, nichts doppelt pflegen |
