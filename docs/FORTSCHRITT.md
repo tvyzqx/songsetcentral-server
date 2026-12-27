@@ -1,6 +1,15 @@
 # Fortschritt
 
-**Status: in Arbeit seit 2026-12-27 16:46** (Setlisten nachträglich einer Gruppe geben)
+**Status: frei** (2026-12-27: 0.1.9 live, TestFlight-Build 9 angenommen; Setlisten zuweisen auf `main`, noch nicht veröffentlicht)
+
+**Auf `main`, noch nicht veröffentlicht (2026-12-27, gedacht als 0.1.10):** App a62759c. Thomas gibt die Veröffentlichung später frei.
+
+- **Setliste nachträglich einer Gruppe geben,** verschoben oder kopiert, die App fragt jedes Mal (Wahl von Thomas). Songs, die der Gruppe fehlen, gehen mit; was jemand nicht weitergeben darf, wird vorher genannt. Geprüft: `versions_sync_test.dart` mit zwei Geräten gegen echte Zentrale, `set_versions_test.dart` mit Dialog und Rechten. App 930 grün, 2 übersprungen. Nicht geprüft: Browser, iPhone, Serverlauf mit diesem Stand.
+- Falle: `ref.read(streamProvider.future)` steht still, wenn niemand zuhört; siehe `_now` in `give_set_dialog.dart`.
+
+**Offener Fehler: Anmeldung über den Einladungslink auf dem iPhone (2026-12-27, Build 9).** Anmeldung und Einlösen beantwortet die Zentrale mit 200, danach kommt keine Anfrage mehr und die App zeigt nichts. Dasselbe Konto über die Adresse geht, der Schlüsselbund ist also nicht schuld. Im Browser tritt es nicht auf (`b_einladung_mitglied.js`). Ursache unbekannt. `_guard` in `connect_screen.dart` fängt nur `ServerException`, alles andere bleibt unsichtbar: zuerst sichtbar machen.
+
+**Wunsch, Plan offen:** „Meine Bibliothek abgleichen“ – persönliche Songs und Setlisten auf allen eigenen Geräten, ohne Gruppe. Bis dahin hilft eine Gruppe nur mit sich selbst.
 
 **0.1.9 veröffentlicht und live (2026-12-27):** Mitsingen und Stimmumfang, App ca9923d und Server auf `main`, TestFlight-Build 9.
 
