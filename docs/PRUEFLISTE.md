@@ -11,7 +11,7 @@ Geschmackssache ist. Punkte aus 0.1.4 sind übernommen und zusammengelegt.
 ## Ergebnisse aus Build 7 (2026-12-27)
 
 F1 Kapo, F2 Tonart, F3 Songliste und F4 Fassung je Song in der Setliste: alle vier in Ordnung. Der Rundgang unten ist noch offen.
-Dazu kamen neun Wünsche. Sie sind gebaut und brauchen einen neuen TestFlight-Build. Am iPhone bitte ansehen:
+Dazu kamen neun Wünsche. Sie sind gebaut und in TestFlight-Build 8. Am iPhone bitte ansehen:
 
 | Nr. | Neu | Bitte ansehen | Ergebnis |
 |---|---|---|---|
@@ -24,6 +24,17 @@ Dazu kamen neun Wünsche. Sie sind gebaut und brauchen einen neuen TestFlight-Bu
 | G7 | Einstellungen → „Bühne“: Größe und Weiß auf Schwarz oder Schwarz auf Weiß | Passt 100 % als übliche Größe für Noten und Text zugleich? | |
 | G8 | Bildschirm bleibt auch nach dem Songwechsel an (vorher ein Fehler) | Zweiten Song einer Setliste länger als die Bildschirmsperre offen lassen | |
 | G9 | Stimmgerät und Intonation hören leise Töne besser | Leise singen oder Gitarre ohne Verstärker, bei etwas Lärm | |
+
+## H. Mitsingen und Stimmumfang (nächster Build)
+
+| Nr. | Tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| H1 | Song mit Noten öffnen → „Noten“ → Mikrofon → „Los“ | Einzähler, Notenband und Klick laufen genau zusammen; der Punkt folgt deiner Stimme ohne Zittern | |
+| H2 | Zweimal hintereinander sauber singen | Das Ergebnis passt zu deinem Gefühl; beim zweiten Mal reagiert die Anzeige eher besser | |
+| H3 | Einstellungen zum Mitsingen → „Ton für Ton“, dabei „Ton anhören“ | Geht weiter, sobald du den Ton hältst; der gespielte Ton zählt nicht als gesungen | |
+| H4 | Mit Kopfhörern (Kabel und Bluetooth) „Stimme mitspielen“ einschalten | Klang bleibt gut, das Mikrofon hört weiter dich | |
+| H5 | Üben → „Stimmumfang“ einsingen | Tiefster und höchster Ton stimmen (am Klavier prüfen), ein Knarren zählt nicht mit | |
+| H6 | Danach einen zu hohen Song öffnen, nur deine Stimme zeigen | Hinweis „… zu hoch für dich“, „Umstellen“ verschiebt sinnvoll | |
 
 ## Die 15 wichtigsten Punkte (rund 45 Minuten)
 
