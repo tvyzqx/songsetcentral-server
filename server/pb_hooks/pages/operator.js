@@ -28,7 +28,7 @@
       ownOrgs: "Der Schalter für die Organisationen steht in der App und ist anfangs aus. Es reicht, wenn eine Organisation es erlaubt.",
       ownLimit: "Speicherplatz je Person (MB)", ownSave: "Speichern",
       ownCount: "Bestand", ownCountText: (o) => `${o.count}, zusammen ${size(o.usedBytes)}`,
-      ownEnding: "Laufen aus", ownEndingText: (n) => `${n}. Sie lassen sich noch höchstens 30 Tage lesen und auf Geräte abgleichen, dann werden sie hier gelöscht.`,
+      ownEnding: "Laufen aus", ownEndingText: "Niemand erlaubt sie mehr. Sie lassen sich noch höchstens 30 Tage lesen und auf Geräte abgleichen, dann werden sie hier gelöscht.",
       ownDelete: "Sofort löschen", ownAsk: (n) => `${n} private Bibliotheken jetzt endgültig von der Zentrale löschen? Auf den Geräten bleibt, was dort schon abgeglichen ist. Ältere Sicherungen enthalten sie weiter.`,
       ownWord: "LÖSCHEN", ownType: (w) => `Zur Bestätigung ${w} eingeben:`,
       errorsTitle: "Fehler", errorsText: "Probleme der Zentrale aus den letzten Tagen, ohne Namen und Inhalte.", noErrors: "Keine Fehler.", cWhat: "Was", cWhy: "Meldung", cCount: "Anzahl",
@@ -58,7 +58,7 @@
       ownOrgs: "The switch for the organizations is in the app and off at first. One organization that allows it is enough.",
       ownLimit: "Space per person (MB)", ownSave: "Save",
       ownCount: "Contents", ownCountText: (o) => `${o.count}, together ${size(o.usedBytes)}`,
-      ownEnding: "Ending", ownEndingText: (n) => `${n}. They can be read and synced to devices for at most 30 more days, then they are deleted here.`,
+      ownEnding: "Ending", ownEndingText: "Nobody allows them any more. They can be read and synced to devices for at most 30 more days, then they are deleted here.",
       ownDelete: "Delete now", ownAsk: (n) => `Delete ${n} private libraries from the server for good, now? What is on the devices already stays there. Older backups still contain them.`,
       ownWord: "DELETE", ownType: (w) => `Type ${w} to confirm:`,
       errorsTitle: "Errors", errorsText: "Problems of the server in the last days, without names and contents.", noErrors: "No errors.", cWhat: "What", cWhy: "Message", cCount: "Count",
@@ -170,7 +170,7 @@
         await post("private-libraries", { mode: mode.value, limit_mb: Number(limit.value) });
         await SSC.refresh();
       })),
-      facts([[t().ownCount, t().ownCountText(o)], o.ending > 0 && [t().ownEnding, [badge("warn", t().ownEndingText(o.ending))]]]),
+      facts([[t().ownCount, t().ownCountText(o)], o.ending > 0 && [t().ownEnding, [badge("warn", String(o.ending)), h("p", {}, t().ownEndingText)]]]),
       o.ending > 0 && h("div.row", {}, action(t().ownDelete, async () => {
         if (!confirm(t().ownAsk(o.ending))) return;
         if ((prompt(t().ownType(t().ownWord)) || "").trim().toUpperCase() !== t().ownWord) return;
