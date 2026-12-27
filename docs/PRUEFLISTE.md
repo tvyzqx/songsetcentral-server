@@ -11,7 +11,7 @@ Geschmackssache ist. Punkte aus 0.1.4 sind übernommen und zusammengelegt.
 ## Ergebnisse aus Build 7 (2026-12-27)
 
 F1 Kapo, F2 Tonart, F3 Songliste und F4 Fassung je Song in der Setliste: alle vier in Ordnung. Der Rundgang unten ist noch offen.
-Dazu kamen neun Wünsche. Sie sind gebaut und in TestFlight-Build 8. Am iPhone bitte ansehen:
+Dazu kamen neun Wünsche. Sie sind gebaut und in TestFlight-Build 9. Am iPhone bitte ansehen:
 
 | Nr. | Neu | Bitte ansehen | Ergebnis |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Dazu kamen neun Wünsche. Sie sind gebaut und in TestFlight-Build 8. Am iPhone b
 | G8 | Bildschirm bleibt auch nach dem Songwechsel an (vorher ein Fehler) | Zweiten Song einer Setliste länger als die Bildschirmsperre offen lassen | |
 | G9 | Stimmgerät und Intonation hören leise Töne besser | Leise singen oder Gitarre ohne Verstärker, bei etwas Lärm | |
 
-## H. Mitsingen und Stimmumfang (nächster Build)
+## H. Mitsingen und Stimmumfang (ab TestFlight-Build 9)
 
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|

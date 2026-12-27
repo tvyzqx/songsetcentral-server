@@ -1,8 +1,8 @@
 # Fortschritt
 
-**Status: in Arbeit seit 2026-12-27 10:50** (Bühne, Name und Symbol, Rückmeldungen aus Build 7, danach Live-Rückmeldung beim Singen)
+**Status: frei** (2026-12-27: 0.1.9 veröffentlicht und live, TestFlight-Build 9 gestartet)
 
-**Mitsingen und Stimmumfang (2026-12-27, auf `main`, noch nicht veröffentlicht, gedacht als 0.1.9):**
+**0.1.9 veröffentlicht und live (2026-12-27):** Mitsingen und Stimmumfang, App ca9923d und Server auf `main`, TestFlight-Build 9.
 
 | Thema | Geprüft |
 |---|---|
@@ -11,6 +11,8 @@
 | Verzögerung des Mikrofons findet die App selbst | `sing_along_test.dart` |
 | Stimmumfang mit Verlauf, Hinweis am Song mit Vorschlag zum Umstellen | dieselben |
 
+- Gesamtläufe: App 926 grün, 2 übersprungen. Server 961 grün mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.8 grün (`merge-lauf.sh 0.1.9 v019`).
+- Live: Daten unverändert, Web-App bytegleich mit dem getesteten Bau. Sicherung davor: `/var/backups/umzug/2026-12-27/ssc-0.1.9/daten.tgz`, die eigene der Zentrale und `docker-compose.yml.bak-2026-12-27-0.1.9`.
 - Vorlage war `wip/lokal-stand-juni-2026`, nichts davon zusammengeführt. Keine Änderung an Datenbank, Abgleich oder Server.
 - **Nicht geprüft:** echte Stimmen und das iPhone. Ob die Erkennung im Alltag gut genug ist, zeigt erst Teil H der [Prüfliste](PRUEFLISTE.md).
 - Falle: Der Spieler meldet nach dem letzten Ton Position 0; wer ihm die Uhr überlässt, springt an den Anfang zurück.
@@ -87,19 +89,18 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 **Nicht geprüft:** echte iPhones, Android-Geräte, Windows- und Mac-Rechner; automatisches https mit echter Domain; ARM-Paket auf echtem Gerät.
 
 - App: `main`, Repo öffentlich, Lizenz MIT mit Commons Clause. Worktree `/opt/songsetcentral-zentrale` (losgelöst auf `origin/main`); neue Arbeit auf einem neuen Zweig
-- Server: `main`, Repo öffentlich, Version 0.1.8 veröffentlicht (2026-12-27). Image baut `.github/workflows/image.yml` beim Veröffentlichen
+- Server: `main`, Repo öffentlich, Version 0.1.9 veröffentlicht (2026-12-27). Image baut `.github/workflows/image.yml` beim Veröffentlichen
 - Zweig `feature/rechtslinks` in **beiden** Repos (2026-12-25, inzwischen in `main`, für 0.1.1): Links auf Impressum und Datenschutz über `SSC_IMPRINT_URL` und `SSC_PRIVACY_URL`, sichtbar bei Anmeldung, unter Profil, auf Einrichtungs-, Einladungs- und Passwortseite. Gesamtläufe: App 658 grün, Server 839 grün und 2 übersprungen; im Browser bei Desktop- und Handybreite geprüft (`b_recht.js`, `b_recht2.js`)
 - Geprüft für 0.1.1: Server 839 grün; Aktualisierung von 0.1.0 mit Daten als Paket und als Image grün (`upgrade_test`, die zwei sonst übersprungenen Tests; Umgebungsvariablen `SSC_TEST_PREVIOUS_BUNDLE`, `SSC_TEST_BUNDLE`, `SSC_TEST_PREVIOUS_IMAGE`, `SSC_TEST_IMAGE`); alle Seiten im Browser mit `design.sh` ohne Fehler; App-Code seit dem Lauf mit 681 Tests unverändert
 - Zuvor geprüft (0.1.0): App 653 Tests grün, Server 836 grün und 2 übersprungen, Zwei-Personen-Ablauf und PDF-Ansicht im Browser gegen das fertige Image
-- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.8, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. **Solange das Image in ghcr.io privat ist**, kann der VPS es nicht laden: vor dem Stoppen lokal aus dem Release-Paket bauen (`BUNDLE=… IMAGE=ghcr.io/tvyzqx/songsetcentral-server:<version> tool/server-dist/build-image.sh`), dann `docker compose up -d --pull never`
+- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.9, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. **Solange das Image in ghcr.io privat ist**, kann der VPS es nicht laden: vor dem Stoppen lokal aus dem Release-Paket bauen (`BUNDLE=… IMAGE=ghcr.io/tvyzqx/songsetcentral-server:<version> tool/server-dist/build-image.sh`), dann `docker compose up -d --pull never`
 - Voller Serverlauf: `/root/arbeit-ssc-neutral/skripte/volltest.sh <name>` (braucht `zip` aus `/root/arbeit-ssc-neutral/werkzeug`, nicht installiert)
 - Vor dem Merge geprüft: App 4eb4b96 mit 646 Tests grün; Server seit dem Gesamtlauf nur Dokumente geändert, nicht erneut gelaufen
 - Umgebung: `. /opt/toolchains/env.sh`
 - Testserver: `/root/arbeit-ssc-neutral/skripte/testzentrale.sh <port> <name>` (nur 127.0.0.1), beenden mit `… <port> <name> stop`
 - Browser: `/root/arbeit-ssc-neutral/skripte/browser.sh <skript.js>` (läuft als `nobody`), Helfer `lib_b.js`; ganzer Ablauf mit frischer Zentrale: `e2e.sh b_e5.js`
 
-**Nächster Schritt:** Zentrale unter https://ssc.t-velope.cc/setup einrichten, App aus TestFlight laden (Build 5, App-Commit 84bfd9c), Rundgang nach
-[`docs/PRUEFLISTE.md`](PRUEFLISTE.md). Danach die Server-Version mit `server-ausbau` veröffentlichen, nur mit Freigabe.
+**Nächster Schritt:** Thomas prüft Build 9 am iPhone, Teil G und H der [Prüfliste](PRUEFLISTE.md) zuerst, dann der übrige Rundgang und die [Prüfliste für den Server](PRUEFLISTE-SERVER.md). Außerdem das Image in ghcr.io auf „Public“.
 
 Geprüft für `main` am 2026-12-26: Server 950 Tests grün, keiner übersprungen, mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.5 grün;
 App 869 grün, 2 übersprungen. Das Image in ghcr.io war zuletzt noch nicht öffentlich (Stand 2026-12-25).
