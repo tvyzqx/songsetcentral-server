@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (2026-12-27: 0.1.9 veröffentlicht und live, TestFlight-Build 9 gestartet)
+**Status: in Arbeit seit 2026-12-27 16:46** (Setlisten nachträglich einer Gruppe geben)
 
 **0.1.9 veröffentlicht und live (2026-12-27):** Mitsingen und Stimmumfang, App ca9923d und Server auf `main`, TestFlight-Build 9.
 
