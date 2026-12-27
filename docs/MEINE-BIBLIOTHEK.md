@@ -1,23 +1,33 @@
 # Meine Bibliothek abgleichen
 
-Vorgaben von Thomas am 2026-12-27. Noch nichts davon ist gebaut.
+Vorgaben von Thomas am 2026-12-27, am selben Abend um die drei Stufen ergänzt. Noch nichts davon ist gebaut.
 
 ## Vorgaben
-1. **Der Betreiber entscheidet.** Schalter „Private Bibliotheken“, Vorgabe **aus**. Wird bei der Einrichtung gefragt und lässt sich später ändern. Vereine lassen ihn aus.
-2. **Die Person entscheidet.** Ist es erlaubt, schaltet jede und jeder den Abgleich selbst ein. Ohne Zustimmung bleibt alles auf dem Gerät.
-3. **Ausschalten durch den Betreiber** fragt: private Bibliotheken **sofort löschen** (doppelte Bestätigung) oder **nach 30 Tagen**.
+1. **Der Betreiber entscheidet.** Schalter „Private Bibliotheken“ mit drei Stufen. Wird bei der Einrichtung gefragt und lässt sich später ändern.
+
+   | Stufe | Wirkung |
+   |---|---|
+   | **aus** (Vorgabe) | niemand |
+   | **an** | jede Person mit Konto kann es für sich einschalten |
+   | **Organisationen entscheiden** | jede Organisation hat einen eigenen Schalter für ihre Admins, Vorgabe **aus**. Wer in mehreren ist: Es reicht, wenn eine es erlaubt |
+2. **Die Person entscheidet,** in jeder Stufe. Ist es erlaubt, schaltet jede und jeder den Abgleich selbst ein. Ohne Zustimmung bleibt alles auf dem Gerät.
+3. **Fällt die Erlaubnis weg,** beginnt eine Frist von **30 Tagen**: nur lesen und auf Geräte abgleichen. Auf den Geräten bleibt alles. Das gilt,
+   wenn der Betreiber ausschaltet, eine Organisation ausschaltet oder jemand sie verlässt, und keine andere es erlaubt.
+   **Sofort löschen** (doppelte Bestätigung) kann nur der Betreiber.
 4. **Keine Verschlüsselung** vor dem Betreiber.
 5. Technisch wie eine Gruppe, in der App heißt sie „Meine“.
-6. Wer keine Zentrale hat oder keine nutzen will, bekommt einen **Abgleich über WebDAV**.
+6. **Organisationen sehen private Bibliotheken nicht.** Den Speicherplatz je Person legt der Betreiber fest.
+7. **Der Server setzt das alles durch,** nicht nur die App.
+8. Wer keine Zentrale hat oder keine nutzen will, bekommt einen **Abgleich über WebDAV**.
 
 ## Umsetzung an der Zentrale
 - **Eigene Organisation je Person, nicht nur eine Gruppe** in der Organisation des Vereins: Admins und Bibliothekare sehen dort nach den heutigen Regeln
   **alle** Stücke. In einer eigenen Organisation mit genau einem Mitglied greifen die vorhandenen Rechte, Papierkorb, Dateien, Setlisten und Echtzeit unverändert.
 - Sie ist als privat gekennzeichnet: keine Einladungen, keine weiteren Mitglieder, eigenes Speicherlimit je Person, nicht in Listen von Organisationen.
-- Der Server setzt den Schalter durch, nicht nur die App: Ist er aus, lassen sich keine privaten Organisationen anlegen oder beschreiben.
+- Der Server setzt die Schalter durch, nicht nur die App: Ohne Erlaubnis lassen sich keine privaten Organisationen anlegen oder beschreiben. Er prüft neu, wenn sich eine Stufe, der Schalter einer Organisation oder eine Mitgliedschaft ändert.
 - Die Betreiberseite zeigt Zahl und Platz, keine Namen und Titel. Wer die Datenbank verwaltet, kann technisch trotzdem hineinsehen; das steht beim Einschalten für die Person dabei.
 - Ausschalten: Alle Betroffenen sehen es in der App. In den 30 Tagen ist nur Lesen und Abgleichen auf Geräte möglich. Auf den Geräten bleibt alles, es wird wieder persönlich.
-  Wird innerhalb der Frist wieder eingeschaltet, ist nichts verloren.
+  Wird es innerhalb der Frist wieder erlaubt, egal von wem, ist nichts verloren.
 - Auch „sofort“ löscht nicht aus älteren **Sicherungen** der Zentrale; die laufen nach ihrer Aufbewahrung aus. Der Dialog sagt das.
 
 ## Umsetzung in der App
@@ -35,13 +45,17 @@ Vorgaben von Thomas am 2026-12-27. Noch nichts davon ist gebaut.
 - Entweder Zentrale oder WebDAV als Heimat, nie beides.
 
 ## Für Vereine und Einrichtungen, unabhängig davon
-Hinweis beim Weitergeben („Darfst du das teilen?“), Meldestelle, Nutzungsbedingungen, Vertrag zur Auftragsverarbeitung bei fremdem Hosting.
+**Je Gruppe, durch die Leitung:** Hinweis „Darfst du das teilen?“ beim Weitergeben eines Songs. Vorgabe: Band **aus**, alle anderen **an**.
+
+Außerdem Meldestelle, Nutzungsbedingungen, Vertrag zur Auftragsverarbeitung bei fremdem Hosting.
 Noten sind in § 53 Abs. 4 UrhG strenger geschützt als andere Werke. Vor einem öffentlichen Angebot rechtlich prüfen lassen.
 
 ## Reihenfolge
 | Nr. | Schritt | Aufwand |
 |---|---|---|
 | 1 | Bündeln (Gleiche Lieder, Teil 3) | groß |
-| 2 | Zentrale: Schalter, private Organisation, Ausschalten mit Frist | mittel |
+| 2 | Zentrale: drei Stufen, Schalter je Organisation, private Organisation, Frist; in **einer** Migration mit den beiden Schaltern je Gruppe ([Gleiche Lieder](GLEICHE-LIEDER.md), Teil 2, und unten). Kommt vor Schritt 1 | groß |
 | 3 | App: „Meine“ abgleichen, Heimat, erstes Einschalten | groß |
 | 4 | WebDAV-Abgleich | groß |
+
+Ältere Apps und ältere Zentralen müssen mit allen drei Schaltern weiter funktionieren.

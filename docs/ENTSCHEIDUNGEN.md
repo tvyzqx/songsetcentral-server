@@ -119,3 +119,7 @@
 | 115 | Wer entfernt wird, behält keine Kopien, auch nichts Vorgemerktes | eine Gruppe muss ihre Noten zurückziehen können |
 | 116 | Persönliche Songs lassen sich über eine Zentrale abgleichen, wenn Betreiber **und** Person es einschalten; Vorgabe aus, ohne Verschlüsselung ([Konzept](MEINE-BIBLIOTHEK.md)) | Vorgabe von Thomas: privat bequem, Vereine schalten es nicht ein |
 | 117 | Eine private Bibliothek ist eine eigene Organisation mit einem Mitglied, keine Gruppe im Verein | Admins und Bibliothekare sähen sonst alle Stücke |
+| 118 | „Private Bibliotheken“ hat drei Stufen: aus (Vorgabe), an, Organisationen entscheiden; dort je Organisation ein Schalter für Admins, Vorgabe aus. Eine Erlaubnis reicht (ergänzt 116) | Vorgabe von Thomas; ein Betreiber mit vielen Vereinen muss nicht für alle entscheiden |
+| 119 | Fällt die Erlaubnis weg, bleiben 30 Tage zum Lesen und Abgleichen; sofort löschen kann nur der Betreiber | Vorgabe von Thomas; niemand verliert etwas durch den Schalter eines anderen |
+| 120 | Je Gruppe legt die Leitung fest, ob beim Verlassen Kopien bleiben dürfen: Band ja, sonst nein. Bei Nein zählen auch frühere Vormerkungen nicht (schränkt 114 ein) | Vorgabe von Thomas; Chöre und Vereine haben die Noten oft nur geliehen oder gekauft |
+| 121 | Je Gruppe ein Hinweis „Darfst du das teilen?“ beim Weitergeben: Band aus, sonst an | Vorgabe von Thomas |
