@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (2026-12-28: 0.1.11 live, TestFlight-Build 11 angenommen)
+**Status: in Arbeit seit 2026-12-28** (Party-Modus; davor 0.1.11 live, TestFlight-Build 11 angenommen)
 
 **Als Nächstes gewünscht:** [Party-Modus](PARTY-MODUS.md), zuerst Fragen und Plan.
 
