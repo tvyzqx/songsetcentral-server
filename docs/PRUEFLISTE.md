@@ -55,7 +55,9 @@ Rückmeldung von Thomas am 2026-12-27 zu G und H: „soweit ich das einschätzen
 | J3 | Auf dem iPad mit eigenen Songs dasselbe einschalten | Gleiche Songs nennt die App einmal gesammelt; danach ist nichts doppelt und nichts weg | |
 | J4 | Einen eigenen Song einer Gruppe geben, ihn danach bei dir ändern | In der Liste ein Eintrag mit „Meine“ und dem Namen der Gruppe; die Änderung kommt bei der Gruppe an | |
 | J5 | Jemand anderes ändert den Song der Gruppe | Am Song steht „… hat etwas geändert“; erst „Übernehmen“ ändert deinen | |
-| J6 | Gruppe → Verwaltung → Einstellungen: „Kopien beim Verlassen“ und Hinweis umstellen | Sind die beiden Schalter verständlich? | |
+| J6 | Gruppe → Verwaltung → Einstellungen: „Eigene Kopien erlauben“ und Hinweis umstellen | Sind die beiden Schalter verständlich? | |
+| J7 | Einen eigenen Song einer Gruppe geben (ab Build 11) | Er bleibt unter „Meine“ und steht in „Alles“ einmal, mit beiden Marken | |
+| J8 | In der Songliste „Mehrere auswählen“ → Songs der Gruppe → „In meine Bibliothek kopieren“ | Deine früher weggegebenen Songs sind wieder auch deine, nichts steht doppelt | |
 
 ## Die 15 wichtigsten Punkte (rund 45 Minuten)
 

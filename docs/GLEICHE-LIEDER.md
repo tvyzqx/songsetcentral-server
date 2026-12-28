@@ -18,7 +18,7 @@ Begriff: Eine **Ausgabe** ist ein eigenständiges Lied (persönlich oder von ein
 - Wer selbst geht, wird gefragt: Kopien behalten oder entfernen, für alle zusammen oder einzeln. Kopien sind danach persönliche Lieder.
 - **Vormerken je Lied:** Unter „Bearbeiten“ des Liedes lässt sich festlegen, dass beim Verlassen eine Kopie bleibt, und welche Fassung.
   In der normalen Ansicht steht das nicht. Erlaubt die Gruppe Kopien, wird die Vormerkung immer ausgeführt, egal was beim Verlassen gewählt wird; der Dialog nennt sie.
-- **Je Gruppe, durch die Leitung: „Kopien beim Verlassen erlauben“** (Vorgabe von Thomas am 2026-12-27 abends). Vorgabe: Band **ja**,
+- **Je Gruppe, durch die Leitung: „Eigene Kopien erlauben“**, seit 0.1.11 jederzeit und nicht nur beim Verlassen; die Leitung darf immer (Vorgabe von Thomas am 2026-12-27 abends). Vorgabe: Band **ja**,
   Chor, Orchester, Verein und alle anderen **nein**. Bei Nein gibt es weder die Frage nach Kopien noch das Vormerken; was früher vorgemerkt wurde, zählt dann nicht.
   Eigene Songs bleiben wie bisher. Möglichst vor der Veröffentlichung von 0.1.10.
 - Wird jemand **entfernt** oder zieht die Gruppe ein Lied zurück, gibt es weder Frage noch Kopie, auch nicht für Vorgemerktes. Sonst könnte

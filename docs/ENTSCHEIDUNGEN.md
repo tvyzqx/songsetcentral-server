@@ -125,3 +125,5 @@
 | 121 | Je Gruppe ein Hinweis „Darfst du das teilen?“ beim Weitergeben: Band aus, sonst an | Vorgabe von Thomas |
 | 122 | Private Bibliothek und Bündeln entstehen zusammen, nicht nacheinander; die Schalter erscheinen erst mit der Funktion | Wahl von Thomas; ein Schalter ohne Wirkung nützt niemandem |
 | 123 | Ein privater Song und seine Ausgabe in einer Gruppe sind automatisch gebündelt und werden zusammen gepflegt; Änderungen anderer übernimmt man mit einem Tipp | Vorgabe von Thomas: eigene Lieder nicht verlieren, nichts doppelt pflegen |
+| 124 | Ein eigener Song bleibt beim Weitergeben immer bei der Person, auch ohne private Bibliothek; die Gruppe bekommt eine gebündelte Ausgabe | Vorgabe von Thomas: nichts soll aus den eigenen Songs verschwinden |
+| 125 | Der Schalter je Gruppe heißt „Eigene Kopien erlauben“ und gilt jederzeit, nicht nur beim Verlassen; die Leitung darf immer (erweitert 120) | Wahl von Thomas; über das Song-Menü ließ sich der Schalter sonst umgehen. Verhindern lässt sich Kopieren technisch nicht, wer lesen darf, kann exportieren |
