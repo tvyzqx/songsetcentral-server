@@ -2,7 +2,24 @@
 
 **Status: in Arbeit seit 2026-12-28** (Party-Modus; davor 0.1.11 live, TestFlight-Build 11 angenommen)
 
-**Als Nächstes gewünscht:** [Party-Modus](PARTY-MODUS.md), zuerst Fragen und Plan.
+**0.1.12 veröffentlicht und live (2026-12-28):** [Mitsingen für Gäste](PARTY-MODUS.md) (Party-Modus), App f2b11ca und Server auf `main`, TestFlight-Build 12 angenommen.
+
+| Thema | Geprüft |
+|---|---|
+| Freigabe einer Setliste für Gäste ohne Konto, Schalter in drei Stufen, jedes Ende wirkt sofort | `guest_sets_test.dart` (Rechte von außen, alle Arten von Ende, auch auf offenen Seiten), `interfaces_test.dart` |
+| App: freigeben, steuern, auch wenn die Verbindung erst später kommt | `guest_release_test.dart` gegen eine echte Zentrale, `guests_screen_test.dart` (alle Größen, hell und dunkel) |
+| Handy als Gast im Browser: folgen, selbst blättern, gekappte Leitung, Akkorde, Ende | `gast.sh` / `b_gast.js`; Schalter in App und Betreiberseite `gastorg.sh` / `b_gastorg.js` |
+| 100 Gäste hinter einer Adresse, übliche Anfragegrenzen | `last_gast.dart` (in `server/` kopieren): Umblättern im Mittel 20 ms, auch 200 Gäste gehen; über Caddy und Cloudflare 54 ms, 3000 von 3000 Meldungen angekommen |
+| Öffentlich über Cloudflare mit Liedern von 3 Minuten | nach der Stille kommt das nächste Lied in rund 0,1 s, auch genau beim Neuverbinden |
+
+- Gesamtläufe: App 987 grün, 2 übersprungen; Server 980 grün mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.11 grün (`merge-lauf.sh 0.1.12 v0112`); App 0.1.11 gegen die neue Zentrale und neue App gegen Zentrale 0.1.11 grün.
+- Server-Migration `1801200000_guest_sets`, Schema der App unverändert (10).
+- Live: Daten unverändert, Web-App bytegleich. „Mitsingen für Gäste“ ist dort **an**. Datenschutzerklärung seit dem 2026-12-28 auf dem Stand 0.1.12 (private Bibliothek und Gäste), rechtlich nicht geprüft. Sicherung davor: `/var/backups/umzug/2026-12-28/ssc-0.1.12/daten.tgz` und `docker-compose.yml.bak-2026-12-28-0.1.12`.
+- **Nicht geprüft:** echte iPhones, vor allem ob der Bildschirm beim Gast an bleibt: Teil K der [Prüfliste](PRUEFLISTE.md). Teil J behandelt Thomas als angenommen, geprüft ist er nicht.
+- Nebenbei behoben: Die Gruppe einer privaten Bibliothek ließ sich je nach Start von der eigenen Person löschen, weil PocketBase die Hook-Dateien ohne feste Reihenfolge lädt. Ein Hook, der die Kette beendet, muss alle Prüfungen selbst aufrufen.
+- Fallen: Riverpod liefert nach einer Pause zuerst den alten Wert; was an andere geht, direkt aus der Datenbank lesen. Playwrights `setOffline` trennt offene Leitungen nicht, dafür gibt es den Zwischenstecker in `b_gast.js`. `build-all.sh` braucht `SERVER_VERSION=…`, sonst heißt das Paket „dev“.
+
+**Auf `main`, noch nicht veröffentlicht:** Die Seite „Personen und Rollen“ heißt „Organisation“, Admins ändern dort den Namen (App 8670aec). Dazu an der Zentrale ein Lebenszeichen je Minute auf den Leitungen der Gäste: Öffentlich trennte Cloudflare stille Leitungen, und einmal kam ein Umblättern erst nach 8 Sekunden an. Das Ende einer Freigabe über die öffentliche Adresse ist noch nicht gemessen (der Testbrowser war schon zu), lokal 4 bis 40 ms.
 
 **0.1.11 veröffentlicht und live (2026-12-28):** App f36b343 und Server auf `main`, TestFlight-Build 11 angenommen. Nur die App ist geändert, keine Migration.
 
@@ -11,7 +28,7 @@
 - Geprüft: App 976 grün, 2 übersprungen; Server 970 grün mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.10 grün; zu zweit im Browser (`b_kopien.js`). Nicht geprüft: iPhone.
 - Live: Daten unverändert, Web-App bytegleich. Sicherung davor: `/var/backups/umzug/2026-12-28/ssc-0.1.11/daten.tgz` und `docker-compose.yml.bak-2026-12-28-0.1.11`.
 - Falle: Ob etwas erlaubt ist, bei einer Aktion direkt in der Datenbank fragen, nicht über Datenströme; die können gerade leer sein.
-- Idee, nicht freigegeben: „Personen und Rollen“ in „Organisation“ umbenennen, Name dort änderbar, immer anzeigen, was für private Bibliotheken gilt.
+- Idee, nicht freigegeben: auf der Seite „Organisation“ immer anzeigen, was für private Bibliotheken gilt.
 
 **0.1.10 veröffentlicht und live (2026-12-28):** App b3d90dc und Server auf `main`, TestFlight-Build 10 angenommen.
 
@@ -124,14 +141,14 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 - Zweig `feature/rechtslinks` in **beiden** Repos (2026-12-25, inzwischen in `main`, für 0.1.1): Links auf Impressum und Datenschutz über `SSC_IMPRINT_URL` und `SSC_PRIVACY_URL`, sichtbar bei Anmeldung, unter Profil, auf Einrichtungs-, Einladungs- und Passwortseite. Gesamtläufe: App 658 grün, Server 839 grün und 2 übersprungen; im Browser bei Desktop- und Handybreite geprüft (`b_recht.js`, `b_recht2.js`)
 - Geprüft für 0.1.1: Server 839 grün; Aktualisierung von 0.1.0 mit Daten als Paket und als Image grün (`upgrade_test`, die zwei sonst übersprungenen Tests; Umgebungsvariablen `SSC_TEST_PREVIOUS_BUNDLE`, `SSC_TEST_BUNDLE`, `SSC_TEST_PREVIOUS_IMAGE`, `SSC_TEST_IMAGE`); alle Seiten im Browser mit `design.sh` ohne Fehler; App-Code seit dem Lauf mit 681 Tests unverändert
 - Zuvor geprüft (0.1.0): App 653 Tests grün, Server 836 grün und 2 übersprungen, Zwei-Personen-Ablauf und PDF-Ansicht im Browser gegen das fertige Image
-- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.11, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. Das Image in ghcr.io ist seit dem 2026-12-27 **öffentlich**: `docker compose pull && docker compose up -d` genügt. Geprüft auf dem VPS ohne Anmeldedaten: 0.1.0 bis 0.1.9 und `latest` sind abrufbar, 0.1.9 ließ sich laden. Live läuft seit 0.1.10 das veröffentlichte Image. Bricht das Laden über IPv6 ab, hilft der Umweg in SERVER.md
+- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.12, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. Das Image in ghcr.io ist seit dem 2026-12-27 **öffentlich**: `docker compose pull && docker compose up -d` genügt. Geprüft auf dem VPS ohne Anmeldedaten: 0.1.0 bis 0.1.9 und `latest` sind abrufbar, 0.1.9 ließ sich laden. Live läuft seit 0.1.10 das veröffentlichte Image. Bricht das Laden über IPv6 ab, hilft der Umweg in SERVER.md
 - Voller Serverlauf: `/root/arbeit-ssc-neutral/skripte/volltest.sh <name>` (braucht `zip` aus `/root/arbeit-ssc-neutral/werkzeug`, nicht installiert)
 - Vor dem Merge geprüft: App 4eb4b96 mit 646 Tests grün; Server seit dem Gesamtlauf nur Dokumente geändert, nicht erneut gelaufen
 - Umgebung: `. /opt/toolchains/env.sh`
 - Testserver: `/root/arbeit-ssc-neutral/skripte/testzentrale.sh <port> <name>` (nur 127.0.0.1), beenden mit `… <port> <name> stop`
 - Browser: `/root/arbeit-ssc-neutral/skripte/browser.sh <skript.js>` (läuft als `nobody`), Helfer `lib_b.js`; ganzer Ablauf mit frischer Zentrale: `e2e.sh b_e5.js`
 
-**Nächster Schritt:** Thomas prüft Build 11 am iPhone, Teil J der [Prüfliste](PRUEFLISTE.md) zuerst, dann der übrige Rundgang und die [Prüfliste für den Server](PRUEFLISTE-SERVER.md). Das Image in ghcr.io ist seit dem 2026-12-27 öffentlich.
+**Nächster Schritt:** Thomas prüft Build 12 am iPhone, Teil K der [Prüfliste](PRUEFLISTE.md) zuerst, dann der übrige Rundgang und die [Prüfliste für den Server](PRUEFLISTE-SERVER.md). Das Image in ghcr.io ist seit dem 2026-12-27 öffentlich.
 
 Geprüft für `main` am 2026-12-26: Server 950 Tests grün, keiner übersprungen, mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.5 grün;
 App 869 grün, 2 übersprungen. 

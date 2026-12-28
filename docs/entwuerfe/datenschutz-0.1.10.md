@@ -1,6 +1,6 @@
 # Entwurf: Zusatz zur Datenschutzerklärung für 0.1.10
 
-Nicht veröffentlicht. Nötig, **bevor** die privaten Bibliotheken auf ssc.t-velope.cc eingeschaltet werden; solange sie aus sind, ändert sich nichts.
+Am 2026-12-28 zusammen mit 0.1.12 auf t-velope.cc veröffentlicht, rechtlich nicht geprüft.
 
 **Deutsch**
 

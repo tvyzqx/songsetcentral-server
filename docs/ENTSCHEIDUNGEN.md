@@ -132,5 +132,5 @@
 | 128 | Die Texte schickt das Gerät, das freigibt, fertig berechnet; die Zentrale hält eine Kopie bis zum Ende der Freigabe | Fassung, Tonart, Ablauf und Text aus Noten kann nur die App berechnen; ein zweites Rechenwerk auf der Zentrale würde irgendwann abweichen |
 | 129 | Der geheime Teil der Adresse steht hinter `#` und kommt in einer Kopfzeile (wie 33) | landet in keinem Protokoll von Zentrale, Caddy oder Cloudflare |
 | 130 | Alles, was eine Freigabe beendet, wird bei jeder Anfrage geprüft; Meldungen an offene Seiten kommen dazu | eine verlorene Meldung darf nichts offen lassen |
-| 131 | Die App merkt sich den Schalter der Organisation nicht, sondern fragt ihn auf der Seite „Personen und Rollen“ ab | kein neues Datenbankschema für einen seltenen Handgriff |
+| 131 | Die App merkt sich den Schalter der Organisation nicht, sondern fragt ihn auf der Seite „Organisation“ ab | kein neues Datenbankschema für einen seltenen Handgriff |
 | 132 | Image und Linux-Dienst setzen `GOMEMLIMIT=384MiB` (Zielwert, keine Grenze) | ohne ihn brauchte die Zentrale bei 100 gleichzeitigen Gästen 660 statt 420 MB, und sie antwortete nicht schneller |

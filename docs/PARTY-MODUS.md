@@ -16,7 +16,7 @@ Wunsch von Thomas am 2026-12-28, am selben Tag freigegeben und **gebaut für 0.1
    |---|---|
    | **aus** (Vorgabe) | niemand; laufende Freigaben enden sofort |
    | **an** | alle, die Setlisten planen, auch für die eigene private Bibliothek |
-   | **Organisationen entscheiden** | jede Organisation hat einen Schalter für ihre Admins („Personen und Rollen“), Vorgabe **aus**. Für die private Bibliothek reicht es, wenn eine Organisation der Person es erlaubt |
+   | **Organisationen entscheiden** | jede Organisation hat einen Schalter für ihre Admins (Gruppe → Verwaltung → „Organisation“, in 0.1.12 noch „Personen und Rollen“), Vorgabe **aus**. Für die private Bibliothek reicht es, wenn eine Organisation der Person es erlaubt |
 9. Eigener Bereich auf der Zentrale: `/setlist`.
 
 ## Umsetzung
@@ -27,6 +27,7 @@ Wunsch von Thomas am 2026-12-28, am selben Tag freigegeben und **gebaut für 0.1
 - **Ende:** Zeit, Schalter, Setliste, Gruppe, Organisation und das Recht der Person werden bei **jeder** Anfrage geprüft. Offene Seiten erfahren es sofort und leeren sich; die Uhr läuft auch im Browser.
 - **Gezeigt wird nur,** was die Gruppe noch hat: Ein entzogenes oder aus der Setliste genommenes Lied verschwindet.
 - **Viele Gäste:** eigene Anfragegrenze (1000 je 10 s für Gäste an zwei Adressen). Beim Umblättern liest die Zentrale keine Texte. Im Lasttest mit 100 Gästen hinter einer Adresse (`last_gast.dart`) kommt Umblättern im Mittel nach 20 ms an, das Ende bei allen in 40 ms; auch 200 gehen.
+- **Lange Lieder:** Zwischenstationen wie Cloudflare trennen stille Leitungen nach einigen Minuten. Die Seite verbindet sich dann von selbst neu und fragt nach dem Stand; öffentlich geprüft. Seit der Version nach 0.1.12 verhindert ein Lebenszeichen je Minute das Trennen.
 - **Steuern ohne Netz:** Fehlt der Bühne beim Start die Verbindung, führt sie, sobald eine da ist.
 
 ## Grenzen

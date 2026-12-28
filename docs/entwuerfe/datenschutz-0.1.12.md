@@ -1,6 +1,6 @@
 # Entwurf: Zusatz zur Datenschutzerklärung für 0.1.12
 
-Nicht veröffentlicht, rechtlich nicht geprüft. Nötig, **bevor** „Mitsingen für Gäste“ auf ssc.t-velope.cc für andere eingeschaltet wird.
+Am 2026-12-28 auf t-velope.cc veröffentlicht (Homepage-Repo 0da99cb), rechtlich nicht geprüft.
 
 **Deutsch**
 
