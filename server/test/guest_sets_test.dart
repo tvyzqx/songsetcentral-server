@@ -418,6 +418,19 @@ void main() {
     );
   });
 
+  test('a silent line gets a word every minute', () async {
+    await mode('on');
+    final (_, token) = await released();
+    final page = await _Page.open(pb, (await look(token)).json['topic'] as String);
+    addTearDown(page.close);
+    (await pb.superuser.send(
+      'POST',
+      '/api/crons/ssc_guest_sets',
+    )).expectStatus(204);
+    await page.next('alive');
+    expect((await look(token)).status, 200);
+  });
+
   test('a song the group loses disappears', () async {
     await mode('on');
     final (_, token) = await released();

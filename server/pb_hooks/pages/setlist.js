@@ -305,7 +305,7 @@
       // The browser tries again by itself unless it was refused.
       if (own.readyState === EventSource.CLOSED) drop(own);
       // Ask, so that the guest learns whether there is a connection at all.
-      if (Date.now() - asked > 3000) ask();
+      if (Date.now() - asked > 1000) ask();
     };
   }
 
@@ -318,7 +318,7 @@
   const spread = 0.8 + Math.random() * 0.4;
   function tick() {
     if (state === "on" && Date.now() > deadline) return end();
-    const wait = (lineOpen ? 30000 : 5000) * spread;
+    const wait = (lineOpen ? 30000 : 2500) * spread;
     if (Date.now() - asked > wait) ask();
   }
 

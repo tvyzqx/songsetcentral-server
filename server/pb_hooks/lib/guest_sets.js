@@ -421,6 +421,15 @@ function recheck(app) {
   return count;
 }
 
+/// Every minute, a word on every open line: proxies such as Cloudflare cut one
+/// that is silent for the length of a song, and a guest would miss the next
+/// page until the browser is back.
+function minute(app) {
+  recheck(app);
+  if (!ready(app) || app.countRecords("guest_sets") === 0) return;
+  for (const r of app.findRecordsByFilter("guest_sets", "id != ''", "", 0, 0)) tell(app, r.id, { alive: true });
+}
+
 /// A song or a set of a group with a release changed: the pages ask again.
 function changed(app, record) {
   if (!ready(app) || app.countRecords("guest_sets") === 0) return;
@@ -439,5 +448,5 @@ function numbers(app) {
 }
 
 module.exports = {
-  MODES, ready, mode, choose, show, create, update, end, read, moved, ended, recheck, changed, numbers,
+  MODES, ready, mode, choose, show, create, update, end, read, moved, ended, recheck, minute, changed, numbers,
 };

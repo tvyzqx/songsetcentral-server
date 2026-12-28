@@ -50,5 +50,5 @@ onRecordAfterUpdateSuccess((e) => {
 }, "setlists", "songs");
 
 cronAdd("ssc_guest_sets", "* * * * *", () => {
-  require(`${__hooks}/lib/guest_sets.js`).recheck($app);
+  require(`${__hooks}/lib/guest_sets.js`).minute($app);
 });
