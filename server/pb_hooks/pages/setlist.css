@@ -27,3 +27,5 @@ dialog li button > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: any
 dialog li button[aria-current] { font-weight: 800; }
 dialog li .number, dialog li small { color: var(--muted); font-weight: 400; }
 dialog li .playing { color: var(--accent); font-size: .85rem; font-weight: 700; }
+.controls small { display: block; font-weight: 400; line-height: 1.2; }
+@media (max-width: 23rem) { .controls > div { gap: .3rem; } .controls button { min-width: 2.6rem; padding: .4rem; } }

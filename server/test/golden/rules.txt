@@ -584,6 +584,7 @@ fields:
   created_by relation cascadeDelete=true collectionId=users maxSelect=1 required=true
   token_hash text hidden=true max=64 required=true
   chords bool
+  items json hidden=true maxSize=100000
   songs json hidden=true maxSize=5000000
   until date required=true
   created autodate onCreate=true

@@ -112,11 +112,23 @@ function entries(set) {
   return out;
 }
 
-/// Whether the group sees the song right now.
-function seen(app, band, id) {
-  const song = find(app, "songs", id);
-  return !!song && !song.getBool("deleted") && song.getString("organization") === band.getString("organization") &&
-    (song.getBool("all_groups") || song.getStringSlice("groups").indexOf(band.id) >= 0);
+/// Which of [ids] the group sees right now, as {id: true}. One small query: a
+/// song can be large, and a hundred guests ask at the same time.
+function seen(app, band, ids) {
+  const out = {};
+  if (ids.length === 0) return out;
+  const bind = { org: band.getString("organization"), band: band.id };
+  const names = ids.map((id, i) => {
+    bind[`s${i}`] = id;
+    return `{:s${i}}`;
+  });
+  const rows = arrayOf(new DynamicModel({ id: "" }));
+  app.db().newQuery(
+    `SELECT id FROM songs WHERE id IN (${names.join(",")}) AND deleted = FALSE AND organization = {:org} ` +
+      "AND (all_groups = TRUE OR instr(groups, {:band}) > 0)",
+  ).bind(bind).all(rows);
+  for (const r of rows) out[r.id] = true;
+  return out;
 }
 
 /// What the app sent, reduced to what the page shows. Chords only when they
@@ -127,16 +139,16 @@ function clean(app, band, set, sent, chords) {
   const text = (value, max) => (typeof value === "string" ? value.substring(0, max) : "");
   const list = (value, max) => (Array.isArray(value) ? value.slice(0, max) : []);
   const there = entries(set);
+  const visible = seen(app, band, Object.keys(there).map((item) => there[item]));
   const used = {};
-  return sent.map((s) => {
+  const songs = sent.map((s) => {
     const item = s && typeof s === "object" ? text(s.item, 80) : "";
-    if (!there[item] || used[item] || !seen(app, band, there[item])) {
+    if (!there[item] || used[item] || !visible[there[item]]) {
       throw invalid("songs", "unknown_song", "A song is not in the set, or the group does not have it.");
     }
     used[item] = true;
     return {
       item,
-      song: there[item],
       title: text(s.title, 500),
       artist: text(s.artist, 300),
       sections: list(s.sections, 200).map((x) => ({
@@ -147,6 +159,7 @@ function clean(app, band, set, sent, chords) {
       })),
     };
   });
+  return { songs, items: songs.map((s) => [s.item, there[s.item]]) };
 }
 
 function hoursOf(value) {
@@ -194,6 +207,8 @@ function ofBand(app, bandId) {
 
 // --- for the app -------------------------------------------------------------
 
+const itemsOf = (record) => parse(record, "items", []).map(([item]) => item);
+
 function view(record, userId) {
   return {
     id: record.id,
@@ -201,7 +216,7 @@ function view(record, userId) {
     until: record.getString("until"),
     chords: record.getBool("chords"),
     mine: record.getString("created_by") === userId,
-    items: parse(record, "songs", []).map((s) => s.item),
+    items: itemsOf(record),
   };
 }
 
@@ -232,7 +247,7 @@ function create(e) {
       });
     }
     const set = setOf(app, band, String(body.set || ""));
-    const songs = clean(app, band, set, body.songs, body.chords === true);
+    const { songs, items } = clean(app, band, set, body.songs, body.chords === true);
     const before = ofBand(app, band.id);
     if (before) app.delete(before);
     record = new Record(app.findCollectionByNameOrId("guest_sets"));
@@ -241,6 +256,7 @@ function create(e) {
     record.set("created_by", e.auth.id);
     record.set("token_hash", $security.sha256(token));
     record.set("chords", body.chords === true);
+    record.set("items", items);
     record.set("songs", songs);
     record.set("until", untilIn(hours));
     app.save(record);
@@ -269,8 +285,10 @@ function update(e) {
     if (body.songs !== undefined || body.chords !== undefined) {
       const band = app.findRecordById("bands", record.getString("band"));
       const chords = body.chords === undefined ? record.getBool("chords") : body.chords === true;
-      const songs = body.songs === undefined ? parse(record, "songs", []) : body.songs;
-      record.set("songs", clean(app, band, setOf(app, band, record.getString("set")), songs, chords));
+      const sent = body.songs === undefined ? parse(record, "songs", []) : body.songs;
+      const { songs, items } = clean(app, band, setOf(app, band, record.getString("set")), sent, chords);
+      record.set("items", items);
+      record.set("songs", songs);
       record.set("chords", chords);
     }
     if (body.hours !== undefined) record.set("until", untilIn(hoursOf(body.hours)));
@@ -284,7 +302,7 @@ function update(e) {
 /// sets of the group can.
 function end(e) {
   e.app.delete(owned(e.app, e.request.pathValue("id"), e.auth.id));
-  return e.noContent(204);
+  return e.json(200, { release: null });
 }
 
 // --- for guests --------------------------------------------------------------
@@ -314,11 +332,12 @@ function sessionOf(app, bandId) {
   }
 }
 
-/// The songs the group still has.
-function shownSongs(app, record) {
-  const band = app.findRecordById("bands", record.getString("band"));
-  const there = entries(app.findRecordById("setlists", record.getString("set")));
-  return parse(record, "songs", []).filter((s) => there[s.item] === s.song && seen(app, band, s.song));
+/// The entries whose songs the group still has.
+function shownItems(app, record, band, set) {
+  const there = entries(set);
+  const items = parse(record, "items", []).filter(([item, song]) => there[item] === song);
+  const visible = seen(app, band, items.map(([, song]) => song));
+  return items.filter(([, song]) => visible[song]).map(([item]) => item);
 }
 
 /// GET /api/ssc/guest-set, with the secret in the header X-SSC-Guest. `?v=`
@@ -339,8 +358,9 @@ function read(e) {
   }
   // The same answer for a wrong address and one that ended.
   if (!record || !valid(app, record)) throw new NotFoundError("The requested resource wasn't found.");
-  const songs = shownSongs(app, record);
-  const items = songs.map((s) => s.item);
+  const band = app.findRecordById("bands", record.getString("band"));
+  const set = app.findRecordById("setlists", record.getString("set"));
+  const items = shownItems(app, record, band, set);
   const version = $security.sha256(`${record.getString("updated")} ${items.join(" ")}`).substring(0, 16);
   const answer = {
     topic: topic(record.id),
@@ -349,9 +369,12 @@ function read(e) {
     now: position(app, record, sessionOf(app, record.getString("band")), items),
   };
   if (e.request.url.query().get("v") !== version) {
-    answer.name = app.findRecordById("setlists", record.getString("set")).getString("name");
+    answer.name = set.getString("name");
     answer.chords = record.getBool("chords");
-    answer.songs = songs.map(({ item, title, artist, sections }) => ({ item, title, artist, sections }));
+    // Usually as they are stored, without taking them apart.
+    answer.songs = items.length === parse(record, "items", []).length
+      ? record.get("songs")
+      : parse(record, "songs", []).filter((s) => items.indexOf(s.item) >= 0);
   }
   return e.json(200, answer);
 }
@@ -376,8 +399,7 @@ function tell(app, id, data) {
 function moved(app, session) {
   const record = ofBand(app, session.getString("band"));
   if (!record) return;
-  const items = parse(record, "songs", []).map((s) => s.item);
-  const now = position(app, record, session, items);
+  const now = position(app, record, session, itemsOf(record));
   if (now) tell(app, record.id, { now });
 }
 
@@ -406,7 +428,7 @@ function changed(app, record) {
   const set = record.collection().name === "setlists" ? record.id : "";
   for (const r of app.findRecordsByFilter("guest_sets", "id != ''", "", 0, 0)) {
     if (set ? r.getString("set") === set
-      : parse(r, "songs", []).some((s) => s.song === record.id)) tell(app, r.id, { changed: true });
+      : parse(r, "items", []).some(([, song]) => song === record.id)) tell(app, r.id, { changed: true });
   }
 }
 

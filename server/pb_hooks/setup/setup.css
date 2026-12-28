@@ -69,3 +69,9 @@ footer { display: flex; flex-wrap: wrap; gap: 0 1.25rem; justify-content: center
 footer a { color: inherit; padding: .75rem 0; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 [hidden] { display: none !important; }
+/* The narrowest phones: name and language beside each other. */
+@media (max-width: 23rem) {
+  .brand { font-size: .95rem; gap: .4rem; min-width: 0; overflow: hidden; }
+  .logo { width: 2rem; height: 2rem; }
+  #language { flex: none; padding: .6rem .5rem; font-size: .9rem; }
+}

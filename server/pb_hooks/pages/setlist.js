@@ -136,7 +136,7 @@
       h("button.back", { type: "button", id: "back", hidden: !away, onclick: back }, t().back),
       button(t().previous, "‹", () => turn(-1), at <= 0),
       button(t().smaller, "A−", () => resize(-0.1)),
-      h("button.list", { type: "button", onclick: list }, at < 0 ? t().list : `${t().list} · ${t().position(at + 1, set.songs.length)}`),
+      h("button.list", { type: "button", onclick: list }, t().list, at >= 0 && h("small", {}, t().position(at + 1, set.songs.length))),
       button(t().larger, "A+", () => resize(0.1)),
       button(t().next, "›", () => turn(1), at >= set.songs.length - 1)));
   }

@@ -31,6 +31,9 @@ migrate(
           relation("created_by", "users"),
           { name: "token_hash", type: "text", required: true, max: 64, hidden: true },
           { name: "chords", type: "bool" },
+          // What is shown, as [entry of the set, song], and the texts in the
+          // same order. Apart, so that turning a page reads no texts.
+          { name: "items", type: "json", maxSize: 100000, hidden: true },
           { name: "songs", type: "json", maxSize: 5000000, hidden: true },
           { name: "until", type: "date", required: true },
           { name: "created", type: "autodate", onCreate: true, onUpdate: false },

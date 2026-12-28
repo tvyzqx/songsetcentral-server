@@ -374,7 +374,7 @@ void main() {
     }
     // Another planner than the one who released it.
     await ends('by hand', (r) async {
-      (await planner.send('DELETE', '$_route/${r['id']}')).expectStatus(204);
+      (await planner.send('DELETE', '$_route/${r['id']}')).expectStatus(200);
     });
     await ends('a new release', (_) async => released());
     await ends('the switch', (_) async {
