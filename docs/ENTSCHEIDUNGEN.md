@@ -127,3 +127,10 @@
 | 123 | Ein privater Song und seine Ausgabe in einer Gruppe sind automatisch gebündelt und werden zusammen gepflegt; Änderungen anderer übernimmt man mit einem Tipp | Vorgabe von Thomas: eigene Lieder nicht verlieren, nichts doppelt pflegen |
 | 124 | Ein eigener Song bleibt beim Weitergeben immer bei der Person, auch ohne private Bibliothek; die Gruppe bekommt eine gebündelte Ausgabe | Vorgabe von Thomas: nichts soll aus den eigenen Songs verschwinden |
 | 125 | Der Schalter je Gruppe heißt „Eigene Kopien erlauben“ und gilt jederzeit, nicht nur beim Verlassen; die Leitung darf immer (erweitert 120) | Wahl von Thomas; über das Song-Menü ließ sich der Schalter sonst umgehen. Verhindern lässt sich Kopieren technisch nicht, wer lesen darf, kann exportieren |
+| 126 | „Mitsingen für Gäste“ ([Konzept](PARTY-MODUS.md)): alle Texte beim Öffnen geladen, Gäste blättern jederzeit selbst; nur Text, Akkorde zuschaltbar; QR-Code ohne PIN; 6 Stunden, wählbar bis 24; Lieder einzeln abwählbar; auch aus der privaten Bibliothek | Wahl von Thomas am 2026-12-28 |
+| 127 | Freigeben dürfen Leitung und Planer, wie beim gemeinsamen Blättern | Wahl von Thomas |
+| 128 | Die Texte schickt das Gerät, das freigibt, fertig berechnet; die Zentrale hält eine Kopie bis zum Ende der Freigabe | Fassung, Tonart, Ablauf und Text aus Noten kann nur die App berechnen; ein zweites Rechenwerk auf der Zentrale würde irgendwann abweichen |
+| 129 | Der geheime Teil der Adresse steht hinter `#` und kommt in einer Kopfzeile (wie 33) | landet in keinem Protokoll von Zentrale, Caddy oder Cloudflare |
+| 130 | Alles, was eine Freigabe beendet, wird bei jeder Anfrage geprüft; Meldungen an offene Seiten kommen dazu | eine verlorene Meldung darf nichts offen lassen |
+| 131 | Die App merkt sich den Schalter der Organisation nicht, sondern fragt ihn auf der Seite „Personen und Rollen“ ab | kein neues Datenbankschema für einen seltenen Handgriff |
+| 132 | Image und Linux-Dienst setzen `GOMEMLIMIT=384MiB` (Zielwert, keine Grenze) | ohne ihn brauchte die Zentrale bei 100 gleichzeitigen Gästen 660 statt 420 MB, und sie antwortete nicht schneller |

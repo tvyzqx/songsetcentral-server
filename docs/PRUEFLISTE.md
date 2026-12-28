@@ -48,6 +48,8 @@ Rückmeldung von Thomas am 2026-12-27 zu G und H: „soweit ich das einschätzen
 
 ## J. Anmeldung, private Bibliothek und Ausgaben (ab 0.1.10)
 
+**Von Thomas am 2026-12-28 als angenommen behandelt, aber nicht geprüft.** Die Punkte bleiben stehen: Fällt dabei etwas auf, vor allem bei der Anmeldung (J1), bitte melden.
+
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|
 | J1 | Auf dem Gerät, auf dem die Anmeldung zuletzt still abbrach, erneut anmelden, per Link und per Adresse | Es klappt, **oder** es steht eine Kennung da. Die Kennung bitte notieren | |
@@ -58,6 +60,19 @@ Rückmeldung von Thomas am 2026-12-27 zu G und H: „soweit ich das einschätzen
 | J6 | Gruppe → Verwaltung → Einstellungen: „Eigene Kopien erlauben“ und Hinweis umstellen | Sind die beiden Schalter verständlich? | |
 | J7 | Einen eigenen Song einer Gruppe geben (ab Build 11) | Er bleibt unter „Meine“ und steht in „Alles“ einmal, mit beiden Marken | |
 | J8 | In der Songliste „Mehrere auswählen“ → Songs der Gruppe → „In meine Bibliothek kopieren“ | Deine früher weggegebenen Songs sind wieder auch deine, nichts steht doppelt | |
+
+## K. Mitsingen für Gäste (ab 0.1.12)
+
+Vorher unter https://ssc.t-velope.cc/operator → „Mitsingen für Gäste“ einschalten. Zweites Handy ohne App und ohne WLAN der Zentrale.
+
+| Nr. | Tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| K1 | iPhone: Setliste → Menü → „Mitsingen für Gäste“ → „Freigeben“, mit dem zweiten Handy den QR-Code scannen | „Gleich geht es los“; der Hinweis zu Liedtexten ist verständlich und nervt nicht | |
+| K2 | „Setliste abspielen“, blättern, im Text rollen | Das zweite Handy folgt sofort; der Text ist aus einem Meter gut lesbar | |
+| K3 | Am zweiten Handy selbst blättern, dann „Zum aktuellen Lied“; einmal Flugmodus an und wieder aus | Blättern geht auch ohne Netz, danach ist es von selbst wieder dabei | |
+| K4 | Zweites Handy zwei Minuten liegen lassen | Der Bildschirm bleibt an | |
+| K5 | Während der Freigabe die App auf dem iPhone kurz verlassen und zurückkommen | Es steuert weiter | |
+| K6 | „Beenden“ | Das zweite Handy zeigt sofort „Das Mitsingen ist beendet“ | |
 
 ## Die 15 wichtigsten Punkte (rund 45 Minuten)
 

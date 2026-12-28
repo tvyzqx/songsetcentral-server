@@ -44,6 +44,15 @@ Fällt die Erlaubnis weg, lässt sich die Bibliothek noch 30 Tage lesen und auf 
 Auf den Geräten bleibt alles. Mit **Sofort löschen** wartest du die Frist nicht ab. Ältere Sicherungen der Zentrale enthalten
 die Stücke weiter, bis sie selbst gelöscht werden.
 
+## Mitsingen für Gäste
+
+Leitung und Planer können eine Setliste für höchstens 24 Stunden freigeben. Gäste scannen einen QR-Code und lesen die Texte im
+Browser mit, ohne App und ohne Konto. Wer das darf, legst du unter `/operator` fest: niemand (Vorgabe), alle, die Setlisten planen,
+oder jede Organisation entscheidet selbst. „Niemand“ beendet laufende Freigaben sofort.
+
+**Nur für den privaten Rahmen.** Liedtexte sind meist geschützt, und der Schalter gibt niemandem Rechte daran. Ergänze deine
+Datenschutzerklärung, bevor andere die Funktion nutzen. Gäste müssen die Zentrale erreichen: Ist sie nur im WLAN zu haben, brauchen sie dieses WLAN.
+
 ## Prüfen, was nicht stimmt
 
 **Jetzt prüfen** auf der Betreiberseite oder der Befehl `diagnose` sieht nach Adresse, https, Proxy, großen Dateien,

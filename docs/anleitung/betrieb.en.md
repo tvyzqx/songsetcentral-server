@@ -44,6 +44,15 @@ When nobody allows it any more, the library can be read and synced to devices fo
 Everything stays on the devices. **Delete now** does not wait for that. Older backups of the server still contain the songs
 until they are deleted themselves.
 
+## Singing along for guests
+
+Leaders and planners can show a set to guests for at most 24 hours. Guests scan a QR code and read the lyrics in their browser,
+without the app and without an account. Who may do that is up to you at `/operator`: nobody (default), everybody who plans sets, or
+each organization decides. “Nobody” ends what is shown at the moment at once.
+
+**For private occasions only.** Most lyrics are protected, and the switch gives nobody rights to them. Extend your privacy policy
+before others use it. Guests have to reach the server: if it is only in your Wi-Fi, they need that Wi-Fi.
+
 ## Finding out what is wrong
 
 **Check now** on the operator's page or the command `diagnose` looks at the address, https, proxy, large files, realtime,
