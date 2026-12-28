@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (2026-12-28: 0.1.10 live, TestFlight-Build 10 angenommen)
+**Status: in Arbeit seit 2026-12-28 11:06** (0.1.10 live; eigene Songs bleiben beim Weitergeben, Kopien nach Gruppenregel und gebündelt)
 
 **0.1.10 veröffentlicht und live (2026-12-28):** App b3d90dc und Server auf `main`, TestFlight-Build 10 angenommen.
 
