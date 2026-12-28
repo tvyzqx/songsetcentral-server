@@ -15,8 +15,8 @@
 
 - Gesamtläufe: App 973 grün, 2 übersprungen. Server 970 grün mit Paket und Image, Update mit Daten von 0.1.0 bis 0.1.9 grün (`merge-lauf.sh 0.1.10 v0110`). App 0.1.9 gegen die neue Zentrale: 81 grün. Neue App gegen Zentrale 0.1.9: nur die Tests der neuen Funktionen scheitern, sie brauchen die neue Zentrale.
 - Datenbank der App: Schema 10 (altes Schema 9 in `test/support/schema_v9.sql`). Server-Migration `1801100000_private_libraries`.
-- Live: Daten unverändert, Web-App bytegleich mit dem getesteten Bau, zum ersten Mal mit dem Image aus ghcr.io. Private Bibliotheken sind dort **aus**. Sicherung davor: `/var/backups/umzug/2026-12-28/ssc-0.1.10/daten.tgz`, die eigene der Zentrale und `docker-compose.yml.bak-2026-12-28-0.1.10`.
-- **Vor dem Einschalten der privaten Bibliotheken auf ssc.t-velope.cc** die Datenschutzerklärung ergänzen: [Entwurf](entwuerfe/datenschutz-0.1.10.md).
+- Live: Daten unverändert, Web-App bytegleich mit dem getesteten Bau, zum ersten Mal mit dem Image aus ghcr.io. Private Bibliotheken sind dort seit dem 2026-12-28 **an** (jede Person mit Konto, 1 GB); `/operator` ist aus dem Internet nutzbar, Caddy lässt dafür nur die Anmeldung durch. Sicherung davor: `/var/backups/umzug/2026-12-28/ssc-0.1.10/daten.tgz`, die eigene der Zentrale und `docker-compose.yml.bak-2026-12-28-0.1.10`.
+- **Bevor andere Personen auf ssc.t-velope.cc dazukommen,** die Datenschutzerklärung ergänzen: [Entwurf](entwuerfe/datenschutz-0.1.10.md).
 - **Zur Anmeldung:** Laut Protokoll scheiterten auch Anmeldungen über die Adresse, der Einladungslink ist nicht die Ursache; wahrscheinlich waren es zwei Geräte, und auf einem klappte es nie. Verdacht, nicht bewiesen: Schlüsselbund.
 - **Grenzen:** Ausgaben teilen Text und Angaben zum Song, nicht die Dateien: Ein neues Notenblatt muss man beiden geben. Setlisten mit Songs einer anderen Zentrale bleiben auf dem Gerät. Umziehen auf eine andere Zentrale heißt: dort ausschalten, hier einschalten.
 - **Offen:** Bündeln gleicher Songs, die nicht voneinander stammen (zwei Gruppen, mehrere Zentralen); Zusammenlegen (Teil 4); WebDAV; Meldestelle.
