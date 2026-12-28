@@ -25,6 +25,8 @@ Dazu kamen neun Wünsche. Sie sind gebaut und in TestFlight-Build 9. Am iPhone b
 | G8 | Bildschirm bleibt auch nach dem Songwechsel an (vorher ein Fehler) | Zweiten Song einer Setliste länger als die Bildschirmsperre offen lassen | |
 | G9 | Stimmgerät und Intonation hören leise Töne besser | Leise singen oder Gitarre ohne Verstärker, bei etwas Lärm | |
 
+Rückmeldung von Thomas am 2026-12-27 zu G und H: „soweit ich das einschätzen kann okay“.
+
 ## H. Mitsingen und Stimmumfang (ab TestFlight-Build 9)
 
 | Nr. | Tun | Erwartung | Ergebnis |
@@ -43,6 +45,17 @@ Dazu kamen neun Wünsche. Sie sind gebaut und in TestFlight-Build 9. Am iPhone b
 | I1 | Setliste „Nur für mich“ → Menü → „Einer Gruppe geben“, einmal verschieben, einmal kopieren | Beim anderen kommt sie mit Tonart, Kapo und Ansagen an | |
 | I2 | Song weitergeben, den die Gruppe schon hat | Eine verständliche Frage; „Vorhandenen nehmen“ gibt nichts doppelt | |
 | I3 | Mit einem Testkonto: Song vormerken, Gruppe verlassen, einen weiteren ankreuzen | Beide bleiben mit Noten und Dateien, der Rest ist weg | |
+
+## J. Anmeldung, private Bibliothek und Ausgaben (ab 0.1.10)
+
+| Nr. | Tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| J1 | Auf dem Gerät, auf dem die Anmeldung zuletzt still abbrach, erneut anmelden, per Link und per Adresse | Es klappt, **oder** es steht eine Kennung da. Die Kennung bitte notieren | |
+| J2 | https://ssc.t-velope.cc/operator → „Private Bibliotheken“ → „Jede Person mit Konto“; dann auf dem iPhone Einstellungen → „Private Bibliothek“ → „Einschalten“ | Songs, Noten und Setlisten erscheinen auf dem iPad, nachdem du dort angemeldet bist | |
+| J3 | Auf dem iPad mit eigenen Songs dasselbe einschalten | Gleiche Songs nennt die App einmal gesammelt; danach ist nichts doppelt und nichts weg | |
+| J4 | Einen eigenen Song einer Gruppe geben, ihn danach bei dir ändern | In der Liste ein Eintrag mit „Meine“ und dem Namen der Gruppe; die Änderung kommt bei der Gruppe an | |
+| J5 | Jemand anderes ändert den Song der Gruppe | Am Song steht „… hat etwas geändert“; erst „Übernehmen“ ändert deinen | |
+| J6 | Gruppe → Verwaltung → Einstellungen: „Kopien beim Verlassen“ und Hinweis umstellen | Sind die beiden Schalter verständlich? | |
 
 ## Die 15 wichtigsten Punkte (rund 45 Minuten)
 
