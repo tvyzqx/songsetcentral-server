@@ -647,6 +647,7 @@ class Client {
     'calendar_links',
     'audit_log',
     'read_keys',
+    'guest_sets',
   };
 
   /// Lists all records visible to this client, optionally filtered; synced

@@ -27,6 +27,10 @@
       privateLabel: "Wer darf eigene Stücke über diese Zentrale abgleichen?",
       privateOff: "Niemand", privateOn: "Jede Person mit Konto", privateOrganizations: "Jede Organisation entscheidet für ihre Mitglieder",
       privateHint: "Eine private Bibliothek bringt die eigenen Stücke auf alle Geräte einer Person. Andere sehen sie nicht. Du kannst das später unter /operator ändern.",
+      guestTitle: "6. Mitsingen für Gäste",
+      guestLabel: "Wer darf eine Setliste für Gäste ohne Konto freigeben?",
+      guestOn: "Alle, die Setlisten planen", guestOrganizations: "Jede Organisation entscheidet",
+      guestHint: "Gäste lesen für einige Stunden über einen QR-Code die Texte mit. Nur für den privaten Rahmen: Liedtexte sind meist geschützt, und dieser Schalter gibt dir keine Rechte daran.",
       warnLocal: "Diese Adresse funktioniert nur auf diesem Computer. Trage hier die Adresse ein, unter der andere Geräte ihn erreichen, zum Beispiel http://192.168.1.20:8090.",
       warnHttp: "Ohne https kann im selben WLAN jemand mitlesen. Für zu Hause ist das vertretbar. Aus dem Internet darf die Zentrale so nicht erreichbar sein.",
       submit: "Zentrale einrichten",
@@ -79,6 +83,10 @@
       privateLabel: "Who may sync their own songs through this server?",
       privateOff: "Nobody", privateOn: "Everybody with an account", privateOrganizations: "Each organization decides for its members",
       privateHint: "A private library brings a person's own songs to all their devices. Nobody else sees them. You can change this later at /operator.",
+      guestTitle: "6. Singing along for guests",
+      guestLabel: "Who may show a set to guests without an account?",
+      guestOn: "Everybody who plans sets", guestOrganizations: "Each organization decides",
+      guestHint: "Guests read the lyrics for some hours, by QR code. For private occasions only: most lyrics are protected, and this switch gives you no rights to them.",
       warnLocal: "This address only works on this computer. Enter the address other devices reach it at, for example http://192.168.1.20:8090.",
       warnHttp: "Without https, somebody in the same Wi-Fi can read along. That is acceptable at home. The server must not be reachable from the internet like this.",
       submit: "Set up the server",
@@ -178,7 +186,7 @@
     event.preventDefault();
     failure = "";
     for (const name of FIELDS) $(name).removeAttribute("aria-invalid");
-    const body = { kind: $("kind").value, private_libraries: $("private_libraries").value };
+    const body = { kind: $("kind").value, private_libraries: $("private_libraries").value, guest_sets: $("guest_sets").value };
     for (const name of FIELDS) {
       body[name] = name === "password" ? $(name).value : $(name).value.trim();
       if (!body[name]) return fail("blank", name);

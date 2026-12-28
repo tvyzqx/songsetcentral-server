@@ -90,7 +90,7 @@ function purge(app, band) {
   band.set("purged", true);
   app.runInTransaction((txApp) => {
     txApp.save(band);
-    for (const collection of ["memberships", "song_versions", "song_shares", "event_replies", "poll_answers", "post_reads", "song_media", "group_marks", "stage_sessions"]) {
+    for (const collection of ["memberships", "song_versions", "song_shares", "event_replies", "poll_answers", "post_reads", "song_media", "group_marks", "stage_sessions", "guest_sets"]) {
       const records = txApp.findRecordsByFilter(
         collection,
         "band = {:band}",

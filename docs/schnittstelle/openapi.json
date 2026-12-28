@@ -3764,6 +3764,174 @@
     }
    }
   },
+  "/api/ssc/guest-set": {
+   "get": {
+    "summary": "For guests: the texts of a released set and where its leader is, with the secret of the address in the header `X-SSC-Guest`. Without the texts when `v` is the present `version`.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/guest-sets": {
+   "post": {
+    "summary": "Shows a set to guests without an account for `hours` 1–24 (6). `songs` are the entries of the set with their texts: `{item, title, artist, sections: [{kind, label, lines: [[[chord, text]]]}]}`. A former release of the group ends. The address is in the answer once.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "band": {},
+         "set": {},
+         "hours": {},
+         "chords": {},
+         "songs": {}
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/guest-sets/{id}": {
+   "get": {
+    "summary": "Whether the group `id` may show sets to guests, and what it shows right now; for those who plan its sets.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   },
+   "patch": {
+    "summary": "Other songs, chords or hours from now; only for whoever released the set.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "hours": {},
+         "chords": {},
+         "songs": {}
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   },
+   "delete": {
+    "summary": "Ends the release at once; for those who plan the sets of the group.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
   "/api/ssc/invites": {
    "post": {
     "summary": "Creates an invitation link (organization admins; group leaders for their group). `days` 1–90 (7), `max_uses` 1–1000 (no limit).",
@@ -3982,7 +4150,7 @@
   },
   "/api/ssc/operator/{action}": {
    "post": {
-    "summary": "`backup`, `trial-restore`, `diagnose`, `test-mail` or `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: \"delete\" removes those no longer allowed).",
+    "summary": "`backup`, `trial-restore`, `diagnose`, `test-mail`, `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: \"delete\" removes those no longer allowed), or `guest-sets` (`mode` as well).",
     "tags": [
      "SongSetCentral"
     ],
@@ -4462,7 +4630,8 @@
          "email": {},
          "password": {},
          "address": {},
-         "private_libraries": {}
+         "private_libraries": {},
+         "guest_sets": {}
         }
        }
       }
@@ -4748,6 +4917,22 @@
        "type": "string"
       }
      }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/setlist": {
+   "get": {
+    "summary": "Page for guests who sing along; the secret is after `#`.",
+    "tags": [
+     "SongSetCentral"
     ],
     "responses": {
      "200": {
@@ -5367,6 +5552,50 @@
      }
     }
    },
+   "guest_sets": {
+    "type": "object",
+    "required": [
+     "id",
+     "band",
+     "set",
+     "created_by",
+     "until"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "band": {
+      "type": "string",
+      "description": "Id in bands."
+     },
+     "set": {
+      "type": "string",
+      "description": "Id in setlists."
+     },
+     "created_by": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "chords": {
+      "type": "boolean"
+     },
+     "until": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "created": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "updated": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
    "invites": {
     "type": "object",
     "required": [
@@ -5660,6 +5889,9 @@
      "private_until": {
       "type": "string",
       "format": "date-time"
+     },
+     "guest_sets": {
+      "type": "boolean"
      }
     }
    },

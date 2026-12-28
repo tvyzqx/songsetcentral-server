@@ -19,6 +19,11 @@ Generated from the running server with `make api-docs`; do not edit. A test comp
 | GET | `/api/ssc/private-library` | angemeldet / signed in | Whether the person may have a private library, and theirs: organization, group, space, and until when it can still be read. |
 | POST | `/api/ssc/private-library` | angemeldet / signed in | Starts the person's private library, or answers with the one that is there. |
 | DELETE | `/api/ssc/private-library` | angemeldet / signed in | Deletes the person's private library from the server for good. |
+| GET | `/api/ssc/guest-sets/{id}` | angemeldet / signed in | Whether the group `id` may show sets to guests, and what it shows right now; for those who plan its sets. |
+| POST | `/api/ssc/guest-sets` | angemeldet / signed in | Shows a set to guests without an account for `hours` 1–24 (6). `songs` are the entries of the set with their texts: `{item, title, artist, sections: [{kind, label, lines: [[[chord, text]]]}]}`. A former release of the group ends. The address is in the answer once. |
+| PATCH | `/api/ssc/guest-sets/{id}` | angemeldet / signed in | Other songs, chords or hours from now; only for whoever released the set. |
+| DELETE | `/api/ssc/guest-sets/{id}` | angemeldet / signed in | Ends the release at once; for those who plan the sets of the group. |
+| GET | `/api/ssc/guest-set` | alle / everybody | For guests: the texts of a released set and where its leader is, with the secret of the address in the header `X-SSC-Guest`. Without the texts when `v` is the present `version`. |
 | POST | `/api/ssc/invites` | angemeldet / signed in | Creates an invitation link (organization admins; group leaders for their group). `days` 1–90 (7), `max_uses` 1–1000 (no limit). |
 | GET | `/api/ssc/invites/{id}/link` | angemeldet / signed in | Shows an active link again to those who manage it. |
 | GET | `/api/ssc/invites/{token}` | alle / everybody | Whom an invitation leads to, and its state: valid, expired, revoked, used. |
@@ -43,7 +48,7 @@ Generated from the running server with `make api-docs`; do not edit. A test comp
 | POST | `/api/ssc/read-keys/{id}/revoke` | angemeldet / signed in | Ends a key for good. |
 | GET | `/api/ssc/read/{what}` | alle / everybody | `events`, `setlists` or `songs` of a group as JSON, with a key in the header `X-SSC-Key`. At most 60 requests a minute per key. |
 | GET | `/api/ssc/operator/status` | Betreiber / operator | Version, disk space, backups, mail and errors; no names or contents. |
-| POST | `/api/ssc/operator/{action}` | Betreiber / operator | `backup`, `trial-restore`, `diagnose`, `test-mail` or `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: "delete" removes those no longer allowed). |
+| POST | `/api/ssc/operator/{action}` | Betreiber / operator | `backup`, `trial-restore`, `diagnose`, `test-mail`, `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: "delete" removes those no longer allowed), or `guest-sets` (`mode` as well). |
 | POST | `/api/ssc/diagnose/echo` | alle / everybody | Only for the running check itself; 404 for everybody else. |
 | POST | `/api/ssc/trash/purge` | Betreiber / operator | Empties the trash now, or one deleted group or closed organization. |
 | GET | `/invite/{token}` | alle / everybody | Page of an invitation link. |
@@ -55,6 +60,7 @@ Generated from the running server with `make api-docs`; do not edit. A test comp
 | POST | `/organization-request/{token}` | alle / everybody | The decision. |
 | GET | `/account` | alle / everybody | Page for one’s own account and the administration of groups. |
 | GET | `/operator` | alle / everybody | Page for the operator. |
+| GET | `/setlist` | alle / everybody | Page for guests who sing along; the secret is after `#`. |
 | GET | `/pages/{file}` | alle / everybody | Files of these pages. |
 | GET | `/setup` | alle / everybody | Page to set up an empty server. |
 | GET | `/setup/{file}` | alle / everybody | Files of this page. |
@@ -77,11 +83,12 @@ Generated from the running server with `make api-docs`; do not edit. A test comp
 | `event_replies` | ja | ja | ja | – | id, band, user, event, rehearsal, status, note, revision, updated_by, deleted, created, updated |
 | `events` | ja | ja | ja | – | id, band, title, type, starts_at, ends_at, location, meeting_point, contact, clothing, equipment, travel, parking, catering, notes, revision, updated_by, deleted, created, updated, deleted_at, purged, cast |
 | `group_marks` | ja | ja | ja | – | id, band, song, attachment, data, revision, updated_by, deleted, created, updated |
+| `guest_sets` | – | – | – | – | id, band, set, created_by, chords, until, created, updated |
 | `invites` | ja | – | ja | – | id, organization, expires, revoked, created_by, created, updated, founder_name, used_by, band, contact, max_uses, uses |
 | `memberships` | ja | ja | ja | – | id, user, band, role, revision, updated_by, deleted, created, updated |
 | `org_memberships` | ja | – | ja | – | id, user, organization, role, revision, updated_by, deleted, created, updated, invite |
 | `org_requests` | – | – | – | – | id, name, note, user, requester_name, email, locale, status, reason, token_hash, requested_at, decided_at, created, updated |
-| `organizations` | ja | ja | ja | ja | id, name, revision, updated_by, deleted, created, updated, deleted_at, purged, storage_limit_mb, read_keys, private_libraries, personal, owner, private_until |
+| `organizations` | ja | ja | ja | ja | id, name, revision, updated_by, deleted, created, updated, deleted_at, purged, storage_limit_mb, read_keys, private_libraries, personal, owner, private_until, guest_sets |
 | `overlays` | ja | ja | ja | – | id, user, song, data, revision, updated_by, deleted, created, updated, midi, midi_programs |
 | `personal_attachments` | ja | ja | ja | – | id, user, song, organization, name, file, pages, size_bytes, revision, updated_by, deleted, deleted_at, purged, created, updated |
 | `poll_answers` | ja | ja | ja | – | id, band, user, poll, answers, revision, updated_by, deleted, created, updated |

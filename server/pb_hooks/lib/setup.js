@@ -102,6 +102,10 @@ function run(e) {
   const mode = text("private_libraries") || "off";
   if (own.MODES.indexOf(mode) < 0) throw invalid("private_libraries", "invalid_mode", "Not off, on or organizations.");
 
+  const guests = require(`${__hooks}/lib/guest_sets.js`);
+  const guestMode = text("guest_sets") || "off";
+  if (guests.MODES.indexOf(guestMode) < 0) throw invalid("guest_sets", "invalid_mode", "Not off, on or organizations.");
+
   const invites = require(`${__hooks}/lib/invites.js`);
   let invite = null;
   let email = "";
@@ -133,6 +137,7 @@ function run(e) {
     band.set("updated_by", user.id);
     txApp.save(band);
     own.choose(txApp, { mode });
+    guests.choose(txApp, guestMode);
     invite = invites.issue(txApp, { organization: org.id, band: band.id, created_by: user.id });
   });
   ops.saveAddress(e.app, address);

@@ -99,6 +99,7 @@ function status(e) {
     },
     disk: lib("disk").usage(app),
     privateLibraries: lib("private").numbers(app),
+    guestSets: lib("guest_sets").numbers(app),
     backups: {
       cron, keep,
       list: lib("backups").list(app).slice(0, 50),
@@ -145,6 +146,13 @@ function act(e) {
       if (body.delete_now === true) deleted = own.removeEnding(txApp, body.confirm);
     });
     return e.json(200, { deleted, ...own.numbers(app) });
+  }
+  if (action === "guest-sets") {
+    // Who may show sets to guests; "off" ends every release at once.
+    const guests = require(`${__hooks}/lib/guest_sets.js`);
+    guests.choose(app, (e.requestInfo().body || {}).mode);
+    const ended = guests.recheck(app);
+    return e.json(200, { ended, ...guests.numbers(app) });
   }
   if (action === "test-mail") {
     // Only to the operator who is signed in.

@@ -560,6 +560,35 @@ fields:
   created autodate onCreate=true
   updated autodate onCreate=true onUpdate=true
 
+## guest_sets (base)
+
+listRule:
+  null
+
+viewRule:
+  null
+
+createRule:
+  null
+
+updateRule:
+  null
+
+deleteRule:
+  null
+
+fields:
+  id text autogeneratePattern=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} max=36 min=36 pattern=^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ primaryKey=true required=true system=true
+  band relation cascadeDelete=true collectionId=bands maxSelect=1 required=true
+  set relation cascadeDelete=true collectionId=setlists maxSelect=1 required=true
+  created_by relation cascadeDelete=true collectionId=users maxSelect=1 required=true
+  token_hash text hidden=true max=64 required=true
+  chords bool
+  songs json hidden=true maxSize=5000000
+  until date required=true
+  created autodate onCreate=true
+  updated autodate onCreate=true onUpdate=true
+
 ## invites (base)
 
 listRule:
@@ -832,6 +861,7 @@ fields:
   personal bool
   owner relation collectionId=users maxSelect=1
   private_until date
+  guest_sets bool
 
 ## overlays (base)
 

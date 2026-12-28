@@ -39,6 +39,7 @@ const routes = <String, (Who, String, List<String>)>{
       'password',
       'address',
       'private_libraries',
+      'guest_sets',
     ],
   ),
   'GET /api/ssc/private-library': (
@@ -54,6 +55,31 @@ const routes = <String, (Who, String, List<String>)>{
   'DELETE /api/ssc/private-library': (
     Who.user,
     'Deletes the person\'s private library from the server for good.',
+    [],
+  ),
+  'GET /api/ssc/guest-sets/{id}': (
+    Who.user,
+    'Whether the group `id` may show sets to guests, and what it shows right now; for those who plan its sets.',
+    [],
+  ),
+  'POST /api/ssc/guest-sets': (
+    Who.user,
+    'Shows a set to guests without an account for `hours` 1–24 (6). `songs` are the entries of the set with their texts: `{item, title, artist, sections: [{kind, label, lines: [[[chord, text]]]}]}`. A former release of the group ends. The address is in the answer once.',
+    ['band', 'set', 'hours', 'chords', 'songs'],
+  ),
+  'PATCH /api/ssc/guest-sets/{id}': (
+    Who.user,
+    'Other songs, chords or hours from now; only for whoever released the set.',
+    ['hours', 'chords', 'songs'],
+  ),
+  'DELETE /api/ssc/guest-sets/{id}': (
+    Who.user,
+    'Ends the release at once; for those who plan the sets of the group.',
+    [],
+  ),
+  'GET /api/ssc/guest-set': (
+    Who.all,
+    'For guests: the texts of a released set and where its leader is, with the secret of the address in the header `X-SSC-Guest`. Without the texts when `v` is the present `version`.',
     [],
   ),
   'POST /api/ssc/invites': (
@@ -166,7 +192,7 @@ const routes = <String, (Who, String, List<String>)>{
   ),
   'POST /api/ssc/operator/{action}': (
     Who.operator,
-    '`backup`, `trial-restore`, `diagnose`, `test-mail` or `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: "delete" removes those no longer allowed).',
+    '`backup`, `trial-restore`, `diagnose`, `test-mail`, `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: "delete" removes those no longer allowed), or `guest-sets` (`mode` as well).',
     ['lang', 'mode', 'limit_mb', 'delete_now', 'confirm'],
   ),
   'POST /api/ssc/diagnose/echo': (
@@ -204,6 +230,11 @@ const routes = <String, (Who, String, List<String>)>{
     [],
   ),
   'GET /operator': (Who.all, 'Page for the operator.', []),
+  'GET /setlist': (
+    Who.all,
+    'Page for guests who sing along; the secret is after `#`.',
+    [],
+  ),
   'GET /pages/{file}': (Who.all, 'Files of these pages.', []),
   'GET /setup': (Who.all, 'Page to set up an empty server.', []),
   'GET /setup/{file}': (Who.all, 'Files of this page.', []),

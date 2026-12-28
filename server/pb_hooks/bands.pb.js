@@ -36,6 +36,9 @@ onRecordCreateExecute((e) => {
 // admins, `deleteRule`; superusers in the admin UI too) is a soft delete
 // that keeps the band 30 days in the trash; it answers 204 like a delete.
 onRecordDeleteRequest((e) => {
+  // Not left to private.pb.js alone: this handler ends the chain, and the
+  // files of the hooks are loaded in no fixed order.
+  require(`${__hooks}/lib/private.js`).checkWrite(e, "delete");
   if (!e.record.getBool("deleted")) {
     e.record.set("deleted", true);
     e.record.set("deleted_at", new DateTime());

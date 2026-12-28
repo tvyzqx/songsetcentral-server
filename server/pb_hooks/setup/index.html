@@ -85,6 +85,17 @@
       <p class="hint" id="private-hint" data-t="privateHint"></p>
     </fieldset>
 
+    <fieldset>
+      <legend data-t="guestTitle"></legend>
+      <label for="guest_sets" data-t="guestLabel"></label>
+      <select id="guest_sets" name="guest_sets" aria-describedby="guest-hint">
+        <option value="off" data-t="privateOff"></option>
+        <option value="on" data-t="guestOn"></option>
+        <option value="organizations" data-t="guestOrganizations"></option>
+      </select>
+      <p class="hint" id="guest-hint" data-t="guestHint"></p>
+    </fieldset>
+
     <p class="error" id="error" role="alert" hidden></p>
     <button type="submit" id="submit" data-t="submit"></button>
   </form>

@@ -31,6 +31,9 @@
       ownEnding: "Laufen aus", ownEndingText: "Niemand erlaubt sie mehr. Sie lassen sich noch höchstens 30 Tage lesen und auf Geräte abgleichen, dann werden sie hier gelöscht.",
       ownDelete: "Sofort löschen", ownAsk: (n) => `${n} private Bibliotheken jetzt endgültig von der Zentrale löschen? Auf den Geräten bleibt, was dort schon abgeglichen ist. Ältere Sicherungen enthalten sie weiter.`,
       ownWord: "LÖSCHEN", ownType: (w) => `Zur Bestätigung ${w} eingeben:`,
+      guests: "Mitsingen für Gäste", guestsText: "Gibt eine Setliste für einige Stunden zum Mitlesen frei, ohne App und ohne Konto. Nur für den privaten Rahmen: Liedtexte sind meist geschützt, und der Schalter gibt niemandem Rechte daran.",
+      guestsWho: "Wer darf freigeben?", guestsModes: { off: "Niemand", on: "Alle, die Setlisten planen", organizations: "Jede Organisation entscheidet" },
+      guestsOrgs: "Der Schalter für die Organisationen steht in der App und ist anfangs aus. „Niemand“ beendet laufende Freigaben sofort.", guestsCount: "Gerade frei",
       errorsTitle: "Fehler", errorsText: "Probleme der Zentrale aus den letzten Tagen, ohne Namen und Inhalte.", noErrors: "Keine Fehler.", cWhat: "Was", cWhy: "Meldung", cCount: "Anzahl",
       reload: "Neu laden",
     },
@@ -61,6 +64,9 @@
       ownEnding: "Ending", ownEndingText: "Nobody allows them any more. They can be read and synced to devices for at most 30 more days, then they are deleted here.",
       ownDelete: "Delete now", ownAsk: (n) => `Delete ${n} private libraries from the server for good, now? What is on the devices already stays there. Older backups still contain them.`,
       ownWord: "DELETE", ownType: (w) => `Type ${w} to confirm:`,
+      guests: "Singing along for guests", guestsText: "Shows a set to guests for some hours, without the app and without an account. For private occasions only: most lyrics are protected, and this switch gives nobody rights to them.",
+      guestsWho: "Who may do that?", guestsModes: { off: "Nobody", on: "Everybody who plans sets", organizations: "Each organization decides" },
+      guestsOrgs: "The switch for the organizations is in the app and off at first. “Nobody” ends what is shown at the moment at once.", guestsCount: "Shown right now",
       errorsTitle: "Errors", errorsText: "Problems of the server in the last days, without names and contents.", noErrors: "No errors.", cWhat: "What", cWhy: "Message", cCount: "Count",
       reload: "Reload",
     },
@@ -94,7 +100,7 @@
       h("section", {}, h("h2", {}, t().overview), facts([
         [t().version, s.version], [t().address, s.address], s.started && [t().since, date(s.started, true)], [t().counts, t().countsText(s.counts)],
       ])),
-      check(), backups(s.backups), disk(s.disk), own(s.privateLibraries), mail(s.mail), errors(s.errors));
+      check(), backups(s.backups), disk(s.disk), own(s.privateLibraries), guests(s.guestSets), mail(s.mail), errors(s.errors));
   }
 
   /// EventSource sends no version header and needs none; PocketBase answers
@@ -177,6 +183,19 @@
         await post("private-libraries", { delete_now: true, confirm: "delete" });
         await SSC.refresh();
       }, "danger")));
+  }
+
+  function guests(g) {
+    if (!g) return null;
+    const mode = h("select", { id: "guests-mode" }, ["off", "on", "organizations"].map((m) => h("option", { value: m }, t().guestsModes[m])));
+    mode.value = g.mode;
+    return h("section", {}, h("h2", {}, t().guests), h("p.note", {}, t().guestsText),
+      h("label", { for: "guests-mode" }, t().guestsWho), mode, h("p.note", {}, t().guestsOrgs),
+      h("div.row", {}, action(t().ownSave, async () => {
+        await post("guest-sets", { mode: mode.value });
+        await SSC.refresh();
+      })),
+      facts([[t().guestsCount, String(g.count)]]));
   }
 
   function mail(m) {

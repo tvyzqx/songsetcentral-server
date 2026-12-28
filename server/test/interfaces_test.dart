@@ -27,6 +27,9 @@ const _open = [
   '/account',
   '/operator',
   '/pages/{file}',
+  '/setlist',
+  // With the secret of the address in a header; test/guest_sets_test.dart.
+  '/api/ssc/guest-set',
 ];
 
 void main() {
@@ -64,7 +67,12 @@ void main() {
       'status': 'yes',
     }, f.member);
     await make('rehearsals', {'title': 'R'});
-    await make('setlists', {'name': 'S'});
+    final set = await make('setlists', {
+      'name': 'S',
+      'items': [
+        {'id': 'i1', 'type': 'song', 'song': song['id']},
+      ],
+    });
     final post = await make('posts', {'title': 'P'});
     await make('post_reads', {'post': post, 'user': f.member.id}, f.member);
     await make('song_versions', {'song': song['id'], 'name': 'V'});
@@ -74,6 +82,22 @@ void main() {
     });
     await make('group_marks', {'song': song['id'], 'data': <String, dynamic>{}});
     await make('stage_sessions', {'song': song['id'], 'active': true});
+    (await pb.superuser.send(
+      'POST',
+      '/api/ssc/operator/guest-sets',
+      body: {'mode': 'on'},
+    )).expectStatus(200);
+    (await f.admin.send(
+      'POST',
+      '/api/ssc/guest-sets',
+      body: {
+        'band': f.id,
+        'set': set,
+        'songs': [
+          {'item': 'i1', 'title': 'Song', 'sections': <Object>[]},
+        ],
+      },
+    )).expectStatus(200);
     (await f.member.post('annotations', {
       'id': uuid(), 'user': f.member.id, 'song': song['id'], 'data': <String, dynamic>{}, //
     })).expectStatus(200);
@@ -91,7 +115,9 @@ void main() {
       final names = [
         for (final c in all.json['items'] as List) (c as Map)['name'] as String,
       ];
-      expect(names, containsAll(['songs', 'song_media', 'calendar_links']));
+      expect(names, containsAll([
+          'songs', 'song_media', 'calendar_links', 'guest_sets', //
+        ]));
       var seen = 0;
       for (final name in names) {
         final records = await pb.superuser.list(name);

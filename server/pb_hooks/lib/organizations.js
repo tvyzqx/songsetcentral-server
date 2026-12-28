@@ -72,6 +72,7 @@ function purge(app, org) {
       ["song_media", "organization = {:org}"],
       ["group_marks", "band.organization = {:org}"],
       ["stage_sessions", "band.organization = {:org}"],
+      ["guest_sets", "band.organization = {:org}"],
       ["setlists", "band.organization = {:org}"],
       ["rehearsals", "band.organization = {:org}"],
       ["polls", "band.organization = {:org}"],
