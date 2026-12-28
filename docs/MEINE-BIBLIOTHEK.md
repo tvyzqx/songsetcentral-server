@@ -1,6 +1,6 @@
 # Private Bibliothek abgleichen
 
-Vorgaben von Thomas am 2026-12-27, am selben Abend um die drei Stufen ergänzt. Noch nichts davon ist gebaut.
+Vorgaben von Thomas am 2026-12-27, am selben Abend um die drei Stufen ergänzt. **Gebaut in 0.1.10** (2026-12-28), bis auf WebDAV, die Meldestelle und den Umzug in einem Schritt.
 
 ## Vorgaben
 1. **Der Betreiber entscheidet.** Schalter „Private Bibliotheken“ mit drei Stufen. Wird bei der Einrichtung gefragt und lässt sich später ändern.

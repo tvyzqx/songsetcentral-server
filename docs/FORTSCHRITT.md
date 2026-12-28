@@ -1,23 +1,26 @@
 # Fortschritt
 
-**Status: in Arbeit seit 2026-12-27 22:07** (2026-12-27: 0.1.9 live, TestFlight-Build 9 angenommen; auf `main` liegt mehr, noch nicht veröffentlicht)
+**Status: frei** (2026-12-28: 0.1.10 live, TestFlight-Build 10 angenommen)
 
-**Auf `main`, noch nicht veröffentlicht (2026-12-27, gedacht als 0.1.10):** App 15479e6, 936 Tests grün, 2 übersprungen. Thomas gibt die Veröffentlichung später frei. Der Serverlauf mit Paket, Image und Updates fehlt für diesen Stand noch.
+**0.1.10 veröffentlicht und live (2026-12-28):** App b3d90dc und Server auf `main`, TestFlight-Build 10 angenommen.
 
-- **Gleiche Lieder, Teil 1 und 2 von 4** ([Konzept](GLEICHE-LIEDER.md)): Warnung beim Weitergeben (`same_song_test.dart`, `set_versions_test.dart`, `versions_sync_test.dart`); beim Verlassen einer Gruppe Kopien wählen, beim Bearbeiten vormerken (`leave_group_test.dart` gegen echte Zentrale, `keep_copies_test.dart`, Browser zu zweit mit `b_verlassen.js`). Kopien und Vormerkungen gelten nur auf dem Gerät, auf dem man verlässt. Offen: Teil 3 Bündeln mit Abzeichen, Teil 4 Zusammenlegen.
+| Thema | Geprüft |
+|---|---|
+| Private Bibliothek: eigene Songs, Dateien, Fassungen, Setlisten, Anmerkungen auf allen eigenen Geräten ([Konzept](MEINE-BIBLIOTHEK.md)) | `private_library_test.dart` mit zwei Geräten: offline, Konflikt, 30-Tage-Frist, Löschen, Zentrale entfernen, Konto löschen, nie ein Verlust; Browser mit zwei Geräten (`bib.sh`) |
+| Schalter dafür: aus, an, Organisationen entscheiden; sofort löschen nur durch den Betreiber | `private_libraries_test.dart` am Server, Betreiber- und Einrichtungsseite im Browser |
+| Eigener Song und Ausgabe in der Gruppe: ein Eintrag, zusammen gepflegt, Änderungen anderer mit „Übernehmen“ | `editions_test.dart` (drei Personen, vier Geräte), `editions_screen_test.dart`, Browser |
+| Je Gruppe: Kopien beim Verlassen, Hinweis „Darfst du das teilen?“ | `group_rules_test.dart`, `group_rules_sync_test.dart` |
+| Setlisten nachträglich geben, Warnung bei gleichen Songs, Kopien beim Verlassen | wie bisher; Verlassen im Browser (`b_verlassen.js`) |
+| Anmeldung: Fehler mit Kennung statt stillem Abbruch | `connect_screen_test.dart`; **der Beweis fehlt bis zum Test am iPhone** |
 
-- **Setliste nachträglich einer Gruppe geben,** verschoben oder kopiert, die App fragt jedes Mal (Wahl von Thomas). Songs, die der Gruppe fehlen, gehen mit; was jemand nicht weitergeben darf, wird vorher genannt. Geprüft: `versions_sync_test.dart` mit zwei Geräten gegen echte Zentrale, `set_versions_test.dart` mit Dialog und Rechten. App 930 grün, 2 übersprungen. Nicht geprüft: Browser, iPhone, Serverlauf mit diesem Stand.
-- Falle: `ref.read(streamProvider.future)` steht still, wenn niemand zuhört; siehe `_now` in `give_set_dialog.dart`.
-
-**Anmeldung auf dem iPhone (Build 9), in App 795ae0f bearbeitet, Beweis erst mit Build 10:** Nach dem 200 der Zentrale kam keine Anfrage mehr. Laut Protokoll scheiterten auch fünf Anmeldungen über die Adresse, der Einladungslink ist also nicht die Ursache; wahrscheinlich waren es zwei Geräte, und auf einem klappte es nie. Verdacht, nicht bewiesen: Das Speichern im Schlüsselbund scheitert.
-
-- Jeder Fehler steht jetzt mit einer Kennung da (`connect_screen_test.dart`). Ein störender Eintrag wird ersetzt, ein stummer Speicher nach 10 Sekunden aufgegeben. Der Apple-Teil von `flutter_secure_storage` ist auf 0.4.3 festgelegt.
-- iOS und Android geben Einladungslinks nur noch an `app_links`; vorher verarbeitete Flutter sie zusätzlich.
-- App 943 grün, 2 übersprungen.
-
-**Drei Schalter an der Zentrale, auf `main`, nicht veröffentlicht:** private Bibliotheken (aus, an, Organisationen entscheiden), Kopien beim Verlassen und Hinweis beim Teilen je Gruppe. Migration `1801100000_private_libraries`, Logik in `lib/private.js`, `private_libraries_test.dart`. Server 962 grün, 8 übersprungen (brauchen Paket, Image oder Vorversion, laufen in `merge-lauf.sh`). Der App-Teil ist in Arbeit.
-
-**Geplant:** „Meine Bibliothek abgleichen“, Vorgaben und Umsetzung in [MEINE-BIBLIOTHEK.md](MEINE-BIBLIOTHEK.md). Noch nichts gebaut; das Bündeln (Gleiche Lieder, Teil 3) kommt zuerst.
+- Gesamtläufe: App 973 grün, 2 übersprungen. Server 970 grün mit Paket und Image, Update mit Daten von 0.1.0 bis 0.1.9 grün (`merge-lauf.sh 0.1.10 v0110`). App 0.1.9 gegen die neue Zentrale: 81 grün. Neue App gegen Zentrale 0.1.9: nur die Tests der neuen Funktionen scheitern, sie brauchen die neue Zentrale.
+- Datenbank der App: Schema 10 (altes Schema 9 in `test/support/schema_v9.sql`). Server-Migration `1801100000_private_libraries`.
+- Live: Daten unverändert, Web-App bytegleich mit dem getesteten Bau, zum ersten Mal mit dem Image aus ghcr.io. Private Bibliotheken sind dort **aus**. Sicherung davor: `/var/backups/umzug/2026-12-28/ssc-0.1.10/daten.tgz`, die eigene der Zentrale und `docker-compose.yml.bak-2026-12-28-0.1.10`.
+- **Vor dem Einschalten der privaten Bibliotheken auf ssc.t-velope.cc** die Datenschutzerklärung ergänzen: [Entwurf](entwuerfe/datenschutz-0.1.10.md).
+- **Zur Anmeldung:** Laut Protokoll scheiterten auch Anmeldungen über die Adresse, der Einladungslink ist nicht die Ursache; wahrscheinlich waren es zwei Geräte, und auf einem klappte es nie. Verdacht, nicht bewiesen: Schlüsselbund.
+- **Grenzen:** Ausgaben teilen Text und Angaben zum Song, nicht die Dateien: Ein neues Notenblatt muss man beiden geben. Setlisten mit Songs einer anderen Zentrale bleiben auf dem Gerät. Umziehen auf eine andere Zentrale heißt: dort ausschalten, hier einschalten.
+- **Offen:** Bündeln gleicher Songs, die nicht voneinander stammen (zwei Gruppen, mehrere Zentralen); Zusammenlegen (Teil 4); WebDAV; Meldestelle.
+- Fallen: Ein Datenstrom, der in Riverpod auf einen zweiten wartet, startet beim Eintreffen neu und lässt Widget-Tests hängen; Umrechnungen gehören in die Abfrage. `l10n.py` überschreibt vorhandene Schlüssel ohne Warnung: vorher `git diff` auf entfernte Zeilen. Die Einrichtungsseite setzt die Stufe der privaten Bibliotheken selbst.
 
 **0.1.9 veröffentlicht und live (2026-12-27):** Mitsingen und Stimmumfang, App ca9923d und Server auf `main`, TestFlight-Build 9.
 
@@ -106,18 +109,18 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 **Nicht geprüft:** echte iPhones, Android-Geräte, Windows- und Mac-Rechner; automatisches https mit echter Domain; ARM-Paket auf echtem Gerät.
 
 - App: `main`, Repo öffentlich, Lizenz MIT mit Commons Clause. Worktree `/opt/songsetcentral-zentrale` (losgelöst auf `origin/main`); neue Arbeit auf einem neuen Zweig
-- Server: `main`, Repo öffentlich, Version 0.1.9 veröffentlicht (2026-12-27). Image baut `.github/workflows/image.yml` beim Veröffentlichen
+- Server: `main`, Repo öffentlich, Version 0.1.10 veröffentlicht (2026-12-28). Image baut `.github/workflows/image.yml` beim Veröffentlichen
 - Zweig `feature/rechtslinks` in **beiden** Repos (2026-12-25, inzwischen in `main`, für 0.1.1): Links auf Impressum und Datenschutz über `SSC_IMPRINT_URL` und `SSC_PRIVACY_URL`, sichtbar bei Anmeldung, unter Profil, auf Einrichtungs-, Einladungs- und Passwortseite. Gesamtläufe: App 658 grün, Server 839 grün und 2 übersprungen; im Browser bei Desktop- und Handybreite geprüft (`b_recht.js`, `b_recht2.js`)
 - Geprüft für 0.1.1: Server 839 grün; Aktualisierung von 0.1.0 mit Daten als Paket und als Image grün (`upgrade_test`, die zwei sonst übersprungenen Tests; Umgebungsvariablen `SSC_TEST_PREVIOUS_BUNDLE`, `SSC_TEST_BUNDLE`, `SSC_TEST_PREVIOUS_IMAGE`, `SSC_TEST_IMAGE`); alle Seiten im Browser mit `design.sh` ohne Fehler; App-Code seit dem Lauf mit 681 Tests unverändert
 - Zuvor geprüft (0.1.0): App 653 Tests grün, Server 836 grün und 2 übersprungen, Zwei-Personen-Ablauf und PDF-Ansicht im Browser gegen das fertige Image
-- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.9, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. Das Image in ghcr.io ist seit dem 2026-12-27 **öffentlich**: `docker compose pull && docker compose up -d` genügt. Geprüft auf dem VPS ohne Anmeldedaten: 0.1.0 bis 0.1.9 und `latest` sind abrufbar, 0.1.9 ließ sich laden. Live läuft 0.1.9 noch aus dem lokalen Bau; ab 0.1.10 das veröffentlichte Image nehmen. Bricht das Laden über IPv6 ab, hilft der Umweg in SERVER.md
+- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.10, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. Das Image in ghcr.io ist seit dem 2026-12-27 **öffentlich**: `docker compose pull && docker compose up -d` genügt. Geprüft auf dem VPS ohne Anmeldedaten: 0.1.0 bis 0.1.9 und `latest` sind abrufbar, 0.1.9 ließ sich laden. Live läuft seit 0.1.10 das veröffentlichte Image. Bricht das Laden über IPv6 ab, hilft der Umweg in SERVER.md
 - Voller Serverlauf: `/root/arbeit-ssc-neutral/skripte/volltest.sh <name>` (braucht `zip` aus `/root/arbeit-ssc-neutral/werkzeug`, nicht installiert)
 - Vor dem Merge geprüft: App 4eb4b96 mit 646 Tests grün; Server seit dem Gesamtlauf nur Dokumente geändert, nicht erneut gelaufen
 - Umgebung: `. /opt/toolchains/env.sh`
 - Testserver: `/root/arbeit-ssc-neutral/skripte/testzentrale.sh <port> <name>` (nur 127.0.0.1), beenden mit `… <port> <name> stop`
 - Browser: `/root/arbeit-ssc-neutral/skripte/browser.sh <skript.js>` (läuft als `nobody`), Helfer `lib_b.js`; ganzer Ablauf mit frischer Zentrale: `e2e.sh b_e5.js`
 
-**Nächster Schritt:** Thomas prüft Build 9 am iPhone, Teil G und H der [Prüfliste](PRUEFLISTE.md) zuerst, dann der übrige Rundgang und die [Prüfliste für den Server](PRUEFLISTE-SERVER.md). Das Image in ghcr.io ist seit dem 2026-12-27 öffentlich.
+**Nächster Schritt:** Thomas prüft Build 10 am iPhone, Teil J der [Prüfliste](PRUEFLISTE.md) zuerst, dann der übrige Rundgang und die [Prüfliste für den Server](PRUEFLISTE-SERVER.md). Das Image in ghcr.io ist seit dem 2026-12-27 öffentlich.
 
 Geprüft für `main` am 2026-12-26: Server 950 Tests grün, keiner übersprungen, mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.5 grün;
 App 869 grün, 2 übersprungen. 

@@ -25,6 +25,8 @@ Begriff: Eine **Ausgabe** ist ein eigenständiges Lied (persönlich oder von ein
   eine Gruppe ihre Noten nie zurückziehen. Eigene Lieder, die von diesem Gerät eingestellt wurden, bleiben wie bisher (Entscheidung 28).
 
 ## 3. Bündeln (groß, ohne Änderung an der Zentrale)
+**Stand 0.1.10:** gebaut für einen eigenen Song und seine Ausgaben in Gruppen, dort automatisch und gemeinsam gepflegt. Offen: gleiche Songs, die nicht voneinander stammen.
+
 - Gleiche Lieder stehen in Liste, Suche und Auswahl als **ein** Eintrag, mit Abzeichen je Herkunft („Band“, „Chor“, „Nur ich“). Abzeichen gibt es nur bei Dubletten.
 - Geht auch **über mehrere Zentralen** hinweg; das Abzeichen nennt dann bei gleichem Gruppennamen auch die Zentrale.
 - Beim Öffnen steht oben die gezeigte Ausgabe, ein Tipp wechselt. Unter „Fassungen“ stehen alle Ausgaben des Bündels mit ihren Fassungen und ihrer Herkunft.
