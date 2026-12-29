@@ -301,6 +301,20 @@ void main() {
       expect(r.field('data.revision.code'), 'missing_base_revision');
     });
 
+    test('moves a song by up to three octaves', () async {
+      final v = await version('all');
+      for (final (steps, ok) in [
+        (-36, true), (36, true), (-37, false), (37, false), (1.5, false), //
+      ]) {
+        final now = await stored(v['id']);
+        final r = await f.member.patch('song_versions', v['id'],
+            {'transpose': steps, 'revision': now['revision']});
+        expect(r.status, ok ? 200 : 400, reason: '$steps $r');
+        expect((await stored(v['id']))['transpose'],
+            ok ? steps : now['transpose']);
+      }
+    });
+
     test('many writers at the same moment lose nothing', () async {
       final v = await version('all');
       final fields = {

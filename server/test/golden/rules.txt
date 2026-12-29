@@ -1794,7 +1794,7 @@ fields:
   song relation cascadeDelete=true collectionId=songs maxSelect=1 required=true
   name text max=200 required=true
   song_key text max=20
-  transpose number max=11 min=-11 onlyInt=true
+  transpose number max=36 min=-36 onlyInt=true
   tempo number max=400 onlyInt=true
   time_signature text max=20
   style text max=100
