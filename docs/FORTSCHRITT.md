@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (2026-12-29: 0.1.13 live, TestFlight-Build 12 angenommen)
+**Status: in Arbeit seit 2026-12-29** (Rückmeldungen nach dem Party-Modus: Akkordabstand, Set-Menü, Spalten, Öffnen mit, Stimmen, Üben; live ist 0.1.13)
 
 **Als Nächstes:** Thomas prüft Teil K der [Prüfliste](PRUEFLISTE.md). Kein weiterer Wunsch freigegeben.
 
