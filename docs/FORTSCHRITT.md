@@ -2,7 +2,24 @@
 
 **Status: in Arbeit seit 2026-12-29** (Wünsche nach 0.1.14, siehe WUENSCHE-0.1.15.md; live ist 0.1.14)
 
-**Als Nächstes:** [Wünsche nach 0.1.14](WUENSCHE-0.1.15.md) klären und freigeben lassen, das Zeichnen der Noten zuerst. Thomas prüft weiter Teil L der [Prüfliste](PRUEFLISTE.md); L6 ist erledigt.
+**Als Nächstes:** Thomas prüft Teil M der [Prüfliste](PRUEFLISTE.md).
+
+**0.1.15 fertig auf `main`, noch nicht veröffentlicht (2026-12-29):** Noten stabil, ein Reiter „Stimmen“, H und B, Gesang als Klavier, App 69cc2a9. Eine Migration (`1801300000_octaves`), Schema der App unverändert (10).
+
+| Thema | Geprüft |
+|---|---|
+| Noten blieben weiß. **Hauptursache belegt:** War das Notenprogramm fertig, bevor das letzte Skript der Seite da war, ging das Startsignal verloren (mit 200 ms Verzug 5 von 5 Mal weiß, jetzt 0 von 25) | Nachbau in Chromium, `skripte/noten_wettlauf.js`; Dauer: `noten_dauer.js` |
+| Dazu: belegter Port ließ den Start ewig warten, ein geschlossener Server oder eine beendete Webansicht wurden nicht bemerkt; jetzt eigener Server, Zeitgrenzen, zwei Neuversuche, dann „Nochmal versuchen“ mit Kennung | `notes_page_test.dart` |
+| Dauer bis die Noten stehen: 1,1 → 0,5 s, bei gebremstem Prozessor 2,7 → 1,2 s, sobald eine Seite vorgeladen ist | Chromium; **iPhone nicht gemessen** |
+| Reiter „Stimmen“ zeigt die Spuren mit ihren Dateien, alte Stimmen bleiben; „Meine Stimme“ gilt auch in Gruppen | `parts_test.dart`, Browser (`stimmen14.sh`, `wuensche15.sh`) |
+| H und B nur in der Anzeige, auch Notenbild, Druck, PDF, Gästeseite; Hinweis im Editor; Einführung fragt nach Schreibweise und Klang | `spelling_test.dart`, Browser |
+| Gesang als Klavier, umstellbar | `playback_schedule_test.dart` |
+| Transponieren bis drei Oktaven, Schlüssel folgt ab einer Oktave | `key_capo_test.dart`, `auto_clef_test.dart`, `versions_test.dart`, `versions_sync_test.dart` |
+
+- Gesamtläufe: App 1040 grün, 2 übersprungen; Server 982 grün mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.14 grün; App 0.1.14 gegen die neue Zentrale und neue App gegen Zentrale 0.1.14 grün. Browser: `rueck14.sh`, `stimmen14.sh`, `gast.sh`, `gastorg.sh`, `bib.sh`, `wuensche15.sh`.
+- Teil L der Prüfliste hat Thomas am 2026-12-29 beantwortet, neu ist Teil M.
+- **Nicht geprüft:** echtes iPhone, vor allem die vorgeladene Notenseite (sie wird beim Öffnen übernommen; zeichnet sie nicht binnen 2 Sekunden, kommt eine frische).
+- Falle: Eine Bezeichnung für Akkord, Tonart oder Ton immer durch `spelled()` schicken, Gespeichertes nie.
 
 **0.1.14 veröffentlicht und live (2026-12-29):** Rückmeldungen nach dem Party-Modus, App 6488234, TestFlight-Build 13 angenommen, keine Migration, Schema der App unverändert (10).
 

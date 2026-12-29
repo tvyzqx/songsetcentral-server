@@ -1,6 +1,6 @@
 # Wünsche nach 0.1.14
 
-Von Thomas am 2026-12-29, noch **nicht freigegeben**. Die Stellen im Code sind nur gelesen, nichts davon ist nachgestellt oder geändert.
+Von Thomas am 2026-12-29, am selben Tag freigegeben und **umgesetzt** in 0.1.15, siehe [Fortschritt](FORTSCHRITT.md) und [Entscheidungen](ENTSCHEIDUNGEN.md) 138 bis 144. Dazu kam: Transponieren über mehrere Oktaven. Der Text unten ist der Stand vor dem Umbau.
 
 ## 1. Noten erscheinen spät oder gar nicht (zuerst)
 Beobachtung: Das Zeichnen dauert teilweise sehr lang, manchmal kommt es nach ein paar Sekunden, manchmal nie.

@@ -74,21 +74,33 @@ Vorher unter https://ssc.t-velope.cc/operator → „Mitsingen für Gäste“ ei
 | K5 | Während der Freigabe die App auf dem iPhone kurz verlassen und zurückkommen | Es steuert weiter | |
 | K6 | „Beenden“ | Das zweite Handy zeigt sofort „Das Mitsingen ist beendet“ | |
 
+## M. Noten, Stimmen, Schreibweise (ab 0.1.15)
+
+| Nr. | Tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| M1 | Üben → Übungen → eine Übung antippen; dann drei Songs mit Noten nacheinander öffnen | Das Beispiel ist zu sehen. Beim ersten Song kurz „Noten werden gezeichnet …“, danach deutlich schneller | |
+| M2 | Noten offen lassen, App 10 Minuten in den Hintergrund, Gerät sperren, wieder öffnen, dann einen anderen Song | Die Noten sind da oder kommen von selbst wieder. Steht „Nochmal versuchen“ da: bitte die Kennung aufschreiben | |
+| M3 | Einen Chorsatz abspielen, dann Einstellungen → „Musikansicht“ → „Klang für Gesang“ ändern | Erst Klavier, danach der gewählte Klang, auch in der Übespur | |
+| M4 | Noten → „Ansicht“ → zweimal „Oktave tiefer“, danach eine andere Tonart wählen | Die Noten stehen im Bassschlüssel; die Tonart ändert sich, die Oktave bleibt | |
+| M5 | Reiter „Stimmen“ bei einem Song mit Noten und einer Aufnahme: ⋮ → „Dateien zuordnen“ | Die Aufnahme steht unter der Stimme und lässt sich dort abspielen. Alte Stimmen mit Dateien sind noch da, Unklares unter „Ohne Noten“ | |
+| M6 | Einstellungen → „Musikansicht“ → „Meine Stimme“ eintragen, einen Gruppensong öffnen und üben | Nur deine Zeile ist offen, „Alle Stimmen“ ist einen Tipp entfernt | |
+| M7 | „Deutsch: H, B“ wählen, dann Song, Bühne, PDF und Bearbeiten ansehen | Überall H und B; beim Bearbeiten B und Bb mit einem Hinweis | |
+
 ## L. Rückmeldungen nach dem Party-Modus (ab 0.1.14)
 
 Teil K gilt als geprüft: Thomas am 2026-12-29: „Partymodus klappt sehr gut.“
 
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|
-| L1 | App neu starten, unter Songs einen Song lange drücken → „Zu einer Setliste hinzufügen“ | Auswahl erscheint sofort, auch „Neue Setliste“ | |
-| L2 | Song mit Akkorden ohne Text öffnen (Intro, Zwischenspiel) | Klar zu sehen, was zusammengehört und was getrennt ist | |
-| L3 | iPad: Bühne quer und hoch, kurzer und langer Song; Menü → „Spalten für den Text“ | Ganzer Text ohne Scrollen, Schrift groß genug; langer Song blättert um ganze Seiten | |
-| L4 | In „Dateien“ und in Mail eine MusicXML-, ChordPro- und PDF-Datei: Teilen oder „Öffnen mit“ → SongSet, einmal bei geschlossener App | Der Song wird importiert und öffnet sich; dieselbe Datei nochmals fragt nach | |
-| L5 | Üben → Übungen: eine Übung antippen, Beispiel anhören, „Übung starten“ | Passt ganz auf den Bildschirm; der Punkt folgt der Stimme; tiefe Noten im Bassschlüssel | |
+| L1 | App neu starten, unter Songs einen Song lange drücken → „Zu einer Setliste hinzufügen“ | Auswahl erscheint sofort, auch „Neue Setliste“ | 2026-12-29: klappt |
+| L2 | Song mit Akkorden ohne Text öffnen (Intro, Zwischenspiel) | Klar zu sehen, was zusammengehört und was getrennt ist | 2026-12-29: klappt |
+| L3 | iPad: Bühne quer und hoch, kurzer und langer Song; Menü → „Spalten für den Text“ | Ganzer Text ohne Scrollen, Schrift groß genug; langer Song blättert um ganze Seiten | 2026-12-29: klappt |
+| L4 | In „Dateien“ und in Mail eine MusicXML-, ChordPro- und PDF-Datei: Teilen oder „Öffnen mit“ → SongSet, einmal bei geschlossener App | Der Song wird importiert und öffnet sich; dieselbe Datei nochmals fragt nach | 2026-12-29: klappt |
+| L5 | Üben → Übungen: eine Übung antippen, Beispiel anhören, „Übung starten“ | Passt ganz auf den Bildschirm; der Punkt folgt der Stimme; tiefe Noten im Bassschlüssel | 2026-12-29: klappt sehr gut, nur das Beispiel blieb weiß; behoben in 0.1.15, siehe M1 |
 | L6 | Beispiel und ein Lied abspielen, über Lautsprecher und Kopfhörer | Klingt nach Instrumenten. **Knackt es noch?** Wenn ja: immer oder nur bei bestimmten Tönen, auch mit Kopfhörern? | 2026-12-29: Ausgabe besser, kein Knacken gehört. Chorklang ist zum Nachsingen ungeeignet, siehe [Wünsche](WUENSCHE-0.1.15.md) |
-| L7 | Intonations-Trainer: Note auf der Klaviatur und durch Ziehen auf dem Notenblatt wählen, „Ton anhören“ | Schnell gewählt, Blatt stimmt | |
-| L8 | Noten → „Ansicht“ → „Stimmen zuordnen …“: Stimme duplizieren, zuordnen, „Noten bearbeiten“, eine Stimme aus einer zweiten Datei mit anderer Tonart ergänzen | Nur die Kopie ändert sich; die Tonart wird angeglichen; alle klingen zusammen | |
-| L9 | Noten → „Ansicht“ → „Schlüssel nach Tonlage“ bei einer tiefen Stimme | Bassschlüssel, wo es tief ist; bei anderen bleibt alles, wie es war | |
+| L7 | Intonations-Trainer: Note auf der Klaviatur und durch Ziehen auf dem Notenblatt wählen, „Ton anhören“ | Schnell gewählt, Blatt stimmt | 2026-12-29: klappt |
+| L8 | Noten → „Ansicht“ → „Stimmen zuordnen …“: Stimme duplizieren, zuordnen, „Noten bearbeiten“, eine Stimme aus einer zweiten Datei mit anderer Tonart ergänzen | Nur die Kopie ändert sich; die Tonart wird angeglichen; alle klingen zusammen | 2026-12-29: klappt |
+| L9 | Noten → „Ansicht“ → „Schlüssel nach Tonlage“ bei einer tiefen Stimme | Bassschlüssel, wo es tief ist; bei anderen bleibt alles, wie es war | 2026-12-29: beim Üben ja; ein nach unten versetzter Song blieb im Violinschlüssel, siehe M4 |
 
 ## Die 15 wichtigsten Punkte (rund 45 Minuten)
 
