@@ -1,8 +1,8 @@
 # Fortschritt
 
-**Status: in Arbeit seit 2026-12-29** (Wünsche nach 0.1.14, siehe WUENSCHE-0.1.15.md; live ist 0.1.14)
+**Status: frei** (2026-12-29: 0.1.15 fertig auf `main`, **nicht veröffentlicht**; live und TestFlight-Build 13 sind 0.1.14)
 
-**Als Nächstes:** Thomas prüft Teil M der [Prüfliste](PRUEFLISTE.md).
+**Als Nächstes:** Thomas möchte vor dem Veröffentlichen noch weitere Änderungen in 0.1.15. Danach erneut fragen: veröffentlichen, live, TestFlight-Build 14. Teil M der [Prüfliste](PRUEFLISTE.md) geht erst mit Build 14.
 
 **0.1.15 fertig auf `main`, noch nicht veröffentlicht (2026-12-29):** Noten stabil, ein Reiter „Stimmen“, H und B, Gesang als Klavier, App 69cc2a9. Eine Migration (`1801300000_octaves`), Schema der App unverändert (10).
 
