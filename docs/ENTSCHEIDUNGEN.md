@@ -139,3 +139,10 @@
 | 135 | Der Tonpuffer bleibt bei 2048 Abtastwerten | das Metronom startet jeden Schlag einzeln am Pufferanfang, ein doppelter Puffer machte es hörbar ungleichmäßig |
 | 136 | Bühne ab Tablet-Größe: Spalten und Schriftgröße automatisch, umstellbar auf 1, 2 oder 3 | Wahl von Thomas |
 | 137 | Schlüssel nach Tonlage: in Übungen immer, in Songs nur auf Wunsch und nur für die Person | Wahl von Thomas; das Blatt soll sonst aussehen wie bei den anderen |
+| 138 | Die Stimmen eines Songs sind die Spuren der Noten, ein Reiter statt zweier Listen; vorhandene Stimmen von Hand bleiben mit ihren Dateien, neue ohne Noten gibt es nicht mehr | Thomas am 2026-12-29: zwei gleiche Strukturen braucht es nicht |
+| 139 | „Meine Stimme“ aus den Einstellungen gilt auch in Gruppen, solange dort nichts anderes steht | Beim Üben soll sich nur die eigene Spur öffnen, ohne sie je Gruppe einzutragen |
+| 140 | Deutsche Schreibweise heißt nur H und B; gespeichert, eingegeben und ausgegeben wird international, im Editor steht ein Hinweis | Wahl von Thomas: Die App gibt es weltweit, es braucht einen Standard; PDF und Gästeseite zeigen, was man selbst sieht |
+| 141 | Neue Nutzer mit deutscher App haben „Deutsch“ vorgewählt, bestehende behalten international | Wahl von Thomas |
+| 142 | Gesang klingt als Klavier, auch wenn die Datei Chorklang nennt | Wahl von Thomas; der Chorklang ist zum Nachsingen ungeeignet |
+| 143 | Transponieren bis drei Oktaven statt 11 Schritten; ab einer Oktave folgt der Schlüssel von selbst | Thomas wollte mehrere Oktaven mit Grenze; drei reichen von der höchsten zur tiefsten Stimme. Zentralen vor 0.1.15 bekommen die gleiche Tonart ohne Oktave |
+| 144 | Eigener kleiner Server für die Notenseite statt dem des Plugins | Der wartet ewig, wenn sein Port belegt ist, und niemand merkt, wenn iOS ihn schließt |
