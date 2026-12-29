@@ -4124,6 +4124,88 @@
     }
    }
   },
+  "/api/ssc/operator/accounts": {
+   "get": {
+    "summary": "Accounts with their organizations and roles, 50 a page (`search`, `page`).",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "operator": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/operator/organizations": {
+   "get": {
+    "summary": "All organizations with their admins, numbers and space, open links for new ones, and the rules. No private libraries.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "operator": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/operator/organizations/{id}": {
+   "get": {
+    "summary": "One organization with its groups and people and their roles; no titles or contents.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "operator": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
   "/api/ssc/operator/status": {
    "get": {
     "summary": "Version, disk space, backups, mail and errors; no names or contents.",
@@ -4150,7 +4232,7 @@
   },
   "/api/ssc/operator/{action}": {
    "post": {
-    "summary": "`backup`, `trial-restore`, `diagnose`, `test-mail`, `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: \"delete\" removes those no longer allowed), or `guest-sets` (`mode` as well).",
+    "summary": "`backup`, `trial-restore`, `diagnose`, `test-mail`, `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: \"delete\" removes those no longer allowed), `guest-sets` or `copies` (`mode` as well), `organization-create` (`name`, `email` of an account that becomes its admin; without it the answer is a link), `organization-save` (`id`, and what changes: `name`, `limit_mb`, `copies`, `private_libraries`, `guest_sets`), `organization-role` (`id`, `user` or `email`, `role` admin, librarian, member or remove), `organization-close`, `organization-restore`, `organization-purge` (`confirm`: its name), `organization-invitation` (`id`, `revoke`) or `password-link` (`id`).",
     "tags": [
      "SongSetCentral"
     ],
@@ -4179,7 +4261,16 @@
          "mode": {},
          "limit_mb": {},
          "delete_now": {},
-         "confirm": {}
+         "confirm": {},
+         "id": {},
+         "name": {},
+         "email": {},
+         "user": {},
+         "role": {},
+         "copies": {},
+         "private_libraries": {},
+         "guest_sets": {},
+         "revoke": {}
         }
        }
       }
@@ -5892,6 +5983,13 @@
      },
      "guest_sets": {
       "type": "boolean"
+     },
+     "copies": {
+      "type": "string",
+      "enum": [
+       "yes",
+       "no"
+      ]
      }
     }
    },

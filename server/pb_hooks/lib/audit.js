@@ -183,7 +183,8 @@ function invite(app, record, before) {
   });
 }
 
-/// The name of an organization or a group, and the switch for read keys.
+/// The name of an organization or a group, the rules of an organization, and
+/// the switch for read keys.
 function settings(app, record, before) {
   const actor = actorOf(app, record);
   if (!actor) return;
@@ -194,6 +195,13 @@ function settings(app, record, before) {
       organization, actor, action: "renamed",
       details: { kind: record.collection().name, from: before.getString("name"), to: record.getString("name") },
     });
+  }
+  if (!inBand) {
+    for (const rule of ["copies", "private_libraries", "guest_sets", "storage_limit_mb"]) {
+      if (!record.collection().fields.getByName(rule)) continue;
+      const [from, to] = [before.getString(rule), record.getString(rule)];
+      if (from !== to) add(app, { organization, actor, action: "rule_changed", details: { rule, from, to } });
+    }
   }
   if (!inBand && record.getBool("read_keys") !== before.getBool("read_keys")) {
     add(app, { organization, actor, action: record.getBool("read_keys") ? "read_keys_on" : "read_keys_off" });

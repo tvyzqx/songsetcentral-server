@@ -5,19 +5,19 @@
 
   const TEXTS = {
     de: {
-      title: "Betrieb der Zentrale",
+      title: "Zentrale verwalten",
       intro: "Für alle, die diese Zentrale betreiben. Melde dich mit dem Zugang zur Verwaltung an, nicht mit deinem SongSetCentral-Konto.",
       how: "Noch keinen Zugang? Linux: sudo songsetcentral admin DEINE@MAIL. Docker: docker compose exec songsetcentral /songsetcentral/pocketbase superuser upsert DEINE@MAIL PASSWORT",
-      privacy: "Diese Seite zeigt nur Zahlen und Zustände, nichts aus den Gruppen.",
-      overview: "Überblick", version: "Version", address: "Adresse", since: "Läuft seit", counts: "Bestand",
-      countsText: (c) => `Organisationen: ${c.organizations}, Gruppen: ${c.groups}, Konten: ${c.accounts}, Stücke: ${c.songs}`,
+      privacy: "Hier stehen Namen, Rollen und Zahlen, aber keine Songtitel, Texte oder Termine. Private Bibliotheken erscheinen nur als Zahl.",
+      sections: { overview: "Überblick", organizations: "Organisationen", accounts: "Konten", rules: "Regeln", operation: "Betrieb" }, nav: "Bereiche",
+      overview: "Überblick", version: "Version", address: "Adresse", since: "Läuft seit", counts: "Bestand", songs: "Songs", todo: "Braucht deine Aufmerksamkeit", todoNone: "Alles in Ordnung", toOperation: "Zum Betrieb",
       disk: "Speicherplatz", database: "Datenbank", files: "Noten und Dateien", backups: "Sicherungen", free: "Frei", unknown: "nicht bekannt (Container)",
       check: "Prüfung", checkText: "Prüft Adresse, https, Proxy, Echtzeit, E-Mail, Schreibrechte, Platz und Uhrzeit und sagt, was zu tun ist.",
       startCheck: "Jetzt prüfen", realtime: "Echtzeit im Browser", realtimeOk: "Änderungen kommen in diesem Browser sofort an.",
       realtimeBad: "Die offene Leitung kommt in diesem Browser nicht an.", realtimeFix: "Der Proxy hält Antworten zurück. nginx: proxy_buffering off; und proxy_read_timeout 360s;",
       levels: { ok: "in Ordnung", hint: "Hinweis", warn: "Warnung", error: "Fehler" },
       last: "Letzte Sicherung", schedule: "Zeitplan", scheduleOff: "ausgeschaltet", keep: (cron, n) => `${cron} (die letzten ${n} bleiben)`,
-      copy: "Zweite Kopie", copyNone: "keine eingerichtet", copyOk: (d) => `zuletzt ${d}`, copyBad: "fehlgeschlagen", copyWaits: "folgt gleich", encrypted: "verschlüsselt",
+      second: "Zweite Kopie", copyNone: "keine eingerichtet", copyOk: (d) => `zuletzt ${d}`, copyBad: "fehlgeschlagen", copyWaits: "folgt gleich", encrypted: "verschlüsselt",
       trial: "Probe-Wiederherstellung", trialNone: "noch keine", none: "noch keine",
       backupNow: "Jetzt sichern", tryNow: "Wiederherstellung proben", all: (n) => `Alle Sicherungen (${n})`, cName: "Name", cWhen: "Wann", cSize: "Größe",
       trialOk: (r) => `Gelungen: ${r.counts.users} Konten, ${r.counts.songs} Stücke und ${r.counts.files} Dateien sind vollständig.`,
@@ -38,19 +38,19 @@
       reload: "Neu laden",
     },
     en: {
-      title: "Running the server",
+      title: "Managing the server",
       intro: "For everybody who runs this server. Sign in with the access to the administration, not with your SongSetCentral account.",
       how: "No access yet? Linux: sudo songsetcentral admin YOUR@MAIL. Docker: docker compose exec songsetcentral /songsetcentral/pocketbase superuser upsert YOUR@MAIL PASSWORD",
-      privacy: "This page shows only numbers and states, nothing from the groups.",
-      overview: "Overview", version: "Version", address: "Address", since: "Running since", counts: "Contents",
-      countsText: (c) => `Organizations: ${c.organizations}, groups: ${c.groups}, accounts: ${c.accounts}, songs: ${c.songs}`,
+      privacy: "Here are names, roles and numbers, but no song titles, texts or dates. Private libraries appear only as a number.",
+      sections: { overview: "Overview", organizations: "Organizations", accounts: "Accounts", rules: "Rules", operation: "Operation" }, nav: "Sections",
+      overview: "Overview", version: "Version", address: "Address", since: "Running since", counts: "Contents", songs: "Songs", todo: "Needs your attention", todoNone: "Everything is fine", toOperation: "To operation",
       disk: "Disk space", database: "Database", files: "Scores and files", backups: "Backups", free: "Free", unknown: "not known (container)",
       check: "Check", checkText: "Checks address, https, proxy, realtime, email, write access, space and clock, and says what to do.",
       startCheck: "Check now", realtime: "Realtime in the browser", realtimeOk: "Changes arrive in this browser at once.",
       realtimeBad: "The open line does not arrive in this browser.", realtimeFix: "The proxy holds answers back. nginx: proxy_buffering off; and proxy_read_timeout 360s;",
       levels: { ok: "fine", hint: "note", warn: "warning", error: "error" },
       last: "Latest backup", schedule: "Schedule", scheduleOff: "turned off", keep: (cron, n) => `${cron} (the last ${n} stay)`,
-      copy: "Second copy", copyNone: "not set up", copyOk: (d) => `last ${d}`, copyBad: "failed", copyWaits: "follows soon", encrypted: "encrypted",
+      second: "Second copy", copyNone: "not set up", copyOk: (d) => `last ${d}`, copyBad: "failed", copyWaits: "follows soon", encrypted: "encrypted",
       trial: "Trial restore", trialNone: "none yet", none: "none yet",
       backupNow: "Back up now", tryNow: "Try a restore", all: (n) => `All backups (${n})`, cName: "Name", cWhen: "When", cSize: "Size",
       trialOk: (r) => `It worked: ${r.counts.users} accounts, ${r.counts.songs} songs and ${r.counts.files} files are complete.`,
@@ -74,7 +74,16 @@
 
   const badge = (level, text) => h(`span.state.${level === "hint" ? "warn" : level}`, {}, text || t().levels[level]);
   const post = (name, more) => me.api("POST", `/api/ssc/operator/${name}`, { lang: SSC.lang, ...more });
+  const SECTIONS = ["overview", "organizations", "accounts", "rules", "operation"];
+  const here = () => {
+    const [section, id] = location.hash.replace(/^#/, "").split("/");
+    return [SECTIONS.includes(section) ? section : SECTIONS[0], id];
+  };
+  const go = (to) => { location.hash = `#${to}`; };
+  window.addEventListener("hashchange", async () => { await SSC.refresh(); scrollTo(0, 0); });
   const facts = (pairs) => h("dl", {}, pairs.filter(Boolean).map(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]).flat());
+
+  const manage = MANAGE.views({ me, post, badge, facts, go });
 
   async function draw(main) {
     if (!me.user) {
@@ -83,24 +92,60 @@
       }, () => SSC.refresh()));
       return;
     }
-    let s = null;
-    try {
-      s = await me.api("GET", "/api/ssc/operator/status");
-    } catch (error) {
-      if (error.code === "session") return SSC.refresh();
-      main.replaceChildren(h("h1", {}, t().title), h("p.error", { role: "alert" }, SSC.explain(error)),
-        h("button.small", { type: "button", onclick: () => SSC.refresh() }, t().retry));
-      return;
-    }
+    const [section, id] = here();
+    const body = h("div", {});
     main.replaceChildren(
       h("div.who", {}, h("h1", {}, t().title), h("div.row", {},
         h("button.small.secondary", { type: "button", onclick: () => SSC.refresh() }, t().reload),
         h("button.small.secondary", { type: "button", onclick: () => { me.signOut(); SSC.refresh(); } }, t().signOut))),
-      h("p.note", {}, t().privacy),
+      h("nav.sections", { "aria-label": t().nav }, SECTIONS.map((x) =>
+        h("a", { href: `#${x}`, "aria-current": x === section ? "page" : undefined }, t().sections[x]))),
+      body);
+    main.querySelector("nav [aria-current]").scrollIntoView({ block: "nearest", inline: "center" });
+    // Filled in one go; what another click has replaced meanwhile is dropped.
+    const parts = h("div", {});
+    try {
+      if (section === "organizations") await (id ? manage.organization(parts, id) : manage.organizations(parts));
+      else if (section === "accounts") await manage.accounts(parts);
+      else {
+        const s = await me.api("GET", "/api/ssc/operator/status");
+        if (section === "rules") parts.append(manage.copies(s.copies), own(s.privateLibraries), guests(s.guestSets), manage.signUp(s.registration));
+        else if (section === "operation") parts.append(check(), backups(s.backups), disk(s.disk), mail(s.mail), errors(s.errors));
+        else parts.append(...overview(s));
+      }
+      body.replaceChildren(...parts.childNodes);
+    } catch (error) {
+      if (error.code === "session") return SSC.refresh();
+      body.replaceChildren(h("p.error", { role: "alert" }, SSC.explain(error)),
+        h("button.small", { type: "button", onclick: () => SSC.refresh() }, t().retry));
+    }
+  }
+
+  /// The numbers, and what needs somebody, with the way there.
+  function overview(s) {
+    const link = (to, text) => h("a", { href: `#${to}` }, text);
+    const last = s.backups.list[0];
+    const todo = [
+      !s.backups.cron && [t().scheduleOff, t().backups],
+      last ? Date.now() - last.at > 2 * 86400000 && [date(last.at, true), t().last] : [t().none, t().last],
+      s.backups.copy && s.backups.copy.ok === false && !s.backups.copy.pending && [t().copyBad, t().second],
+      s.backups.trial && !s.backups.trial.ok && [t().levels.error, t().trial],
+      !s.mail.enabled && [t().mailOff, t().mail],
+      s.mail.error && [t().mailFailed, t().mail],
+      s.errors.length > 0 && [String(s.errors.length), t().errorsTitle],
+    ].filter(Boolean);
+    const tile = (n, text, to) => h("a.tile", { href: `#${to}` }, h("strong", {}, String(n)), h("span", {}, text));
+    return [
+      h("div.tiles", {}, tile(s.counts.organizations, t().sections.organizations, "organizations"), tile(s.counts.groups, t().cGroups, "organizations"),
+        tile(s.counts.accounts, t().sections.accounts, "accounts"), tile(s.privateLibraries ? s.privateLibraries.count : 0, t().own, "rules")),
+      h("section", {}, h("h2", {}, t().todo), todo.length === 0 ? h("p", {}, badge("ok", t().todoNone))
+        : h("ul.checks", {}, todo.map(([what, where]) => h("li", {}, h("strong", {}, where), h("p", {}, what))), h("p", {}, link("operation", t().toOperation)))),
       h("section", {}, h("h2", {}, t().overview), facts([
-        [t().version, s.version], [t().address, s.address], s.started && [t().since, date(s.started, true)], [t().counts, t().countsText(s.counts)],
+        [t().version, s.version], [t().address, s.address], s.started && [t().since, date(s.started, true)], [t().songs, String(s.counts.songs)],
+        [t().free, s.disk.free === null ? t().unknown : size(s.disk.free)], [t().last, last ? date(last.at, true) : t().none],
       ])),
-      check(), backups(s.backups), disk(s.disk), own(s.privateLibraries), guests(s.guestSets), mail(s.mail), errors(s.errors));
+      h("p.note", {}, t().privacy),
+    ];
   }
 
   /// EventSource sends no version header and needs none; PocketBase answers
@@ -145,7 +190,7 @@
     const late = b.list.length && Date.now() - b.list[0].at > 2 * 86400000;
     return h("section", {}, h("h2", {}, t().backups), facts([
       [t().last, b.list.length ? [badge(late ? "warn" : "ok", date(b.list[0].at, true)), ` ${size(b.list[0].size)}`] : badge("warn", t().none)],
-      [t().schedule, b.cron ? t().keep(b.cron, b.keep) : badge("warn", t().scheduleOff)], [t().copy, copy], [t().trial, trial],
+      [t().schedule, b.cron ? t().keep(b.cron, b.keep) : badge("warn", t().scheduleOff)], [t().second, copy], [t().trial, trial],
     ]),
       h("div.row", {},
         action(t().backupNow, async () => { await post("backup"); await SSC.refresh(); }),
@@ -218,5 +263,9 @@
         : table(t().errorsTitle, [t().cWhen, t().cWhat, t().cWhy, { text: t().cCount, number: true }], list.map((x) => [date(x.at, true), x.what, x.why, x.count])));
   }
 
+  for (const lang of ["de", "en"]) {
+    // Errors of both parts together.
+    TEXTS[lang] = { ...TEXTS[lang], ...MANAGE.TEXTS[lang] };
+  }
   SSC.start(TEXTS, draw);
 })();

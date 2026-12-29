@@ -863,6 +863,7 @@ fields:
   owner relation collectionId=users maxSelect=1
   private_until date
   guest_sets bool
+  copies select maxSelect=1 values=[yes, no]
 
 ## overlays (base)
 

@@ -1,10 +1,17 @@
 /// <reference path="../pb_data/types.d.ts" />
 
-// For whoever runs the server; the logic is in lib/operator.js, the page in
+// For whoever runs the server; the logic is in lib/operator.js and
+// lib/manage.js, the page in
 // pages/operator.*, the checks in lib/diagnose.js.
 
 routerAdd("GET", "/api/ssc/operator/status", (e) =>
   require(`${__hooks}/lib/operator.js`).status(e), $apis.requireSuperuserAuth());
+routerAdd("GET", "/api/ssc/operator/organizations", (e) =>
+  require(`${__hooks}/lib/manage.js`).list(e), $apis.requireSuperuserAuth());
+routerAdd("GET", "/api/ssc/operator/organizations/{id}", (e) =>
+  require(`${__hooks}/lib/manage.js`).show(e), $apis.requireSuperuserAuth());
+routerAdd("GET", "/api/ssc/operator/accounts", (e) =>
+  require(`${__hooks}/lib/manage.js`).accounts(e), $apis.requireSuperuserAuth());
 routerAdd("POST", "/api/ssc/operator/{action}", (e) =>
   require(`${__hooks}/lib/operator.js`).act(e), $apis.requireSuperuserAuth());
 

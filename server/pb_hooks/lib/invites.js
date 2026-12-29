@@ -722,6 +722,7 @@ module.exports = {
   findByToken,
   status,
   isFounder,
+  storedToken,
   lostAdmin,
   revokeLostRights,
   create,

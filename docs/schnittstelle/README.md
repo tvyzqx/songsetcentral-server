@@ -48,7 +48,10 @@ Generated from the running server with `make api-docs`; do not edit. A test comp
 | POST | `/api/ssc/read-keys/{id}/revoke` | angemeldet / signed in | Ends a key for good. |
 | GET | `/api/ssc/read/{what}` | alle / everybody | `events`, `setlists` or `songs` of a group as JSON, with a key in the header `X-SSC-Key`. At most 60 requests a minute per key. |
 | GET | `/api/ssc/operator/status` | Betreiber / operator | Version, disk space, backups, mail and errors; no names or contents. |
-| POST | `/api/ssc/operator/{action}` | Betreiber / operator | `backup`, `trial-restore`, `diagnose`, `test-mail`, `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: "delete" removes those no longer allowed), or `guest-sets` (`mode` as well). |
+| GET | `/api/ssc/operator/organizations` | Betreiber / operator | All organizations with their admins, numbers and space, open links for new ones, and the rules. No private libraries. |
+| GET | `/api/ssc/operator/organizations/{id}` | Betreiber / operator | One organization with its groups and people and their roles; no titles or contents. |
+| GET | `/api/ssc/operator/accounts` | Betreiber / operator | Accounts with their organizations and roles, 50 a page (`search`, `page`). |
+| POST | `/api/ssc/operator/{action}` | Betreiber / operator | `backup`, `trial-restore`, `diagnose`, `test-mail`, `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: "delete" removes those no longer allowed), `guest-sets` or `copies` (`mode` as well), `organization-create` (`name`, `email` of an account that becomes its admin; without it the answer is a link), `organization-save` (`id`, and what changes: `name`, `limit_mb`, `copies`, `private_libraries`, `guest_sets`), `organization-role` (`id`, `user` or `email`, `role` admin, librarian, member or remove), `organization-close`, `organization-restore`, `organization-purge` (`confirm`: its name), `organization-invitation` (`id`, `revoke`) or `password-link` (`id`). |
 | POST | `/api/ssc/diagnose/echo` | alle / everybody | Only for the running check itself; 404 for everybody else. |
 | POST | `/api/ssc/trash/purge` | Betreiber / operator | Empties the trash now, or one deleted group or closed organization. |
 | GET | `/invite/{token}` | alle / everybody | Page of an invitation link. |
@@ -88,7 +91,7 @@ Generated from the running server with `make api-docs`; do not edit. A test comp
 | `memberships` | ja | ja | ja | – | id, user, band, role, revision, updated_by, deleted, created, updated |
 | `org_memberships` | ja | – | ja | – | id, user, organization, role, revision, updated_by, deleted, created, updated, invite |
 | `org_requests` | – | – | – | – | id, name, note, user, requester_name, email, locale, status, reason, token_hash, requested_at, decided_at, created, updated |
-| `organizations` | ja | ja | ja | ja | id, name, revision, updated_by, deleted, created, updated, deleted_at, purged, storage_limit_mb, read_keys, private_libraries, personal, owner, private_until, guest_sets |
+| `organizations` | ja | ja | ja | ja | id, name, revision, updated_by, deleted, created, updated, deleted_at, purged, storage_limit_mb, read_keys, private_libraries, personal, owner, private_until, guest_sets, copies |
 | `overlays` | ja | ja | ja | – | id, user, song, data, revision, updated_by, deleted, created, updated, midi, midi_programs |
 | `personal_attachments` | ja | ja | ja | – | id, user, song, organization, name, file, pages, size_bytes, revision, updated_by, deleted, deleted_at, purged, created, updated |
 | `poll_answers` | ja | ja | ja | – | id, band, user, poll, answers, revision, updated_by, deleted, created, updated |

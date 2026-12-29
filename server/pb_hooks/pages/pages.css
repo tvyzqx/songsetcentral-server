@@ -1,4 +1,15 @@
 main, header > div { max-width: 46rem; }
+.wide main, .wide header > div { max-width: 62rem; }
+nav.sections { display: flex; gap: .25rem; overflow-x: auto; margin: .75rem 0 1rem; border-bottom: 1px solid color-mix(in srgb, var(--line) 40%, transparent); }
+nav.sections a { padding: .7rem .9rem; min-height: 2.75rem; color: var(--text); text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent; }
+nav.sections a[aria-current] { color: var(--accent); font-weight: 700; border-color: var(--accent); }
+nav.sections a:focus-visible { outline-offset: -3px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; margin: 1rem 0; }
+.tile { display: block; padding: .9rem 1.1rem; border: 1px solid color-mix(in srgb, var(--line) 40%, transparent); border-radius: .5rem; background: var(--card); color: var(--text); text-decoration: none; }
+.tile strong { display: block; font-size: 1.8rem; line-height: 1.2; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tile:hover { border-color: var(--accent); }
+h2.title { font-size: 1.4rem; margin: .5rem 0; }
+main a { color: var(--accent); }
 section {
   border: 1px solid color-mix(in srgb, var(--line) 40%, transparent); border-radius: .5rem; background: var(--card);
   padding: 1rem 1.25rem 1.25rem; margin: 1rem 0; min-width: 0;
@@ -6,6 +17,8 @@ section {
 section > h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
 h3 { font-size: 1rem; margin: 1.25rem 0 .25rem; }
 p { margin: .5rem 0; }
+td select { width: auto; min-width: 8.5rem; }
+[hidden] { display: none !important; }
 .row { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; margin-top: .75rem; }
 .who { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; align-items: center; }
 .small { min-height: 2.75rem; padding: .4rem .9rem; font-size: .95rem; }
@@ -16,6 +29,7 @@ table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 th, td { text-align: left; vertical-align: top; padding: .5rem .75rem .5rem 0; border-top: 1px solid color-mix(in srgb, var(--line) 35%, transparent); }
 thead th { border-top: 0; color: var(--muted); font-weight: 600; font-size: .85rem; }
 td.number, th.number { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.number + td, th.number + th { padding-left: 1.25rem; }
 td:last-child, th:last-child { padding-right: 0; }
 dl { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: .35rem 1rem; margin: .5rem 0; }
 dt { color: var(--muted); }
@@ -36,7 +50,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .bar > span { display: block; height: 100%; background: var(--accent); }
 .secret { font-family: ui-monospace, monospace; font-size: .9rem; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--line); border-radius: .5rem; padding: .6rem .75rem; user-select: all; }
 .choices label { display: flex; gap: .6rem; align-items: center; min-height: 2.75rem; margin: 0; font-weight: 400; }
-input[type=checkbox] { width: 1.35rem; min-height: 1.35rem; height: 1.35rem; margin: 0; flex: none; accent-color: var(--accent); }
+input[type=checkbox], input[type=radio] { width: 1.35rem; min-height: 1.35rem; height: 1.35rem; margin: 0; flex: none; accent-color: var(--accent); }
 .note { color: var(--muted); font-size: .9rem; }
 .message { border-radius: .5rem; padding: .6rem .75rem; background: var(--warn-bg); color: var(--warn); }
 .qr { background: #fff; border-radius: .5rem; padding: .75rem; width: 13rem; margin: .75rem 0; }

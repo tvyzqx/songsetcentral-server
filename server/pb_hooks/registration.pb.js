@@ -50,6 +50,8 @@ routerAdd("GET", "/api/ssc/config", (e) => {
     privateLibraries: require(`${__hooks}/lib/private.js`).settings(e.app).mode,
     // Who may show a set to guests without an account.
     guestSets: require(`${__hooks}/lib/guest_sets.js`).mode(e.app),
+    // Who decides whether members may copy songs into their own library.
+    copies: require(`${__hooks}/lib/copies.js`).mode(e.app),
     emailVerification: reg.emailVerification(e.app),
     // Lowest app version this server accepts (ADR-0029).
     minClientVersion: require(`${__hooks}/lib/compat.js`).minClientVersion(),

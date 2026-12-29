@@ -6,7 +6,7 @@
 // they show comes from the API with the rights of the person signed in.
 
 const TYPES = { html: "text/html", css: "text/css", js: "text/javascript" };
-const FILES = ["pages.css", "common.js", "account.js", "operator.js", "setlist.css", "setlist.js"];
+const FILES = ["pages.css", "common.js", "account.js", "manage.js", "operator.js", "setlist.css", "setlist.js"];
 const CSP =
   "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; " +
   "base-uri 'none'; form-action 'none'; frame-ancestors 'none'";

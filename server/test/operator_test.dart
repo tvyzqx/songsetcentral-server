@@ -267,6 +267,7 @@ void main() {
         '/pages/common.js',
         '/pages/account.js',
         '/pages/operator.js',
+        '/pages/manage.js',
       ]) {
         final r = await pb.guest.send('GET', path);
         r.expectStatus(200);

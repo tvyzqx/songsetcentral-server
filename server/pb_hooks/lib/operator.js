@@ -1,8 +1,9 @@
 /// <reference path="../../pb_data/types.d.ts" />
 
 // What whoever runs the server sees at /operator (superusers only): version,
-// disk space, backups, mail and errors. Never what the groups store: numbers,
-// but no names, titles or addresses of people.
+// disk space, backups, mail and errors. The status never says what the groups
+// store: numbers, but no names, titles or addresses of people. Organizations
+// and accounts, which need names, are in lib/manage.js.
 
 const ERRORS = 30;
 const STARTED = "sscStarted";
@@ -100,6 +101,8 @@ function status(e) {
     disk: lib("disk").usage(app),
     privateLibraries: lib("private").numbers(app),
     guestSets: lib("guest_sets").numbers(app),
+    copies: { mode: lib("copies").mode(app) },
+    registration: lib("registration").mode(),
     backups: {
       cron, keep,
       list: lib("backups").list(app).slice(0, 50),
@@ -154,6 +157,12 @@ function act(e) {
     const ended = guests.recheck(app);
     return e.json(200, { ended, ...guests.numbers(app) });
   }
+  if (action === "copies") {
+    // Who decides whether members may copy songs for themselves.
+    const copies = require(`${__hooks}/lib/copies.js`);
+    app.runInTransaction((txApp) => copies.choose(txApp, (e.requestInfo().body || {}).mode));
+    return e.json(200, { mode: copies.mode(app) });
+  }
   if (action === "test-mail") {
     // Only to the operator who is signed in.
     try {
@@ -163,6 +172,8 @@ function act(e) {
     }
     return e.json(200, { ok: true });
   }
+  const manage = require(`${__hooks}/lib/manage.js`);
+  if (manage.ACTIONS.indexOf(action) >= 0) return manage.act(e, action);
   throw new NotFoundError("The requested resource wasn't found.");
 }
 

@@ -319,6 +319,7 @@ function checkScreenshot(e) {
 
 module.exports = {
   usage,
+  limitBytes,
   personalUsage,
   checkUpload,
   mayUpload,

@@ -47,3 +47,9 @@ onRecordUpdateExecute((e) => {
   if (closing) orgs.cascadeClose(e.app, e.record);
   if (restoring) orgs.cascadeRestore(e.app, e.record, original.getString("deleted_at"));
 }, "organizations");
+
+// What counts for copies of songs, with the operator's choice (lib/copies.js).
+onRecordEnrich((e) => {
+  e.next();
+  require(`${__hooks}/lib/copies.js`).enrich(e);
+}, "organizations");
