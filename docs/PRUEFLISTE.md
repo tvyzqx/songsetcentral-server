@@ -85,7 +85,7 @@ Teil K gilt als geprüft: Thomas am 2026-12-29: „Partymodus klappt sehr gut.�
 | L3 | iPad: Bühne quer und hoch, kurzer und langer Song; Menü → „Spalten für den Text“ | Ganzer Text ohne Scrollen, Schrift groß genug; langer Song blättert um ganze Seiten | |
 | L4 | In „Dateien“ und in Mail eine MusicXML-, ChordPro- und PDF-Datei: Teilen oder „Öffnen mit“ → SongSet, einmal bei geschlossener App | Der Song wird importiert und öffnet sich; dieselbe Datei nochmals fragt nach | |
 | L5 | Üben → Übungen: eine Übung antippen, Beispiel anhören, „Übung starten“ | Passt ganz auf den Bildschirm; der Punkt folgt der Stimme; tiefe Noten im Bassschlüssel | |
-| L6 | Beispiel und ein Lied abspielen, über Lautsprecher und Kopfhörer | Klingt nach Instrumenten. **Knackt es noch?** Wenn ja: immer oder nur bei bestimmten Tönen, auch mit Kopfhörern? | |
+| L6 | Beispiel und ein Lied abspielen, über Lautsprecher und Kopfhörer | Klingt nach Instrumenten. **Knackt es noch?** Wenn ja: immer oder nur bei bestimmten Tönen, auch mit Kopfhörern? | 2026-12-29: Ausgabe besser, kein Knacken gehört. Chorklang ist zum Nachsingen ungeeignet, siehe [Wünsche](WUENSCHE-0.1.15.md) |
 | L7 | Intonations-Trainer: Note auf der Klaviatur und durch Ziehen auf dem Notenblatt wählen, „Ton anhören“ | Schnell gewählt, Blatt stimmt | |
 | L8 | Noten → „Ansicht“ → „Stimmen zuordnen …“: Stimme duplizieren, zuordnen, „Noten bearbeiten“, eine Stimme aus einer zweiten Datei mit anderer Tonart ergänzen | Nur die Kopie ändert sich; die Tonart wird angeglichen; alle klingen zusammen | |
 | L9 | Noten → „Ansicht“ → „Schlüssel nach Tonlage“ bei einer tiefen Stimme | Bassschlüssel, wo es tief ist; bei anderen bleibt alles, wie es war | |

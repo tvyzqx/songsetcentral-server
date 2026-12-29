@@ -2,7 +2,7 @@
 
 **Status: frei** (2026-12-29: 0.1.14 live, TestFlight-Build 13 angenommen)
 
-**Als Nächstes:** Thomas prüft Teil L der [Prüfliste](PRUEFLISTE.md).
+**Als Nächstes:** [Wünsche nach 0.1.14](WUENSCHE-0.1.15.md) klären und freigeben lassen, das Zeichnen der Noten zuerst. Thomas prüft weiter Teil L der [Prüfliste](PRUEFLISTE.md); L6 ist erledigt.
 
 **0.1.14 veröffentlicht und live (2026-12-29):** Rückmeldungen nach dem Party-Modus, App 6488234, TestFlight-Build 13 angenommen, keine Migration, Schema der App unverändert (10).
 
