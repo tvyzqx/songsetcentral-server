@@ -134,3 +134,8 @@
 | 130 | Alles, was eine Freigabe beendet, wird bei jeder Anfrage geprüft; Meldungen an offene Seiten kommen dazu | eine verlorene Meldung darf nichts offen lassen |
 | 131 | Die App merkt sich den Schalter der Organisation nicht, sondern fragt ihn auf der Seite „Organisation“ ab | kein neues Datenbankschema für einen seltenen Handgriff |
 | 132 | Image und Linux-Dienst setzen `GOMEMLIMIT=384MiB` (Zielwert, keine Grenze) | ohne ihn brauchte die Zentrale bei 100 gleichzeitigen Gästen 660 statt 420 MB, und sie antwortete nicht schneller |
+| 133 | Notendateien je Stimme kommen in das eine Notenblatt des Songs, nicht als getrennte Blätter; bei anderer Tonart bietet die App das Anpassen an | Wahl von Thomas am 2026-12-29; so klingen, transponieren und duplizieren alle gemeinsam |
+| 134 | Klang: kleine Auswahl aus Fluid R3 GM (MIT), rund 11 MB, statt GeneralUser GS (32 MB) | Wahl von Thomas; der Autor von GeneralUser GS kennt die Herkunft nicht aller Klänge. Der Chor ist im Original bis 34 Cent verstimmt und wurde berichtigt |
+| 135 | Der Tonpuffer bleibt bei 2048 Abtastwerten | das Metronom startet jeden Schlag einzeln am Pufferanfang, ein doppelter Puffer machte es hörbar ungleichmäßig |
+| 136 | Bühne ab Tablet-Größe: Spalten und Schriftgröße automatisch, umstellbar auf 1, 2 oder 3 | Wahl von Thomas |
+| 137 | Schlüssel nach Tonlage: in Übungen immer, in Songs nur auf Wunsch und nur für die Person | Wahl von Thomas; das Blatt soll sonst aussehen wie bei den anderen |

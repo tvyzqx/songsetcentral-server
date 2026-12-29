@@ -74,6 +74,22 @@ Vorher unter https://ssc.t-velope.cc/operator → „Mitsingen für Gäste“ ei
 | K5 | Während der Freigabe die App auf dem iPhone kurz verlassen und zurückkommen | Es steuert weiter | |
 | K6 | „Beenden“ | Das zweite Handy zeigt sofort „Das Mitsingen ist beendet“ | |
 
+## L. Rückmeldungen nach dem Party-Modus (ab 0.1.14)
+
+Teil K gilt als geprüft: Thomas am 2026-12-29: „Partymodus klappt sehr gut.“
+
+| Nr. | Tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| L1 | App neu starten, unter Songs einen Song lange drücken → „Zu einer Setliste hinzufügen“ | Auswahl erscheint sofort, auch „Neue Setliste“ | |
+| L2 | Song mit Akkorden ohne Text öffnen (Intro, Zwischenspiel) | Klar zu sehen, was zusammengehört und was getrennt ist | |
+| L3 | iPad: Bühne quer und hoch, kurzer und langer Song; Menü → „Spalten für den Text“ | Ganzer Text ohne Scrollen, Schrift groß genug; langer Song blättert um ganze Seiten | |
+| L4 | In „Dateien“ und in Mail eine MusicXML-, ChordPro- und PDF-Datei: Teilen oder „Öffnen mit“ → SongSet, einmal bei geschlossener App | Der Song wird importiert und öffnet sich; dieselbe Datei nochmals fragt nach | |
+| L5 | Üben → Übungen: eine Übung antippen, Beispiel anhören, „Übung starten“ | Passt ganz auf den Bildschirm; der Punkt folgt der Stimme; tiefe Noten im Bassschlüssel | |
+| L6 | Beispiel und ein Lied abspielen, über Lautsprecher und Kopfhörer | Klingt nach Instrumenten. **Knackt es noch?** Wenn ja: immer oder nur bei bestimmten Tönen, auch mit Kopfhörern? | |
+| L7 | Intonations-Trainer: Note auf der Klaviatur und durch Ziehen auf dem Notenblatt wählen, „Ton anhören“ | Schnell gewählt, Blatt stimmt | |
+| L8 | Noten → „Ansicht“ → „Stimmen zuordnen …“: Stimme duplizieren, zuordnen, „Noten bearbeiten“, eine Stimme aus einer zweiten Datei mit anderer Tonart ergänzen | Nur die Kopie ändert sich; die Tonart wird angeglichen; alle klingen zusammen | |
+| L9 | Noten → „Ansicht“ → „Schlüssel nach Tonlage“ bei einer tiefen Stimme | Bassschlüssel, wo es tief ist; bei anderen bleibt alles, wie es war | |
+
 ## Die 15 wichtigsten Punkte (rund 45 Minuten)
 
 | Nr. | Kurz | Punkt |

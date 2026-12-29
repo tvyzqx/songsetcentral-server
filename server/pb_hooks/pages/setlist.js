@@ -92,7 +92,7 @@
       return h("p.line", {}, parts.map(([, text]) => text).join("").trim());
     }
     return h("p.line", {}, words(parts).map((word) => h("span.word", {}, word.map(([chord, text]) =>
-      h("span.piece", {}, h("span.chord", {}, chord), text || " ")))));
+      h(`span.piece${text.trim() ? "" : text ? ".gap" : ".next"}`, {}, h("span.chord", {}, chord), text || " ")))));
   }
 
   function drawSong(song) {

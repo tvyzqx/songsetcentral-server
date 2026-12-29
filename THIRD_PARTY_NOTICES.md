@@ -34,3 +34,5 @@ pass on, not to be sold): `LICENSES/SongSetCentral-app.txt`.
 The licences of its packages are in `pb_public/assets/NOTICES`.
 It includes Verovio (LGPL-3.0-or-later, https://www.verovio.org), unmodified, with its licence texts in
 `pb_public/assets/assets/verovio/`.
+It includes a reduced selection of Fluid R3 GM by Frank Wen (MIT) as the instruments for playback, with its licence in
+`pb_public/assets/assets/soundfonts/LICENSE.txt`.
