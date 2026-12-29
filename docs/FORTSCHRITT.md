@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (2026-12-29: 0.1.15 fertig auf `main`, **nicht veröffentlicht**; live und TestFlight-Build 13 sind 0.1.14)
+**Status: in Arbeit seit 2026-12-29** (weitere Änderungen für 0.1.15; 0.1.15 liegt fertig auf `main`, **nicht veröffentlicht**; live und TestFlight-Build 13 sind 0.1.14)
 
 **Als Nächstes:** Thomas möchte vor dem Veröffentlichen noch weitere Änderungen in 0.1.15. Danach erneut fragen: veröffentlichen, live, TestFlight-Build 14. Teil M der [Prüfliste](PRUEFLISTE.md) geht erst mit Build 14.
 
