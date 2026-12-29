@@ -2,7 +2,26 @@
 
 **Status: in Arbeit seit 2026-12-29** (Rückmeldungen nach dem Party-Modus: Akkordabstand, Set-Menü, Spalten, Öffnen mit, Stimmen, Üben; live ist 0.1.13)
 
-**Als Nächstes:** Thomas prüft Teil K der [Prüfliste](PRUEFLISTE.md). Kein weiterer Wunsch freigegeben.
+**Als Nächstes:** Thomas prüft Teil L der [Prüfliste](PRUEFLISTE.md).
+
+**0.1.14 fertig auf `main` (2026-12-29), noch nicht veröffentlicht:** Rückmeldungen nach dem Party-Modus, App 6488234, keine Migration, Schema der App unverändert (10).
+
+| Thema | Geprüft |
+|---|---|
+| „Zu einer Setliste hinzufügen“ tat nichts, solange „Sets“ seit dem Start nicht offen war (Songmenü und Mehrfachauswahl); jetzt auch „Neue Setliste“ | nachgestellt, `songs_screen_test.dart`, Browser |
+| Akkorde ohne Text stehen auseinander, weiter bei einer Lücke im Original; App, PDF, Gästeseite | `chord_words_test.dart`, Browser (`rueck14.sh`) |
+| Übungen: Beispielseite, dann bildschirmfüllend mit Punkt für die Stimme; Intonation mit Notenblatt, Klaviatur, „Ton anhören“ | `sing_along_test.dart`, `auto_clef_test.dart`, Browser mit künstlichem Mikrofon |
+| Schlüssel nach Tonlage, in Songs wählbar | `auto_clef_test.dart` |
+| Echte Instrumente (Fluid R3 GM, verkleinert, 12,3 MB, gepackt 11 MB) | `soundfont_render_test.dart`: jedes Instrument klingt und stimmt auf 15 Cent |
+| Bühne in Spalten, so groß wie alles ohne Scrollen passt | `stage_columns_test.dart`, Browser in vier Größen |
+| „Öffnen mit“ für MusicXML, ChordPro, Guitar Pro, PDF, Text, ZIP | `import_queue_test.dart`; **iOS und Android nur im Code, kein Gerät und kein Android-Bau** |
+| Stimmen in den Noten: zuordnen, duplizieren, sortieren, entfernen, aus Datei ergänzen mit Tonartvergleich; der Editor kann jede Stimme | `parts_test.dart`, Browser (`stimmen14.sh`) |
+
+- Gesamtläufe: App 1015 grün, 2 übersprungen; Server 981 grün mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.13 grün; App 0.1.13 gegen die neue Zentrale und neue App gegen Zentrale 0.1.13 grün.
+- Web-App im Paket: Image 195 statt 172 MB.
+- **Knacken beim Abspielen:** im berechneten Klang gab es keine Sprünge, die Ursache ist nicht bewiesen. Geändert: volle Abtastrate statt 32 kHz, echte Klänge, weiches Ende beim Stoppen. Der Puffer blieb gleich, weil das Metronom sonst ungleichmäßig würde. Ob es weg ist, zeigt nur das iPhone (L6).
+- **Grenzen:** Zeigt die führende Bühne alles auf einmal, folgen kleinere Geräte nicht innerhalb des Songs, nur beim Songwechsel. Eigene Striche können mit „Schlüssel nach Tonlage“ versetzt stehen.
+- Fallen: Ein Datenstrom ohne Zuhörer steht in Riverpod 3 still, `ref.read(x.future)` wartet dann ewig: direkt aus der Datenbank lesen oder `firstValue`. Nach dem Schreiben liefert ein schlafender Anbieter zuerst den alten Wert; `firstValue(where: …)` wartet auf den neuen (sonst entstanden doppelte Fassungen).
 
 **0.1.13 veröffentlicht und live (2026-12-29):** App 8670aec und Server auf `main`, keine Migration, kein neuer TestFlight-Build (Build 12 hat die Seite „Organisation“ noch nicht).
 
