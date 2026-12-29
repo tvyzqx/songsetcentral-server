@@ -1,10 +1,10 @@
 # Fortschritt
 
-**Status: in Arbeit seit 2026-12-29** (Rückmeldungen nach dem Party-Modus: Akkordabstand, Set-Menü, Spalten, Öffnen mit, Stimmen, Üben; live ist 0.1.13)
+**Status: frei** (2026-12-29: 0.1.14 live, TestFlight-Build 13 angenommen)
 
 **Als Nächstes:** Thomas prüft Teil L der [Prüfliste](PRUEFLISTE.md).
 
-**0.1.14 fertig auf `main` (2026-12-29), noch nicht veröffentlicht:** Rückmeldungen nach dem Party-Modus, App 6488234, keine Migration, Schema der App unverändert (10).
+**0.1.14 veröffentlicht und live (2026-12-29):** Rückmeldungen nach dem Party-Modus, App 6488234, TestFlight-Build 13 angenommen, keine Migration, Schema der App unverändert (10).
 
 | Thema | Geprüft |
 |---|---|
@@ -18,7 +18,7 @@
 | Stimmen in den Noten: zuordnen, duplizieren, sortieren, entfernen, aus Datei ergänzen mit Tonartvergleich; der Editor kann jede Stimme | `parts_test.dart`, Browser (`stimmen14.sh`) |
 
 - Gesamtläufe: App 1015 grün, 2 übersprungen; Server 981 grün mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.13 grün; App 0.1.13 gegen die neue Zentrale und neue App gegen Zentrale 0.1.13 grün.
-- Web-App im Paket: Image 195 statt 172 MB.
+- Live: Daten unverändert, Web-App bytegleich. Sicherung davor: `/var/backups/umzug/2026-12-29/ssc-0.1.14/daten.tgz` und `docker-compose.yml.bak-2026-12-29-0.1.14`. Image 195 statt 172 MB.
 - **Knacken beim Abspielen:** im berechneten Klang gab es keine Sprünge, die Ursache ist nicht bewiesen. Geändert: volle Abtastrate statt 32 kHz, echte Klänge, weiches Ende beim Stoppen. Der Puffer blieb gleich, weil das Metronom sonst ungleichmäßig würde. Ob es weg ist, zeigt nur das iPhone (L6).
 - **Grenzen:** Zeigt die führende Bühne alles auf einmal, folgen kleinere Geräte nicht innerhalb des Songs, nur beim Songwechsel. Eigene Striche können mit „Schlüssel nach Tonlage“ versetzt stehen.
 - Fallen: Ein Datenstrom ohne Zuhörer steht in Riverpod 3 still, `ref.read(x.future)` wartet dann ewig: direkt aus der Datenbank lesen oder `firstValue`. Nach dem Schreiben liefert ein schlafender Anbieter zuerst den alten Wert; `firstValue(where: …)` wartet auf den neuen (sonst entstanden doppelte Fassungen).
@@ -178,14 +178,14 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 - Zweig `feature/rechtslinks` in **beiden** Repos (2026-12-25, inzwischen in `main`, für 0.1.1): Links auf Impressum und Datenschutz über `SSC_IMPRINT_URL` und `SSC_PRIVACY_URL`, sichtbar bei Anmeldung, unter Profil, auf Einrichtungs-, Einladungs- und Passwortseite. Gesamtläufe: App 658 grün, Server 839 grün und 2 übersprungen; im Browser bei Desktop- und Handybreite geprüft (`b_recht.js`, `b_recht2.js`)
 - Geprüft für 0.1.1: Server 839 grün; Aktualisierung von 0.1.0 mit Daten als Paket und als Image grün (`upgrade_test`, die zwei sonst übersprungenen Tests; Umgebungsvariablen `SSC_TEST_PREVIOUS_BUNDLE`, `SSC_TEST_BUNDLE`, `SSC_TEST_PREVIOUS_IMAGE`, `SSC_TEST_IMAGE`); alle Seiten im Browser mit `design.sh` ohne Fehler; App-Code seit dem Lauf mit 681 Tests unverändert
 - Zuvor geprüft (0.1.0): App 653 Tests grün, Server 836 grün und 2 übersprungen, Zwei-Personen-Ablauf und PDF-Ansicht im Browser gegen das fertige Image
-- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.13, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. Das Image in ghcr.io ist seit dem 2026-12-27 **öffentlich**: `docker compose pull && docker compose up -d` genügt. Geprüft auf dem VPS ohne Anmeldedaten: 0.1.0 bis 0.1.9 und `latest` sind abrufbar, 0.1.9 ließ sich laden. Live läuft seit 0.1.10 das veröffentlichte Image. Bricht das Laden über IPv6 ab, hilft der Umweg in SERVER.md
+- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.14, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. Das Image in ghcr.io ist seit dem 2026-12-27 **öffentlich**: `docker compose pull && docker compose up -d` genügt. Geprüft auf dem VPS ohne Anmeldedaten: 0.1.0 bis 0.1.9 und `latest` sind abrufbar, 0.1.9 ließ sich laden. Live läuft seit 0.1.10 das veröffentlichte Image. Bricht das Laden über IPv6 ab, hilft der Umweg in SERVER.md
 - Voller Serverlauf: `/root/arbeit-ssc-neutral/skripte/volltest.sh <name>` (braucht `zip` aus `/root/arbeit-ssc-neutral/werkzeug`, nicht installiert)
 - Vor dem Merge geprüft: App 4eb4b96 mit 646 Tests grün; Server seit dem Gesamtlauf nur Dokumente geändert, nicht erneut gelaufen
 - Umgebung: `. /opt/toolchains/env.sh`
 - Testserver: `/root/arbeit-ssc-neutral/skripte/testzentrale.sh <port> <name>` (nur 127.0.0.1), beenden mit `… <port> <name> stop`
 - Browser: `/root/arbeit-ssc-neutral/skripte/browser.sh <skript.js>` (läuft als `nobody`), Helfer `lib_b.js`; ganzer Ablauf mit frischer Zentrale: `e2e.sh b_e5.js`
 
-**Nächster Schritt:** Thomas prüft Build 12 am iPhone, Teil K der [Prüfliste](PRUEFLISTE.md) zuerst, dann der übrige Rundgang und die [Prüfliste für den Server](PRUEFLISTE-SERVER.md). Das Image in ghcr.io ist seit dem 2026-12-27 öffentlich.
+**Nächster Schritt:** Thomas prüft Build 13 am iPhone und iPad, Teil L der [Prüfliste](PRUEFLISTE.md) zuerst, dann der übrige Rundgang und die [Prüfliste für den Server](PRUEFLISTE-SERVER.md). Das Image in ghcr.io ist seit dem 2026-12-27 öffentlich.
 
 Geprüft für `main` am 2026-12-26: Server 950 Tests grün, keiner übersprungen, mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.5 grün;
 App 869 grün, 2 übersprungen. 
