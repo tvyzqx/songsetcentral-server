@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (2026-12-29: 0.1.14 live, TestFlight-Build 13 angenommen)
+**Status: in Arbeit seit 2026-12-29** (Wünsche nach 0.1.14, siehe WUENSCHE-0.1.15.md; live ist 0.1.14)
 
 **Als Nächstes:** [Wünsche nach 0.1.14](WUENSCHE-0.1.15.md) klären und freigeben lassen, das Zeichnen der Noten zuerst. Thomas prüft weiter Teil L der [Prüfliste](PRUEFLISTE.md); L6 ist erledigt.
 
