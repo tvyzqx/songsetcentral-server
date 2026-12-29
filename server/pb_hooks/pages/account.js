@@ -137,7 +137,7 @@
         invite_created: `created an invitation: ${d.days} days, ${d.max_uses ? `for ${d.max_uses} people` : "any number of people"}`,
         invite_revoked: `revoked an invitation (used ${d.uses || 0} times)`,
         deleted: `deleted ${kind(d)} “${d.title}”`, restored: `restored ${kind(d)} “${d.title}”`, purged: `deleted ${kind(d)} “${d.title}” for good`,
-        rule_changed: `Changed the rule “${{ copies: "copying songs", private_libraries: "private libraries", guest_sets: "singing along for guests", storage_limit_mb: "space limit" }[d.rule] || d.rule}”`,
+        rule_changed: `changed the rule “${{ copies: "copying songs", private_libraries: "private libraries", guest_sets: "singing along for guests", storage_limit_mb: "space limit" }[d.rule] || d.rule}”`,
         group_created: "created the group", renamed: `renamed ${kind(d)} “${d.from}” to “${d.to}”`,
         read_keys_on: "turned on access for websites", read_keys_off: "turned off access for websites",
         read_key_created: `created key “${d.title}”`, read_key_revoked: `revoked key “${d.title}”`,

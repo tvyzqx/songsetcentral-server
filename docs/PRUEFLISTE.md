@@ -86,6 +86,19 @@ Vorher unter https://ssc.t-velope.cc/operator → „Mitsingen für Gäste“ ei
 | M6 | Einstellungen → „Musikansicht“ → „Meine Stimme“ eintragen, einen Gruppensong öffnen und üben | Nur deine Zeile ist offen, „Alle Stimmen“ ist einen Tipp entfernt | |
 | M7 | „Deutsch: H, B“ wählen, dann Song, Bühne, PDF und Bearbeiten ansehen | Überall H und B; beim Bearbeiten B und Bb mit einem Hinweis | |
 
+## N. Üben, Verstehen, Stimmgerät, Verwaltung (ab 0.1.15)
+
+| Nr. | Tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| N1 | Üben → Übungen → „Fünfton-Tonleiter“: Pause „Kurz“, „Übung starten“ | Nach jeder Wiederholung steht „Atmen“ da, kurz davor erklingt der neue Anfangston; die Pause reicht zum Atmen | |
+| N2 | Vor der Übung „Noten mitspielen“ einschalten, Lautstärke ändern, mit Kopfhörern üben | Die Noten klingen mit, die Lautstärke passt; beim nächsten Mal ist es noch so eingestellt | |
+| N3 | Stimmgerät: Gitarre oder ein anderes Instrument stimmen, einmal mit Zeiger, einmal mit Streifen (Knopf oben rechts) | Die Saite wird erkannt, der Zeiger ist ruhig, ein Haken erscheint; passt zu einem anderen Stimmgerät | |
+| N4 | Im Stimmgerät eine Saite antippen | Der Ton klingt sauber, danach hört das Gerät wieder zu | |
+| N5 | Üben → „Verstehen“: ein Problem antippen, eine Karte lesen und ausprobieren | Verständlich, hilft sofort, Beispiel klingt richtig. Fehlt ein Thema oder stimmt etwas nicht? | |
+| N6 | Gruppe öffnen → Songs → „In meine Bibliothek kopieren“ | Auswahl, danach „Schon in deiner Bibliothek“; unter Songs steht jeder nur einmal | |
+| N7 | Gruppen → Name der Organisation: alle fünf Reiter ansehen, eine Testgruppe anlegen und wieder löschen | Alles zu finden, die Gruppe steht danach unter „Gelöschte Gruppen“ | |
+| N8 | Am Computer `/operator`: Testorganisation anlegen, öffnen, umbenennen, schließen, endgültig löschen; „Regeln“ ansehen | Übersichtlich, nichts Unerwartetes bei deiner echten Organisation | |
+
 ## L. Rückmeldungen nach dem Party-Modus (ab 0.1.14)
 
 Teil K gilt als geprüft: Thomas am 2026-12-29: „Partymodus klappt sehr gut.“

@@ -15,8 +15,18 @@ In dieser Anleitung steht vor jedem Befehl, was zu deiner Installation passt:
 
 ## Betreiberseite
 
-Öffne `https://deine-adresse/operator`. Sie zeigt Version, Speicherplatz, Sicherungen, E-Mail und Fehler, aber nichts aus
-den Gruppen: keine Namen, Titel oder Noten.
+Öffne `https://deine-adresse/operator`. Dort verwaltest du die ganze Zentrale:
+
+| Bereich | Was dort geht |
+|---|---|
+| Überblick | Zahlen, und was deine Aufmerksamkeit braucht |
+| Organisationen | anlegen, umbenennen, Speicher begrenzen, Rollen ändern, schließen, zurückholen, endgültig löschen |
+| Konten | suchen, sehen, wer wo welche Rolle hat, Link für ein neues Passwort |
+| Regeln | private Bibliotheken, Mitsingen für Gäste, Kopieren von Songs |
+| Betrieb | Prüfung, Sicherungen, Speicherplatz, E-Mail, Fehler |
+
+Du siehst Namen, E-Mail-Adressen, Rollen und Zahlen, aber keine Songtitel, Texte, Noten oder Termine. Private Bibliotheken
+erscheinen nur als Zahl. Was du an einer Organisation änderst, steht in ihrem Protokoll als „Betreiber der Zentrale“.
 
 Der Zugang ist ein eigener, nicht dein SongSetCentral-Konto. Einmal anlegen:
 
@@ -24,6 +34,33 @@ Der Zugang ist ein eigener, nicht dein SongSetCentral-Konto. Einmal anlegen:
 - Docker: `docker compose exec songsetcentral /songsetcentral/pocketbase superuser upsert DEINE@MAIL PASSWORT`
 
 Mit diesem Zugang kommt man auch in die Verwaltung der Datenbank. Nimm ein langes Passwort und gib es nicht weiter.
+
+## Organisationen
+
+Eine Organisation ist ein Verein, eine Schule oder einfach eine Band. Eine Zentrale kann beliebig viele haben; sie sehen
+nichts voneinander.
+
+- **Anlegen:** Name eintragen und wählen, wer sie verwaltet: jemand mit Konto auf dieser Zentrale, oder ein Einladungslink. Wer
+  ihn öffnet, wird Admin. Er geht einmal und gilt 7 Tage.
+- **Gruppen und Leute** richten die Admins in der App ein, unter „Gruppen“ → Name der Organisation.
+- **Schließen** nimmt allen Mitgliedern den Zugang. 30 Tage lang lässt sich alles zurückholen, danach löscht die Zentrale es
+  endgültig. **Sofort endgültig löschen** braucht den Namen der Organisation. Konten bleiben immer.
+- Eine Organisation behält immer mindestens einen Admin.
+
+Ob sich jede Person selbst ein Konto und eine Organisation anlegen darf, bestimmt `SSC_REGISTRATION` (siehe Einstellungen).
+
+## Songs in die eigene Bibliothek kopieren
+
+Dürfen Mitglieder Songs ihrer Gruppen für sich kopieren und beim Verlassen behalten? Drei Ebenen entscheiden, die obere sticht:
+
+| Wer | Auswahl |
+|---|---|
+| Betreiber, unter „Regeln“ | Organisationen und Gruppen entscheiden (Vorgabe), überall erlaubt, nirgends erlaubt |
+| Organisation, in der App unter „Regeln“ | jede Gruppe entscheidet (Vorgabe), überall erlaubt, nirgends erlaubt |
+| Gruppe, in den Gruppeneinstellungen | ja, nein, oder nach Art: Bands ja, sonst nein. Die Leitung darf hier immer |
+
+„Nirgends“ gilt auch für Leitungen. Die App hält sich daran, ältere Versionen der App kennen nur die Einstellung der Gruppe.
+Technisch verhindern lässt sich eine Kopie nicht: Wer einen Song sieht, kann ihn auch ausgeben.
 
 ## Private Bibliotheken
 
@@ -118,7 +155,10 @@ Geräten bleiben noch nicht gesendete Änderungen erhalten.
 
 ## Verwaltung einer Organisation
 
-Admins sehen auf der Kontoseite zusätzlich ihre Organisation, Gruppenleitungen ihre Gruppe:
+In der App, auch im Browser, unter „Gruppen“ → Name der Organisation: Gruppen, Personen und ihre Rollen, Einladungen, Regeln,
+Speicher, Protokoll und das Schließen der Organisation.
+
+Auf der Kontoseite sehen Admins zusätzlich ihre Organisation, Gruppenleitungen ihre Gruppe:
 
 - **Einladungen** mit Ablauf und Höchstzahl erstellen, ansehen, widerrufen
 - **Speicher** je Gruppe

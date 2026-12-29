@@ -146,3 +146,16 @@
 | 142 | Gesang klingt als Klavier, auch wenn die Datei Chorklang nennt | Wahl von Thomas; der Chorklang ist zum Nachsingen ungeeignet |
 | 143 | Transponieren bis drei Oktaven statt 11 Schritten; ab einer Oktave folgt der Schlüssel von selbst | Thomas wollte mehrere Oktaven mit Grenze; drei reichen von der höchsten zur tiefsten Stimme. Zentralen vor 0.1.15 bekommen die gleiche Tonart ohne Oktave |
 | 144 | Eigener kleiner Server für die Notenseite statt dem des Plugins | Der wartet ewig, wenn sein Port belegt ist, und niemand merkt, wenn iOS ihn schließt |
+| 145 | Der Betreiber verwaltet auf `/operator`, die Organisation in der App; ein normales Konto bekommt keine Betreiberrechte ([Konzept](VERWALTUNG.md)) | Wahl von Thomas am 2026-12-29; wer ein Handy findet, soll nicht alle Organisationen löschen können |
+| 146 | Der Betreiber sieht Namen, E-Mail-Adressen und Rollen, aber keine Titel, Texte oder Termine; private Bibliotheken bleiben Zahlen (ändert „nur Zahlen“ von vorher) | Wahl von Thomas; Rechte lassen sich ohne Namen nicht ändern |
+| 147 | Keine Frage nach der Nutzungsart, überall dieselbe Oberfläche | Wahl von Thomas |
+| 148 | Kopieren in die eigene Bibliothek auf drei Ebenen: Betreiber, Organisation, Gruppe; die obere sticht, „Nirgends“ gilt auch für Leitungen (erweitert 125) | Wahl von Thomas; Vorgabe bleibt, wie es war |
+| 149 | Die Zentrale schickt der App nur das Ergebnis (`copies_rule`) | eine App, die Ebenen nachrechnet, würde irgendwann abweichen |
+| 150 | Gleichnamige eigene Songs werden beim Kopieren einmal gesammelt gefragt; Verbinden überschreibt nichts | schließt die Lücke „gleiche Songs ohne gemeinsame Herkunft“ für diesen Weg |
+| 151 | Übungen haben eine Atempause (keine, 2 oder 4 Schläge; Vorgabe Gesang und Flöte 2, sonst keine), darin leise der nächste Anfangston, abschaltbar; der Takt wird auf volle Schläge aufgefüllt, eingezählt wird immer mit vier Schlägen | Wahl von Thomas; ein ganzer Takt Vorzähler wäre bei elf Schlägen zu lang |
+| 152 | Die Geläufigkeitsübungen laufen in Achteln | ihr Notenwert war unbekannt geschrieben und klang wie Viertel; Sechzehntel wären zum Mitsingen und Erkennen zu schnell |
+| 153 | „Verstehen“: erst „Was klappt nicht?“, dann Lernwege; Karten für zwei Minuten, im Paket, ohne Internet, in einer Quelle für beide Sprachen (App-Repo `tool/learn`) | Wahl von Thomas; wer ein Problem hat, weiß oft nicht, wie es heißt |
+| 154 | Aussagen zur Gesundheit nur nach Fachquellen: Heiserkeit über vier Wochen zum Arzt (AAO-HNSF 2018), 85 dB für 8 Stunden, je 3 dB halbe Zeit (NIOSH), Räuspern und Flüstern belasten (NIDCD, Johns Hopkins) | wer der App folgt, darf sich nicht schaden |
+| 155 | Das Stimmgerät hat eine eigene Messung (`tuner_pitch.dart`), das Mitsingen behält die schnelle | die schnelle erkennt unter 43 Hz nichts, die tiefe E-Saite eines Basses hat 41 Hz |
+| 156 | Das Stimmgerät hat in hell und dunkel dieselbe dunkle Anzeige mit Zeiger oder Streifen; jeder Zustand steht auch als Wort da | Wahl von Thomas: beide Ansichten, farbig |
+| 157 | Referenztöne des Stimmgeräts sind berechnet, nicht aus den Instrumentklängen | die sind nur auf 15 Cent genau |

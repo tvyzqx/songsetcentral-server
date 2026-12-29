@@ -15,8 +15,18 @@ Every command in this guide starts with what fits your installation:
 
 ## The operator's page
 
-Open `https://your-address/operator`. It shows the version, disk space, backups, email and errors, but nothing from the
-groups: no names, titles or scores.
+Open `https://your-address/operator`. There you manage the whole server:
+
+| Section | What you can do |
+|---|---|
+| Overview | numbers, and what needs your attention |
+| Organizations | create, rename, limit the space, change roles, close, restore, delete for good |
+| Accounts | search, see who has which role where, a link for a new password |
+| Rules | private libraries, singing along for guests, copying songs |
+| Operation | check, backups, disk space, email, errors |
+
+You see names, email addresses, roles and numbers, but no song titles, texts, scores or dates. Private libraries appear only
+as a number. What you change in an organization is in its log as “Operator of the server”.
 
 The access is separate from your SongSetCentral account. Create it once:
 
@@ -24,6 +34,32 @@ The access is separate from your SongSetCentral account. Create it once:
 - Docker: `docker compose exec songsetcentral /songsetcentral/pocketbase superuser upsert YOUR@MAIL PASSWORD`
 
 It also opens the administration of the database. Use a long password and keep it to yourself.
+
+## Organizations
+
+An organization is a club, a school or just a band. A server can have any number of them; they see nothing of each other.
+
+- **Create:** enter a name and choose who runs it: somebody with an account on this server, or an invitation link. Whoever opens
+  it becomes the admin. It works once and for 7 days.
+- **Groups and people** are set up by the admins in the app, under “Groups” → name of the organization.
+- **Closing** takes the access away from all members. For 30 days everything can be restored, then the server deletes it for good.
+  **Delete for good now** needs the name of the organization. Accounts always stay.
+- An organization always keeps at least one admin.
+
+Whether everybody may create an account and an organization is decided by `SSC_REGISTRATION` (see the settings).
+
+## Copying songs into one's own library
+
+May members copy songs of their groups for themselves and keep them when they leave? Three levels decide, the upper one wins:
+
+| Who | Choice |
+|---|---|
+| Operator, under “Rules” | organizations and groups decide (default), allowed everywhere, allowed nowhere |
+| Organization, in the app under “Rules” | each group decides (default), allowed everywhere, allowed nowhere |
+| Group, in its settings | yes, no, or by its kind: bands yes, others no. Leaders always may here |
+
+“Nowhere” counts for leaders, too. The app sticks to this; older versions of the app only know the setting of the group. It
+cannot be prevented technically: whoever sees a song can also export it.
 
 ## Private libraries
 
@@ -116,6 +152,9 @@ devices have not sent yet stay there.
   server keeps trying for a day.
 
 ## Administration of an organization
+
+In the app, also in the browser, under “Groups” → name of the organization: groups, people and their roles, invitations, rules,
+space, log, and closing the organization.
 
 On the account page admins also see their organization, and group leaders their group:
 
