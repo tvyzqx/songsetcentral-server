@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (seit 2026-12-30, 0.1.16 veröffentlicht und live)
+**Status: in Arbeit** (seit 2026-12-30, Rückmeldungen zu 0.1.16 und Plan für 0.1.17)
 
 **Als Nächstes:** Thomas prüft Build 16 mit Teil O der [Prüfliste](PRUEFLISTE.md), dazu N2, N3, N4, N7, N8. Punkte einzeln abfragen und kurz erklären, was zu tun war.
 
