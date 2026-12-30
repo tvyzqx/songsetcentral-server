@@ -1,10 +1,10 @@
 # Fortschritt
 
-**Status: in Arbeit seit 2026-12-30** (0.1.16 fertig auf `main`, noch nicht veröffentlicht)
+**Status: frei** (seit 2026-12-30, 0.1.16 veröffentlicht und live)
 
-**Als Nächstes:** Freigabe von Thomas für Veröffentlichen, live und TestFlight; danach Teil O der [Prüfliste](PRUEFLISTE.md), dazu N2, N3, N4, N7, N8.
+**Als Nächstes:** Thomas prüft Build 16 mit Teil O der [Prüfliste](PRUEFLISTE.md), dazu N2, N3, N4, N7, N8. Punkte einzeln abfragen und kurz erklären, was zu tun war.
 
-**0.1.16 auf `main` (2026-12-30), nicht veröffentlicht:** App 5ec1e07, keine Migration, am Server nur Doku. Umfang: [Wünsche für 0.1.16](WUENSCHE-0.1.16.md), Entscheidungen 158 bis 163.
+**0.1.16 veröffentlicht und live (2026-12-30):** App 5ec1e07, TestFlight-Build 16 angenommen, keine Migration, am Server nur Doku. Umfang: [Wünsche für 0.1.16](WUENSCHE-0.1.16.md), Entscheidungen 158 bis 163.
 
 | Thema | Geprüft |
 |---|---|
@@ -15,8 +15,10 @@
 
 - Gesamtläufe: App 1118 grün, 2 übersprungen; Server 990 grün mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.15 grün; Kreuztest mit 0.1.15 in beide Richtungen grün; neun Browserläufe ohne neuen Befund.
 - **Nicht geprüft:** echtes iPhone, also auch nicht, wie groß dort die Tonstücke sind und wie viel schneller es wirklich ist; `oeffentlich.sh`.
+- Live: Datensätze unverändert. Sicherung davor: `/var/backups/umzug/2026-12-30/ssc-0.1.16/daten.tgz` und `docker-compose.yml.bak-2026-12-30-0.1.16`.
+- Offen: In dichten Übungen berührt ein Vorzeichen den Hals der Note davor (`sing_band.dart`), für die nächste Version.
 - Offen: In `bib.sh` meldet die Seite manchmal einen Fehler ohne Text („PAGEERR Error“), auch mit 0.1.15; Ursache unbekannt, kein sichtbarer Schaden.
-- Fallen: Ein Neustart leert `/tmp`; `skripte/browser-einrichten.sh` baut den Browserordner neu auf.
+- Fallen: Ein Neustart leert `/tmp`; `skripte/browser-einrichten.sh` baut den Browserordner neu auf. `build-all.sh` immer mit `SERVER_VERSION=<version>` aufrufen, sonst heißen die Pakete „-dev+…“; so geschehen bei 0.1.16, nach etwa drei Minuten ersetzt, ein Image entstand daraus nicht.
 
 **0.1.15 veröffentlicht und live (2026-12-30):** App fa45bfb und Server auf `main`, TestFlight-Build 15 (Build 14 war noch 0.1.14). Zwei Migrationen (`1801300000_octaves`, `1801400000_copies`), Schema der App 11 (`organizations.copies`).
 
@@ -222,11 +224,11 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 **Nicht geprüft:** echte iPhones, Android-Geräte, Windows- und Mac-Rechner; automatisches https mit echter Domain; ARM-Paket auf echtem Gerät.
 
 - App: `main`, Repo öffentlich, Lizenz MIT mit Commons Clause. Worktree `/opt/songsetcentral-zentrale` (losgelöst auf `origin/main`); neue Arbeit auf einem neuen Zweig
-- Server: `main`, Repo öffentlich, Version 0.1.15 veröffentlicht (2026-12-30). Image baut `.github/workflows/image.yml` beim Veröffentlichen
+- Server: `main`, Repo öffentlich, Version 0.1.16 veröffentlicht (2026-12-30). Image baut `.github/workflows/image.yml` beim Veröffentlichen
 - Zweig `feature/rechtslinks` in **beiden** Repos (2026-12-25, inzwischen in `main`, für 0.1.1): Links auf Impressum und Datenschutz über `SSC_IMPRINT_URL` und `SSC_PRIVACY_URL`, sichtbar bei Anmeldung, unter Profil, auf Einrichtungs-, Einladungs- und Passwortseite. Gesamtläufe: App 658 grün, Server 839 grün und 2 übersprungen; im Browser bei Desktop- und Handybreite geprüft (`b_recht.js`, `b_recht2.js`)
 - Geprüft für 0.1.1: Server 839 grün; Aktualisierung von 0.1.0 mit Daten als Paket und als Image grün (`upgrade_test`, die zwei sonst übersprungenen Tests; Umgebungsvariablen `SSC_TEST_PREVIOUS_BUNDLE`, `SSC_TEST_BUNDLE`, `SSC_TEST_PREVIOUS_IMAGE`, `SSC_TEST_IMAGE`); alle Seiten im Browser mit `design.sh` ohne Fehler; App-Code seit dem Lauf mit 681 Tests unverändert
 - Zuvor geprüft (0.1.0): App 653 Tests grün, Server 836 grün und 2 übersprungen, Zwei-Personen-Ablauf und PDF-Ansicht im Browser gegen das fertige Image
-- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.15, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. Das Image in ghcr.io ist seit dem 2026-12-27 **öffentlich**: `docker compose pull && docker compose up -d` genügt. Geprüft auf dem VPS ohne Anmeldedaten: 0.1.0 bis 0.1.9 und `latest` sind abrufbar, 0.1.9 ließ sich laden. Live läuft seit 0.1.10 das veröffentlichte Image. Bricht das Laden über IPv6 ab, hilft der Umweg in SERVER.md
+- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.16, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. Das Image in ghcr.io ist seit dem 2026-12-27 **öffentlich**: `docker compose pull && docker compose up -d` genügt. Geprüft auf dem VPS ohne Anmeldedaten: 0.1.0 bis 0.1.9 und `latest` sind abrufbar, 0.1.9 ließ sich laden. Live läuft seit 0.1.10 das veröffentlichte Image. Bricht das Laden über IPv6 ab, hilft der Umweg in SERVER.md
 - Voller Serverlauf: `/root/arbeit-ssc-neutral/skripte/volltest.sh <name>` (braucht `zip` aus `/root/arbeit-ssc-neutral/werkzeug`, nicht installiert)
 - Vor dem Merge geprüft: App 4eb4b96 mit 646 Tests grün; Server seit dem Gesamtlauf nur Dokumente geändert, nicht erneut gelaufen
 - Umgebung: `. /opt/toolchains/env.sh`
