@@ -78,26 +78,26 @@ Vorher unter https://ssc.t-velope.cc/operator → „Mitsingen für Gäste“ ei
 
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|
-| M1 | Üben → Übungen → eine Übung antippen; dann drei Songs mit Noten nacheinander öffnen | Das Beispiel ist zu sehen. Beim ersten Song kurz „Noten werden gezeichnet …“, danach deutlich schneller | |
-| M2 | Noten offen lassen, App 10 Minuten in den Hintergrund, Gerät sperren, wieder öffnen, dann einen anderen Song | Die Noten sind da oder kommen von selbst wieder. Steht „Nochmal versuchen“ da: bitte die Kennung aufschreiben | |
-| M3 | Einen Chorsatz abspielen, dann Einstellungen → „Musikansicht“ → „Klang für Gesang“ ändern | Erst Klavier, danach der gewählte Klang, auch in der Übespur | |
-| M4 | Noten → „Ansicht“ → zweimal „Oktave tiefer“, danach eine andere Tonart wählen | Die Noten stehen im Bassschlüssel; die Tonart ändert sich, die Oktave bleibt | |
-| M5 | Reiter „Stimmen“ bei einem Song mit Noten und einer Aufnahme: ⋮ → „Dateien zuordnen“ | Die Aufnahme steht unter der Stimme und lässt sich dort abspielen. Alte Stimmen mit Dateien sind noch da, Unklares unter „Ohne Noten“ | |
-| M6 | Einstellungen → „Musikansicht“ → „Meine Stimme“ eintragen, einen Gruppensong öffnen und üben | Nur deine Zeile ist offen, „Alle Stimmen“ ist einen Tipp entfernt | |
-| M7 | „Deutsch: H, B“ wählen, dann Song, Bühne, PDF und Bearbeiten ansehen | Überall H und B; beim Bearbeiten B und Bb mit einem Hinweis | |
+| M1 | Üben → Übungen → eine Übung antippen; dann drei Songs mit Noten nacheinander öffnen | Das Beispiel ist zu sehen. Beim ersten Song kurz „Noten werden gezeichnet …“, danach deutlich schneller | 2026-12-30: klappt |
+| M2 | Noten offen lassen, App 10 Minuten in den Hintergrund, Gerät sperren, wieder öffnen, dann einen anderen Song | Die Noten sind da oder kommen von selbst wieder. Steht „Nochmal versuchen“ da: bitte die Kennung aufschreiben | 2026-12-30: klappt |
+| M3 | Einen Chorsatz abspielen, dann Einstellungen → „Musikansicht“ → „Klang für Gesang“ ändern | Erst Klavier, danach der gewählte Klang, auch in der Übespur | 2026-12-30: klappt |
+| M4 | Noten → „Ansicht“ → zweimal „Oktave tiefer“, danach eine andere Tonart wählen | Die Noten stehen im Bassschlüssel; die Tonart ändert sich, die Oktave bleibt | 2026-12-30: klappt |
+| M5 | Reiter „Stimmen“ bei einem Song mit Noten und einer Aufnahme: ⋮ → „Dateien zuordnen“ | Die Aufnahme steht unter der Stimme und lässt sich dort abspielen. Alte Stimmen mit Dateien sind noch da, Unklares unter „Ohne Noten“ | 2026-12-30: klappt |
+| M6 | Einstellungen → „Musikansicht“ → „Meine Stimme“ eintragen, einen Gruppensong öffnen und üben | Nur deine Zeile ist offen, „Alle Stimmen“ ist einen Tipp entfernt | 2026-12-30: klappt |
+| M7 | „Deutsch: H, B“ wählen, dann Song, Bühne, PDF und Bearbeiten ansehen | Überall H und B; beim Bearbeiten B und Bb mit einem Hinweis | 2026-12-30: klappt |
 
 ## N. Üben, Verstehen, Stimmgerät, Verwaltung (ab 0.1.15)
 
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|
-| N1 | Üben → Übungen → „Fünfton-Tonleiter“: Pause „Kurz“, „Übung starten“ | Nach jeder Wiederholung steht „Atmen“ da, kurz davor erklingt der neue Anfangston; die Pause reicht zum Atmen | |
-| N2 | Vor der Übung „Noten mitspielen“ einschalten, Lautstärke ändern, mit Kopfhörern üben | Die Noten klingen mit, die Lautstärke passt; beim nächsten Mal ist es noch so eingestellt | |
-| N3 | Stimmgerät: Gitarre oder ein anderes Instrument stimmen, einmal mit Zeiger, einmal mit Streifen (Knopf oben rechts) | Die Saite wird erkannt, der Zeiger ist ruhig, ein Haken erscheint; passt zu einem anderen Stimmgerät | |
-| N4 | Im Stimmgerät eine Saite antippen | Der Ton klingt sauber, danach hört das Gerät wieder zu | |
-| N5 | Üben → „Verstehen“: ein Problem antippen, eine Karte lesen und ausprobieren | Verständlich, hilft sofort, Beispiel klingt richtig. Fehlt ein Thema oder stimmt etwas nicht? | |
-| N6 | Gruppe öffnen → Songs → „In meine Bibliothek kopieren“ | Auswahl, danach „Schon in deiner Bibliothek“; unter Songs steht jeder nur einmal | |
-| N7 | Gruppen → Name der Organisation: alle fünf Reiter ansehen, eine Testgruppe anlegen und wieder löschen | Alles zu finden, die Gruppe steht danach unter „Gelöschte Gruppen“ | |
-| N8 | Am Computer `/operator`: Testorganisation anlegen, öffnen, umbenennen, schließen, endgültig löschen; „Regeln“ ansehen | Übersichtlich, nichts Unerwartetes bei deiner echten Organisation | |
+| N1 | Üben → Übungen → „Fünfton-Tonleiter“: Pause „Kurz“, „Übung starten“ | Nach jeder Wiederholung steht „Atmen“ da, kurz davor erklingt der neue Anfangston; die Pause reicht zum Atmen | 2026-12-30: klappt |
+| N2 | Vor der Übung „Noten mitspielen“ einschalten, Lautstärke ändern, mit Kopfhörern üben | Die Noten klingen mit, die Lautstärke passt; beim nächsten Mal ist es noch so eingestellt | 2026-12-30: noch nicht geprüft |
+| N3 | Stimmgerät: Gitarre oder ein anderes Instrument stimmen, einmal mit Zeiger, einmal mit Streifen (Knopf oben rechts) | Die Saite wird erkannt, der Zeiger ist ruhig, ein Haken erscheint; passt zu einem anderen Stimmgerät | 2026-12-30: noch nicht geprüft |
+| N4 | Im Stimmgerät eine Saite antippen | Der Ton klingt sauber, danach hört das Gerät wieder zu | 2026-12-30: noch nicht geprüft |
+| N5 | Üben → „Verstehen“: ein Problem antippen, eine Karte lesen und ausprobieren | Verständlich, hilft sofort, Beispiel klingt richtig. Fehlt ein Thema oder stimmt etwas nicht? | 2026-12-30: klappt |
+| N6 | Gruppe öffnen → Songs → „In meine Bibliothek kopieren“ | Auswahl, danach „Schon in deiner Bibliothek“; unter Songs steht jeder nur einmal | 2026-12-30: klappt |
+| N7 | Gruppen → Name der Organisation: alle fünf Reiter ansehen, eine Testgruppe anlegen und wieder löschen | Alles zu finden, die Gruppe steht danach unter „Gelöschte Gruppen“ | 2026-12-30: noch nicht geprüft |
+| N8 | Am Computer `/operator`: Testorganisation anlegen, öffnen, umbenennen, schließen, endgültig löschen; „Regeln“ ansehen | Übersichtlich, nichts Unerwartetes bei deiner echten Organisation | 2026-12-30: noch nicht geprüft |
 
 ## L. Rückmeldungen nach dem Party-Modus (ab 0.1.14)
 
