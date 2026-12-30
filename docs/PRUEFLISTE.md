@@ -112,6 +112,21 @@ Vorher unter https://ssc.t-velope.cc/operator → „Mitsingen für Gäste“ ei
 | O7 | Beim Mitsingen schnelle Töne singen, auch „Ton für Ton“ | Der Punkt folgt schneller als in Build 15 und springt nicht in falsche Oktaven | 2026-12-30: klappt |
 | O8 | Üben → „Fünfton-Tonleiter“ | Gleiche Anzeige wie beim Mitsingen, „Atmen“ steht dazwischen | 2026-12-30: klappt |
 
+## P. Mitsingen, Tonart, Kopfhörer (ab 0.1.17)
+
+| Nr. | Tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| P1 | Mitsingen, eine Strophe singen, dabei auch falsche Töne und deutliche Konsonanten | Dein Punkt und deine Linie liegen über den Noten und reißen nicht ab, auch wenn der Ton falsch ist | |
+| P2 | Dabei auf die Bewegung achten, hoch und quer | Die Noten laufen gleichmäßig, nichts springt in der Höhe | |
+| P3 | Beim Mitsingen oben rechts die Einstellungen: Schriftgröße ändern | Text ist größer als vorher und lässt sich einstellen, nichts überlappt | |
+| P4 | Einstellungen → „Musikansicht“ → „Ton und Bild abgleichen“: Probe abspielen, mittippen, danach mitsingen; auch mit deinen üblichen Kopfhörern | Ton und Linie treffen sich. Welcher Wert kam heraus? | |
+| P5 | Noten beim Mitsingen zur Seite ziehen: vor dem Start, mitten im Lied und bei „Ton für Ton“ | Du kommst an jede Stelle; nach dem Loslassen geht es sofort weiter | |
+| P6 | Song mit Noten öffnen, hoch und quer | Die untere Leiste ist ganz zu sehen und gut zu treffen | |
+| P7 | Oben auf die Tonart tippen: zwei Halbtöne höher, als Fassung speichern, zurück zum Original; dasselbe unter „ChordPro“ | Nur eine Tonart heißt „Original“, die Halbtöne zählen von dort, „Oktave“ bricht nicht um | |
+| P8 | Im selben Blatt „Meine Stimme“ (nur bei Songs mit mehreren Stimmen) und „Für Blasinstrumente“ ansehen | Du findest beides und verstehst, wofür es ist | |
+| P9 | Kopfhörer mit **Kabel** anschließen (auch über Adapter), Mitsingen → Kopfhörer-Zeichen oben → „Eigene Stimme im Kopfhörer“, „Verstärkung“ verstellen; dann den Stecker ziehen | Du hörst dich ohne störende Verzögerung, lauter und leiser; ohne Stecker ist sofort Ruhe. Die Tonerkennung geht weiter | |
+| P10 | Dasselbe mit Bluetooth-Kopfhörern | Die Funktion ist gesperrt, der Hinweis erklärt warum | |
+
 ## L. Rückmeldungen nach dem Party-Modus (ab 0.1.14)
 
 Teil K gilt als geprüft: Thomas am 2026-12-29: „Partymodus klappt sehr gut.“

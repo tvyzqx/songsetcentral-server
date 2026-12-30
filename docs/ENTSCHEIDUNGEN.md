@@ -165,3 +165,11 @@
 | 161 | Die Umrisse der Notenzeichen stammen aus der Schrift Leipzig (OFL), die Verovio mitbringt | gleiche Zeichen wie auf der Notenseite |
 | 162 | Das Mitsingen misst alle 1024 Samples die neuesten Töne, gehalten wird nach Zeit statt nach Anzahl der Stücke | vorher hing die Verzögerung von der Stückgröße des Geräts ab |
 | 163 | In der Bibliothek ist der Titel die Auswahl, wessen Songs man sieht | Wahl von Thomas; spart eine Zeile |
+| 164 | Die eigene Stimme liegt beim Mitsingen vor allen Noten und bleibt zu sehen, auch wenn der Ton falsch ist; Aussetzer bis 0,3 s werden überbrückt | Wunsch von Thomas; Konsonanten haben keine Tonhöhe und rissen Lücken |
+| 165 | Das Band folgt einer eigenen ruhigen Uhr, die sich dem Ton sanft nähert, statt der Abspielstelle je Bild | die Abspielstelle kommt in Stufen, das sah nach Ruckeln aus |
+| 166 | Die Verzögerung des Tons stellt die Person ein (Regler, Probe, Mittippen), je Gerät | Wahl von Thomas; die App kann nicht messen, wann der Ton am Ohr ankommt |
+| 167 | Nach dem Spulen durch Ziehen geht es sofort weiter, ohne Vorzähler | Wahl von Thomas |
+| 168 | Ein Song hat genau eine Original-Tonart; Halbtöne zählen immer von dort, auch in einer Fassung, Zurücksetzen führt zur Fassung | Wahl von Thomas; vorher hieß in einer Fassung auch deren Tonart „Original“ |
+| 169 | Fassungen und Original stehen im Blatt „Tonart“, auch bei ChordPro, aber nicht in Setlisten | in einer Setliste hat jeder Song schon seine eigene Fassung |
+| 170 | „Mein Instrument steht in“ heißt „Für Blasinstrumente“ und ist zugeklappt, mit Beispielen | Wahl von Thomas; für alle anderen war es unverständlich |
+| 171 | Eigene Stimme im Kopfhörer nur mit Kabel, bei Bluetooth gesperrt mit Hinweis; nativ gebaut, mit Begrenzer | Wahl von Thomas; Bluetooth kommt viel zu spät, über den Lautsprecher würde es pfeifen, über Dart wäre es zu langsam |
