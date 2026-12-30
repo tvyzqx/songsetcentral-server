@@ -91,7 +91,7 @@ Vorher unter https://ssc.t-velope.cc/operator → „Mitsingen für Gäste“ ei
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|
 | N1 | Üben → Übungen → „Fünfton-Tonleiter“: Pause „Kurz“, „Übung starten“ | Nach jeder Wiederholung steht „Atmen“ da, kurz davor erklingt der neue Anfangston; die Pause reicht zum Atmen | 2026-12-30: klappt |
-| N2 | Vor der Übung „Noten mitspielen“ einschalten, Lautstärke ändern, mit Kopfhörern üben | Die Noten klingen mit, die Lautstärke passt; beim nächsten Mal ist es noch so eingestellt | 2026-12-30: noch nicht geprüft |
+| N2 | Vor der Übung „Noten mitspielen“ einschalten, Lautstärke ändern, mit Kopfhörern üben | Die Noten klingen mit, die Lautstärke passt; beim nächsten Mal ist es noch so eingestellt | 2026-12-30: klappt |
 | N3 | Stimmgerät: Gitarre oder ein anderes Instrument stimmen, einmal mit Zeiger, einmal mit Streifen (Knopf oben rechts) | Die Saite wird erkannt, der Zeiger ist ruhig, ein Haken erscheint; passt zu einem anderen Stimmgerät | 2026-12-30: noch nicht geprüft |
 | N4 | Im Stimmgerät eine Saite antippen | Der Ton klingt sauber, danach hört das Gerät wieder zu | 2026-12-30: noch nicht geprüft |
 | N5 | Üben → „Verstehen“: ein Problem antippen, eine Karte lesen und ausprobieren | Verständlich, hilft sofort, Beispiel klingt richtig. Fehlt ein Thema oder stimmt etwas nicht? | 2026-12-30: klappt |
@@ -103,14 +103,14 @@ Vorher unter https://ssc.t-velope.cc/operator → „Mitsingen für Gäste“ ei
 
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|
-| O1 | Songs öffnen, oben auf den Titel tippen und eine Gruppe wählen | Die eigene Zeile für die Auswahl ist weg, die Marken am Song sind klein und gelb | |
-| O2 | Song mit Noten → „Noten“, mitten in die Noten tippen, dann „Ab Takt …“ | Der Takt ist markiert, dort beginnt es | |
-| O3 | Während es spielt, weiter vorn und weiter hinten in die Noten tippen; auch mit „Schleife“ | Springt sofort dorthin, ohne Knacken und ohne Pause | |
-| O4 | Oben auf die Tonart tippen, zwei Schritte höher, „Als Fassung speichern“ | „Jetzt A statt G (+2)“, danach ist die Fassung gewählt; Zurücksetzen geht auch | |
-| O5 | Alle Knöpfe oben und unten einmal benutzen | Du findest alles ohne Suchen. Fehlt etwas oder heißt etwas unklar? | |
-| O6 | „Mitsingen“ ohne Kopfhörer, dann mit | Schlüssel und Vorzeichen bleiben stehen, die Noten ziehen darauf zu und verblassen; die Größe passt auch im Querformat | |
-| O7 | Beim Mitsingen schnelle Töne singen, auch „Ton für Ton“ | Der Punkt folgt schneller als in Build 15 und springt nicht in falsche Oktaven | |
-| O8 | Üben → „Fünfton-Tonleiter“ | Gleiche Anzeige wie beim Mitsingen, „Atmen“ steht dazwischen | |
+| O1 | Songs öffnen, oben auf den Titel tippen und eine Gruppe wählen | Die eigene Zeile für die Auswahl ist weg, die Marken am Song sind klein und gelb | 2026-12-30: klappt |
+| O2 | Song mit Noten → „Noten“, mitten in die Noten tippen, dann „Ab Takt …“ | Der Takt ist markiert, dort beginnt es | 2026-12-30: klappt |
+| O3 | Während es spielt, weiter vorn und weiter hinten in die Noten tippen; auch mit „Schleife“ | Springt sofort dorthin, ohne Knacken und ohne Pause | 2026-12-30: klappt |
+| O4 | Oben auf die Tonart tippen, zwei Schritte höher, „Als Fassung speichern“ | „Jetzt A statt G (+2)“, danach ist die Fassung gewählt; Zurücksetzen geht auch | 2026-12-30: klappt; Wünsche dazu in 0.1.17 |
+| O5 | Alle Knöpfe oben und unten einmal benutzen | Du findest alles ohne Suchen. Fehlt etwas oder heißt etwas unklar? | 2026-12-30: klappt; untere Leiste wird vom iPhone abgeschnitten (0.1.17) |
+| O6 | „Mitsingen“ ohne Kopfhörer, dann mit | Schlüssel und Vorzeichen bleiben stehen, die Noten ziehen darauf zu und verblassen; die Größe passt auch im Querformat | 2026-12-30: klappt; Noten ruckeln, Lücken in der Stimme, Schrift zu klein (0.1.17) |
+| O7 | Beim Mitsingen schnelle Töne singen, auch „Ton für Ton“ | Der Punkt folgt schneller als in Build 15 und springt nicht in falsche Oktaven | 2026-12-30: klappt |
+| O8 | Üben → „Fünfton-Tonleiter“ | Gleiche Anzeige wie beim Mitsingen, „Atmen“ steht dazwischen | 2026-12-30: klappt |
 
 ## L. Rückmeldungen nach dem Party-Modus (ab 0.1.14)
 
