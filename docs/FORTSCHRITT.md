@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (2026-12-30: 0.1.15 veröffentlicht und live, TestFlight-Build 15 angenommen)
+**Status: in Arbeit seit 2026-12-30** (Prüfliste M und N, Plan für 0.1.16)
 
 **Als Nächstes:** Thomas prüft Build 15 mit Teil M und N der [Prüfliste](PRUEFLISTE.md); Punkte einzeln abfragen und kurz erklären, was zu tun war.
 
