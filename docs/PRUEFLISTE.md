@@ -99,6 +99,19 @@ Vorher unter https://ssc.t-velope.cc/operator → „Mitsingen für Gäste“ ei
 | N7 | Gruppen → Name der Organisation: alle fünf Reiter ansehen, eine Testgruppe anlegen und wieder löschen | Alles zu finden, die Gruppe steht danach unter „Gelöschte Gruppen“ | 2026-12-30: noch nicht geprüft |
 | N8 | Am Computer `/operator`: Testorganisation anlegen, öffnen, umbenennen, schließen, endgültig löschen; „Regeln“ ansehen | Übersichtlich, nichts Unerwartetes bei deiner echten Organisation | 2026-12-30: noch nicht geprüft |
 
+## O. Noten, Mitsingen, Bibliothek (ab 0.1.16)
+
+| Nr. | Tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| O1 | Songs öffnen, oben auf den Titel tippen und eine Gruppe wählen | Die eigene Zeile für die Auswahl ist weg, die Marken am Song sind klein und gelb | |
+| O2 | Song mit Noten → „Noten“, mitten in die Noten tippen, dann „Ab Takt …“ | Der Takt ist markiert, dort beginnt es | |
+| O3 | Während es spielt, weiter vorn und weiter hinten in die Noten tippen; auch mit „Schleife“ | Springt sofort dorthin, ohne Knacken und ohne Pause | |
+| O4 | Oben auf die Tonart tippen, zwei Schritte höher, „Als Fassung speichern“ | „Jetzt A statt G (+2)“, danach ist die Fassung gewählt; Zurücksetzen geht auch | |
+| O5 | Alle Knöpfe oben und unten einmal benutzen | Du findest alles ohne Suchen. Fehlt etwas oder heißt etwas unklar? | |
+| O6 | „Mitsingen“ ohne Kopfhörer, dann mit | Schlüssel und Vorzeichen bleiben stehen, die Noten ziehen darauf zu und verblassen; die Größe passt auch im Querformat | |
+| O7 | Beim Mitsingen schnelle Töne singen, auch „Ton für Ton“ | Der Punkt folgt schneller als in Build 15 und springt nicht in falsche Oktaven | |
+| O8 | Üben → „Fünfton-Tonleiter“ | Gleiche Anzeige wie beim Mitsingen, „Atmen“ steht dazwischen | |
+
 ## L. Rückmeldungen nach dem Party-Modus (ab 0.1.14)
 
 Teil K gilt als geprüft: Thomas am 2026-12-29: „Partymodus klappt sehr gut.“

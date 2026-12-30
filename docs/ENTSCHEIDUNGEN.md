@@ -159,3 +159,9 @@
 | 155 | Das Stimmgerät hat eine eigene Messung (`tuner_pitch.dart`), das Mitsingen behält die schnelle | die schnelle erkennt unter 43 Hz nichts, die tiefe E-Saite eines Basses hat 41 Hz |
 | 156 | Das Stimmgerät hat in hell und dunkel dieselbe dunkle Anzeige mit Zeiger oder Streifen; jeder Zustand steht auch als Wort da | Wahl von Thomas: beide Ansichten, farbig |
 | 157 | Referenztöne des Stimmgeräts sind berechnet, nicht aus den Instrumentklängen | die sind nur auf 15 Cent genau |
+| 158 | Notenseite: oben steht, was zu sehen ist (Tonart, Stimmen, Ansicht), unten mit Wort, was man damit tut | Wahl von Thomas; vorher lag fast alles hinter einem Blatt |
+| 159 | Ein Tipp in die Noten merkt den Takt für „Abspielen“; spielt es schon, springt er dorthin | Wahl von Thomas; ohne laufende Musik startet ein Tipp nichts, damit man beim Lesen nicht aus Versehen Ton auslöst |
+| 160 | Mitsingen und Übungen zeigen echte Noten mit zartem Balken für die Dauer; der Schlüssel folgt der Tonlage und bleibt je Lied gleich | Wahl von Thomas; ein Wechsel mitten im Lied würde die Linien unter der Stimme verschieben |
+| 161 | Die Umrisse der Notenzeichen stammen aus der Schrift Leipzig (OFL), die Verovio mitbringt | gleiche Zeichen wie auf der Notenseite |
+| 162 | Das Mitsingen misst alle 1024 Samples die neuesten Töne, gehalten wird nach Zeit statt nach Anzahl der Stücke | vorher hing die Verzögerung von der Stückgröße des Geräts ab |
+| 163 | In der Bibliothek ist der Titel die Auswahl, wessen Songs man sieht | Wahl von Thomas; spart eine Zeile |
