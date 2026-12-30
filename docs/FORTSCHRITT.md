@@ -1,10 +1,27 @@
 # Fortschritt
 
-**Status: in Arbeit seit 2026-12-29** (weitere Änderungen für 0.1.15; 0.1.15 liegt fertig auf `main`, **nicht veröffentlicht**; live und TestFlight-Build 13 sind 0.1.14)
+**Status: frei** (2026-12-30: 0.1.15 veröffentlicht und live, TestFlight-Build 15 angenommen)
 
-**Als Nächstes:** Thomas möchte vor dem Veröffentlichen noch weitere Änderungen in 0.1.15. Danach erneut fragen: veröffentlichen, live, TestFlight-Build 14. Teil M der [Prüfliste](PRUEFLISTE.md) geht erst mit Build 14.
+**Als Nächstes:** Thomas prüft Build 15 mit Teil M und N der [Prüfliste](PRUEFLISTE.md); Punkte einzeln abfragen und kurz erklären, was zu tun war.
 
-**0.1.15 fertig auf `main`, noch nicht veröffentlicht (2026-12-29):** Noten stabil, ein Reiter „Stimmen“, H und B, Gesang als Klavier, App 69cc2a9. Eine Migration (`1801300000_octaves`), Schema der App unverändert (10).
+**0.1.15 veröffentlicht und live (2026-12-30):** App fa45bfb und Server auf `main`, TestFlight-Build 15 (Build 14 war noch 0.1.14). Zwei Migrationen (`1801300000_octaves`, `1801400000_copies`), Schema der App 11 (`organizations.copies`).
+
+| Thema | Geprüft |
+|---|---|
+| Übungen: Pause zum Atmen, nächster Anfangston, Referenz mit Lautstärke vor dem Start | `vocal_exercise_test.dart` (alle Übungen, alle Pausen), `sing_along_test.dart`, Browser (`w15b.sh`) |
+| „Verstehen“: 64 Karten, 21 Probleme, de und en, Quelle im App-Repo `tool/learn` | `learn_test.dart` (beide Sprachen gleich, Ziele und Klänge vorhanden, Tonnamen folgen H und B), Browser |
+| Stimmgerät: eigene Messung ab 26 Hz, Zeiger oder Streifen, 17 Stimmungen, Kammerton, Referenzton | `tuner_pitch_test.dart` (jeder Ton von H0 bis C7 auf 1,5 Cent), `tuner_screen_test.dart`, Browser mit künstlicher A-Saite: 24 Cent zu tief erkannt, danach „Gestimmt“ |
+| Kopieren aus der Gruppe, Regel auf drei Ebenen ([Konzept](VERWALTUNG.md)) | `manage_test.dart`, `group_rules_sync_test.dart` gegen eine echte Zentrale, Browser |
+| Betreiberseite mit Organisationen, Konten, Regeln | `manage_test.dart` (jede Rolle wird abgewiesen, keine Titel, keine privaten Bibliotheken), Browser breit und schmal (`verwaltung.sh`) |
+| Seite für Admins einer Organisation | `organization_screen_test.dart`, Browser (`gastorg.sh`, `w15b.sh`) |
+
+- Gesamtläufe: App 1087 grün, 2 übersprungen; Server 990 grün mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.14 grün; App 0.1.14 gegen die neue Zentrale und neue App gegen Zentrale 0.1.14 grün (der neue Test zu den drei Ebenen einzeln wiederholt, dort entscheidet wie früher nur die Gruppe). Browser: `wuensche15.sh`, `stimmen14.sh`, `rueck14.sh`, `gast.sh`, `gastorg.sh`, `bib.sh`, `w15b.sh`, `verwaltung.sh`.
+- Live: Daten unverändert, Web-App bytegleich, Verwaltungswege von außen ohne Anmeldung abgewiesen. Sicherung davor: `/var/backups/umzug/2026-12-30/ssc-0.1.15/daten.tgz` und `docker-compose.yml.bak-2026-12-30-0.1.15`.
+- Behoben nebenbei: Die Geläufigkeitsübungen liefen wegen eines falsch geschriebenen Notenwerts in Vierteln, jetzt in Achteln.
+- **Nicht geprüft:** echtes iPhone, Stimmgerät mit echten Instrumenten, `oeffentlich.sh` (am Mitsingen für Gäste ist nichts geändert). Die Karten hat noch keine Fachperson gelesen.
+- Fallen: Die Messung des Stimmgeräts braucht lückenlose Tonstücke; wer Stücke auslässt, bekommt falsche Töne. Beim vollen App-Lauf nichts anderes laufen lassen.
+
+**0.1.15, erster Teil (2026-12-29):** Noten stabil, ein Reiter „Stimmen“, H und B, Gesang als Klavier, App 69cc2a9.
 
 | Thema | Geprüft |
 |---|---|
@@ -17,7 +34,7 @@
 | Transponieren bis drei Oktaven, Schlüssel folgt ab einer Oktave | `key_capo_test.dart`, `auto_clef_test.dart`, `versions_test.dart`, `versions_sync_test.dart` |
 
 - Gesamtläufe: App 1040 grün, 2 übersprungen; Server 982 grün mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.14 grün; App 0.1.14 gegen die neue Zentrale und neue App gegen Zentrale 0.1.14 grün. Browser: `rueck14.sh`, `stimmen14.sh`, `gast.sh`, `gastorg.sh`, `bib.sh`, `wuensche15.sh`.
-- Teil L der Prüfliste hat Thomas am 2026-12-29 beantwortet, neu ist Teil M.
+- Teil L der Prüfliste hat Thomas am 2026-12-29 beantwortet.
 - **Nicht geprüft:** echtes iPhone, vor allem die vorgeladene Notenseite (sie wird beim Öffnen übernommen; zeichnet sie nicht binnen 2 Sekunden, kommt eine frische).
 - Falle: Eine Bezeichnung für Akkord, Tonart oder Ton immer durch `spelled()` schicken, Gespeichertes nie.
 
@@ -191,11 +208,11 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 **Nicht geprüft:** echte iPhones, Android-Geräte, Windows- und Mac-Rechner; automatisches https mit echter Domain; ARM-Paket auf echtem Gerät.
 
 - App: `main`, Repo öffentlich, Lizenz MIT mit Commons Clause. Worktree `/opt/songsetcentral-zentrale` (losgelöst auf `origin/main`); neue Arbeit auf einem neuen Zweig
-- Server: `main`, Repo öffentlich, Version 0.1.11 veröffentlicht (2026-12-28). Image baut `.github/workflows/image.yml` beim Veröffentlichen
+- Server: `main`, Repo öffentlich, Version 0.1.15 veröffentlicht (2026-12-30). Image baut `.github/workflows/image.yml` beim Veröffentlichen
 - Zweig `feature/rechtslinks` in **beiden** Repos (2026-12-25, inzwischen in `main`, für 0.1.1): Links auf Impressum und Datenschutz über `SSC_IMPRINT_URL` und `SSC_PRIVACY_URL`, sichtbar bei Anmeldung, unter Profil, auf Einrichtungs-, Einladungs- und Passwortseite. Gesamtläufe: App 658 grün, Server 839 grün und 2 übersprungen; im Browser bei Desktop- und Handybreite geprüft (`b_recht.js`, `b_recht2.js`)
 - Geprüft für 0.1.1: Server 839 grün; Aktualisierung von 0.1.0 mit Daten als Paket und als Image grün (`upgrade_test`, die zwei sonst übersprungenen Tests; Umgebungsvariablen `SSC_TEST_PREVIOUS_BUNDLE`, `SSC_TEST_BUNDLE`, `SSC_TEST_PREVIOUS_IMAGE`, `SSC_TEST_IMAGE`); alle Seiten im Browser mit `design.sh` ohne Fehler; App-Code seit dem Lauf mit 681 Tests unverändert
 - Zuvor geprüft (0.1.0): App 653 Tests grün, Server 836 grün und 2 übersprungen, Zwei-Personen-Ablauf und PDF-Ansicht im Browser gegen das fertige Image
-- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.14, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. Das Image in ghcr.io ist seit dem 2026-12-27 **öffentlich**: `docker compose pull && docker compose up -d` genügt. Geprüft auf dem VPS ohne Anmeldedaten: 0.1.0 bis 0.1.9 und `latest` sind abrufbar, 0.1.9 ließ sich laden. Live läuft seit 0.1.10 das veröffentlichte Image. Bricht das Laden über IPv6 ab, hilft der Umweg in SERVER.md
+- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.15, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. Das Image in ghcr.io ist seit dem 2026-12-27 **öffentlich**: `docker compose pull && docker compose up -d` genügt. Geprüft auf dem VPS ohne Anmeldedaten: 0.1.0 bis 0.1.9 und `latest` sind abrufbar, 0.1.9 ließ sich laden. Live läuft seit 0.1.10 das veröffentlichte Image. Bricht das Laden über IPv6 ab, hilft der Umweg in SERVER.md
 - Voller Serverlauf: `/root/arbeit-ssc-neutral/skripte/volltest.sh <name>` (braucht `zip` aus `/root/arbeit-ssc-neutral/werkzeug`, nicht installiert)
 - Vor dem Merge geprüft: App 4eb4b96 mit 646 Tests grün; Server seit dem Gesamtlauf nur Dokumente geändert, nicht erneut gelaufen
 - Umgebung: `. /opt/toolchains/env.sh`
