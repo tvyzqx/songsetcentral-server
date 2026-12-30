@@ -1,6 +1,6 @@
 # Wünsche für 0.1.16
 
-Rückmeldungen von Thomas am 2026-12-30 zu 0.1.15 (Build 15). Ausgewählt per Frage, siehe Spalte „Entschieden“.
+Rückmeldungen von Thomas am 2026-12-30 zu 0.1.15 (Build 15). Ausgewählt per Frage, siehe Spalte „Entschieden“. **Umgesetzt** am selben Tag, siehe [Fortschritt](FORTSCHRITT.md).
 
 | Nr. | Wunsch | Entschieden | Fertig, wenn |
 |---|---|---|---|

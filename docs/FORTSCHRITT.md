@@ -1,8 +1,22 @@
 # Fortschritt
 
-**Status: in Arbeit seit 2026-12-30** (Prüfliste M und N, Plan für 0.1.16)
+**Status: in Arbeit seit 2026-12-30** (0.1.16 fertig auf `main`, noch nicht veröffentlicht)
 
-**Als Nächstes:** Thomas prüft Build 15 mit Teil M und N der [Prüfliste](PRUEFLISTE.md); Punkte einzeln abfragen und kurz erklären, was zu tun war.
+**Als Nächstes:** Freigabe von Thomas für Veröffentlichen, live und TestFlight; danach Teil O der [Prüfliste](PRUEFLISTE.md), dazu N2, N3, N4, N7, N8.
+
+**0.1.16 auf `main` (2026-12-30), nicht veröffentlicht:** App 5ec1e07, keine Migration, am Server nur Doku. Umfang: [Wünsche für 0.1.16](WUENSCHE-0.1.16.md), Entscheidungen 158 bis 163.
+
+| Thema | Geprüft |
+|---|---|
+| Notenseite neu geordnet, Tipp wählt die Stelle und springt beim Abspielen, Transponieren mit „Als Fassung speichern“ | `notation_view_test.dart` (auch 320 dp und doppelte Schrift), Browser (`neu16.sh`) |
+| Mitsingen und Übungen auf Notenlinien | `staff_notes_test.dart`, `sing_along_test.dart`, Browser mit künstlicher Stimme |
+| Tonerkennung schneller | `voice_pitch_test.dart`, künstliche Klänge: neuer Ton 77 → 33 ms bei Stücken von 1024 Samples, 186 → 100 ms bei 4410 |
+| Auswahl im Titel, kleine gelbe Marken | `library_title_test.dart`, Browser |
+
+- Gesamtläufe: App 1118 grün, 2 übersprungen; Server 990 grün mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.15 grün; Kreuztest mit 0.1.15 in beide Richtungen grün; neun Browserläufe ohne neuen Befund.
+- **Nicht geprüft:** echtes iPhone, also auch nicht, wie groß dort die Tonstücke sind und wie viel schneller es wirklich ist; `oeffentlich.sh`.
+- Offen: In `bib.sh` meldet die Seite manchmal einen Fehler ohne Text („PAGEERR Error“), auch mit 0.1.15; Ursache unbekannt, kein sichtbarer Schaden.
+- Fallen: Ein Neustart leert `/tmp`; `skripte/browser-einrichten.sh` baut den Browserordner neu auf.
 
 **0.1.15 veröffentlicht und live (2026-12-30):** App fa45bfb und Server auf `main`, TestFlight-Build 15 (Build 14 war noch 0.1.14). Zwei Migrationen (`1801300000_octaves`, `1801400000_copies`), Schema der App 11 (`organizations.copies`).
 
