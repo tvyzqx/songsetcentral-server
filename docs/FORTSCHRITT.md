@@ -4,6 +4,11 @@
 
 **Als Nächstes:** 0.1.17 ist fertig getestet und auf `main`, aber **nicht veröffentlicht**. Veröffentlichen, live und TestFlight einzeln freigeben lassen. Danach prüft Thomas Teil P der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8.
 
+**Texte zu Rechten und Datenschutz (2026-12-31):** Vorhandene Texte in App und Server durchgesehen, Entwürfe geschrieben, nichts davon gebaut oder veröffentlicht. Sie warten auf die Freigabe von Thomas und liegen im Betriebs-Repo.
+
+- Geplant für den Server: Adresse eigener Nutzungsbedingungen neben Impressum und Datenschutz, Hinweise für Betreiber bei der Einrichtung, Vorlagen in der Anleitung, Meldestelle.
+- Geplant für die App: Hinweis zu Rechten vor dem ersten eigenen Lied, feste Rechtslinks unter „Über“, der Reiter „Gruppen“ nur mit eingetragener Zentrale.
+
 **0.1.17 fertig, nicht veröffentlicht (2026-12-30):** App 170c0a2, keine Migration, am Server nur Doku. Umfang: [Wünsche für 0.1.17](WUENSCHE-0.1.17.md), Entscheidungen 164 bis 172.
 
 - Gesamtläufe: App 1134 grün, 2 übersprungen; Server 990 grün mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.16 grün; Kreuztest mit 0.1.16 in beide Richtungen grün (Server, Update und Kreuztest mit dem inhaltsgleichen Commit 85ff694); zehn Browserläufe ohne Befund.
