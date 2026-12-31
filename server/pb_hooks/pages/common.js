@@ -8,7 +8,7 @@ const SSC = (() => {
 
   const COMMON = {
     de: {
-      other: "English", imprint: "Impressum", privacy: "Datenschutz", email: "E-Mail", password: "Passwort", signIn: "Anmelden",
+      other: "English", imprint: "Impressum", privacy: "Datenschutz", terms: "Nutzungsbedingungen", email: "E-Mail", password: "Passwort", signIn: "Anmelden",
       signOut: "Abmelden", working: "Einen Moment …", retry: "Noch einmal versuchen", copy: "Kopieren", copied: "Kopiert",
       errors: {
         credentials: "E-Mail oder Passwort stimmt nicht.", offline: "Die Zentrale antwortet nicht. Läuft sie noch?",
@@ -17,7 +17,7 @@ const SSC = (() => {
       },
     },
     en: {
-      other: "Deutsch", imprint: "Legal notice", privacy: "Privacy policy", email: "Email", password: "Password", signIn: "Sign in",
+      other: "Deutsch", imprint: "Legal notice", privacy: "Privacy policy", terms: "Terms of use", email: "Email", password: "Password", signIn: "Sign in",
       signOut: "Sign out", working: "One moment …", retry: "Try again", copy: "Copy", copied: "Copied",
       errors: {
         credentials: "The email or the password is wrong.", offline: "The server does not answer. Is it still running?",
@@ -220,7 +220,7 @@ const SSC = (() => {
   async function legal() {
     try {
       const config = await (await fetch("/api/ssc/config")).json();
-      const links = [["imprint", config.imprintUrl], ["privacy", config.privacyUrl]].filter(([, url]) => url);
+      const links = [["imprint", config.imprintUrl], ["privacy", config.privacyUrl], ["terms", config.termsUrl]].filter(([, url]) => url);
       document.getElementById("legal").replaceChildren(...links.map(([name, url]) => h("a", { href: url }, t()[name])));
     } catch (_) {
       // Only the links are missing then.

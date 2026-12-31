@@ -619,7 +619,7 @@ const TEXTS = {
     browserHint: "Oder ohne Installation im Browser:",
     install:
       "Noch keine App? Installiere SongSetCentral, öffne dann diesen Link nochmals " +
-      "oder füge ihn in der App unter „Gruppen → +“ ein.",
+      "oder füge ihn in der App unter Einstellungen → „Zentrale verbinden“ ein (ältere Fassungen: „Gruppen → +“).",
     invalid: "Diese Einladung ist ungültig, abgelaufen oder widerrufen. Bitte um einen neuen Link.",
   },
   en: {
@@ -631,7 +631,7 @@ const TEXTS = {
     browserHint: "Or without installing, in the browser:",
     install:
       "No app yet? Install SongSetCentral, then open this link again " +
-      "or paste it in the app under “Groups → +”.",
+      "or paste it in the app under Settings → “Connect a server” (older versions: “Groups → +”).",
     invalid: "This invitation is invalid, expired or revoked. Please ask for a new link.",
   },
 };

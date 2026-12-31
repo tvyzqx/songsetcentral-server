@@ -28,6 +28,9 @@ const _open = [
   '/operator',
   '/pages/{file}',
   '/setlist',
+  // Read before there is an account.
+  '/api/ssc/legal',
+  '/legal/{kind}',
   // With the secret of the address in a header; test/guest_sets_test.dart.
   '/api/ssc/guest-set',
 ];

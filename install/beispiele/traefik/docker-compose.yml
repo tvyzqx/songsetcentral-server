@@ -26,6 +26,7 @@ services:
       # Links auf Impressum und Datenschutz (freiwillig).
       SSC_IMPRINT_URL: ${SSC_IMPRINT_URL:-}
       SSC_PRIVACY_URL: ${SSC_PRIVACY_URL:-}
+      SSC_TERMS_URL: ${SSC_TERMS_URL:-}
       # Zweite Kopie der Sicherungen, verschlüsselt: Ordner (dazu die Zeile unter volumes) oder Online-Speicher (S3).
       SSC_BACKUP_DIR: ${SSC_BACKUP_DIR:-}
       SSC_BACKUP_S3_ENDPOINT: ${SSC_BACKUP_S3_ENDPOINT:-}

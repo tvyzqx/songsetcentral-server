@@ -96,6 +96,13 @@
       <p class="hint" id="guest-hint" data-t="guestHint"></p>
     </fieldset>
 
+    <fieldset>
+      <legend data-t="noticeTitle"></legend>
+      <p data-t="notice"></p>
+      <p><a id="notice-link" target="_blank" rel="noopener" data-t="noticeLink"></a></p>
+      <label class="check"><input type="checkbox" id="operator_notice" name="operator_notice"> <span data-t="noticeRead"></span></label>
+    </fieldset>
+
     <p class="error" id="error" role="alert" hidden></p>
     <button type="submit" id="submit" data-t="submit"></button>
   </form>
@@ -114,11 +121,14 @@
     <p id="own"></p>
     <h2 data-t="rightsTitle"></h2>
     <p data-t="rights"></p>
+    <h2 data-t="nextTitle"></h2>
+    <p><span data-t="next"></span> <a href="/operator#legal">/operator</a></p>
   </section>
 
   <footer class="hint" id="legal" hidden>
     <a id="imprint" data-t="imprint" hidden></a>
     <a id="privacy" data-t="privacy" hidden></a>
+    <a id="terms" data-t="terms" hidden></a>
   </footer>
 </main>
 <script src="/setup/qrcode.js"></script>

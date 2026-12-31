@@ -47,6 +47,9 @@ input, select {
 option { color: #1c1c22; background: #fff; }
 input[aria-invalid="true"] { border-color: var(--error); border-width: 2px; }
 #code { font-family: ui-monospace, monospace; letter-spacing: .08em; }
+label.check { display: flex; gap: .75rem; align-items: flex-start; }
+.check input { width: 1.5rem; min-height: 1.5rem; height: 1.5rem; flex: none; margin: 0; accent-color: var(--accent); }
+input[type="checkbox"][aria-invalid="true"] { outline: 3px solid var(--error); }
 .pair { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
 .hint { color: var(--muted); font-size: .9rem; margin: .35rem 0 0; }
 .warning { background: var(--warn-bg); color: var(--warn); border-radius: .5rem; padding: .6rem .75rem; margin: .75rem 0 0; }

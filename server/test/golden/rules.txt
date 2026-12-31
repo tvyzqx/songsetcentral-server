@@ -348,6 +348,39 @@ fields:
   created autodate onCreate=true
   updated autodate onCreate=true onUpdate=true
 
+## content_reports (base)
+
+listRule:
+  null
+
+viewRule:
+  null
+
+createRule:
+  null
+
+updateRule:
+  null
+
+deleteRule:
+  null
+
+fields:
+  id text autogeneratePattern=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} max=36 min=36 pattern=^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ primaryKey=true required=true system=true
+  collection select maxSelect=1 required=true values=[songs, posts, song_media]
+  record text max=36 required=true
+  organization relation cascadeDelete=true collectionId=organizations maxSelect=1 required=true
+  band relation collectionId=bands maxSelect=1
+  title text max=500
+  reporter relation collectionId=users maxSelect=1
+  reason select maxSelect=1 required=true values=[copyright, personal, illegal, other]
+  comment text max=2000
+  status select maxSelect=1 required=true values=[open, blocked, restored, deleted, closed]
+  hidden bool
+  note text max=2000
+  decided_at date
+  created autodate onCreate=true
+
 ## event_replies (base)
 
 listRule:
@@ -1961,6 +1994,29 @@ fields:
   step number onlyInt=true
   created autodate onCreate=true
   updated autodate onCreate=true onUpdate=true
+
+## terms_acceptances (base)
+
+listRule:
+  null
+
+viewRule:
+  null
+
+createRule:
+  null
+
+updateRule:
+  null
+
+deleteRule:
+  null
+
+fields:
+  id text autogeneratePattern=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} max=36 min=36 pattern=^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ primaryKey=true required=true system=true
+  user relation cascadeDelete=true collectionId=users maxSelect=1 required=true
+  version text max=64 required=true
+  created autodate onCreate=true
 
 ## user_settings (base)
 

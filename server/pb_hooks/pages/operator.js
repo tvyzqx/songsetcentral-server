@@ -8,8 +8,8 @@
       title: "Zentrale verwalten",
       intro: "Für alle, die diese Zentrale betreiben. Melde dich mit dem Zugang zur Verwaltung an, nicht mit deinem SongSetCentral-Konto.",
       how: "Noch keinen Zugang? Linux: sudo songsetcentral admin DEINE@MAIL. Docker: docker compose exec songsetcentral /songsetcentral/pocketbase superuser upsert DEINE@MAIL PASSWORT",
-      privacy: "Hier stehen Namen, Rollen und Zahlen, aber keine Songtitel, Texte oder Termine. Private Bibliotheken erscheinen nur als Zahl.",
-      sections: { overview: "Überblick", organizations: "Organisationen", accounts: "Konten", rules: "Regeln", operation: "Betrieb" }, nav: "Bereiche",
+      privacy: "Hier stehen Namen, Rollen und Zahlen, aber keine Songtitel, Texte oder Termine; nur bei einer Meldung den gemeldeten Titel. Private Bibliotheken erscheinen nur als Zahl.",
+      sections: { overview: "Überblick", organizations: "Organisationen", accounts: "Konten", rules: "Regeln", legal: "Rechtliches", reports: "Meldungen", operation: "Betrieb" }, nav: "Bereiche",
       overview: "Überblick", version: "Version", address: "Adresse", since: "Läuft seit", counts: "Bestand", songs: "Songs", todo: "Braucht deine Aufmerksamkeit", todoNone: "Alles in Ordnung", toOperation: "Zum Betrieb",
       disk: "Speicherplatz", database: "Datenbank", files: "Noten und Dateien", backups: "Sicherungen", free: "Frei", unknown: "nicht bekannt (Container)",
       check: "Prüfung", checkText: "Prüft Adresse, https, Proxy, Echtzeit, E-Mail, Schreibrechte, Platz und Uhrzeit und sagt, was zu tun ist.",
@@ -31,7 +31,7 @@
       ownEnding: "Laufen aus", ownEndingText: "Niemand erlaubt sie mehr. Sie lassen sich noch höchstens 30 Tage lesen und auf Geräte abgleichen, dann werden sie hier gelöscht.",
       ownDelete: "Sofort löschen", ownAsk: (n) => `${n} private Bibliotheken jetzt endgültig von der Zentrale löschen? Auf den Geräten bleibt, was dort schon abgeglichen ist. Ältere Sicherungen enthalten sie weiter.`,
       ownWord: "LÖSCHEN", ownType: (w) => `Zur Bestätigung ${w} eingeben:`,
-      guests: "Mitsingen für Gäste", guestsText: "Gibt eine Setliste für einige Stunden zum Mitlesen frei, ohne App und ohne Konto. Nur für den privaten Rahmen: Liedtexte sind meist geschützt, und der Schalter gibt niemandem Rechte daran.",
+      guests: "Gemeinsam singen", guestsText: "Zeigt Gästen eine Setliste für einige Stunden zum Mitsingen, ohne App und ohne Konto. Nur für den privaten Rahmen: Liedtexte sind meist geschützt, und der Schalter gibt niemandem Rechte daran.",
       guestsWho: "Wer darf freigeben?", guestsModes: { off: "Niemand", on: "Alle, die Setlisten planen", organizations: "Jede Organisation entscheidet" },
       guestsOrgs: "Der Schalter für die Organisationen steht in der App und ist anfangs aus. „Niemand“ beendet laufende Freigaben sofort.", guestsCount: "Gerade frei",
       errorsTitle: "Fehler", errorsText: "Probleme der Zentrale aus den letzten Tagen, ohne Namen und Inhalte.", noErrors: "Keine Fehler.", cWhat: "Was", cWhy: "Meldung", cCount: "Anzahl",
@@ -41,8 +41,8 @@
       title: "Managing the server",
       intro: "For everybody who runs this server. Sign in with the access to the administration, not with your SongSetCentral account.",
       how: "No access yet? Linux: sudo songsetcentral admin YOUR@MAIL. Docker: docker compose exec songsetcentral /songsetcentral/pocketbase superuser upsert YOUR@MAIL PASSWORD",
-      privacy: "Here are names, roles and numbers, but no song titles, texts or dates. Private libraries appear only as a number.",
-      sections: { overview: "Overview", organizations: "Organizations", accounts: "Accounts", rules: "Rules", operation: "Operation" }, nav: "Sections",
+      privacy: "Here are names, roles and numbers, but no song titles, texts or dates; only for a report the title reported. Private libraries appear only as a number.",
+      sections: { overview: "Overview", organizations: "Organizations", accounts: "Accounts", rules: "Rules", legal: "Legal", reports: "Reports", operation: "Operation" }, nav: "Sections",
       overview: "Overview", version: "Version", address: "Address", since: "Running since", counts: "Contents", songs: "Songs", todo: "Needs your attention", todoNone: "Everything is fine", toOperation: "To operation",
       disk: "Disk space", database: "Database", files: "Scores and files", backups: "Backups", free: "Free", unknown: "not known (container)",
       check: "Check", checkText: "Checks address, https, proxy, realtime, email, write access, space and clock, and says what to do.",
@@ -64,7 +64,7 @@
       ownEnding: "Ending", ownEndingText: "Nobody allows them any more. They can be read and synced to devices for at most 30 more days, then they are deleted here.",
       ownDelete: "Delete now", ownAsk: (n) => `Delete ${n} private libraries from the server for good, now? What is on the devices already stays there. Older backups still contain them.`,
       ownWord: "DELETE", ownType: (w) => `Type ${w} to confirm:`,
-      guests: "Singing along for guests", guestsText: "Shows a set to guests for some hours, without the app and without an account. For private occasions only: most lyrics are protected, and this switch gives nobody rights to them.",
+      guests: "Sing together", guestsText: "Shows a set to guests for some hours, without the app and without an account. For private occasions only: most lyrics are protected, and this switch gives nobody rights to them.",
       guestsWho: "Who may do that?", guestsModes: { off: "Nobody", on: "Everybody who plans sets", organizations: "Each organization decides" },
       guestsOrgs: "The switch for the organizations is in the app and off at first. “Nobody” ends what is shown at the moment at once.", guestsCount: "Shown right now",
       errorsTitle: "Errors", errorsText: "Problems of the server in the last days, without names and contents.", noErrors: "No errors.", cWhat: "What", cWhy: "Message", cCount: "Count",
@@ -74,7 +74,7 @@
 
   const badge = (level, text) => h(`span.state.${level === "hint" ? "warn" : level}`, {}, text || t().levels[level]);
   const post = (name, more) => me.api("POST", `/api/ssc/operator/${name}`, { lang: SSC.lang, ...more });
-  const SECTIONS = ["overview", "organizations", "accounts", "rules", "operation"];
+  const SECTIONS = ["overview", "organizations", "accounts", "rules", "legal", "reports", "operation"];
   const here = () => {
     const [section, id] = location.hash.replace(/^#/, "").split("/");
     return [SECTIONS.includes(section) ? section : SECTIONS[0], id];
@@ -84,6 +84,7 @@
   const facts = (pairs) => h("dl", {}, pairs.filter(Boolean).map(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]).flat());
 
   const manage = MANAGE.views({ me, post, badge, facts, go });
+  const law = LEGAL.views({ me, post, badge, facts });
 
   async function draw(main) {
     if (!me.user) {
@@ -107,9 +108,11 @@
     try {
       if (section === "organizations") await (id ? manage.organization(parts, id) : manage.organizations(parts));
       else if (section === "accounts") await manage.accounts(parts);
+      else if (section === "reports") await law.reports(parts);
       else {
         const s = await me.api("GET", "/api/ssc/operator/status");
         if (section === "rules") parts.append(manage.copies(s.copies), own(s.privateLibraries), guests(s.guestSets), manage.signUp(s.registration));
+        else if (section === "legal") law.legal(parts, s.legal);
         else if (section === "operation") parts.append(check(), backups(s.backups), disk(s.disk), mail(s.mail), errors(s.errors));
         else parts.append(...overview(s));
       }
@@ -126,6 +129,8 @@
     const link = (to, text) => h("a", { href: `#${to}` }, text);
     const last = s.backups.list[0];
     const todo = [
+      s.openReports > 0 && [t().reportsTodo(s.openReports), link("reports", t().reports)],
+      s.legal.missing.length > 0 && [t().legalTodo(s.legal.missing.map((k) => t().kinds2[k])), link("legal", t().legal)],
       !s.backups.cron && [t().scheduleOff, t().backups],
       last ? Date.now() - last.at > 2 * 86400000 && [date(last.at, true), t().last] : [t().none, t().last],
       s.backups.copy && s.backups.copy.ok === false && !s.backups.copy.pending && [t().copyBad, t().second],
@@ -264,8 +269,8 @@
   }
 
   for (const lang of ["de", "en"]) {
-    // Errors of both parts together.
-    TEXTS[lang] = { ...TEXTS[lang], ...MANAGE.TEXTS[lang] };
+    // Errors of all parts together.
+    TEXTS[lang] = { ...TEXTS[lang], ...MANAGE.TEXTS[lang], ...LEGAL.TEXTS[lang], errors: { ...MANAGE.TEXTS[lang].errors, ...LEGAL.TEXTS[lang].errors } };
   }
   SSC.start(TEXTS, draw);
 })();

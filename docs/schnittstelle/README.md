@@ -16,6 +16,11 @@ Generated from the running server with `make api-docs`; do not edit. A test comp
 |---|---|---|---|
 | GET | `/api/ssc/config` | alle / everybody | Facts about the server the app needs before signing in: version, registration, links. |
 | POST | `/api/ssc/setup` | alle / everybody | Sets up an empty server, once, with the one-time code from its log. |
+| GET | `/api/ssc/legal` | alle / everybody | Legal notice, privacy policy and terms of use of whoever runs the server: address, version and, where written on the server, the texts. |
+| GET | `/api/ssc/legal/terms` | angemeldet / signed in | The version of the terms of use and whether the person agreed to it. |
+| POST | `/api/ssc/legal/terms` | angemeldet / signed in | Agrees to the version of the terms the person has read; 409 when it has changed. |
+| POST | `/api/ssc/content-reports` | angemeldet / signed in | Reports a song, a recording or a post the person sees to whoever runs the server. |
+| GET | `/api/ssc/operator/reports` | Betreiber / operator | What was reported, the open ones first. |
 | GET | `/api/ssc/private-library` | angemeldet / signed in | Whether the person may have a private library, and theirs: organization, group, space, and until when it can still be read. |
 | POST | `/api/ssc/private-library` | angemeldet / signed in | Starts the person's private library, or answers with the one that is there. |
 | DELETE | `/api/ssc/private-library` | angemeldet / signed in | Deletes the person's private library from the server for good. |
@@ -47,11 +52,11 @@ Generated from the running server with `make api-docs`; do not edit. A test comp
 | POST | `/api/ssc/read-keys` | angemeldet / signed in | Creates a read-only key for a group’s website (leaders, after an admin set `organizations.read_keys`). The key is in the answer once. |
 | POST | `/api/ssc/read-keys/{id}/revoke` | angemeldet / signed in | Ends a key for good. |
 | GET | `/api/ssc/read/{what}` | alle / everybody | `events`, `setlists` or `songs` of a group as JSON, with a key in the header `X-SSC-Key`. At most 60 requests a minute per key. |
-| GET | `/api/ssc/operator/status` | Betreiber / operator | Version, disk space, backups, mail and errors; no names or contents. |
+| GET | `/api/ssc/operator/status` | Betreiber / operator | Version, disk space, backups, mail, errors, missing legal texts and the number of open reports; no names or contents. |
 | GET | `/api/ssc/operator/organizations` | Betreiber / operator | All organizations with their admins, numbers and space, open links for new ones, and the rules. No private libraries. |
 | GET | `/api/ssc/operator/organizations/{id}` | Betreiber / operator | One organization with its groups and people and their roles; no titles or contents. |
 | GET | `/api/ssc/operator/accounts` | Betreiber / operator | Accounts with their organizations and roles, 50 a page (`search`, `page`). |
-| POST | `/api/ssc/operator/{action}` | Betreiber / operator | `backup`, `trial-restore`, `diagnose`, `test-mail`, `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: "delete" removes those no longer allowed), `guest-sets` or `copies` (`mode` as well), `organization-create` (`name`, `email` of an account that becomes its admin; without it the answer is a link), `organization-save` (`id`, and what changes: `name`, `limit_mb`, `copies`, `private_libraries`, `guest_sets`), `organization-role` (`id`, `user` or `email`, `role` admin, librarian, member or remove), `organization-close`, `organization-restore`, `organization-purge` (`confirm`: its name), `organization-invitation` (`id`, `revoke`) or `password-link` (`id`). |
+| POST | `/api/ssc/operator/{action}` | Betreiber / operator | `backup`, `trial-restore`, `diagnose`, `test-mail`, `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: "delete" removes those no longer allowed), `guest-sets` or `copies` (`mode` as well), `legal` (`kind` imprint, privacy or terms, with the texts `de` and `en`; empty ones take them away), `report` (`id`, `decision` block, restore, delete or close, `note`), `organization-create` (`name`, `email` of an account that becomes its admin; without it the answer is a link), `organization-save` (`id`, and what changes: `name`, `limit_mb`, `copies`, `private_libraries`, `guest_sets`), `organization-role` (`id`, `user` or `email`, `role` admin, librarian, member or remove), `organization-close`, `organization-restore`, `organization-purge` (`confirm`: its name), `organization-invitation` (`id`, `revoke`) or `password-link` (`id`). |
 | POST | `/api/ssc/diagnose/echo` | alle / everybody | Only for the running check itself; 404 for everybody else. |
 | POST | `/api/ssc/trash/purge` | Betreiber / operator | Empties the trash now, or one deleted group or closed organization. |
 | GET | `/invite/{token}` | alle / everybody | Page of an invitation link. |
@@ -64,6 +69,7 @@ Generated from the running server with `make api-docs`; do not edit. A test comp
 | GET | `/account` | alle / everybody | Page for one’s own account and the administration of groups. |
 | GET | `/operator` | alle / everybody | Page for the operator. |
 | GET | `/setlist` | alle / everybody | Page for guests who sing along; the secret is after `#`. |
+| GET | `/legal/{kind}` | alle / everybody | Page with the legal notice, privacy policy or terms of use of the operator (`imprint`, `privacy`, `terms`). |
 | GET | `/pages/{file}` | alle / everybody | Files of these pages. |
 | GET | `/setup` | alle / everybody | Page to set up an empty server. |
 | GET | `/setup/{file}` | alle / everybody | Files of this page. |
@@ -83,6 +89,7 @@ Generated from the running server with `make api-docs`; do not edit. A test comp
 | `bands` | ja | ja | ja | ja | id, name, revision, updated_by, deleted, created, updated, organization, deleted_at, purged, stale_after_months, kind, version_policy, leave_copies, share_notice |
 | `calendar_links` | – | – | – | – | id, user, lang, created, updated |
 | `contacts` | ja | ja | ja | – | id, organization, first_name, last_name, nickname, linked_user, created_by, revision, updated_by, deleted, deleted_at, created, updated |
+| `content_reports` | – | – | – | – | id, collection, record, organization, band, title, reporter, reason, comment, status, hidden, note, decided_at, created |
 | `event_replies` | ja | ja | ja | – | id, band, user, event, rehearsal, status, note, revision, updated_by, deleted, created, updated |
 | `events` | ja | ja | ja | – | id, band, title, type, starts_at, ends_at, location, meeting_point, contact, clothing, equipment, travel, parking, catering, notes, revision, updated_by, deleted, created, updated, deleted_at, purged, cast |
 | `group_marks` | ja | ja | ja | – | id, band, song, attachment, data, revision, updated_by, deleted, created, updated |
@@ -108,6 +115,7 @@ Generated from the running server with `make api-docs`; do not edit. A test comp
 | `song_versions` | ja | ja | ja | – | id, band, song, name, song_key, transpose, tempo, time_signature, style, sequence, sequence_base, notes, chordpro, score_file, edit_policy, is_default, created_by, revision, updated_by, deleted, created, updated, deleted_at, purged, joined, in_set, capo |
 | `songs` | ja | ja | ja | – | id, organization, title, chordpro, revision, updated_by, deleted, created, updated, created_by, deleted_at, purged, work_id, language, content_revision, review_state, review_reason, reviewed_by, reviewed_at, version_label, meta |
 | `stage_sessions` | ja | ja | ja | – | id, band, leader, song, set, item, place, active, step, created, updated |
+| `terms_acceptances` | – | – | – | – | id, user, version, created |
 | `user_settings` | ja | ja | ja | – | id, user, data, revision, updated_by, deleted, created, updated |
 | `users` | ja | ja | ja | ja | id, email, emailVisibility, verified, name, created, updated, first_name, last_name, nickname |
 | `version_files` | ja | ja | – | – | id, organization, song, version, file, size_bytes, sha256, created_by, deleted, purged, created, updated |

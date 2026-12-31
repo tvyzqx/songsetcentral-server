@@ -1,15 +1,34 @@
 /// <reference path="../../pb_data/types.d.ts" />
 
-// Links to the operator's legal notice and privacy policy (SSC_IMPRINT_URL,
-// SSC_PRIVACY_URL). Whoever runs a public server may have to offer both; the
-// texts are the operator's own and live wherever the operator puts them.
+// Legal notice, privacy policy and terms of use of whoever runs the server.
+// The operator writes the texts at /operator; the server keeps them and shows
+// them at /legal/{kind} and to the app (GET /api/ssc/legal). Whoever already
+// has such pages names their addresses instead (SSC_IMPRINT_URL,
+// SSC_PRIVACY_URL, SSC_TERMS_URL). A text written here wins over an address.
+//
+// Everywhere it says that these are the operator's words, not those of the
+// makers of the app.
+
+const STATE = "legal";
+const KINDS = ["imprint", "privacy", "terms"];
+const LANGUAGES = ["de", "en"];
+const MAX_LENGTH = 40000;
 
 const LABELS = {
-  de: { imprint: "Impressum", privacy: "Datenschutz" },
-  en: { imprint: "Legal notice", privacy: "Privacy policy" },
+  de: { imprint: "Impressum", privacy: "Datenschutz", terms: "Nutzungsbedingungen" },
+  en: { imprint: "Legal notice", privacy: "Privacy policy", terms: "Terms of use" },
 };
 
-const SETTINGS = { imprint: "SSC_IMPRINT_URL", privacy: "SSC_PRIVACY_URL" };
+const NOTICE = {
+  de: (host) => `Angaben des Betreibers dieser Zentrale (${host}). Sie stammen nicht vom Anbieter der App.`,
+  en: (host) => `Information from the operator of this server (${host}). It does not come from the provider of the app.`,
+};
+
+const SETTINGS = { imprint: "SSC_IMPRINT_URL", privacy: "SSC_PRIVACY_URL", terms: "SSC_TERMS_URL" };
+
+function lib(name) {
+  return require(`${__hooks}/lib/${name}.js`);
+}
 
 function setting(kind) {
   return ($os.getenv(SETTINGS[kind]) || "").trim();
@@ -21,28 +40,196 @@ function isWebAddress(value) {
   return value.length <= 500 && /^https?:\/\/[A-Za-z0-9.-]+(:\d{1,5})?([/?#][^\s"'<>\\]*)?$/.test(value);
 }
 
-/// The address of `kind` ("imprint" or "privacy"), or "" when none is set or
-/// it is no web address.
-function url(kind) {
+/// The settings that are set, but no web address.
+function invalidSettings() {
+  return KINDS.filter((kind) => setting(kind) && !isWebAddress(setting(kind))).map((kind) => SETTINGS[kind]);
+}
+
+/// The texts written here for [kind]: {de, en, updated}; null without any.
+function written(app, kind) {
+  const saved = (lib("state").get(app, STATE) || {})[kind];
+  return saved && (saved.de || saved.en) ? saved : null;
+}
+
+/// The address of [kind], or "" when the operator has given nothing.
+function url(app, kind) {
+  if (written(app, kind)) return `${lib("invites").baseUrl(app)}/legal/${kind}`;
   const value = setting(kind);
   return isWebAddress(value) ? value : "";
 }
 
-/// The settings that are set, but no web address.
-function invalidSettings() {
-  return Object.keys(SETTINGS)
-    .filter((kind) => setting(kind) && !url(kind))
-    .map((kind) => SETTINGS[kind]);
+function missing(app) {
+  return KINDS.filter((kind) => !url(app, kind));
+}
+
+/// Names one wording: another text or address is another version. "" without
+/// any. What a person agreed to is kept under it.
+function version(app, kind) {
+  const text = written(app, kind);
+  const what = text ? JSON.stringify([text.de || "", text.en || ""]) : url(app, kind);
+  return what ? $security.sha256(what).substring(0, 16) : "";
+}
+
+/// GET /api/ssc/legal: what the operator says, for the app to show. Public,
+/// because people read it before they make an account.
+function documents(app) {
+  const all = {};
+  for (const kind of KINDS) {
+    const address = url(app, kind);
+    if (!address) continue;
+    const text = written(app, kind);
+    all[kind] = {
+      url: address,
+      version: version(app, kind),
+      ...(text ? { texts: Object.fromEntries(LANGUAGES.filter((l) => text[l]).map((l) => [l, text[l]])), updated: text.updated } : {}),
+    };
+  }
+  return all;
+}
+
+function invalid(field, code, message) {
+  return new BadRequestError(message, { [field]: new ValidationError(code, message) });
+}
+
+/// Saves the texts of one kind; empty ones take them away.
+function save(app, body) {
+  const kind = String(body.kind || "");
+  if (!KINDS.includes(kind)) throw invalid("kind", "invalid_kind", "Not imprint, privacy or terms.");
+  const next = {};
+  for (const lang of LANGUAGES) {
+    const text = typeof body[lang] === "string" ? body[lang].replace(/\r\n?/g, "\n").trim() : "";
+    if (text.length > MAX_LENGTH) throw invalid(lang, "too_long", `At most ${MAX_LENGTH} characters.`);
+    // What the template leaves to fill in stands in brackets.
+    if (/\[[^\]]*\]/.test(text)) throw invalid(lang, "placeholders", "Fill in everything in [brackets] first.");
+    next[lang] = text;
+  }
+  const state = lib("state");
+  const all = state.get(app, STATE) || {};
+  if (next.de || next.en) all[kind] = { ...next, updated: new Date().toISOString() };
+  else delete all[kind];
+  state.set(app, STATE, all);
+}
+
+function escape(text) {
+  return lib("invites").escapeHtml(text);
+}
+
+/// Escaped text in which addresses can be clicked.
+function linked(text) {
+  return text
+    .split(/(https?:\/\/[^\s<>"')\]]*[^\s<>"')\].,;:!?]|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/)
+    .map((part, i) => {
+      if (i % 2 === 0) return escape(part);
+      const href = part.includes("@") && !/^https?:/.test(part) ? `mailto:${part}` : part;
+      return `<a href="${escape(href)}">${escape(part)}</a>`;
+    })
+    .join("");
+}
+
+/// The text as HTML: "# " begins a heading, "- " an entry of a list, an empty
+/// line a paragraph. The app reads it the same way (lib/features/legal).
+function html(text) {
+  return text
+    .split(/\n\s*\n/)
+    .map((block) => {
+      const out = [];
+      let list = [];
+      let lines = [];
+      const flush = () => {
+        if (lines.length) out.push(`<p>${lines.map(linked).join("<br>")}</p>`);
+        if (list.length) out.push(`<ul>${list.map((x) => `<li>${linked(x)}</li>`).join("")}</ul>`);
+        lines = [];
+        list = [];
+      };
+      for (const line of block.split("\n")) {
+        const heading = /^#+\s+(.*)$/.exec(line);
+        const entry = /^\s*[-*•]\s+(.*)$/.exec(line);
+        if (heading) {
+          flush();
+          out.push(`<h2>${linked(heading[1])}</h2>`);
+        } else if (entry) {
+          if (lines.length) flush();
+          list.push(entry[1]);
+        } else if (line.trim()) {
+          if (list.length) flush();
+          lines.push(line.trim());
+        }
+      }
+      flush();
+      return out.join("");
+    })
+    .join("");
+}
+
+/// GET /legal/{kind}
+function page(e) {
+  const kind = e.request.pathValue("kind");
+  const text = KINDS.includes(kind) ? written(e.app, kind) : null;
+  if (!text) {
+    const other = KINDS.includes(kind) ? url(e.app, kind) : "";
+    if (other) return e.redirect(302, other);
+    throw new NotFoundError();
+  }
+  const asked = String(e.requestInfo().query["lang"] || e.request.header.get("Accept-Language") || "").toLowerCase();
+  let lang = asked.indexOf("de") === 0 ? "de" : "en";
+  if (!text[lang]) lang = lang === "de" ? "en" : "de";
+  const second = lang === "de" ? "en" : "de";
+  lib("web").securityHeaders(
+    e.response.header(),
+    "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  );
+  e.response.header().set("Cache-Control", "no-store");
+  const host = lib("invites").baseUrl(e.app).replace(/^https?:\/\//, "");
+  const title = LABELS[lang][kind];
+  return e.html(200, lib("page").frame(
+    lang,
+    `${escape(title)} – ${escape(host)}`,
+    `<p class="hint">${escape(NOTICE[lang](host))}</p><h1>${escape(title)}</h1>` +
+      (text[second] ? `<p><a href="/legal/${kind}?lang=${second}" lang="${second}">${second === "de" ? "Deutsch" : "English"}</a></p>` : "") +
+      html(text[lang]) + footer(lang),
+  ));
 }
 
 /// The links as HTML for the foot of a page, or "" without any.
 function footer(lang) {
-  const escapeHtml = require(`${__hooks}/lib/invites.js`).escapeHtml;
   const labels = LABELS[lang] || LABELS.en;
-  const links = Object.keys(SETTINGS)
-    .filter((kind) => url(kind))
-    .map((kind) => `<a href="${escapeHtml(url(kind))}">${escapeHtml(labels[kind])}</a>`);
+  const links = KINDS
+    .map((kind) => [labels[kind], url($app, kind)])
+    .filter(([, address]) => address)
+    .map(([label, address]) => `<a href="${escape(address)}">${escape(label)}</a>`);
   return links.length ? `<footer class="hint"><p>${links.join(" · ")}</p></footer>` : "";
 }
 
-module.exports = { url, invalidSettings, footer };
+// --- agreeing to the terms ----------------------------------------------------
+
+function agreed(app, userId, wording) {
+  return app.countRecords("terms_acceptances", $dbx.hashExp({ user: userId, version: wording })) > 0;
+}
+
+/// GET /api/ssc/legal/terms: whether the person agreed to today's wording.
+function terms(e) {
+  const wording = version(e.app, "terms");
+  e.response.header().set("Cache-Control", "no-store");
+  return e.json(200, { version: wording, accepted: !wording || agreed(e.app, e.auth.id, wording) });
+}
+
+/// POST /api/ssc/legal/terms: agrees to the wording the person has read. If it
+/// has changed meanwhile, they have to read the new one.
+function accept(e) {
+  const wording = version(e.app, "terms");
+  const read = String((e.requestInfo().body || {}).version || "");
+  if (!wording || read !== wording) {
+    throw new ApiError(409, "The terms have changed; read them again.", {
+      version: new ValidationError("outdated", "The terms have changed; read them again."),
+    });
+  }
+  if (!agreed(e.app, e.auth.id, wording)) {
+    const record = new Record(e.app.findCollectionByNameOrId("terms_acceptances"));
+    record.set("user", e.auth.id);
+    record.set("version", wording);
+    e.app.save(record);
+  }
+  return e.json(200, { version: wording, accepted: true });
+}
+
+module.exports = { KINDS, LABELS, url, missing, version, invalidSettings, documents, save, page, footer, terms, accept };

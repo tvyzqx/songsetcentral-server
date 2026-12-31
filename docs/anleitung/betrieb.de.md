@@ -22,10 +22,12 @@ In dieser Anleitung steht vor jedem Befehl, was zu deiner Installation passt:
 | Überblick | Zahlen, und was deine Aufmerksamkeit braucht |
 | Organisationen | anlegen, umbenennen, Speicher begrenzen, Rollen ändern, schließen, zurückholen, endgültig löschen |
 | Konten | suchen, sehen, wer wo welche Rolle hat, Link für ein neues Passwort |
-| Regeln | private Bibliotheken, Mitsingen für Gäste, Kopieren von Songs |
+| Regeln | private Bibliotheken, Gemeinsam singen, Kopieren von Songs |
+| Rechtliches | Impressum, Datenschutz und Nutzungsbedingungen, mit Vorlagen ([Hinweise](rechtliches.de.md)) |
+| Meldungen | gemeldete Inhalte sperren, wieder freigeben oder löschen |
 | Betrieb | Prüfung, Sicherungen, Speicherplatz, E-Mail, Fehler |
 
-Du siehst Namen, E-Mail-Adressen, Rollen und Zahlen, aber keine Songtitel, Texte, Noten oder Termine. Private Bibliotheken
+Du siehst Namen, E-Mail-Adressen, Rollen und Zahlen, aber keine Songtitel, Texte, Noten oder Termine; nur bei einer Meldung den gemeldeten Titel. Private Bibliotheken
 erscheinen nur als Zahl. Was du an einer Organisation änderst, steht in ihrem Protokoll als „Betreiber der Zentrale“.
 
 Der Zugang ist ein eigener, nicht dein SongSetCentral-Konto. Einmal anlegen:
@@ -81,7 +83,7 @@ Fällt die Erlaubnis weg, lässt sich die Bibliothek noch 30 Tage lesen und auf 
 Auf den Geräten bleibt alles. Mit **Sofort löschen** wartest du die Frist nicht ab. Ältere Sicherungen der Zentrale enthalten
 die Stücke weiter, bis sie selbst gelöscht werden.
 
-## Mitsingen für Gäste
+## Gemeinsam singen
 
 Leitung und Planer können eine Setliste für höchstens 24 Stunden freigeben. Gäste scannen einen QR-Code und lesen die Texte im
 Browser mit, ohne App und ohne Konto. Wer das darf, legst du unter `/operator` fest: niemand (Vorgabe), alle, die Setlisten planen,

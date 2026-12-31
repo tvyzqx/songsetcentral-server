@@ -106,6 +106,12 @@ function run(e) {
   const guestMode = text("guest_sets") || "off";
   if (guests.MODES.indexOf(guestMode) < 0) throw invalid("guest_sets", "invalid_mode", "Not off, on or organizations.");
 
+  // The page asks whether the notes for operators were read; scripts for an
+  // older version leave it out.
+  if (body.operator_notice !== undefined && body.operator_notice !== true) {
+    throw invalid("operator_notice", "validation_required", "Read the notes for operators first.");
+  }
+
   const invites = require(`${__hooks}/lib/invites.js`);
   let invite = null;
   let email = "";
@@ -138,6 +144,9 @@ function run(e) {
     txApp.save(band);
     own.choose(txApp, { mode });
     guests.choose(txApp, guestMode);
+    if (body.operator_notice === true) {
+      require(`${__hooks}/lib/state.js`).set(txApp, "operator_notice", { read: new Date().toISOString() });
+    }
     invite = invites.issue(txApp, { organization: org.id, band: band.id, created_by: user.id });
   });
   ops.saveAddress(e.app, address);

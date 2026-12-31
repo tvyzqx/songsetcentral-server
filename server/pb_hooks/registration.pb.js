@@ -41,9 +41,9 @@ routerAdd("GET", "/api/ssc/config", (e) => {
     // Whether the server takes requests for organizations (ADR-0079,
     // stage 2); left out when it does not.
     ...(require(`${__hooks}/lib/org_requests.js`).enabled(e.app) ? { organizationRequests: true } : {}),
-    // The operator's legal notice and privacy policy; left out when not set.
-    ...(legal.url("imprint") ? { imprintUrl: legal.url("imprint") } : {}),
-    ...(legal.url("privacy") ? { privacyUrl: legal.url("privacy") } : {}),
+    // The operator's legal notice, privacy policy and terms; left out when
+    // there are none. The texts: GET /api/ssc/legal.
+    ...Object.fromEntries(legal.KINDS.map((k) => [`${k}Url`, legal.url(e.app, k)]).filter(([, url]) => url)),
     registration: reg.mode(),
     // Who may have a private library; also tells the app that the server
     // knows the switches of the groups.

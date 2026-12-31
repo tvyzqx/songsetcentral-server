@@ -3748,6 +3748,45 @@
     }
    }
   },
+  "/api/ssc/content-reports": {
+   "post": {
+    "summary": "Reports a song, a recording or a post the person sees to whoever runs the server.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "collection": {},
+         "record": {},
+         "reason": {},
+         "comment": {}
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
   "/api/ssc/diagnose/echo": {
    "post": {
     "summary": "Only for the running check itself; 404 for everybody else.",
@@ -4066,6 +4105,80 @@
     }
    }
   },
+  "/api/ssc/legal": {
+   "get": {
+    "summary": "Legal notice, privacy policy and terms of use of whoever runs the server: address, version and, where written on the server, the texts.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/api/ssc/legal/terms": {
+   "get": {
+    "summary": "The version of the terms of use and whether the person agreed to it.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   },
+   "post": {
+    "summary": "Agrees to the version of the terms the person has read; 409 when it has changed.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "user": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "version": {}
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
   "/api/ssc/lineup": {
    "get": {
     "summary": "People who can be put into the lineup of a set.",
@@ -4206,9 +4319,33 @@
     }
    }
   },
+  "/api/ssc/operator/reports": {
+   "get": {
+    "summary": "What was reported, the open ones first.",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "security": [
+     {
+      "operator": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "401": {
+      "description": "Not signed in."
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
   "/api/ssc/operator/status": {
    "get": {
-    "summary": "Version, disk space, backups, mail and errors; no names or contents.",
+    "summary": "Version, disk space, backups, mail, errors, missing legal texts and the number of open reports; no names or contents.",
     "tags": [
      "SongSetCentral"
     ],
@@ -4232,7 +4369,7 @@
   },
   "/api/ssc/operator/{action}": {
    "post": {
-    "summary": "`backup`, `trial-restore`, `diagnose`, `test-mail`, `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: \"delete\" removes those no longer allowed), `guest-sets` or `copies` (`mode` as well), `organization-create` (`name`, `email` of an account that becomes its admin; without it the answer is a link), `organization-save` (`id`, and what changes: `name`, `limit_mb`, `copies`, `private_libraries`, `guest_sets`), `organization-role` (`id`, `user` or `email`, `role` admin, librarian, member or remove), `organization-close`, `organization-restore`, `organization-purge` (`confirm`: its name), `organization-invitation` (`id`, `revoke`) or `password-link` (`id`).",
+    "summary": "`backup`, `trial-restore`, `diagnose`, `test-mail`, `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: \"delete\" removes those no longer allowed), `guest-sets` or `copies` (`mode` as well), `legal` (`kind` imprint, privacy or terms, with the texts `de` and `en`; empty ones take them away), `report` (`id`, `decision` block, restore, delete or close, `note`), `organization-create` (`name`, `email` of an account that becomes its admin; without it the answer is a link), `organization-save` (`id`, and what changes: `name`, `limit_mb`, `copies`, `private_libraries`, `guest_sets`), `organization-role` (`id`, `user` or `email`, `role` admin, librarian, member or remove), `organization-close`, `organization-restore`, `organization-purge` (`confirm`: its name), `organization-invitation` (`id`, `revoke`) or `password-link` (`id`).",
     "tags": [
      "SongSetCentral"
     ],
@@ -4270,7 +4407,12 @@
          "copies": {},
          "private_libraries": {},
          "guest_sets": {},
-         "revoke": {}
+         "revoke": {},
+         "kind": {},
+         "de": {},
+         "en": {},
+         "decision": {},
+         "note": {}
         }
        }
       }
@@ -4722,7 +4864,8 @@
          "password": {},
          "address": {},
          "private_libraries": {},
-         "guest_sets": {}
+         "guest_sets": {},
+         "operator_notice": {}
         }
        }
       }
@@ -4860,6 +5003,32 @@
     "parameters": [
      {
       "name": "token",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "default": {
+      "description": "An error: {status, message, data: {field: {code, message}}}."
+     }
+    }
+   }
+  },
+  "/legal/{kind}": {
+   "get": {
+    "summary": "Page with the legal notice, privacy policy or terms of use of the operator (`imprint`, `privacy`, `terms`).",
+    "tags": [
+     "SongSetCentral"
+    ],
+    "parameters": [
+     {
+      "name": "kind",
       "in": "path",
       "required": true,
       "schema": {
@@ -5432,6 +5601,90 @@
       "format": "date-time"
      },
      "updated": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "content_reports": {
+    "type": "object",
+    "required": [
+     "id",
+     "collection",
+     "record",
+     "organization",
+     "reason",
+     "status"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "collection": {
+      "type": "string",
+      "enum": [
+       "songs",
+       "posts",
+       "song_media"
+      ]
+     },
+     "record": {
+      "type": "string",
+      "maxLength": 36
+     },
+     "organization": {
+      "type": "string",
+      "description": "Id in organizations."
+     },
+     "band": {
+      "type": "string",
+      "description": "Id in bands."
+     },
+     "title": {
+      "type": "string",
+      "maxLength": 500
+     },
+     "reporter": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "reason": {
+      "type": "string",
+      "enum": [
+       "copyright",
+       "personal",
+       "illegal",
+       "other"
+      ]
+     },
+     "comment": {
+      "type": "string",
+      "maxLength": 2000
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "open",
+       "blocked",
+       "restored",
+       "deleted",
+       "closed"
+      ]
+     },
+     "hidden": {
+      "type": "boolean"
+     },
+     "note": {
+      "type": "string",
+      "maxLength": 2000
+     },
+     "decided_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "created": {
       "type": "string",
       "format": "date-time"
      }
@@ -7045,6 +7298,33 @@
       "format": "date-time"
      },
      "updated": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "terms_acceptances": {
+    "type": "object",
+    "required": [
+     "id",
+     "user",
+     "version"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+     },
+     "user": {
+      "type": "string",
+      "description": "Id in users."
+     },
+     "version": {
+      "type": "string",
+      "maxLength": 64
+     },
+     "created": {
       "type": "string",
       "format": "date-time"
      }

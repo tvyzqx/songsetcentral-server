@@ -40,7 +40,33 @@ const routes = <String, (Who, String, List<String>)>{
       'address',
       'private_libraries',
       'guest_sets',
+      'operator_notice',
     ],
+  ),
+  'GET /api/ssc/legal': (
+    Who.all,
+    'Legal notice, privacy policy and terms of use of whoever runs the server: address, version and, where written on the server, the texts.',
+    [],
+  ),
+  'GET /api/ssc/legal/terms': (
+    Who.user,
+    'The version of the terms of use and whether the person agreed to it.',
+    [],
+  ),
+  'POST /api/ssc/legal/terms': (
+    Who.user,
+    'Agrees to the version of the terms the person has read; 409 when it has changed.',
+    ['version'],
+  ),
+  'POST /api/ssc/content-reports': (
+    Who.user,
+    'Reports a song, a recording or a post the person sees to whoever runs the server.',
+    ['collection', 'record', 'reason', 'comment'],
+  ),
+  'GET /api/ssc/operator/reports': (
+    Who.operator,
+    'What was reported, the open ones first.',
+    [],
   ),
   'GET /api/ssc/private-library': (
     Who.user,
@@ -187,7 +213,7 @@ const routes = <String, (Who, String, List<String>)>{
   ),
   'GET /api/ssc/operator/status': (
     Who.operator,
-    'Version, disk space, backups, mail and errors; no names or contents.',
+    'Version, disk space, backups, mail, errors, missing legal texts and the number of open reports; no names or contents.',
     [],
   ),
   'GET /api/ssc/operator/organizations': (
@@ -207,7 +233,7 @@ const routes = <String, (Who, String, List<String>)>{
   ),
   'POST /api/ssc/operator/{action}': (
     Who.operator,
-    '`backup`, `trial-restore`, `diagnose`, `test-mail`, `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: "delete" removes those no longer allowed), `guest-sets` or `copies` (`mode` as well), `organization-create` (`name`, `email` of an account that becomes its admin; without it the answer is a link), `organization-save` (`id`, and what changes: `name`, `limit_mb`, `copies`, `private_libraries`, `guest_sets`), `organization-role` (`id`, `user` or `email`, `role` admin, librarian, member or remove), `organization-close`, `organization-restore`, `organization-purge` (`confirm`: its name), `organization-invitation` (`id`, `revoke`) or `password-link` (`id`).',
+    '`backup`, `trial-restore`, `diagnose`, `test-mail`, `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: "delete" removes those no longer allowed), `guest-sets` or `copies` (`mode` as well), `legal` (`kind` imprint, privacy or terms, with the texts `de` and `en`; empty ones take them away), `report` (`id`, `decision` block, restore, delete or close, `note`), `organization-create` (`name`, `email` of an account that becomes its admin; without it the answer is a link), `organization-save` (`id`, and what changes: `name`, `limit_mb`, `copies`, `private_libraries`, `guest_sets`), `organization-role` (`id`, `user` or `email`, `role` admin, librarian, member or remove), `organization-close`, `organization-restore`, `organization-purge` (`confirm`: its name), `organization-invitation` (`id`, `revoke`) or `password-link` (`id`).',
     [
       'lang',
       'mode',
@@ -223,6 +249,11 @@ const routes = <String, (Who, String, List<String>)>{
       'private_libraries',
       'guest_sets',
       'revoke',
+      'kind',
+      'de',
+      'en',
+      'decision',
+      'note',
     ],
   ),
   'POST /api/ssc/diagnose/echo': (
@@ -263,6 +294,11 @@ const routes = <String, (Who, String, List<String>)>{
   'GET /setlist': (
     Who.all,
     'Page for guests who sing along; the secret is after `#`.',
+    [],
+  ),
+  'GET /legal/{kind}': (
+    Who.all,
+    'Page with the legal notice, privacy policy or terms of use of the operator (`imprint`, `privacy`, `terms`).',
     [],
   ),
   'GET /pages/{file}': (Who.all, 'Files of these pages.', []),

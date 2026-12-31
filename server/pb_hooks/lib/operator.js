@@ -103,6 +103,8 @@ function status(e) {
     guestSets: lib("guest_sets").numbers(app),
     copies: { mode: lib("copies").mode(app) },
     registration: lib("registration").mode(),
+    legal: { missing: lib("legal").missing(app), documents: lib("legal").documents(app) },
+    openReports: lib("content_reports").open(app),
     backups: {
       cron, keep,
       list: lib("backups").list(app).slice(0, 50),
@@ -162,6 +164,15 @@ function act(e) {
     const copies = require(`${__hooks}/lib/copies.js`);
     app.runInTransaction((txApp) => copies.choose(txApp, (e.requestInfo().body || {}).mode));
     return e.json(200, { mode: copies.mode(app) });
+  }
+  if (action === "legal") {
+    // The operator's own legal notice, privacy policy or terms.
+    const legal = require(`${__hooks}/lib/legal.js`);
+    app.runInTransaction((txApp) => legal.save(txApp, e.requestInfo().body || {}));
+    return e.json(200, { missing: legal.missing(app), documents: legal.documents(app) });
+  }
+  if (action === "report") {
+    return e.json(200, require(`${__hooks}/lib/content_reports.js`).decide(e, e.requestInfo().body || {}));
   }
   if (action === "test-mail") {
     // Only to the operator who is signed in.

@@ -12,6 +12,8 @@ routerAdd("GET", "/api/ssc/operator/organizations/{id}", (e) =>
   require(`${__hooks}/lib/manage.js`).show(e), $apis.requireSuperuserAuth());
 routerAdd("GET", "/api/ssc/operator/accounts", (e) =>
   require(`${__hooks}/lib/manage.js`).accounts(e), $apis.requireSuperuserAuth());
+routerAdd("GET", "/api/ssc/operator/reports", (e) =>
+  require(`${__hooks}/lib/content_reports.js`).list(e), $apis.requireSuperuserAuth());
 routerAdd("POST", "/api/ssc/operator/{action}", (e) =>
   require(`${__hooks}/lib/operator.js`).act(e), $apis.requireSuperuserAuth());
 

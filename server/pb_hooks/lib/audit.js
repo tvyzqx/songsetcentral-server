@@ -232,4 +232,4 @@ function sweep(app) {
   app.db().newQuery("DELETE FROM audit_log WHERE created < {:cutoff}").bind({ cutoff }).execute();
 }
 
-module.exports = { days, during, add, trashed, membership, groupCreated, invite, settings, accountDeleted, sweep };
+module.exports = { title, days, during, add, trashed, membership, groupCreated, invite, settings, accountDeleted, sweep };

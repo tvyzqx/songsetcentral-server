@@ -648,6 +648,8 @@ class Client {
     'audit_log',
     'read_keys',
     'guest_sets',
+    'terms_acceptances',
+    'content_reports',
   };
 
   /// Lists all records visible to this client, optionally filtered; synced

@@ -41,6 +41,11 @@ function handleTrashRequest(e) {
     e.record.getBool("purged") &&
     PURGEABLE.includes(e.record.collection().name);
   e.record.set("purged", wasPurged || purging);
+  if (wasDeleted && !deleted && require(`${__hooks}/lib/content_reports.js`).blocked(e.app, original)) {
+    throw new ForbiddenError("The operator of the server has blocked this.", {
+      deleted: new ValidationError("blocked", "The operator of the server has blocked this."),
+    });
+  }
   if (!deleted) {
     e.record.set("deleted_at", "");
   } else if (wasDeleted) {
@@ -281,4 +286,4 @@ function purgeOrganizationNow(app, id) {
   return 1;
 }
 
-module.exports = { RETENTION_DAYS, handleTrashRequest, purgeTrash, purgeNow, purgeAttachmentsOf, purgeReportsOf };
+module.exports = { RETENTION_DAYS, clearContent, handleTrashRequest, purgeTrash, purgeNow, purgeAttachmentsOf, purgeReportsOf };

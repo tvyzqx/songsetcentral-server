@@ -5,6 +5,7 @@ Chöre, Orchester, Vereine und Einzelpersonen, auf dem eigenen Computer. Die App
 
 - **Einrichten:** [Anleitung](docs/anleitung/installation.de.md) · [Guide in English](docs/anleitung/installation.en.md)
 - **Betreiben:** [Betrieb](docs/anleitung/betrieb.de.md) · [Umzug](docs/anleitung/umzug.de.md) · [Notfall](docs/anleitung/notfall.de.md) · [Running](docs/anleitung/betrieb.en.md) · [Moving](docs/anleitung/umzug.en.md) · [Emergency](docs/anleitung/notfall.en.md)
+- **Verantwortung:** Wer eine Zentrale betreibt, ist für sie und ihre Inhalte verantwortlich: [Hinweise für Betreiber](docs/anleitung/rechtliches.de.md) · [Notes for operators](docs/anleitung/rechtliches.en.md)
 - **Schnittstelle:** [Beschreibung](docs/schnittstelle/README.md), erzeugt aus dem Server
 - **Bauen:** `APP_DIR=/pfad/zu/SongSetCentral tool/release/build-all.sh` (Pakete für Linux, macOS, Windows; `IMAGE=1` auch das Docker-Image)
 - **Entwickeln:** `AGENTS.md`, `docs/KONZEPT.md`, `docs/ENTSCHEIDUNGEN.md`, `make test`

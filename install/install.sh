@@ -140,9 +140,10 @@ SSC_BACKUP_KEEP="14"
 #SSC_MAIL_FROM="chor@example.org"
 # $(t "Zweite, verschlüsselte Kopie der Sicherungen (empfohlen), Anleitung: betrieb.de.md:" "Second, encrypted copy of the backups (recommended), guide: betrieb.en.md:")
 #SSC_BACKUP_DIR="/mnt/nas/songsetcentral"
-# $(t "Links auf Impressum und Datenschutz (freiwillig):" "Links to the legal notice and the privacy policy (optional):")
+# $(t "Eigene Seiten für Impressum, Datenschutz und Nutzungsbedingungen, falls die Texte nicht unter /operator stehen:" "Your own pages for legal notice, privacy policy and terms of use, if the texts are not at /operator:")
 #SSC_IMPRINT_URL="https://example.org/impressum"
 #SSC_PRIVACY_URL="https://example.org/datenschutz"
+#SSC_TERMS_URL="https://example.org/nutzungsbedingungen"
 T
 elif [ "$mode" != lan ]; then
   t "Die Einstellungen in $ENV bleiben, wie sie sind." "The settings in $ENV stay as they are."

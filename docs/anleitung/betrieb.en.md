@@ -22,11 +22,13 @@ Open `https://your-address/operator`. There you manage the whole server:
 | Overview | numbers, and what needs your attention |
 | Organizations | create, rename, limit the space, change roles, close, restore, delete for good |
 | Accounts | search, see who has which role where, a link for a new password |
-| Rules | private libraries, singing along for guests, copying songs |
+| Rules | private libraries, Sing together, copying songs |
+| Legal | legal notice, privacy policy and terms of use, with templates ([notes](rechtliches.en.md)) |
+| Reports | block, restore or delete reported content |
 | Operation | check, backups, disk space, email, errors |
 
-You see names, email addresses, roles and numbers, but no song titles, texts, scores or dates. Private libraries appear only
-as a number. What you change in an organization is in its log as “Operator of the server”.
+You see names, email addresses, roles and numbers, but no song titles, texts, scores or dates; only for a report the
+title reported. Private libraries appear only as a number. What you change in an organization is in its log as “Operator of the server”.
 
 The access is separate from your SongSetCentral account. Create it once:
 
@@ -80,7 +82,7 @@ When nobody allows it any more, the library can be read and synced to devices fo
 Everything stays on the devices. **Delete now** does not wait for that. Older backups of the server still contain the songs
 until they are deleted themselves.
 
-## Singing along for guests
+## Sing together
 
 Leaders and planners can show a set to guests for at most 24 hours. Guests scan a QR code and read the lyrics in their browser,
 without the app and without an account. Who may do that is up to you at `/operator`: nobody (default), everybody who plans sets, or
