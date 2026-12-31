@@ -173,3 +173,4 @@
 | 169 | Fassungen und Original stehen im Blatt „Tonart“, auch bei ChordPro, aber nicht in Setlisten | in einer Setliste hat jeder Song schon seine eigene Fassung |
 | 170 | „Mein Instrument steht in“ heißt „Für Blasinstrumente“ und ist zugeklappt, mit Beispielen | Wahl von Thomas; für alle anderen war es unverständlich |
 | 171 | Eigene Stimme im Kopfhörer nur mit Kabel, bei Bluetooth gesperrt mit Hinweis; nativ gebaut, mit Begrenzer | Wahl von Thomas; Bluetooth kommt viel zu spät, über den Lautsprecher würde es pfeifen, über Dart wäre es zu langsam |
+| 172 | Die Datenbank im Browser bleibt in 0.1.17 bei drift 2.33.0 und sqlite3 3.3.2, der Fehler beim Neuladen ist bekannt und offen ([Untersuchung](BROWSER-DATENBANK.md)) | drift 2.34.4 ließ den Abgleich hängen, 2.35.2 war im Browserlauf unzuverlässiger als der alte Stand; ein größerer Umbau gehört in eine eigene Version |

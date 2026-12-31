@@ -1,8 +1,15 @@
 # Fortschritt
 
-**Status: in Arbeit** (seit 2026-12-30, Rückmeldungen zu 0.1.16 und Plan für 0.1.17)
+**Status: frei** (seit 2026-12-31; 0.1.17 wartet auf Freigabe, Thomas am 2026-12-30: „noch nicht“ veröffentlichen)
 
-**Als Nächstes:** Thomas prüft Build 16 mit Teil O der [Prüfliste](PRUEFLISTE.md), dazu N2, N3, N4, N7, N8. Punkte einzeln abfragen und kurz erklären, was zu tun war.
+**Als Nächstes:** 0.1.17 ist fertig getestet und auf `main`, aber **nicht veröffentlicht**. Veröffentlichen, live und TestFlight einzeln freigeben lassen. Danach prüft Thomas Teil P der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8.
+
+**0.1.17 fertig, nicht veröffentlicht (2026-12-30):** App 170c0a2, keine Migration, am Server nur Doku. Umfang: [Wünsche für 0.1.17](WUENSCHE-0.1.17.md), Entscheidungen 164 bis 172.
+
+- Gesamtläufe: App 1134 grün, 2 übersprungen; Server 990 grün mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.16 grün; Kreuztest mit 0.1.16 in beide Richtungen grün (Server, Update und Kreuztest mit dem inhaltsgleichen Commit 85ff694); zehn Browserläufe ohne Befund.
+- **Nicht geprüft:** echtes iPhone. Die eigene Stimme im Kopfhörer (Swift und Kotlin) wurde hier nicht einmal gebaut. Dass die Lücken in der Stimme weg sind, ist nicht belegt: Mit künstlicher Stimme hatte auch 0.1.16 keine.
+- Offen: Die Web-App kann beim Neuladen oder mit zweitem Tab an ihrer Datenbank scheitern, solange diese angelegt wird; Ursache des „PAGEERR Error“, [Untersuchung](BROWSER-DATENBANK.md).
+- Fallen: `stimmen14.sh` und `rueck14.sh` teilen sich eine Testzentrale, nie zugleich laufen lassen. Browserläufe nicht neben den Docker-Tests. Steht die Maus auf einem Symbolknopf, schließt das erste Escape nur den Tooltip. `skripte/alles.sh <version> <name>` macht alle Läufe nacheinander.
 
 **0.1.16 veröffentlicht und live (2026-12-30):** App 5ec1e07, TestFlight-Build 16 angenommen, keine Migration, am Server nur Doku. Umfang: [Wünsche für 0.1.16](WUENSCHE-0.1.16.md), Entscheidungen 158 bis 163.
 

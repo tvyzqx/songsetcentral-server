@@ -1,0 +1,17 @@
+# Datenbank im Browser: Fehler beim Neuladen und mit mehreren Tabs
+
+Stand 2026-12-30. **Offen**, betrifft nur die Web-App, auch 0.1.16 und 0.1.17. iPhone und Android nutzen eine andere Anbindung.
+
+**Was passiert:** Wird die Web-App neu geladen oder ein zweiter Tab geöffnet, während sie ihre Datenbank anlegt, greifen zwei Worker zugleich auf dieselbe Datei zu. Die App startet dann nicht („disk I/O error“, „unknown error“), selten ist die Datenbank beschädigt. Im Browserlauf stand dafür nur „PAGEERR Error“. Was schon abgeglichen war, liegt weiter auf der Zentrale; nicht Abgeglichenes in diesem Browser kann verloren gehen.
+
+**Messung** (`skripte/dbstress.sh`: neu laden beim Anlegen, dann zweiter Tab; `gastorg.sh`: üblicher Ablauf). Ein einfacher Start ohne Neuladen gelang mit 2.33.0 40 von 40 Mal.
+
+| drift / sqlite3 | Härtetest gescheitert | Browserläufe |
+|---|---|---|
+| 2.33.0 / 3.3.2 (in 0.1.16 und 0.1.17) | 36 von 36 | laufen, `gastorg.sh` scheitert manchmal |
+| 2.34.4 / 3.5.2 | 2 von 36 | Abgleich hängt; Fehler von drift 2.34.3 bei verschachtelten Transaktionen |
+| 2.35.2 / 3.5.2 | 0 von 36 | `gastorg.sh` 4 von 4 gescheitert, einmal SQLite-Fehler beim Start |
+
+**Vermutete Ursache:** `WasmFile.xUnlock` in sqlite3 3.5.2 setzt `lockStatus` nicht zurück, danach sperrt `xLock` nicht mehr. Laut Änderungsprotokoll behebt sqlite3 3.9.2 Sperrfehler in `WasmVfs` (Issue 439). Nicht mit 3.9.2 geprüft.
+
+**Nächste Schritte:** drift ab 2.35.2 zusammen mit sqlite3 ab 3.9.2 prüfen. Dem steht heute `drift_dev` entgegen (braucht analyzer 13, `freezed` 3.2.5 höchstens 10). Oder die App legt die Datenbank unter einer eigenen Sperre (`navigator.locks`) an und zeigt bei einem Fehler „Neu laden“ statt einer leeren Seite. Erst übernehmen, wenn `dbstress.sh` und jeder Browserlauf mehrmals grün sind.
