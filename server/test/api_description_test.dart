@@ -68,6 +68,11 @@ const routes = <String, (Who, String, List<String>)>{
     'What was reported, the open ones first.',
     [],
   ),
+  'GET /api/ssc/operator/terms': (
+    Who.operator,
+    'Who agreed to the terms, when and how, and the wording of every version agreed to (`search`).',
+    [],
+  ),
   'GET /api/ssc/private-library': (
     Who.user,
     'Whether the person may have a private library, and theirs: organization, group, space, and until when it can still be read.',
@@ -233,13 +238,19 @@ const routes = <String, (Who, String, List<String>)>{
   ),
   'POST /api/ssc/operator/{action}': (
     Who.operator,
-    '`backup`, `trial-restore`, `diagnose`, `test-mail`, `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: "delete" removes those no longer allowed), `guest-sets` or `copies` (`mode` as well), `legal` (`kind` imprint, privacy or terms, with the texts `de` and `en`; empty ones take them away), `report` (`id`, `decision` block, restore, delete or close, `note`), `organization-create` (`name`, `email` of an account that becomes its admin; without it the answer is a link), `organization-save` (`id`, and what changes: `name`, `limit_mb`, `copies`, `private_libraries`, `guest_sets`), `organization-role` (`id`, `user` or `email`, `role` admin, librarian, member or remove), `organization-close`, `organization-restore`, `organization-purge` (`confirm`: its name), `organization-invitation` (`id`, `revoke`) or `password-link` (`id`).',
+    '`backup`, `trial-restore`, `diagnose`, `test-mail`, `mail-settings` (`host`, `port`, `username`, `password`, `from`; saved once a test mail went out; `enabled` false takes the mailbox away), `email-confirmation` (`mode` auto or off), `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: "delete" removes those no longer allowed), `guest-sets` or `copies` (`mode` as well), `legal` (`kind` imprint, privacy or terms, with the texts `de` and `en`; empty ones take them away), `report` (`id`, `decision` block, restore, delete or close, `note`), `organization-create` (`name`, `email` of an account that becomes its admin; without it the answer is a link), `organization-save` (`id`, and what changes: `name`, `limit_mb`, `copies`, `private_libraries`, `guest_sets`), `organization-role` (`id`, `user` or `email`, `role` admin, librarian, member or remove), `organization-close`, `organization-restore`, `organization-purge` (`confirm`: its name), `organization-invitation` (`id`, `revoke`) or `password-link` (`id`).',
     [
       'lang',
       'mode',
       'limit_mb',
       'delete_now',
       'confirm',
+      'host',
+      'port',
+      'username',
+      'password',
+      'from',
+      'enabled',
       'id',
       'name',
       'email',

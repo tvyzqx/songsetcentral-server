@@ -4,7 +4,7 @@
 
 **Als Nächstes:** 0.1.17 ist fertig getestet und auf `main`, aber **nicht veröffentlicht**. Veröffentlichen, live und TestFlight einzeln freigeben lassen. Danach prüft Thomas die Teile P und Q der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8.
 
-**Rechtliches, Teil von 0.1.17 (2026-12-31):** App @APP@, Server auf `main`, **nicht veröffentlicht**. Zwei Migrationen (`1801500000_legal`: `terms_acceptances`, `content_reports`; `1801600000_terms_wording`: `terms_versions`, Weg der Zustimmung), Schema der App unverändert. **Zuerst lesen: [Vertrag](VERTRAG.md).** Entscheidungen 173 bis 185, [Prüfliste Teil Q](PRUEFLISTE.md), Anleitung [Rechtliches](anleitung/rechtliches.de.md).
+**Rechtliches, Teil von 0.1.17 (2026-12-31):** App b54fccc, Server auf `main`, **nicht veröffentlicht**. Zwei Migrationen (`1801500000_legal`: `terms_acceptances`, `content_reports`; `1801600000_terms_wording`: `terms_versions`, Weg der Zustimmung), Schema der App unverändert. **Zuerst lesen: [Vertrag](VERTRAG.md).** Entscheidungen 173 bis 185, [Prüfliste Teil Q](PRUEFLISTE.md), Anleitung [Rechtliches](anleitung/rechtliches.de.md).
 
 | Thema | Geprüft |
 |---|---|
@@ -17,7 +17,7 @@
 | „Gruppen“ nur mit Zentrale, sonst „Planung“ auf Home | `studio_design_test.dart` |
 | Gehörschutz, Bestätigung vor „Gemeinsam singen“, Teilen-Hinweis überall | `sing_along_test.dart`, `guests_screen_test.dart`, `group_rules_test.dart` |
 
-@LAEUFE@
+Volle Läufe am 2026-12-31: App 1152 Tests grün. Server 1013 grün, dazu ein Fund (eine Abfrage fehlte in der Beschreibung der Schnittstelle, ergänzt und einzeln grün). Updates mit Daten von 0.1.0 bis 0.1.16 grün. Neue App an alter Zentrale grün. Alte App an neuer Zentrale: ein Test zur Bühne und im Browser `gastorg.sh` fielen unter Last aus, einzeln wiederholt grün (dreimal und einmal). Nicht geprüft: echtes iPhone, echter Mailanbieter.
 
 **0.1.17, Stand vom 2026-12-30:** App 170c0a2, bis dahin ohne Migration. Umfang: [Wünsche für 0.1.17](WUENSCHE-0.1.17.md), Entscheidungen 164 bis 172.
 
