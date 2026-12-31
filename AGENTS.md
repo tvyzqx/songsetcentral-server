@@ -1,4 +1,4 @@
-# AGENTS.md – Zentrale für SongSetCentral
+# AGENTS.md – Zentrale für Songvelope
 
 - **Vertrag, verbindlich und vor allem anderen:** [`docs/VERTRAG.md`](docs/VERTRAG.md) hält fest, was Thomas vorgegeben hat. Nichts davon ohne seine
   ausdrückliche Zustimmung im laufenden Auftrag ändern, auch nicht nebenbei. Widerspricht eine Aufgabe einer Zusage: anhalten und fragen.

@@ -15,7 +15,7 @@ Future<void> _useSmtp(PocketBase pb, FakeSmtp smtp) async {
     body: {
       'meta': {
         'appURL': pb.baseUrl.toString(),
-        'senderName': 'SongSetCentral',
+        'senderName': 'Songvelope',
         'senderAddress': 'noreply@songsetcentral.test',
       },
       'smtp': {

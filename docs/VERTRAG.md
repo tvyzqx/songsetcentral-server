@@ -1,6 +1,6 @@
 # Vertrag: Was an der Zentrale feststeht
 
-Stand 2026-12-31 · Gegenstück für die App: [VERTRAG.md im Repo SongSetCentral](https://github.com/tvyzqx/SongSetCentral/blob/main/docs/VERTRAG.md)
+Stand 2026-12-31 · Gegenstück für die App: [VERTRAG.md im Repo Songvelope](https://github.com/tvyzqx/Songvelope/blob/main/docs/VERTRAG.md)
 
 Diese Zusagen sind Vorgaben von Thomas. Sie gelten für jede Weiterentwicklung, egal wer oder was sie schreibt.
 
@@ -96,8 +96,17 @@ Release, Image und das Update einer laufenden Zentrale brauchen jedes Mal ein au
 keine Freigabe. Veröffentlichte Migrationen werden nie geändert.
 - Schutz: Arbeitsregel, kein Test möglich
 
+### Z14 Die Software heißt Songvelope
+Sichtbar steht nirgends mehr der frühere Name „SongSetCentral“, auch nicht „SongSet“.
+- Grund: Seit November 2026 gibt es im App Store eine fremde App „SongSet“ für denselben Zweck.
+- Ausnahme: Technisches bleibt, damit laufende Zentralen ihre Daten und Updates behalten: Befehl, Dienst und Ordner `songsetcentral`,
+  Dateiname der Pakete, Datenordner auf Mac und Windows. Das Docker-Image gibt es zusätzlich weiter unter dem alten Namen.
+- Schutz: `server/test/contract_test.dart` „Z14 the software is called Songvelope“
+- Schutz: `server/test/contract_test.dart` „Z14 installations from before the new name still update“
+
 ## Änderungen
 
 | Datum | Was |
 |---|---|
 | 2026-12-31 | Erste Fassung nach den Vorgaben von Thomas |
+| 2026-12-31 | Neuer Name Songvelope (Z14) |

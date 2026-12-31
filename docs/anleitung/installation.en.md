@@ -2,7 +2,7 @@
 
 [Auf Deutsch](installation.de.md) · [Running it](betrieb.en.md) · [Moving](umzug.en.md) · [Emergency](notfall.en.md)
 
-The server connects the SongSetCentral apps of your band, choir or club. It runs on your own computer or server.
+The server connects the Songvelope apps of your band, choir or club. It runs on your own computer or server.
 The app also works entirely without it; you only need it for sharing.
 
 ## 1. Which way fits?
@@ -49,13 +49,13 @@ docker compose -f docker-compose.https.yml up -d
 One command (Debian, Ubuntu, 64-bit Raspberry Pi OS, Fedora and others with systemd):
 
 ```bash
-curl -fsSL https://github.com/tvyzqx/songsetcentral-server/releases/latest/download/install.sh | sudo bash
+curl -fsSL https://github.com/tvyzqx/songvelope-server/releases/latest/download/install.sh | sudo bash
 ```
 
 With your own domain and automatic https:
 
 ```bash
-curl -fsSL https://github.com/tvyzqx/songsetcentral-server/releases/latest/download/install.sh | sudo bash -s -- --domain choir.example.org
+curl -fsSL https://github.com/tvyzqx/songvelope-server/releases/latest/download/install.sh | sudo bash -s -- --domain choir.example.org
 ```
 
 If a web server is in front already, use `--proxy` (see [Reverse proxy](#reverse-proxy-or-tunnel)). At the end the
@@ -66,7 +66,7 @@ chooses one.
 ### Mac
 
 1. Download `songsetcentral-server-…-macos-arm64.tar.gz` (older Macs with Intel: `amd64`) and open the file.
-2. Double-click `Start SongSetCentral.command`. macOS blocks it the first time because the program is not registered
+2. Double-click `Start Songvelope.command`. macOS blocks it the first time because the program is not registered
    with Apple: open **System Settings → Privacy & Security** and click **Open Anyway**.
 3. A window shows the address and the one-time code, and the browser opens the setup.
 
@@ -75,7 +75,7 @@ The server runs as long as the window is open.
 ### Windows
 
 1. Download `songsetcentral-server-…-windows-amd64.zip`, right-click it and choose **Extract All**.
-2. Double-click `Start SongSetCentral.bat`. If Windows warns about an unknown app, click **More info → Run anyway**.
+2. Double-click `Start Songvelope.bat`. If Windows warns about an unknown app, click **More info → Run anyway**.
    Allow **private networks** when the firewall asks.
 3. A window shows the address and the one-time code, and the browser opens the setup.
 
@@ -107,8 +107,8 @@ back up by hand. Before every update the server makes a backup by itself.
 |---|---|---|---|
 | Linux | `sudo songsetcentral backup` | `sudo songsetcentral restore NAME` | `/var/lib/songsetcentral/pb_data` |
 | Docker | `./zentrale.sh backup` | `./zentrale.sh restore NAME` | volume `data`, copy it out: `docker compose cp songsetcentral:/songsetcentral/pb_data/backups .` |
-| Mac (Terminal, in the server's folder) | `"./Start SongSetCentral.command" backup` | stop the server, then `"./Start SongSetCentral.command" restore NAME` | `~/Library/Application Support/SongSetCentral-Zentrale/pb_data` |
-| Windows | `"Start SongSetCentral.bat" backup` | stop the server, then `Restore backup.bat` | `%LOCALAPPDATA%\SongSetCentral-Zentrale\pb_data` |
+| Mac (Terminal, in the server's folder) | `"./Start Songvelope.command" backup` | stop the server, then `"./Start Songvelope.command" restore NAME` | `~/Library/Application Support/SongSetCentral-Zentrale/pb_data` |
+| Windows | `"Start Songvelope.bat" backup` | stop the server, then `Restore backup.bat` | `%LOCALAPPDATA%\SongSetCentral-Zentrale\pb_data` |
 
 Moving to a new computer: [its own guide](umzug.en.md). If something is broken: [Emergency](notfall.en.md).
 
@@ -178,7 +178,7 @@ address `https://…` in the setup.
 
 | Problem | Solution |
 |---|---|
-| Other devices do not reach the address | Same Wi-Fi (not the guest Wi-Fi)? Firewall of the computer: allow port 8090 in the private network. iPhone: turn on **Settings → Apps → SongSetCentral → Local Network**. |
+| Other devices do not reach the address | Same Wi-Fi (not the guest Wi-Fi)? Firewall of the computer: allow port 8090 in the private network. iPhone: turn on **Settings → Apps → Songvelope → Local Network**. |
 | The invitation link starts with `127.0.0.1` | The wrong address was entered in the setup. Linux: `sudo songsetcentral address http://192.168.1.20:8090`. Docker: set `SSC_URL`. Mac/Windows: `… address http://…` and restart. |
 | Lost the code | It is in the log at every start until the server is set up. |
 | Forgot the password, no mail | `sudo songsetcentral password-link ADDRESS` or `./zentrale.sh password-link ADDRESS` shows a link with which the person sets a new password. |

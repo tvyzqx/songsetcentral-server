@@ -105,7 +105,7 @@ You have the right to access, rectification, erasure, restriction, portability a
 Fassung 1 vom [Datum]
 
 # 1. Wer betreibt diese Zentrale
-[Name, Anschrift, E-Mail]. Die Zentrale ist kostenlos und privat. Sie ist für [Name der Band, des Orchesters oder Chors] bestimmt. Die Entwickler der Software SongSetCentral betreiben sie nicht.
+[Name, Anschrift, E-Mail]. Die Zentrale ist kostenlos und privat. Sie ist für [Name der Band, des Orchesters oder Chors] bestimmt. Die Entwickler der Software Songvelope betreiben sie nicht.
 
 # 2. Wer mitmachen darf
 Nur eingeladene Personen. Bist du unter 16, brauchst du die Erlaubnis deiner Eltern. Gib deine Zugangsdaten und Einladungen nicht weiter.
@@ -160,7 +160,7 @@ Es gilt die Datenschutzerklärung dieser Zentrale. Es gilt deutsches Recht; zwin
 Version 1 of [date]
 
 # 1. Who runs this server
-[Name, address, email]. The server is free of charge and private. It is meant for [name of the band, orchestra or choir]. The developers of the SongSetCentral software do not run it.
+[Name, address, email]. The server is free of charge and private. It is meant for [name of the band, orchestra or choir]. The developers of the Songvelope software do not run it.
 
 # 2. Who may join
 Invited people only. If you are under 16, you need your parents' permission. Do not pass on your sign-in details or invitations.

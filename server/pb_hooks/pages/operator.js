@@ -6,7 +6,7 @@
   const TEXTS = {
     de: {
       title: "Zentrale verwalten",
-      intro: "Für alle, die diese Zentrale betreiben. Melde dich mit dem Zugang zur Verwaltung an, nicht mit deinem SongSetCentral-Konto.",
+      intro: "Für alle, die diese Zentrale betreiben. Melde dich mit dem Zugang zur Verwaltung an, nicht mit deinem Songvelope-Konto.",
       how: "Noch keinen Zugang? Linux: sudo songsetcentral admin DEINE@MAIL. Docker: docker compose exec songsetcentral /songsetcentral/pocketbase superuser upsert DEINE@MAIL PASSWORT",
       privacy: "Hier stehen Namen, Rollen und Zahlen, aber keine Songtitel, Texte oder Termine; nur bei einer Meldung den gemeldeten Titel. Private Bibliotheken erscheinen nur als Zahl.",
       sections: { overview: "Überblick", organizations: "Organisationen", accounts: "Konten", rules: "Regeln", legal: "Rechtliches", reports: "Meldungen", operation: "Betrieb" }, nav: "Bereiche",
@@ -50,7 +50,7 @@
     },
     en: {
       title: "Managing the server",
-      intro: "For everybody who runs this server. Sign in with the access to the administration, not with your SongSetCentral account.",
+      intro: "For everybody who runs this server. Sign in with the access to the administration, not with your Songvelope account.",
       how: "No access yet? Linux: sudo songsetcentral admin YOUR@MAIL. Docker: docker compose exec songsetcentral /songsetcentral/pocketbase superuser upsert YOUR@MAIL PASSWORD",
       privacy: "Here are names, roles and numbers, but no song titles, texts or dates; only for a report the title reported. Private libraries appear only as a number.",
       sections: { overview: "Overview", organizations: "Organizations", accounts: "Accounts", rules: "Rules", legal: "Legal", reports: "Reports", operation: "Operation" }, nav: "Sections",

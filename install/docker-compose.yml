@@ -1,4 +1,4 @@
-# SongSetCentral-Zentrale / SongSetCentral server
+# Songvelope-Zentrale / Songvelope server
 #
 #   docker compose up -d
 #   docker compose logs songsetcentral      → Adresse und Einmal-Code / address and one-time code
@@ -9,7 +9,7 @@
 # SSC_TRUSTED_PROXY_HEADER=X-Forwarded-For (Cloudflare: CF-Connecting-IP) in eine Datei .env daneben.
 services:
   songsetcentral:
-    image: ghcr.io/tvyzqx/songsetcentral-server:${SSC_VERSION:-latest}
+    image: ghcr.io/tvyzqx/songvelope-server:${SSC_VERSION:-latest}
     restart: unless-stopped
     ports:
       - "${SSC_LISTEN:-0.0.0.0}:${SSC_PORT:-8090}:8090"

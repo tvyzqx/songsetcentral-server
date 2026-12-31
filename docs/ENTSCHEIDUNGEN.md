@@ -187,3 +187,4 @@
 | 183 | Mit Postfach bestätigen neue Konten ihre Adresse per Link, abschaltbar; ohne geht es wie bisher. Es zählt der Zeitpunkt, ab dem das gilt, Konten von vorher bleiben | Wahl von Thomas; auch bei Zentralen, die schon ein Postfach haben, sperrt das Update niemanden aus |
 | 184 | Den Nutzungsbedingungen wird auf der Seite hinter dem Link zugestimmt, in der App dann nicht noch einmal | Wahl von Thomas; die Zustimmung gehört zu einer geprüften Adresse |
 | 185 | Nachweis: Konto, Fassung samt Wortlaut, Zeitpunkt, Weg; keine IP-Adresse; mit dem Konto gelöscht | Wahl von Thomas |
+| 186 | Aus SongSetCentral wird **Songvelope**, umbenannt ist alles Sichtbare; Kennungen, Befehl, Ordner, Paketnamen und Datenbank bleiben | Wahl von Thomas am 2026-12-31: im App Store gibt es eine fremde App „SongSet“; so laufen TestFlight und Zentralen mit ihren Daten weiter |

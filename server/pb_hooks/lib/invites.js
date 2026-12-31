@@ -611,26 +611,26 @@ function escapeHtml(text) {
 
 const TEXTS = {
   de: {
-    title: "Einladung zu SongSetCentral",
-    invited: (org) => `Du bist eingeladen, ${org} auf SongSetCentral beizutreten.`,
-    found: (org) => `Du bist eingeladen, die Organisation ${org} auf SongSetCentral zu gründen.`,
-    open: "In SongSetCentral öffnen",
+    title: "Einladung zu Songvelope",
+    invited: (org) => `Du bist eingeladen, ${org} auf Songvelope beizutreten.`,
+    found: (org) => `Du bist eingeladen, die Organisation ${org} auf Songvelope zu gründen.`,
+    open: "In Songvelope öffnen",
     browser: "Im Browser öffnen",
     browserHint: "Oder ohne Installation im Browser:",
     install:
-      "Noch keine App? Installiere SongSetCentral, öffne dann diesen Link nochmals " +
+      "Noch keine App? Installiere Songvelope, öffne dann diesen Link nochmals " +
       "oder füge ihn in der App unter Einstellungen → „Zentrale verbinden“ ein (ältere Fassungen: „Gruppen → +“).",
     invalid: "Diese Einladung ist ungültig, abgelaufen oder widerrufen. Bitte um einen neuen Link.",
   },
   en: {
-    title: "Invitation to SongSetCentral",
-    invited: (org) => `You are invited to join ${org} on SongSetCentral.`,
-    found: (org) => `You are invited to found the organization ${org} on SongSetCentral.`,
-    open: "Open in SongSetCentral",
+    title: "Invitation to Songvelope",
+    invited: (org) => `You are invited to join ${org} on Songvelope.`,
+    found: (org) => `You are invited to found the organization ${org} on Songvelope.`,
+    open: "Open in Songvelope",
     browser: "Open in the browser",
     browserHint: "Or without installing, in the browser:",
     install:
-      "No app yet? Install SongSetCentral, then open this link again " +
+      "No app yet? Install Songvelope, then open this link again " +
       "or paste it in the app under Settings → “Connect a server” (older versions: “Groups → +”).",
     invalid: "This invitation is invalid, expired or revoked. Please ask for a new link.",
   },

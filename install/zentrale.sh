@@ -1,6 +1,6 @@
 #!/bin/sh
-# Verwaltet die SongSetCentral-Zentrale in Docker; liegt neben docker-compose.yml.
-# Manages the SongSetCentral server in Docker; put it next to docker-compose.yml.
+# Verwaltet die Songvelope-Zentrale in Docker; liegt neben docker-compose.yml.
+# Manages the Songvelope server in Docker; put it next to docker-compose.yml.
 #
 #   ./zentrale.sh update [x.y.z]   neueste (oder diese) Version einspielen / install the latest (or this) version
 #   ./zentrale.sh rollback         zurück zur Version davor, mit ihren Daten / back to the version before, with its data

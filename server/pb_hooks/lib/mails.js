@@ -14,21 +14,21 @@ const TEXTS = {
   de: {
     hello: (name) => (name ? `Hallo ${name},` : "Hallo,"),
     copy: "Falls der Knopf nicht geht, öffne diese Adresse:",
-    from: (url) => `Diese Nachricht kommt von der SongSetCentral-Zentrale ${url}.`,
+    from: (url) => `Diese Nachricht kommt von der Songvelope-Zentrale ${url}.`,
     passwordReset: {
-      subject: "Neues Passwort für SongSetCentral",
+      subject: "Neues Passwort für Songvelope",
       lead: "für dein Konto wurde ein neues Passwort angefordert. Lege es hier fest:",
       button: "Neues Passwort festlegen",
       note: (t) => `Der Link gilt ${t}. Warst du das nicht, kannst du diese Nachricht löschen; dein Passwort bleibt, wie es ist.`,
     },
     verification: {
-      subject: "Bestätige deine E-Mail-Adresse für SongSetCentral",
-      lead: "willkommen bei SongSetCentral. Bestätige bitte, dass diese Adresse dir gehört:",
+      subject: "Bestätige deine E-Mail-Adresse für Songvelope",
+      lead: "willkommen bei Songvelope. Bestätige bitte, dass diese Adresse dir gehört:",
       button: "Adresse bestätigen",
       note: (t) => `Der Link gilt ${t}. Hast du kein Konto angelegt, kannst du diese Nachricht löschen.`,
     },
     authAlert: {
-      subject: "Neue Anmeldung bei SongSetCentral",
+      subject: "Neue Anmeldung bei Songvelope",
       lead: "bei deinem Konto hat sich ein neues Gerät angemeldet:",
       button: "Konto öffnen",
       note: () => "Warst du das, ist alles gut. Wenn nicht: Ändere auf der Kontoseite dein Passwort, das meldet alle Geräte ab.",
@@ -39,21 +39,21 @@ const TEXTS = {
   en: {
     hello: (name) => (name ? `Hello ${name},` : "Hello,"),
     copy: "If the button does not work, open this address:",
-    from: (url) => `This message comes from the SongSetCentral server ${url}.`,
+    from: (url) => `This message comes from the Songvelope server ${url}.`,
     passwordReset: {
-      subject: "New password for SongSetCentral",
+      subject: "New password for Songvelope",
       lead: "somebody asked for a new password for your account. Choose it here:",
       button: "Choose a new password",
       note: (t) => `The link is valid for ${t}. If this was not you, delete this message; your password stays as it is.`,
     },
     verification: {
-      subject: "Confirm your email address for SongSetCentral",
-      lead: "welcome to SongSetCentral. Please confirm that this address is yours:",
+      subject: "Confirm your email address for Songvelope",
+      lead: "welcome to Songvelope. Please confirm that this address is yours:",
       button: "Confirm address",
       note: (t) => `The link is valid for ${t}. If you did not create an account, delete this message.`,
     },
     authAlert: {
-      subject: "New sign-in to SongSetCentral",
+      subject: "New sign-in to Songvelope",
       lead: "a new device signed in to your account:",
       button: "Open account",
       note: () => "If this was you, all is well. If not, change your password on the account page; that signs out every device.",
@@ -137,7 +137,7 @@ function write(e, kind) {
   e.message.html =
     `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>` +
     `<body style="margin:0;background:#faf7ef;color:#241d14;font:16px/1.5 system-ui,-apple-system,sans-serif">` +
-    `<div style="background:#b62435;color:#ffffff;padding:14px 20px;font-weight:800;font-style:italic">SONGSET CENTRAL</div>` +
+    `<div style="background:#b62435;color:#ffffff;padding:14px 20px;font-weight:800;font-style:italic">SONGVELOPE</div>` +
     `<div style="max-width:544px;padding:8px 20px 32px">` +
     html.join(`<hr style="border:0;border-top:1px solid #d8d2c4;margin:24px 0">`) +
     `</div></body></html>`;
@@ -267,13 +267,13 @@ function test(app, to, lang) {
   const de = lang === "de";
   const base = require(`${__hooks}/lib/invites.js`).baseUrl(app);
   const text = de
-    ? `Diese Testnachricht kommt von deiner SongSetCentral-Zentrale ${base}. Der Mailversand funktioniert.`
-    : `This test message comes from your SongSetCentral server ${base}. Sending mail works.`;
+    ? `Diese Testnachricht kommt von deiner Songvelope-Zentrale ${base}. Der Mailversand funktioniert.`
+    : `This test message comes from your Songvelope server ${base}. Sending mail works.`;
   app.newMailClient().send(
     new MailerMessage({
       from: { address: meta.senderAddress, name: meta.senderName },
       to: [{ address: to }],
-      subject: de ? "Test der SongSetCentral-Zentrale" : "Test of the SongSetCentral server",
+      subject: de ? "Test der Songvelope-Zentrale" : "Test of the Songvelope server",
       text,
       html: `<p>${escapeHtml(text)}</p>`,
     }),

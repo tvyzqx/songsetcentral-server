@@ -1,5 +1,5 @@
 #!/bin/sh
-# Manages the SongSetCentral server on Linux (put here by install.sh).
+# Manages the Songvelope server on Linux (put here by install.sh).
 # Speaks German or English, by the language of the system (SSC_LANG=de|en).
 set -eu
 case "${SSC_LANG:-${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}}" in de*) german=1 ;; *) german=0 ;; esac

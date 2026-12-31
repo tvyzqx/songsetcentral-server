@@ -84,7 +84,7 @@ function decryptFile(from, to, secret) {
           header += c;
         }
         const m = /^SSCBACKUP1 ([A-Za-z0-9]{32}) (\d{1,9})$/.exec(header);
-        if (!m) throw new Error(`${from} is not an encrypted backup of SongSetCentral.`);
+        if (!m) throw new Error(`${from} is not an encrypted backup of Songvelope.`);
         const piece = Number(m[2]);
         let at = header.length + 1;
         for (let i = 0; at < size; i++) {

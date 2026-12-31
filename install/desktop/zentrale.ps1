@@ -1,5 +1,5 @@
-﻿# Startet die SongSetCentral-Zentrale unter Windows oder spielt eine Sicherung zurück.
-# Starts the SongSetCentral server on Windows or restores a backup. It speaks
+﻿# Startet die Songvelope-Zentrale unter Windows oder spielt eine Sicherung zurück.
+# Starts the Songvelope server on Windows or restores a backup. It speaks
 # German or English, by the language of the system (SSC_LANG=de|en).
 #   zentrale.ps1                  starten
 #   zentrale.ps1 restore [Name]   Sicherung zurückspielen, während sie nicht läuft
@@ -78,7 +78,7 @@ try {
 $address = "http://${ip}:$port"
 
 $version = Get-Content (Join-Path $here "VERSION")
-Write-Host (T "SongSetCentral-Zentrale ${version}: $address" "SongSetCentral server ${version}: $address")
+Write-Host (T "Songvelope-Zentrale ${version}: $address" "Songvelope server ${version}: $address")
 Write-Host (T "Daten und Sicherungen: $data" "Data and backups: $data")
 Write-Host (T "Beenden: dieses Fenster schließen. Fragt Windows nach der Firewall, erlaube private Netzwerke." "To stop it: close this window. If Windows asks about the firewall, allow private networks.")
 $opener = Start-Job -ArgumentList $port, $address -ScriptBlock {

@@ -52,7 +52,7 @@ function announce(app) {
     [
       "",
       "==============================================================",
-      "  SongSetCentral is ready to be set up / kann eingerichtet werden",
+      "  Songvelope is ready to be set up / kann eingerichtet werden",
       `  Open / Öffnen:  ${url || "http://<address of this computer>:8090"}/setup`,
       `  Code:           ${shown}`,
       "==============================================================",

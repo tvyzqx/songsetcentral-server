@@ -94,7 +94,7 @@ function readIndex(file, length) {
     if (head.charCodeAt(0) === 0) break;
     const name = head.substring(0, 100).split("\0")[0];
     const size = parseInt(head.substring(124, 135), 8);
-    if (!/^[a-z0-9_./]+$/.test(name) || !(size >= 0)) throw new Error("This file is not an export of SongSetCentral.");
+    if (!/^[a-z0-9_./]+$/.test(name) || !(size >= 0)) throw new Error("This file is not an export of Songvelope.");
     if (at + 512 + size > length) throw new Error("The file is incomplete.");
     index[name] = { offset: at + 512, size };
     at += 512 + size + ((512 - (size % 512)) % 512);
@@ -285,7 +285,7 @@ function importFrom(app, path, link) {
     openAt(path, false, (file) => {
       const index = readIndex(file, Number($os.stat(path).size()));
       const info = JSON.parse(entryText(file, index, "export.json"));
-      if (info.product !== "songsetcentral") throw new Error("This file is not an export of SongSetCentral.");
+      if (info.product !== "songsetcentral") throw new Error("This file is not an export of Songvelope.");
       if (info.format !== FORMAT) throw new Error("This export is from a newer version. Update this server first.");
       const list = JSON.parse(entryText(file, index, "files.json"));
       const orgId = String(info.organization.id);

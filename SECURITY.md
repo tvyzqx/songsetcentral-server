@@ -18,7 +18,7 @@ Docker image.
 Please do **not** open a public issue for a vulnerability.
 
 Report it privately through GitHub: open the repository's
-[Security tab](https://github.com/tvyzqx/songsetcentral-server/security) and choose
+[Security tab](https://github.com/tvyzqx/songvelope-server/security) and choose
 **Report a vulnerability** (GitHub's private vulnerability reporting). Only the
 maintainers see the report.
 

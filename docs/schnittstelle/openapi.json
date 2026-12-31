@@ -1,7 +1,7 @@
 {
  "openapi": "3.1.0",
  "info": {
-  "title": "SongSetCentral server",
+  "title": "Songvelope server",
   "version": "1",
   "license": {
    "name": "MIT",
@@ -14,7 +14,7 @@
    "get": {
     "summary": "Links open the iOS app.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "responses": {
      "200": {
@@ -30,7 +30,7 @@
    "get": {
     "summary": "Links open the Android app.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "responses": {
      "200": {
@@ -46,7 +46,7 @@
    "get": {
     "summary": "Page for one’s own account and the administration of groups.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "responses": {
      "200": {
@@ -3608,7 +3608,7 @@
    "get": {
     "summary": "Everything the server knows about the person, with the addresses of their own files.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -3632,7 +3632,7 @@
    "post": {
     "summary": "Ends every session of the person, this one too.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -3656,7 +3656,7 @@
    "get": {
     "summary": "Whether the person has an address for calendar apps, and since when.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -3678,7 +3678,7 @@
    "post": {
     "summary": "Creates the address for calendar apps; an earlier one stops working. It is in the answer once.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -3712,7 +3712,7 @@
    "delete": {
     "summary": "Ends the address.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -3736,7 +3736,7 @@
    "get": {
     "summary": "Facts about the server the app needs before signing in: version, registration, links.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "responses": {
      "200": {
@@ -3752,7 +3752,7 @@
    "post": {
     "summary": "Reports a song, a recording or a post the person sees to whoever runs the server.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -3791,7 +3791,7 @@
    "post": {
     "summary": "Only for the running check itself; 404 for everybody else.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "responses": {
      "200": {
@@ -3807,7 +3807,7 @@
    "get": {
     "summary": "For guests: the texts of a released set and where its leader is, with the secret of the address in the header `X-SSC-Guest`. Without the texts when `v` is the present `version`.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "responses": {
      "200": {
@@ -3823,7 +3823,7 @@
    "post": {
     "summary": "Shows a set to guests without an account for `hours` 1–24 (6). `songs` are the entries of the set with their texts: `{item, title, artist, sections: [{kind, label, lines: [[[chord, text]]]}]}`. A former release of the group ends. The address is in the answer once.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -3863,7 +3863,7 @@
    "get": {
     "summary": "Whether the group `id` may show sets to guests, and what it shows right now; for those who plan its sets.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -3895,7 +3895,7 @@
    "patch": {
     "summary": "Other songs, chords or hours from now; only for whoever released the set.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -3941,7 +3941,7 @@
    "delete": {
     "summary": "Ends the release at once; for those who plan the sets of the group.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -3975,7 +3975,7 @@
    "post": {
     "summary": "Creates an invitation link (organization admins; group leaders for their group). `days` 1–90 (7), `max_uses` 1–1000 (no limit).",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4015,7 +4015,7 @@
    "get": {
     "summary": "Shows an active link again to those who manage it.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4049,7 +4049,7 @@
    "get": {
     "summary": "Whom an invitation leads to, and its state: valid, expired, revoked, used.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "parameters": [
      {
@@ -4075,7 +4075,7 @@
    "post": {
     "summary": "Joins with an invitation.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4109,7 +4109,7 @@
    "get": {
     "summary": "Legal notice, privacy policy and terms of use of whoever runs the server: address, version and, where written on the server, the texts.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "responses": {
      "200": {
@@ -4125,7 +4125,7 @@
    "get": {
     "summary": "The version of the terms of use and whether the person agreed to it.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4147,7 +4147,7 @@
    "post": {
     "summary": "Agrees to the version of the terms the person has read; 409 when it has changed.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4183,7 +4183,7 @@
    "get": {
     "summary": "People who can be put into the lineup of a set.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4207,7 +4207,7 @@
    "get": {
     "summary": "Mail addresses of the lineup, for those who plan the set.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4241,7 +4241,7 @@
    "get": {
     "summary": "Accounts with their organizations and roles, 50 a page (`search`, `page`).",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4265,7 +4265,7 @@
    "get": {
     "summary": "All organizations with their admins, numbers and space, open links for new ones, and the rules. No private libraries.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4289,7 +4289,7 @@
    "get": {
     "summary": "One organization with its groups and people and their roles; no titles or contents.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4323,7 +4323,7 @@
    "get": {
     "summary": "What was reported, the open ones first.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4347,7 +4347,7 @@
    "get": {
     "summary": "Version, disk space, backups, mail, errors, missing legal texts and the number of open reports; no names or contents.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4371,7 +4371,7 @@
    "get": {
     "summary": "Who agreed to the terms, when and how, and the wording of every version agreed to (`search`).",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4395,7 +4395,7 @@
    "post": {
     "summary": "`backup`, `trial-restore`, `diagnose`, `test-mail`, `mail-settings` (`host`, `port`, `username`, `password`, `from`; saved once a test mail went out; `enabled` false takes the mailbox away), `email-confirmation` (`mode` auto or off), `private-libraries` (`mode` off, on or organizations; `limit_mb` per person; `delete_now` with `confirm`: \"delete\" removes those no longer allowed), `guest-sets` or `copies` (`mode` as well), `legal` (`kind` imprint, privacy or terms, with the texts `de` and `en`; empty ones take them away), `report` (`id`, `decision` block, restore, delete or close, `note`), `organization-create` (`name`, `email` of an account that becomes its admin; without it the answer is a link), `organization-save` (`id`, and what changes: `name`, `limit_mb`, `copies`, `private_libraries`, `guest_sets`), `organization-role` (`id`, `user` or `email`, `role` admin, librarian, member or remove), `organization-close`, `organization-restore`, `organization-purge` (`confirm`: its name), `organization-invitation` (`id`, `revoke`) or `password-link` (`id`).",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4465,7 +4465,7 @@
    "post": {
     "summary": "Asks the operator for a new organization, if the server takes requests.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "responses": {
      "200": {
@@ -4481,7 +4481,7 @@
    "get": {
     "summary": "The person’s own request.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4503,7 +4503,7 @@
    "delete": {
     "summary": "Withdraws it.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4527,7 +4527,7 @@
    "post": {
     "summary": "Removes old requests now.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4551,7 +4551,7 @@
    "post": {
     "summary": "An admin corrects the name of a member.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4607,7 +4607,7 @@
    "get": {
     "summary": "Storage of the person’s own PDFs.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4641,7 +4641,7 @@
    "get": {
     "summary": "Used storage and limit, for those who upload.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4675,7 +4675,7 @@
    "get": {
     "summary": "Used storage by group, for admins.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4709,7 +4709,7 @@
    "get": {
     "summary": "Whether the person may have a private library, and theirs: organization, group, space, and until when it can still be read.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4731,7 +4731,7 @@
    "post": {
     "summary": "Starts the person's private library, or answers with the one that is there.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4753,7 +4753,7 @@
    "delete": {
     "summary": "Deletes the person's private library from the server for good.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4777,7 +4777,7 @@
    "post": {
     "summary": "Creates a read-only key for a group’s website (leaders, after an admin set `organizations.read_keys`). The key is in the answer once.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4816,7 +4816,7 @@
    "post": {
     "summary": "Ends a key for good.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4850,7 +4850,7 @@
    "get": {
     "summary": "`events`, `setlists` or `songs` of a group as JSON, with a key in the header `X-SSC-Key`. At most 60 requests a minute per key.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "parameters": [
      {
@@ -4876,7 +4876,7 @@
    "post": {
     "summary": "Sets up an empty server, once, with the one-time code from its log.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "requestBody": {
      "content": {
@@ -4915,7 +4915,7 @@
    "post": {
     "summary": "Empties the trash now, or one deleted group or closed organization.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "security": [
      {
@@ -4952,7 +4952,7 @@
    "get": {
     "summary": "The person’s dates as an iCalendar file; whoever knows the address can read it.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "parameters": [
      {
@@ -4978,7 +4978,7 @@
    "get": {
     "summary": "Page to confirm a mail address.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "parameters": [
      {
@@ -5002,7 +5002,7 @@
    "post": {
     "summary": "Confirms it.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "parameters": [
      {
@@ -5028,7 +5028,7 @@
    "get": {
     "summary": "Page of an invitation link.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "parameters": [
      {
@@ -5054,7 +5054,7 @@
    "get": {
     "summary": "Page with the legal notice, privacy policy or terms of use of the operator (`imprint`, `privacy`, `terms`).",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "parameters": [
      {
@@ -5080,7 +5080,7 @@
    "get": {
     "summary": "Page for the operator.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "responses": {
      "200": {
@@ -5096,7 +5096,7 @@
    "get": {
     "summary": "Page on which the operator decides about a request.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "parameters": [
      {
@@ -5120,7 +5120,7 @@
    "post": {
     "summary": "The decision.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "parameters": [
      {
@@ -5146,7 +5146,7 @@
    "get": {
     "summary": "Files of these pages.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "parameters": [
      {
@@ -5172,7 +5172,7 @@
    "get": {
     "summary": "Page to choose a new password.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "parameters": [
      {
@@ -5196,7 +5196,7 @@
    "post": {
     "summary": "Saves it.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "parameters": [
      {
@@ -5222,7 +5222,7 @@
    "get": {
     "summary": "Page for guests who sing along; the secret is after `#`.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "responses": {
      "200": {
@@ -5238,7 +5238,7 @@
    "get": {
     "summary": "Page to set up an empty server.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "responses": {
      "200": {
@@ -5254,7 +5254,7 @@
    "get": {
     "summary": "Files of this page.",
     "tags": [
-     "SongSetCentral"
+     "Songvelope"
     ],
     "parameters": [
      {

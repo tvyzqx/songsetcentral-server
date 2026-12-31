@@ -64,7 +64,7 @@ void main() {
     final user = await pb.signUp('Anna');
     await ask(user, language: 'de-DE,de;q=0.9');
     final german = await mail();
-    expect(german.subject, 'Neues Passwort für SongSetCentral');
+    expect(german.subject, 'Neues Passwort für Songvelope');
     expect(german.text, contains('Hallo Anna,'));
     expect(german.text, contains('Der Link gilt 30 Minuten.'));
     expect(german.text, isNot(contains('Hello')));
@@ -73,7 +73,7 @@ void main() {
     final other = await pb.signUp('Bert');
     await ask(other);
     final both = await mail();
-    expect(both.subject, contains('New password for SongSetCentral'));
+    expect(both.subject, contains('New password for Songvelope'));
     expect(both.text, contains('Hallo Bert,'));
     expect(both.text, contains('Hello Bert,'));
   });
@@ -127,7 +127,7 @@ void main() {
     await _sql(pb, 'UPDATE ssc_mail_queue SET next = 0');
     await run('ssc_mail_retry');
     final m = await mail();
-    expect(m.subject, 'Neues Passwort für SongSetCentral');
+    expect(m.subject, 'Neues Passwort für Songvelope');
     final link = m.links.firstWhere((l) => l.contains('/reset-password/'));
     final page = await http.get(
       pb.baseUrl.resolve(Uri.parse(link.replaceAll(RegExp(r'\)+$'), '')).path),
@@ -195,7 +195,7 @@ void main() {
       headers: {'user-agent': 'Neues Geraet', 'accept-language': 'fr'},
     )).expectStatus(200);
     final m = await mail();
-    expect(m.subject, contains('Neue Anmeldung bei SongSetCentral'));
+    expect(m.subject, contains('Neue Anmeldung bei Songvelope'));
     expect(m.text, contains('https://chor.example.org/account'));
   });
 }

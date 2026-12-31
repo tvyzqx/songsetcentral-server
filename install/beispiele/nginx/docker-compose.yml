@@ -1,4 +1,4 @@
-# SongSetCentral hinter nginx, mit eigenem Zertifikat / behind nginx, with a certificate of your own.
+# Songvelope hinter nginx, mit eigenem Zertifikat / behind nginx, with a certificate of your own.
 #
 #   echo "SSC_DOMAIN=chor.example.org" > .env
 #   mkdir certs      # darin / in it: fullchain.pem, privkey.pem (zum Beispiel von certbot oder acme.sh)
@@ -8,7 +8,7 @@
 # The domain has to point to this computer, and ports 80 and 443 have to be reachable from the internet.
 services:
   songsetcentral:
-    image: ghcr.io/tvyzqx/songsetcentral-server:${SSC_VERSION:-latest}
+    image: ghcr.io/tvyzqx/songvelope-server:${SSC_VERSION:-latest}
     restart: unless-stopped
     environment:
       SSC_URL: https://${SSC_DOMAIN:?Trage deine Domain als SSC_DOMAIN in die Datei .env ein}

@@ -16,7 +16,7 @@
   const TEXTS = {
     de: {
       title: "Dein Konto",
-      intro: "Melde dich mit deinem SongSetCentral-Konto an. Hier änderst du dein Passwort, lädst deine Daten herunter und verwaltest Gruppen, die du leitest.",
+      intro: "Melde dich mit deinem Songvelope-Konto an. Hier änderst du dein Passwort, lädst deine Daten herunter und verwaltest Gruppen, die du leitest.",
       forgot: "Passwort vergessen? In der App bei der Anmeldung findest du „Passwort vergessen“.",
       hello: (name) => `Hallo ${name}`,
       name: "Name",
@@ -29,7 +29,7 @@
       dataTitle: "Deine Daten",
       dataText: "Eine ZIP-Datei mit allem, was diese Zentrale über dich weiß: Konto, Gruppen, Antworten, Notizen und deine eigenen PDF-Dateien. Noten und Texte der Gruppe sind nur als Liste dabei.",
       download: "Daten herunterladen", collecting: (i, n) => `Datei ${i} von ${n} …`,
-      readme: "Deine Daten von SongSetCentral\n\ndaten.json   alles, was die Zentrale über dich gespeichert hat, als Text\ndateien/     deine eigenen PDF-Dateien\n\naccount: dein Konto. organizations, groups: wo du Mitglied bist, mit Rolle.\nrecords: was nur dir gehört (Notizen, Antworten, Einstellungen).\ncontributions: was du für die Gruppen angelegt oder zuletzt geändert hast, nur mit Titel.\n",
+      readme: "Deine Daten von Songvelope\n\ndaten.json   alles, was die Zentrale über dich gespeichert hat, als Text\ndateien/     deine eigenen PDF-Dateien\n\naccount: dein Konto. organizations, groups: wo du Mitglied bist, mit Rolle.\nrecords: was nur dir gehört (Notizen, Antworten, Einstellungen).\ncontributions: was du für die Gruppen angelegt oder zuletzt geändert hast, nur mit Titel.\n",
       orgTitle: (name) => `Verwaltung: ${name}`,
       groupTitle: (name) => `Gruppe: ${name}`,
       invites: "Einladungen", noInvites: "Es gibt noch keine Einladung.",
@@ -81,7 +81,7 @@
     },
     en: {
       title: "Your account",
-      intro: "Sign in with your SongSetCentral account. Here you change your password, download your data and manage groups you lead.",
+      intro: "Sign in with your Songvelope account. Here you change your password, download your data and manage groups you lead.",
       forgot: "Forgot your password? The app offers “Forgot password” where you sign in.",
       hello: (name) => `Hello ${name}`,
       name: "Name",
@@ -94,7 +94,7 @@
       dataTitle: "Your data",
       dataText: "A ZIP file with everything this server knows about you: account, groups, replies, notes and your own PDF files. Scores and texts of the group are only listed.",
       download: "Download data", collecting: (i, n) => `File ${i} of ${n} …`,
-      readme: "Your data from SongSetCentral\n\ndata.json    everything the server has stored about you, as text\nfiles/       your own PDF files\n\naccount: your account. organizations, groups: where you are a member, with your role.\nrecords: what belongs to you alone (notes, replies, settings).\ncontributions: what you created or last changed for your groups, by title only.\n",
+      readme: "Your data from Songvelope\n\ndata.json    everything the server has stored about you, as text\nfiles/       your own PDF files\n\naccount: your account. organizations, groups: where you are a member, with your role.\nrecords: what belongs to you alone (notes, replies, settings).\ncontributions: what you created or last changed for your groups, by title only.\n",
       orgTitle: (name) => `Administration: ${name}`,
       groupTitle: (name) => `Group: ${name}`,
       invites: "Invitations", noInvites: "There is no invitation yet.",
@@ -225,7 +225,7 @@
         }
         progress.textContent = "";
         const url = URL.createObjectURL(zip(files));
-        const a = h("a", { href: url, download: `songsetcentral-${new Date().toISOString().slice(0, 10)}.zip` });
+        const a = h("a", { href: url, download: `songvelope-${new Date().toISOString().slice(0, 10)}.zip` });
         document.body.append(a);
         a.click();
         a.remove();

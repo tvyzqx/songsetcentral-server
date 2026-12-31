@@ -1,4 +1,4 @@
-# SongSetCentral-Zentrale mit eigener Domain; das https-Zertifikat kommt automatisch von Let's Encrypt.
+# Songvelope-Zentrale mit eigener Domain; das https-Zertifikat kommt automatisch von Let's Encrypt.
 #
 #   echo "SSC_DOMAIN=chor.example.org" > .env
 #   docker compose -f docker-compose.https.yml up -d
@@ -6,7 +6,7 @@
 # Die Domain muss auf diesen Computer zeigen, und die Ports 80 und 443 müssen aus dem Internet erreichbar sein.
 services:
   songsetcentral:
-    image: ghcr.io/tvyzqx/songsetcentral-server:${SSC_VERSION:-latest}
+    image: ghcr.io/tvyzqx/songvelope-server:${SSC_VERSION:-latest}
     restart: unless-stopped
     command:
       - serve

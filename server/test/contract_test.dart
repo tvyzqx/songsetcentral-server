@@ -123,4 +123,46 @@ void main() {
       isEmpty,
     );
   });
+
+  test('Z14 the software is called Songvelope', () {
+    // The folder of the data on Mac and Windows, and the former name in the
+    // settings that an update replaces.
+    final kept = RegExp(
+      r'(Application Support/|LOCALAPPDATA%\\|LOCALAPPDATA ")SongSetCentral-Zentrale|'
+      r'\["Acme", "SongSetCentral"\]|\["Support", "SongSetCentral"\]',
+    );
+    for (final f in _files([
+      'server/pb_hooks', 'install', 'docs/anleitung', 'README.md', 'LICENSE', //
+      'tool/server-dist',
+    ])) {
+      final named = '${f.path}\n${_text(f).replaceAll(kept, '')}';
+      expect(
+        named,
+        isNot(matches(RegExp('SongSet(?![a-z])|SONGSET'))),
+        reason: f.path,
+      );
+    }
+  });
+
+  test('Z14 installations from before the new name still update', () {
+    // Their installer looks for this package, their compose file for this image.
+    expect(
+      _text(File('$_root/tool/server-dist/build-bundle.sh')),
+      contains(r'name="songsetcentral-server-$version"'),
+    );
+    expect(
+      _text(File('$_root/.github/workflows/image.yml')),
+      allOf(
+        contains('old=ghcr.io/tvyzqx/songsetcentral-server'),
+        contains(r'$old:$version $old:latest'),
+      ),
+    );
+    for (final f in ['Songvelope starten.command', 'zentrale.ps1']) {
+      expect(
+        _text(File('$_root/install/desktop/$f')),
+        contains('SongSetCentral-Zentrale'),
+        reason: '$f: the data is there',
+      );
+    }
+  });
 }

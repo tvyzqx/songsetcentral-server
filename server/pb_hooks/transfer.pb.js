@@ -5,7 +5,7 @@
 //   pocketbase org-export <name or id> [file.tar] [without-private]
 $app.rootCmd.addCommand(new Command({
   use: "org-export <name or id> [file.tar] [without-private]",
-  short: "Saves one organization with everything in it into a file (SongSetCentral)",
+  short: "Saves one organization with everything in it into a file (Songvelope)",
   silenceUsage: true,
   runE: (cmd, args) => {
     const words = (args || []).filter((a) => a !== "without-private");
@@ -21,7 +21,7 @@ $app.rootCmd.addCommand(new Command({
 //   pocketbase org-import <file.tar> [link-accounts]
 $app.rootCmd.addCommand(new Command({
   use: "org-import <file.tar> [link-accounts]",
-  short: "Takes over an organization from another server (SongSetCentral)",
+  short: "Takes over an organization from another server (Songvelope)",
   silenceUsage: true,
   runE: (cmd, args) => {
     if (!(args || [])[0]) throw new Error("Usage: org-import <file.tar> [link-accounts]");

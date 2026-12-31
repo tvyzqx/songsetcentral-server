@@ -232,7 +232,7 @@ const SSC = (() => {
     const button = document.getElementById("language");
     render = () => {
       document.documentElement.lang = lang;
-      document.title = `${t().title} – SongSetCentral`;
+      document.title = `${t().title} – Songvelope`;
       button.textContent = t().other;
       button.lang = lang === "de" ? "en" : "de";
       legal();

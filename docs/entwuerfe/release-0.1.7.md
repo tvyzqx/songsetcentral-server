@@ -13,7 +13,7 @@ Jeder Song hat in jeder Setliste seine eigene Fassung.
 
 **Aktualisieren:** neue Version holen und starten; die Zentrale sichert ihre Daten vorher selbst. Ältere Apps arbeiten weiter; sie zeigen Setlisten-Fassungen wie andere Fassungen der Gruppe.
 
-- **Einrichten:** [Anleitung](https://github.com/tvyzqx/songsetcentral-server/blob/main/docs/anleitung/installation.de.md) · [Guide in English](https://github.com/tvyzqx/songsetcentral-server/blob/main/docs/anleitung/installation.en.md)
+- **Einrichten:** [Anleitung](https://github.com/tvyzqx/songvelope-server/blob/main/docs/anleitung/installation.de.md) · [Guide in English](https://github.com/tvyzqx/songvelope-server/blob/main/docs/anleitung/installation.en.md)
 
 **Noch nicht geprüft:** echte iPhones und iPads mit dieser Version, Start auf echten Mac- und Windows-Rechnern, das ARM-Paket und ein NAS auf echten Geräten.
 

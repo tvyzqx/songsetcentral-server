@@ -1,4 +1,4 @@
-# SongSetCentral auf einem NAS (Synology, QNAP, UGREEN, TrueNAS und andere mit Docker oder Container Manager).
+# Songvelope auf einem NAS (Synology, QNAP, UGREEN, TrueNAS und andere mit Docker oder Container Manager).
 # On a NAS (Synology, QNAP, UGREEN, TrueNAS and others with Docker or Container Manager).
 #
 # 1. Ordner für die Kopien der Sicherungen anlegen und unten bei „copies“ eintragen, am besten auf einer
@@ -12,7 +12,7 @@
 # 2. Paste this file as a new project and start it. The address and the one-time code are in the log.
 services:
   songsetcentral:
-    image: ghcr.io/tvyzqx/songsetcentral-server:${SSC_VERSION:-latest}
+    image: ghcr.io/tvyzqx/songvelope-server:${SSC_VERSION:-latest}
     restart: unless-stopped
     ports:
       - "${SSC_LISTEN:-0.0.0.0}:${SSC_PORT:-8090}:8090"

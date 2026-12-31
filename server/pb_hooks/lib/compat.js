@@ -60,7 +60,7 @@ function minClientVersion() {
   return MIN_CLIENT_VERSION;
 }
 
-/// The SongSetCentral version this server was deployed from, stamped by
+/// The Songvelope version this server was deployed from, stamped by
 /// tool/server/deploy.sh into pb_hooks/ssc-version.txt: x.y.z for a
 /// release (make server-release), x.y.z-dev+<commit> otherwise; null when
 /// not deployed that way (local backend, tests).
@@ -83,7 +83,7 @@ function latestClientVersion() {
   return v.replace(/^v/, "");
 }
 
-/// Whether the request path is checked: the collections API and SongSetCentral's
+/// Whether the request path is checked: the collections API and Songvelope's
 /// own routes, except the config route the app reads before signing in and
 /// the superusers' collection (the admin UI signs in there). Health,
 /// realtime and file downloads stay open: they change nothing, and a sync
@@ -108,7 +108,7 @@ function requireClientVersion(e) {
   if (compare(client, min) >= 0) return e.next();
   return e.json(426, {
     status: 426,
-    message: "Please update SongSetCentral.",
+    message: "Please update Songvelope.",
     data: { minClientVersion: min, clientVersion: client },
   });
 }

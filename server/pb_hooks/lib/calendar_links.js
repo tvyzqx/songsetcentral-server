@@ -72,7 +72,7 @@ function feed(e) {
   const header = e.response.header();
   header.set("Cache-Control", "private, no-store");
   header.set("X-Robots-Tag", "noindex");
-  header.set("Content-Disposition", 'inline; filename="songsetcentral.ics"');
+  header.set("Content-Disposition", 'inline; filename="songvelope.ics"');
   return e.blob(200, "text/calendar; charset=utf-8", calendar(e.app, link));
 }
 
@@ -81,8 +81,8 @@ function calendar(app, link) {
   const labels = LABELS[link.getString("lang")] || LABELS.en;
   const cutoff = new DateTime().addDate(0, 0, -PAST_DAYS).string();
   const lines = [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SongSetCentral//Calendar//EN",
-    "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:SongSetCentral",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Songvelope//Calendar//EN",
+    "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Songvelope",
     "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H",
   ];
   const bands = app.findRecordsByFilter(

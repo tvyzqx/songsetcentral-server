@@ -1,6 +1,6 @@
 /// <reference path="../../pb_data/types.d.ts" />
 
-// Versions of a song in a group (SongSetCentral, docs/KONZEPT.md section
+// Versions of a song in a group (Songvelope, docs/KONZEPT.md section
 // 4a). The collection rules let members of the group in; who may do what
 // with a version depends on its edit policy and is decided here, with a
 // reason the app can show. PocketBase runs every hook handler in its own

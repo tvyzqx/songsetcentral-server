@@ -1,7 +1,7 @@
 # Datenschutzerklärung: Änderungen für 0.1.6 (veröffentlicht)
 
 **Freigegeben und veröffentlicht am 2026-12-26.** Baut auf [`datenschutz-0.1.5.md`](datenschutz-0.1.5.md) auf; alles andere
-bleibt, wie es ist. Quelle der veröffentlichten Fassung: Homepage-Repo, `src/pages/[lang]/songsetcentral/privacy.astro`.
+bleibt, wie es ist. Quelle der veröffentlichten Fassung: Homepage-Repo, `src/pages/[lang]/songvelope/privacy.astro`.
 
 Anlass: Kontoseite im Browser, Protokoll für Admins, Mail bei neuer Anmeldung, Schlüssel für Webseiten.
 Entscheidungen vom 2026-12-26: keine weitere Kopie der Sicherungen, Protokoll 90 Tage, Anmelde-Mail bleibt, Schlüssel für Webseiten anfangs aus.

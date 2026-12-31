@@ -48,7 +48,7 @@ function ensureInviteKey() {
     write(INVITE_KEY_FILE, $security.randomString(43));
   } catch (err) {
     throw new Error(
-      `SongSetCentral cannot start: it cannot save its key in ${dir()} (${err}). ` +
+      `Songvelope cannot start: it cannot save its key in ${dir()} (${err}). ` +
         "Make the directory writable for the server, name another one with SSC_KEY_DIR, or set SSC_INVITE_KEY.",
     );
   }

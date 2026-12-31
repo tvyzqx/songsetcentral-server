@@ -1,4 +1,4 @@
-# Docker image of the SongSetCentral server (ADR-0063 §2b), built from the server
+# Docker image of the Songvelope server (ADR-0063 §2b), built from the server
 # bundle by tool/server-dist/build-image.sh (make server-image). The build
 # context holds the unpacked bundle of each architecture in songsetcentral-<arch>/
 # and an empty pb_data/; a multi-platform build picks the bundle by
@@ -11,9 +11,9 @@ FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c86
 
 ARG TARGETARCH
 ARG VERSION=unknown
-LABEL org.opencontainers.image.title="SongSetCentral server" \
-      org.opencontainers.image.description="PocketBase backend and web client of SongSetCentral" \
-      org.opencontainers.image.source="https://github.com/tvyzqx/songsetcentral-server" \
+LABEL org.opencontainers.image.title="Songvelope server" \
+      org.opencontainers.image.description="PocketBase backend and web client of Songvelope" \
+      org.opencontainers.image.source="https://github.com/tvyzqx/songvelope-server" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.version="${VERSION}"
 

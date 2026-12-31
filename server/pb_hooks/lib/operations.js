@@ -136,7 +136,7 @@ function encryptStoredSettings(app) {
 /// loads the settings for every one of them).
 function checkSettingsKey(encryptionEnv, serving) {
   const problem = settingsKeyProblem(encryptionEnv, serving);
-  if (problem) throw new Error(`SongSetCentral cannot start: ${problem}`);
+  if (problem) throw new Error(`Songvelope cannot start: ${problem}`);
 }
 
 /// Whether [text] is a schedule of five parts: minute, hour, day, month,
@@ -227,9 +227,11 @@ function applyApplicationSettings(app) {
     settings.meta.appURL = url;
     changed = true;
   }
-  if (settings.meta.appName === "Acme") {
-    settings.meta.appName = "SongSetCentral";
-    settings.meta.senderName = "SongSetCentral";
+  // PocketBase's default, or the name this software had before 0.1.17. A name
+  // the operator chose stays.
+  if (["Acme", "SongSetCentral"].includes(settings.meta.appName)) {
+    settings.meta.appName = "Songvelope";
+    if (["Support", "SongSetCentral"].includes(settings.meta.senderName)) settings.meta.senderName = "Songvelope";
     changed = true;
   }
   if (changed) app.save(settings);

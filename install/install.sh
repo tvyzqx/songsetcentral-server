@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Installs or updates the SongSetCentral server on Linux with systemd; see
+# Installs or updates the Songvelope server on Linux with systemd; see
 # usage() below, or: bash install.sh --help
 # Speaks German or English, by the language of the system (SSC_LANG=de|en).
 set -euo pipefail
 
-REPO="tvyzqx/songsetcentral-server"
+REPO="tvyzqx/songvelope-server"
 mode="lan" domain="" bundle="" version="" update=0
 case "${SSC_LANG:-${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}}" in de*) german=1 ;; *) german=0 ;; esac
 # t GERMAN ENGLISH
@@ -14,7 +14,7 @@ fail() { echo "$(t FEHLER ERROR): $(t "$1" "$2")" >&2; exit 1; }
 usage() {
   if [ "$german" = 1 ]; then
     cat <<'T'
-Installiert oder aktualisiert die SongSetCentral-Zentrale auf Linux mit systemd.
+Installiert oder aktualisiert die Songvelope-Zentrale auf Linux mit systemd.
 
   sudo bash install.sh                            eigenes Netz: http://<Adresse>:8090
   sudo bash install.sh --domain chor.example.org  eigene Domain, https automatisch (Ports 80 und 443)
@@ -30,7 +30,7 @@ Dienst songsetcentral und den Befehl songsetcentral.
 T
   else
     cat <<'T'
-Installs or updates the SongSetCentral server on Linux with systemd.
+Installs or updates the Songvelope server on Linux with systemd.
 
   sudo bash install.sh                             own network: http://<address>:8090
   sudo bash install.sh --domain choir.example.org  own domain, https by itself (ports 80 and 443)
@@ -125,7 +125,7 @@ if [ "$installed" = 0 ]; then
   esac
   install -m 640 -o root -g songsetcentral /dev/null "$ENV"
   cat >"$ENV" <<T
-# $(t "Einstellungen der SongSetCentral-Zentrale. Nach Änderungen: systemctl restart songsetcentral" "Settings of the SongSetCentral server. After changes: systemctl restart songsetcentral")
+# $(t "Einstellungen der Songvelope-Zentrale. Nach Änderungen: systemctl restart songsetcentral" "Settings of the Songvelope server. After changes: systemctl restart songsetcentral")
 SSC_SERVE="$serve"
 SSC_URL="$url"
 SSC_TRUSTED_PROXY_HEADER="$proxy"
@@ -188,6 +188,6 @@ for old in /opt/songsetcentral/songsetcentral-server-*; do
 done
 
 echo
-t "SongSetCentral-Zentrale $version läuft." "The SongSetCentral server $version is running."
+t "Songvelope-Zentrale $version läuft." "The Songvelope server $version is running."
 songsetcentral setup
 t "Weitere Befehle: songsetcentral help" "More commands: songsetcentral help"

@@ -38,7 +38,7 @@ cronAdd("ssc_dedupe", "37 2 * * *", () => {
 //   pocketbase dedupe                 the same now
 $app.rootCmd.addCommand(new Command({
   use: "dedupe",
-  short: "Stores equal files only once (SongSetCentral)",
+  short: "Stores equal files only once (Songvelope)",
   silenceUsage: true,
   runE: () => {
     const r = require(`${__hooks}/lib/dedupe.js`).run($app);

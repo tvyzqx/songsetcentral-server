@@ -31,7 +31,7 @@ routerAdd("GET", "/api/ssc/config", (e) => {
   const contact = reg.operatorContact();
   const legal = require(`${__hooks}/lib/legal.js`);
   return e.json(200, {
-    // Lets the app tell a SongSetCentral server from any other address.
+    // Lets the app tell a Songvelope server from any other address.
     product: "songsetcentral",
     // An empty server has to be set up first (lib/setup.js).
     ...(require(`${__hooks}/lib/setup.js`).pending(e.app) ? { setup: true } : {}),
@@ -111,7 +111,7 @@ onRecordCreateRequest((e) => {
 //   pocketbase founder-invite "Music school" --dir=… --hooksDir=… --migrationsDir=…
 $app.rootCmd.addCommand(new Command({
   use: "founder-invite [organization name]",
-  short: "Creates a one-time invitation that founds an organization (SongSetCentral)",
+  short: "Creates a one-time invitation that founds an organization (Songvelope)",
   run: (cmd, args) => {
     const name = (args || []).join(" ").trim();
     if (!name) throw new Error("Usage: founder-invite <organization name>");

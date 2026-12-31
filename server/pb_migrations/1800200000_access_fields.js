@@ -1,6 +1,6 @@
 /// <reference path="../pb_data/types.d.ts" />
 
-// SongSetCentral: access rules without joins over the memberships.
+// Songvelope: access rules without joins over the memberships.
 //
 // Every rule asked "is there a membership of the requesting user with …"
 // through `@collection.memberships` and `@collection.org_memberships`.

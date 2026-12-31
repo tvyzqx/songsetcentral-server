@@ -1,6 +1,6 @@
 /// <reference path="../pb_data/types.d.ts" />
 
-// SongSetCentral: songs are shared per group, and groups have their own
+// Songvelope: songs are shared per group, and groups have their own
 // versions of a song (docs/KONZEPT.md, sections 4 and 4a).
 //
 // - `song_shares`: a song is shared with one group (`band`) or with all

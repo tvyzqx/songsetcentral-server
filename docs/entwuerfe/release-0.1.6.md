@@ -27,7 +27,7 @@ Kapo und Tonart direkt im Song, schneller durch die Songliste, und mehr Werkzeug
 
 **Aktualisieren:** neue Version holen und starten; die Zentrale sichert ihre Daten vorher selbst. Ältere Apps arbeiten weiter.
 
-- **Einrichten:** [Anleitung](https://github.com/tvyzqx/songsetcentral-server/blob/main/docs/anleitung/installation.de.md) · [Guide in English](https://github.com/tvyzqx/songsetcentral-server/blob/main/docs/anleitung/installation.en.md)
+- **Einrichten:** [Anleitung](https://github.com/tvyzqx/songvelope-server/blob/main/docs/anleitung/installation.de.md) · [Guide in English](https://github.com/tvyzqx/songvelope-server/blob/main/docs/anleitung/installation.en.md)
 
 **Noch nicht geprüft:** Start auf echten Mac- und Windows-Rechnern, das ARM-Paket und ein NAS auf echten Geräten.
 

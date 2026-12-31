@@ -156,7 +156,7 @@ function notifyOperator(app, request, token) {
   const approveUrl = decisionUrl(app, token, "approve");
   const declineUrl = decisionUrl(app, token, "decline");
   const text = [
-    `Somebody asks for a new organization on your SongSetCentral server (${invites().baseUrl(app)}).`,
+    `Somebody asks for a new organization on your Songvelope server (${invites().baseUrl(app)}).`,
     [
       `Organization: ${request.getString("name")}`,
       `Requested by: ${who.name} <${who.email}>` +
@@ -173,7 +173,7 @@ function notifyOperator(app, request, token) {
   send(
     app,
     registration().operatorContact(),
-    `SongSetCentral: request for the organization “${request.getString("name")}”`,
+    `Songvelope: request for the organization “${request.getString("name")}”`,
     text,
     [approveUrl, declineUrl],
   );
@@ -335,7 +335,7 @@ function notifyOperatorOfDecision(app, request, outcome) {
   const name = request.getString("name");
   const reason = request.getString("reason");
   const text = [
-    `The request for the organization “${name}” on your SongSetCentral server ` +
+    `The request for the organization “${name}” on your Songvelope server ` +
       `(${invites().baseUrl(app)}) was ${outcome}.`,
     `Requested by: ${who.name} <${who.email}>`,
     reason ? `Reason:\n${reason}` : "",
@@ -343,7 +343,7 @@ function notifyOperatorOfDecision(app, request, outcome) {
       "about the request. Check the organizations of the server in the admin UI.",
   ].filter((part) => part).join("\n\n");
   try {
-    send(app, registration().operatorContact(), `SongSetCentral: request for “${name}” ${outcome}`, text);
+    send(app, registration().operatorContact(), `Songvelope: request for “${name}” ${outcome}`, text);
   } catch (err) {
     app.logger().error("Organization request: mail to the operator failed", "error", String(err));
   }

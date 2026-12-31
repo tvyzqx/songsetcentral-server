@@ -10,7 +10,7 @@ const LEGAL = (() => {
     de: {
       legal: "Rechtliches",
       legalText: "Wer eine Zentrale betreibt, ist für sie verantwortlich. Hinterlege hier deine eigenen Angaben. Die App lädt sie von deiner Zentrale und kennzeichnet sie als Angaben des Betreibers, nicht der App. Sie stehen auch im Browser unter jeder Seite der Zentrale.",
-      legalNotes: "Hinweise für Betreiber lesen", legalNotesUrl: "https://github.com/tvyzqx/songsetcentral-server/blob/main/docs/anleitung/rechtliches.de.md",
+      legalNotes: "Hinweise für Betreiber lesen", legalNotesUrl: "https://github.com/tvyzqx/songvelope-server/blob/main/docs/anleitung/rechtliches.de.md",
       legalTemplate: "Die Vorlagen sind keine Rechtsberatung und von keiner Fachperson geprüft. Sie sind für private, kostenlose Zentralen in Deutschland geschrieben, mit eigenen Liedern, gemeinfreien Werken und freien Lizenzen. Versprich nur, was du einhältst.",
       kinds2: { imprint: "Impressum", privacy: "Datenschutz", terms: "Nutzungsbedingungen" },
       kindHints: {
@@ -48,7 +48,7 @@ const LEGAL = (() => {
     en: {
       legal: "Legal",
       legalText: "Whoever runs a server is responsible for it. Enter your own information here. The app loads it from your server and marks it as coming from the operator, not from the app. It is also linked below every page of the server in the browser.",
-      legalNotes: "Read the notes for operators", legalNotesUrl: "https://github.com/tvyzqx/songsetcentral-server/blob/main/docs/anleitung/rechtliches.en.md",
+      legalNotes: "Read the notes for operators", legalNotesUrl: "https://github.com/tvyzqx/songvelope-server/blob/main/docs/anleitung/rechtliches.en.md",
       legalTemplate: "The templates are not legal advice and have not been reviewed by a lawyer. They are written for private, free servers in Germany with your own songs, works in the public domain and free licences. Elsewhere your own law applies. Only promise what you will do.",
       kinds2: { imprint: "Legal notice", privacy: "Privacy policy", terms: "Terms of use" },
       kindHints: {

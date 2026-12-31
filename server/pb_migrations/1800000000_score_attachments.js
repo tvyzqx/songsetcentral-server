@@ -1,6 +1,6 @@
 /// <reference path="../pb_data/types.d.ts" />
 
-// SongSetCentral: MusicXML scores (.musicxml, .xml, .mxl) as song
+// Songvelope: MusicXML scores (.musicxml, .xml, .mxl) as song
 // attachments, 10 MB per file, and which attachment is the song's score.
 //
 // PocketBase detects the type from the content: MusicXML is text/xml, the

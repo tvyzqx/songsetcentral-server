@@ -115,14 +115,14 @@ function notify(app) {
   const meta = app.settings().meta;
   const page = `${lib("invites").baseUrl(app)}/operator#reports`;
   const text =
-    `Auf deiner SongSetCentral-Zentrale wurde ein Inhalt gemeldet. Sieh ihn dir bald an: ${page}\n\n` +
-    `Content was reported on your SongSetCentral server. Please look at it soon: ${page}`;
+    `Auf deiner Songvelope-Zentrale wurde ein Inhalt gemeldet. Sieh ihn dir bald an: ${page}\n\n` +
+    `Content was reported on your Songvelope server. Please look at it soon: ${page}`;
   try {
     for (const address of recipients(app)) {
       app.newMailClient().send(new MailerMessage({
         from: { address: meta.senderAddress, name: meta.senderName },
         to: [{ address }],
-        subject: "Neue Meldung · New report – SongSetCentral",
+        subject: "Neue Meldung · New report – Songvelope",
         text,
         html: text.split("\n\n").map((p) => `<p>${lib("invites").escapeHtml(p)}</p>`).join(""),
       }));

@@ -42,7 +42,7 @@ function page(e, status, lang, title, body) {
     status,
     require(`${__hooks}/lib/page.js`).frame(
       lang,
-      `${escapeHtml(title)} – SongSetCentral`,
+      `${escapeHtml(title)} – Songvelope`,
       `<h1>${escapeHtml(title)}</h1>${body}${require(`${__hooks}/lib/legal.js`).footer(lang)}`,
     ),
   );

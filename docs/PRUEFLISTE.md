@@ -15,7 +15,7 @@ Dazu kamen neun Wünsche. Sie sind gebaut und in TestFlight-Build 9. Am iPhone b
 
 | Nr. | Neu | Bitte ansehen | Ergebnis |
 |---|---|---|---|
-| G1 | Neues Symbol, darunter „SongSet“; auf Home „SongSet Central“ | Homescreen hell, dunkel und getönt, Startbild | |
+| G1 | Neues Symbol, darunter und auf Home „Songvelope“ | Homescreen hell, dunkel und getönt, Startbild | |
 | G2 | Tonart und Kapo als Zeichen mit Wert (♯♭ und Kapodaster) | Ist auf einen Blick klar, was gemeint ist? | |
 | G3 | Kein Fenster „Als Nächstes“ mehr; Ansagen stehen als Zeile über dem Song | Setliste mit Ansage abspielen | |
 | G4 | Rollen, während der Text läuft | Läuft er nach dem Loslassen von dort weiter? | |
@@ -154,7 +154,7 @@ Teil K gilt als geprüft: Thomas am 2026-12-29: „Partymodus klappt sehr gut.�
 | L1 | App neu starten, unter Songs einen Song lange drücken → „Zu einer Setliste hinzufügen“ | Auswahl erscheint sofort, auch „Neue Setliste“ | 2026-12-29: klappt |
 | L2 | Song mit Akkorden ohne Text öffnen (Intro, Zwischenspiel) | Klar zu sehen, was zusammengehört und was getrennt ist | 2026-12-29: klappt |
 | L3 | iPad: Bühne quer und hoch, kurzer und langer Song; Menü → „Spalten für den Text“ | Ganzer Text ohne Scrollen, Schrift groß genug; langer Song blättert um ganze Seiten | 2026-12-29: klappt |
-| L4 | In „Dateien“ und in Mail eine MusicXML-, ChordPro- und PDF-Datei: Teilen oder „Öffnen mit“ → SongSet, einmal bei geschlossener App | Der Song wird importiert und öffnet sich; dieselbe Datei nochmals fragt nach | 2026-12-29: klappt |
+| L4 | In „Dateien“ und in Mail eine MusicXML-, ChordPro- und PDF-Datei: Teilen oder „Öffnen mit“ → Songvelope, einmal bei geschlossener App | Der Song wird importiert und öffnet sich; dieselbe Datei nochmals fragt nach | 2026-12-29: klappt |
 | L5 | Üben → Übungen: eine Übung antippen, Beispiel anhören, „Übung starten“ | Passt ganz auf den Bildschirm; der Punkt folgt der Stimme; tiefe Noten im Bassschlüssel | 2026-12-29: klappt sehr gut, nur das Beispiel blieb weiß; behoben in 0.1.15, siehe M1 |
 | L6 | Beispiel und ein Lied abspielen, über Lautsprecher und Kopfhörer | Klingt nach Instrumenten. **Knackt es noch?** Wenn ja: immer oder nur bei bestimmten Tönen, auch mit Kopfhörern? | 2026-12-29: Ausgabe besser, kein Knacken gehört. Chorklang ist zum Nachsingen ungeeignet, siehe [Wünsche](WUENSCHE-0.1.15.md) |
 | L7 | Intonations-Trainer: Note auf der Klaviatur und durch Ziehen auf dem Notenblatt wählen, „Ton anhören“ | Schnell gewählt, Blatt stimmt | 2026-12-29: klappt |
@@ -226,7 +226,7 @@ Anna leitet die Gruppe, Bert ist Mitglied.
 
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|
-| C1 | Anna zeigt die Einladung am Computer, Bert scannt den QR-Code mit der Kamera-App; danach noch einmal in der App über Gruppen → **+** | „In SongSetCentral öffnen“ startet die App, Konto anlegen, Gruppe erscheint | |
+| C1 | Anna zeigt die Einladung am Computer, Bert scannt den QR-Code mit der Kamera-App; danach noch einmal in der App über Gruppen → **+** | „In Songvelope öffnen“ startet die App, Konto anlegen, Gruppe erscheint | |
 | C2 | Anna legt einen Termin an und trägt die Besetzung ein („Alle eintragen“); Bert sagt im Flugmodus zu, Flugmodus aus | Antwort kommt nach; Besetzung ist auf einen Blick verständlich | |
 | C3 | Anna schreibt eine Ansage, Bert tippt auf „Gelesen“ | Bert sieht sie auf Home; Anna sieht nach Sekunden, wer gelesen hat | |
 | C4 | Bert nimmt mit „Sprachmemos“ etwas auf, legt es bei einem Gruppensong unter „Dateien“ ab und teilt es. Anna hört es, dann im Flugmodus noch einmal | Fortschritt ist zu sehen; Ton stimmt; spielt auch ohne Netz | |

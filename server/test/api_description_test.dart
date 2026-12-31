@@ -389,7 +389,7 @@ Map<String, Object> _openApi(List<Map<String, dynamic>> collections) {
     final (who, text, fields) = e.value;
     paths.putIfAbsent(path, () => {})[method.toLowerCase()] = {
       'summary': text,
-      'tags': ['SongSetCentral'],
+      'tags': ['Songvelope'],
       if (who == Who.user) 'security': user,
       if (who == Who.operator)
         'security': [
@@ -470,7 +470,7 @@ Map<String, Object> _openApi(List<Map<String, dynamic>> collections) {
   return {
     'openapi': '3.1.0',
     'info': {
-      'title': 'SongSetCentral server',
+      'title': 'Songvelope server',
       // The server's own version is in /api/ssc/config.
       'version': '1',
       'license': {'name': 'MIT', 'identifier': 'MIT'},

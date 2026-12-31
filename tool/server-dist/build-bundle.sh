@@ -8,7 +8,7 @@
 #       pb_migrations/    server/pb_migrations
 #       pb_public/        the web app
 #       install/          Linux: install.sh with the service and the command
-#       SongSetCentral starten.*   macOS and Windows: start by double-click
+#       Songvelope starten.*   macOS and Windows: start by double-click
 #       VERSION, LICENSES/ (with sbom.cdx.json, the list of all parts)
 #
 # and (re)writes SHA256SUMS for all bundles in the output directory.
@@ -89,9 +89,9 @@ fi
 find "$dir/pb_public" -type f \( -name '*.js' -o -name '*.wasm' -o -name '*.ttf' \) \
   -size +20k -exec gzip -9 -k -n -f {} +
 echo "$version" >"$dir/VERSION"
-cp "$SRC/LICENSE" "$dir/LICENSES/SongSetCentral-server.txt"
+cp "$SRC/LICENSE" "$dir/LICENSES/Songvelope-server.txt"
 # The web app has a license of its own (MIT with the Commons Clause).
-cp "$SRC/tool/server-dist/LICENSE-app.txt" "$dir/LICENSES/SongSetCentral-app.txt"
+cp "$SRC/tool/server-dist/LICENSE-app.txt" "$dir/LICENSES/Songvelope-app.txt"
 cp "$SRC/THIRD_PARTY_NOTICES.md" "$dir/LICENSES/"
 cp "$(dirname "$pb")/LICENSE.md" "$dir/LICENSES/PocketBase.md"
 # Everything the bundle consists of, for security scanners (CycloneDX).

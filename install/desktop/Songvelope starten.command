@@ -1,16 +1,16 @@
 #!/bin/bash
-# Startet die SongSetCentral-Zentrale auf dem Mac: Doppelklick genügt.
-# Starts the SongSetCentral server on the Mac: double-click it (or "Start SongSetCentral").
+# Startet die Songvelope-Zentrale auf dem Mac: Doppelklick genügt.
+# Starts the Songvelope server on the Mac: double-click it (or "Start Songvelope").
 #
 # Beim ersten Mal fragt macOS nach: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“.
 # Die Zentrale läuft, solange dieses Fenster offen ist.
 #
 # Sicherung zurückspielen, während sie nicht läuft (im Terminal):
-#   "./SongSetCentral starten.command" restore <Name>
+#   "./Songvelope starten.command" restore <Name>
 #
 # The first time macOS asks: System Settings → Privacy & Security → "Open Anyway".
 # The server runs as long as this window is open. Restoring a backup while it does not run
-# (in the Terminal): "./Start SongSetCentral.command" restore <name>
+# (in the Terminal): "./Start Songvelope.command" restore <name>
 set -u
 # German or English, by the language of the system (SSC_LANG=de|en).
 language="${SSC_LANG:-$(defaults read -g AppleLanguages 2>/dev/null | sed -n 's/^[ "]*\([a-z][a-z]\).*/\1/p' | head -n 1)}"
@@ -42,7 +42,7 @@ address="http://${ip:-127.0.0.1}:$PORT"
   done
 ) >/dev/null 2>&1 &
 
-t "SongSetCentral-Zentrale $(cat "$HERE/VERSION"): $address" "SongSetCentral server $(cat "$HERE/VERSION"): $address"
+t "Songvelope-Zentrale $(cat "$HERE/VERSION"): $address" "Songvelope server $(cat "$HERE/VERSION"): $address"
 t "Daten und Sicherungen: $DATA" "Data and backups: $DATA"
 t "Beenden: dieses Fenster schließen oder Ctrl+C." "To stop it: close this window or press Ctrl+C."
 command -v caffeinate >/dev/null && caffeinate -i -w $$ &

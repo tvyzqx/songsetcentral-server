@@ -99,7 +99,7 @@ void main() {
     );
     // setDING's notice has to stay (MIT).
     for (final name in [
-      'SongSetCentral-server.txt',
+      'Songvelope-server.txt',
       'THIRD_PARTY_NOTICES.md',
     ]) {
       expect(
@@ -109,7 +109,7 @@ void main() {
     }
     // The web app must not be sold: its license comes with it.
     expect(
-      File('$bundle/LICENSES/SongSetCentral-app.txt').readAsStringSync(),
+      File('$bundle/LICENSES/Songvelope-app.txt').readAsStringSync(),
       contains('Commons Clause'),
     );
     expect(

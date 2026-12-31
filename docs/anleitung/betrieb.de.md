@@ -10,8 +10,8 @@ In dieser Anleitung steht vor jedem Befehl, was zu deiner Installation passt:
 |---|---|---|
 | Linux | `sudo songsetcentral` | `sudo songsetcentral diagnose` |
 | Docker | `./zentrale.sh` ([Datei](../../install/zentrale.sh) neben die Compose-Datei legen) | `./zentrale.sh diagnose` |
-| Mac | `"./SongSetCentral starten.command"` | `"./SongSetCentral starten.command" diagnose` |
-| Windows | `"SongSetCentral starten.bat"` | `"SongSetCentral starten.bat" diagnose` |
+| Mac | `"./Songvelope starten.command"` | `"./Songvelope starten.command" diagnose` |
+| Windows | `"Songvelope starten.bat"` | `"Songvelope starten.bat" diagnose` |
 
 ## Betreiberseite
 
@@ -30,7 +30,7 @@ In dieser Anleitung steht vor jedem Befehl, was zu deiner Installation passt:
 Du siehst Namen, E-Mail-Adressen, Rollen und Zahlen, aber keine Songtitel, Texte, Noten oder Termine; nur bei einer Meldung den gemeldeten Titel. Private Bibliotheken
 erscheinen nur als Zahl. Was du an einer Organisation änderst, steht in ihrem Protokoll als „Betreiber der Zentrale“.
 
-Der Zugang ist ein eigener, nicht dein SongSetCentral-Konto. Einmal anlegen:
+Der Zugang ist ein eigener, nicht dein Songvelope-Konto. Einmal anlegen:
 
 - Linux: `sudo songsetcentral admin DEINE@MAIL`
 - Docker: `docker compose exec songsetcentral /songsetcentral/pocketbase superuser upsert DEINE@MAIL PASSWORT`

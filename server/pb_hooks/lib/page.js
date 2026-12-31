@@ -39,7 +39,7 @@ function frame(lang, title, body) {
     `<meta name="viewport" content="width=device-width, initial-scale=1">` +
     `<meta name="robots" content="noindex"><meta name="theme-color" content="#b62435">` +
     `<title>${title}</title><style>${STYLE}</style></head>` +
-    `<body><div class="top"><p>${LOGO}SongSet Central</p></div><main>${body}</main></body></html>`
+    `<body><div class="top"><p>${LOGO}Songvelope</p></div><main>${body}</main></body></html>`
   );
 }
 

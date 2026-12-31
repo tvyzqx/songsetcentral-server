@@ -1,6 +1,6 @@
 /// <reference path="../../pb_data/types.d.ts" />
 
-// MusicXML files (SongSetCentral). PocketBase only sees "some XML" or "some
+// MusicXML files (Songvelope). PocketBase only sees "some XML" or "some
 // ZIP"; this module looks into the file. PocketBase runs every hook handler
 // in its own context, so handlers load this module with require().
 

@@ -1,7 +1,7 @@
 # Datenschutzerklärung: Änderungen für 0.1.5 (veröffentlicht)
 
 **Freigegeben und veröffentlicht am 2026-12-26.** Baut auf [`datenschutz-0.1.4.md`](datenschutz-0.1.4.md) auf; dessen Abschnitte gelten weiter, soweit hier nichts
-anderes steht. Quelle der veröffentlichten Fassung: Homepage-Repo, `src/pages/[lang]/songsetcentral/privacy.astro`.
+anderes steht. Quelle der veröffentlichten Fassung: Homepage-Repo, `src/pages/[lang]/songvelope/privacy.astro`.
 
 Anlass: Seit 0.1.5 kann eine Gruppe Ansagen, Aufnahmen und Links, Anmerkungen der Leitung, Besetzungen und Probenpläne über die
 Zentrale teilen, gemeinsam blättern und Termine über eine geheime Adresse in den eigenen Kalender holen.

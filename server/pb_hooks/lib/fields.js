@@ -1,6 +1,6 @@
 /// <reference path="../../pb_data/types.d.ts" />
 
-// Merging changes field by field (SongSetCentral). A client sends the
+// Merging changes field by field (Songvelope). A client sends the
 // revision its change is based on in `revision`, and only the fields it
 // changed. Fields nobody else changed since then are taken; if one was
 // changed meanwhile to another value, the whole request is refused with 409

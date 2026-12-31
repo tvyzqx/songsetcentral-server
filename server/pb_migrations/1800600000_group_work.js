@@ -1,6 +1,6 @@
 /// <reference path="../pb_data/types.d.ts" />
 
-// Working together in a group (SongSetCentral 0.1.5).
+// Working together in a group (Songvelope 0.1.5).
 //
 // - `posts`, `post_reads`: the board of a group. Its leaders write, everyone
 //   reads; that someone has read a post is seen by them and the leaders.

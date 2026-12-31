@@ -1,6 +1,6 @@
 /// <reference path="../pb_data/types.d.ts" />
 
-// Initial SongSetCentral data model (ADR-0004, ADR-0005, ADR-0009, ADR-0015).
+// Initial Songvelope data model (ADR-0004, ADR-0005, ADR-0009, ADR-0015).
 //
 // Synced collections (bands, memberships, songs, attachments, setlists) share the
 // sync fields of ADR-0004: a client-generated UUID `id`, a server-assigned

@@ -2,7 +2,7 @@
 
 [In English](installation.en.md) · [Betrieb](betrieb.de.md) · [Umzug](umzug.de.md) · [Notfall](notfall.de.md)
 
-Die Zentrale verbindet die SongSetCentral-Apps deiner Band, deines Chors oder deines Vereins. Sie läuft auf
+Die Zentrale verbindet die Songvelope-Apps deiner Band, deines Chors oder deines Vereins. Sie läuft auf
 deinem eigenen Computer oder Server. Die App funktioniert auch ganz ohne sie; du brauchst sie nur zum Teilen.
 
 ## 1. Welcher Weg passt?
@@ -49,13 +49,13 @@ docker compose -f docker-compose.https.yml up -d
 Ein Befehl (Debian, Ubuntu, Raspberry Pi OS 64 Bit, Fedora und andere mit systemd):
 
 ```bash
-curl -fsSL https://github.com/tvyzqx/songsetcentral-server/releases/latest/download/install.sh | sudo bash
+curl -fsSL https://github.com/tvyzqx/songvelope-server/releases/latest/download/install.sh | sudo bash
 ```
 
 Mit eigener Domain und automatischem https:
 
 ```bash
-curl -fsSL https://github.com/tvyzqx/songsetcentral-server/releases/latest/download/install.sh | sudo bash -s -- --domain chor.example.org
+curl -fsSL https://github.com/tvyzqx/songvelope-server/releases/latest/download/install.sh | sudo bash -s -- --domain chor.example.org
 ```
 
 Steht schon ein Webserver davor, nimm `--proxy` (siehe [Reverse-Proxy](#reverse-proxy-oder-tunnel)). Am Ende
@@ -66,7 +66,7 @@ legt es fest.
 ### Mac
 
 1. Lade `songsetcentral-server-…-macos-arm64.tar.gz` (ältere Macs mit Intel: `amd64`) und öffne die Datei.
-2. Doppelklicke `SongSetCentral starten.command`. macOS blockiert das beim ersten Mal, weil das Programm nicht
+2. Doppelklicke `Songvelope starten.command`. macOS blockiert das beim ersten Mal, weil das Programm nicht
    bei Apple angemeldet ist: Öffne **Systemeinstellungen → Datenschutz & Sicherheit** und klicke auf **Dennoch öffnen**.
 3. Ein Fenster zeigt Adresse und Einmal-Code, und der Browser öffnet die Einrichtung.
 
@@ -75,7 +75,7 @@ Die Zentrale läuft, solange das Fenster offen ist.
 ### Windows
 
 1. Lade `songsetcentral-server-…-windows-amd64.zip`, klicke mit rechts darauf und wähle **Alle extrahieren**.
-2. Doppelklicke `SongSetCentral starten.bat`. Warnt Windows vor einer unbekannten App, klicke auf **Weitere
+2. Doppelklicke `Songvelope starten.bat`. Warnt Windows vor einer unbekannten App, klicke auf **Weitere
    Informationen → Trotzdem ausführen**. Erlaube in der Firewall-Frage **private Netzwerke**.
 3. Ein Fenster zeigt Adresse und Einmal-Code, und der Browser öffnet die Einrichtung.
 
@@ -107,8 +107,8 @@ Mit `SSC_BACKUP_DIR` (Ordner) oder `SSC_BACKUP_S3_…` (Online-Speicher) macht d
 |---|---|---|---|
 | Linux | `sudo songsetcentral backup` | `sudo songsetcentral restore NAME` | `/var/lib/songsetcentral/pb_data` |
 | Docker | `./zentrale.sh backup` | `./zentrale.sh restore NAME` | Volume `data`, herausholen: `docker compose cp songsetcentral:/songsetcentral/pb_data/backups .` |
-| Mac (Terminal, im Ordner der Zentrale) | `"./SongSetCentral starten.command" backup` | Zentrale beenden, dann `"./SongSetCentral starten.command" restore NAME` | `~/Library/Application Support/SongSetCentral-Zentrale/pb_data` |
-| Windows | `"SongSetCentral starten.bat" backup` | Zentrale beenden, dann `Sicherung zurueckspielen.bat` | `%LOCALAPPDATA%\SongSetCentral-Zentrale\pb_data` |
+| Mac (Terminal, im Ordner der Zentrale) | `"./Songvelope starten.command" backup` | Zentrale beenden, dann `"./Songvelope starten.command" restore NAME` | `~/Library/Application Support/SongSetCentral-Zentrale/pb_data` |
+| Windows | `"Songvelope starten.bat" backup` | Zentrale beenden, dann `Sicherung zurueckspielen.bat` | `%LOCALAPPDATA%\SongSetCentral-Zentrale\pb_data` |
 
 Umzug auf einen neuen Computer: [eigene Anleitung](umzug.de.md). Wenn etwas kaputt ist: [Notfall](notfall.de.md).
 
@@ -179,7 +179,7 @@ Einrichtung die öffentliche Adresse `https://…` ein.
 
 | Problem | Lösung |
 |---|---|
-| Andere Geräte erreichen die Adresse nicht | Gleiches WLAN (kein Gast-WLAN)? Firewall des Computers: Port 8090 im privaten Netz erlauben. iPhone: **Einstellungen → Apps → SongSetCentral → Lokales Netzwerk** einschalten. |
+| Andere Geräte erreichen die Adresse nicht | Gleiches WLAN (kein Gast-WLAN)? Firewall des Computers: Port 8090 im privaten Netz erlauben. iPhone: **Einstellungen → Apps → Songvelope → Lokales Netzwerk** einschalten. |
 | Einladungslink beginnt mit `127.0.0.1` | Bei der Einrichtung stand die falsche Adresse. Linux: `sudo songsetcentral address http://192.168.1.20:8090`. Docker: `SSC_URL` setzen. Mac/Windows: `… address http://…` und neu starten. |
 | Code verlegt | Er steht bei jedem Start im Protokoll, bis die Zentrale eingerichtet ist. |
 | Passwort vergessen, kein E-Mail-Versand | `sudo songsetcentral password-link ADRESSE` oder `./zentrale.sh password-link ADRESSE` zeigt einen Link, mit dem die Person ein neues Passwort festlegt. |

@@ -1,6 +1,6 @@
 /// <reference path="../pb_data/types.d.ts" />
 
-// The calendar of a group (SongSetCentral 0.1.4): dates, rehearsals and polls
+// The calendar of a group (Songvelope 0.1.4): dates, rehearsals and polls
 // with the replies of the members.
 //
 // - `events`, `rehearsals`, `polls`: read by the members of the band, written

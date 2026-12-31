@@ -72,7 +72,7 @@ void main() {
       '${dir.path}/pocketbase',
     ).writeAsStringSync('#!/bin/sh\necho "PB \$1"\n');
     await Process.run('chmod', ['755', '${dir.path}/pocketbase']);
-    for (final name in ['SongSetCentral starten', 'Start SongSetCentral']) {
+    for (final name in ['Songvelope starten', 'Start Songvelope']) {
       for (final (lang, isGerman) in [('de', true), ('en', false)]) {
         final text = await run(
           'bash',
@@ -106,7 +106,7 @@ void main() {
     expect(rest, isNot(matches(RegExp('Write-Host "'))));
     expect(
       german
-          .firstMatch(rest.replaceAll('SongSetCentral-Zentrale', ''))
+          .firstMatch(rest.replaceAll('Songvelope-Zentrale', ''))
           ?.group(0),
       isNull,
     );

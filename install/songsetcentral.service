@@ -1,7 +1,7 @@
 # Installed by install.sh. SSC_SERVE in the environment file says where the
 # server listens: "--http=0.0.0.0:8090" or a domain with automatic https.
 [Unit]
-Description=SongSetCentral server
+Description=Songvelope server
 After=network-online.target
 Wants=network-online.target
 

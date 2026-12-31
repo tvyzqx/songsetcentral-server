@@ -1,9 +1,9 @@
-# Konzept: SongSetCentral mit eigener Zentrale
+# Konzept: Songvelope mit eigener Zentrale
 
 Stand 2026-12-25 · Grundlage: Prüfung und Versuche in /root/arbeit-ssc-neutral · [G] = getestet/am Code geprüft, [A] = Annahme
 
 ## 1. Ziel
-Jede Band, jedes Orchester, jeder Chor, jeder Verein und jede Einzelperson kann SongSetCentral frei nutzen und
+Jede Band, jedes Orchester, jeder Chor, jeder Verein und jede Einzelperson kann Songvelope frei nutzen und
 bei Bedarf eine **eigene Zentrale** für ihre Stücke betreiben. Die Zentrale ist in wenigen Minuten installiert.
 
 | Nutzung | Braucht einen Server? |
@@ -18,7 +18,7 @@ Eine App für alle: Sie ist nicht an einen Server gebunden, sondern verbindet si
 ## 2. Aufbau
 - **Zentrale** (neues Repo `songsetcentral-server`): Server-Teil von setDING, Commit 8a9b01b2 (MIT), auf PocketBase.
   Umfang: rund 5.350 Zeilen Hooks, 2.740 Zeilen Migrationen, 15.400 Zeilen Tests [G]. Liefert auch die Web-App aus.
-- **App** (Repo SongSetCentral): ein Code für iOS, Android, Desktop und Web. Oberfläche, Noten, Übungsteil bleiben unsere.
+- **App** (Repo Songvelope): ein Code für iOS, Android, Desktop und Web. Oberfläche, Noten, Übungsteil bleiben unsere.
 - **Abgleich** in der App: eigener, schlanker Abgleich in `lib/core/sync/`. Schwierige Fälle nach Vorlage setDING.
 - Nicht übernommen: Oberfläche, Live-Modus und lokale Datenbank von setDING.
 
@@ -55,7 +55,7 @@ Registrierung/Einladung/Backup werden weiter übernommen. Das darf ohne Rückfra
 
 ## 4a. Fassungen eines Stücks (Versionen je Gruppe)
 **Ist-Stand, am Code geprüft**
-- SongSetCentral hat Versionen, aber nur lokal: Name, Tonart, Tempo, ChordPro-Text (`lib/db/tables/songs.dart:44`).
+- Songvelope hat Versionen, aber nur lokal: Name, Tonart, Tempo, ChordPro-Text (`lib/db/tables/songs.dart:44`).
 - **Fehler:** „Aktiv setzen“ überschreibt das Lied mit der Version (`song_repository.dart:216`). Das Original und Änderungen seit dem
   letzten Anlegen gehen verloren, weil der Editor ins Lied schreibt, nicht in die aktive Version.
 - Noten (`scoreDoc`) werden beim Anlegen und Aktivieren nicht mitgenommen, obwohl die Spalten existieren.
@@ -147,7 +147,7 @@ Danach führt eine Einrichtungsseite im Browser: Name der Organisation, erstes K
 ## 7. Gesammelte Freigabe
 Mit dem Absenden des Arbeits-Prompts ist freigegeben:
 1. Alle Etappen E0–E12 ohne Rückfrage, inklusive Ausweichweg P1.
-2. Neues Repo `/opt/songsetcentral-server` (lokal) und privates GitHub-Repo `tvyzqx/songsetcentral-server`, falls der vorhandene Zugang das erlaubt.
+2. Neues Repo `/opt/songsetcentral-server` (lokal) und privates GitHub-Repo `tvyzqx/songvelope-server`, falls der vorhandene Zugang das erlaubt.
 3. In beiden Repos: Zweige anlegen, committen, eigene Zweige pushen, am Ende **einen** Sammel-PR je Repo öffnen. PR darf größer als 400 Zeilen sein.
 4. Neue Pakete, sofern gepflegt und MIT/BSD/Apache: `pocketbase`, Web-Anbindung für drift/sqlite und was dafür zwingend nötig ist. `supabase_flutter` darf entfallen.
 5. Datenbank-Migrationen in der App, immer mit Test alter Daten.

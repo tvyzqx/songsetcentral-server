@@ -9,7 +9,7 @@ final _svg = utf8.encode(
   '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>',
 );
 
-/// PocketBase's default fields of `users` that SongSetCentral does not use are
+/// PocketBase's default fields of `users` that Songvelope does not use are
 /// removed (`avatar`) or locked (`emailVisibility`, `name`), issue #1197.
 void main() {
   group('unused user fields', () {

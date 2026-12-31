@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the Docker image of the SongSetCentral server from server bundles
+# Builds the Docker image of the Songvelope server from server bundles
 # (ADR-0063 §2b).
 #
 # Environment:

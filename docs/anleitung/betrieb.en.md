@@ -10,8 +10,8 @@ Every command in this guide starts with what fits your installation:
 |---|---|---|
 | Linux | `sudo songsetcentral` | `sudo songsetcentral diagnose` |
 | Docker | `./zentrale.sh` (put the [file](../../install/zentrale.sh) next to the compose file) | `./zentrale.sh diagnose` |
-| Mac | `"./Start SongSetCentral.command"` | `"./Start SongSetCentral.command" diagnose` |
-| Windows | `"Start SongSetCentral.bat"` | `"Start SongSetCentral.bat" diagnose` |
+| Mac | `"./Start Songvelope.command"` | `"./Start Songvelope.command" diagnose` |
+| Windows | `"Start Songvelope.bat"` | `"Start Songvelope.bat" diagnose` |
 
 ## The operator's page
 
@@ -30,7 +30,7 @@ Open `https://your-address/operator`. There you manage the whole server:
 You see names, email addresses, roles and numbers, but no song titles, texts, scores or dates; only for a report the
 title reported. Private libraries appear only as a number. What you change in an organization is in its log as “Operator of the server”.
 
-The access is separate from your SongSetCentral account. Create it once:
+The access is separate from your Songvelope account. Create it once:
 
 - Linux: `sudo songsetcentral admin YOUR@MAIL`
 - Docker: `docker compose exec songsetcentral /songsetcentral/pocketbase superuser upsert YOUR@MAIL PASSWORD`

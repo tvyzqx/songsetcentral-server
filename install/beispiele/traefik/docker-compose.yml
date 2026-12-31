@@ -1,4 +1,4 @@
-# SongSetCentral hinter Traefik / behind Traefik. Das https-Zertifikat kommt von Let's Encrypt.
+# Songvelope hinter Traefik / behind Traefik. Das https-Zertifikat kommt von Let's Encrypt.
 #
 #   echo "SSC_DOMAIN=chor.example.org" > .env
 #   docker compose up -d
@@ -9,7 +9,7 @@
 # Traefik reads dynamic.yml instead of the Docker socket: whoever has that socket has root on the computer.
 services:
   songsetcentral:
-    image: ghcr.io/tvyzqx/songsetcentral-server:${SSC_VERSION:-latest}
+    image: ghcr.io/tvyzqx/songvelope-server:${SSC_VERSION:-latest}
     restart: unless-stopped
     environment:
       SSC_URL: https://${SSC_DOMAIN:?Trage deine Domain als SSC_DOMAIN in die Datei .env ein}

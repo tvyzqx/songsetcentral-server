@@ -1,6 +1,6 @@
 /// <reference path="../../pb_data/types.d.ts" />
 
-// Sharing songs with groups (SongSetCentral, docs/KONZEPT.md section 4).
+// Sharing songs with groups (Songvelope, docs/KONZEPT.md section 4).
 // PocketBase runs every hook handler in its own context, so handlers load
 // this module with require().
 

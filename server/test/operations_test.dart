@@ -515,6 +515,31 @@ void main() {
     });
   });
 
+  test('the name from before 0.1.17 is replaced, a chosen one stays', () async {
+    var pb = await PocketBase.start();
+    addTearDown(() => pb.stop());
+    Future<List<Object?>> after(String name, String sender) async {
+      final saved = await pb.superuser.send(
+        'PATCH',
+        '/api/settings',
+        body: {
+          'meta': {'appName': name, 'senderName': sender},
+        },
+      );
+      expect(saved.status, 200);
+      pb = await pb.restart();
+      final now = await pb.superuser.send('GET', '/api/settings');
+      return [now.field('meta.appName'), now.field('meta.senderName')];
+    }
+
+    expect(await after('SongSetCentral', 'SongSetCentral'), [
+      'Songvelope',
+      'Songvelope',
+    ]);
+    expect(await after('SongSetCentral', 'Chor'), ['Songvelope', 'Chor']);
+    expect(await after('Chor Nord', 'Support'), ['Chor Nord', 'Support']);
+  });
+
   group('public address', () {
     test(
       'SSC_URL is used for invitation links, also after a restart',
@@ -534,7 +559,7 @@ void main() {
           startsWith('https://chor.example.org/invite/'),
         );
         final settings = await pb.superuser.send('GET', '/api/settings');
-        expect(settings.field('meta.appName'), 'SongSetCentral');
+        expect(settings.field('meta.appName'), 'Songvelope');
         pb = await pb.restart(
           environment: {'SSC_URL': 'https://neu.example.org'},
         );

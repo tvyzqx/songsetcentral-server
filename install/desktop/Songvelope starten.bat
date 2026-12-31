@@ -1,6 +1,6 @@
 @echo off
-rem Starts the SongSetCentral server on Windows: double-click it.
+rem Startet die Songvelope-Zentrale unter Windows: Doppelklick genuegt.
 chcp 65001 >nul
-title SongSetCentral
+title Songvelope-Zentrale
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0zentrale.ps1" %*
 pause

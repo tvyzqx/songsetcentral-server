@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Creates a consistent backup of a running SongSetCentral server now, in the format
+# Creates a consistent backup of a running Songvelope server now, in the format
 # of PocketBase's own backups (a ZIP of the data directory, ADR-0063 §4), so
 # the admin UI lists it and can restore it. Installed by install.sh as
 # /usr/local/bin/songsetcentral-backup-now; used by `make server-backup` and before

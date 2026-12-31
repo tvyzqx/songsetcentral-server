@@ -3,7 +3,7 @@
 # app from the app repository, the bundles for Linux, macOS and Windows, SHA256SUMS,
 # install.sh, the compose files and, with IMAGE=1, the Docker image.
 #
-#   APP_DIR=/path/to/SongSetCentral tool/release/build-all.sh
+#   APP_DIR=/path/to/Songvelope tool/release/build-all.sh
 #
 # WEB_DIR takes an existing web build instead. Publishes nothing.
 set -euo pipefail

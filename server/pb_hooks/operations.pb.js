@@ -37,7 +37,7 @@ onBootstrap((e) => {
 // HEALTHCHECK, monitoring).
 $app.rootCmd.addCommand(new Command({
   use: "healthcheck [url]",
-  short: "Checks that the SongSetCentral server answers its health endpoint",
+  short: "Checks that the Songvelope server answers its health endpoint",
   silenceUsage: true,
   runE: (cmd, args) => {
     console.log(require(`${__hooks}/lib/operations.js`).healthcheck((args || [])[0]));
@@ -47,7 +47,7 @@ $app.rootCmd.addCommand(new Command({
 //   pocketbase backup [name]          a backup now, also while the server runs
 $app.rootCmd.addCommand(new Command({
   use: "backup [name]",
-  short: "Saves all data into the backups directory (SongSetCentral)",
+  short: "Saves all data into the backups directory (Songvelope)",
   silenceUsage: true,
   runE: (cmd, args) => {
     console.log(`backup written: ${require(`${__hooks}/lib/backups.js`).create($app, (args || [])[0])}`);
@@ -57,7 +57,7 @@ $app.rootCmd.addCommand(new Command({
 //   pocketbase restore <name>         only while the server is stopped
 $app.rootCmd.addCommand(new Command({
   use: "restore <name>",
-  short: "Replaces all data with a backup; stop the server first (SongSetCentral)",
+  short: "Replaces all data with a backup; stop the server first (Songvelope)",
   silenceUsage: true,
   runE: (cmd, args) => {
     if (!(args || [])[0]) throw new Error("Usage: restore <name of the backup>");
@@ -68,7 +68,7 @@ $app.rootCmd.addCommand(new Command({
 //   pocketbase backups                the backups here and in the second place
 $app.rootCmd.addCommand(new Command({
   use: "backups",
-  short: "Lists the backups here and in the second place (SongSetCentral)",
+  short: "Lists the backups here and in the second place (Songvelope)",
   silenceUsage: true,
   runE: () => {
     const mb = (n) => `${(n / 1048576).toFixed(1)} MB`.padStart(12);
@@ -85,7 +85,7 @@ $app.rootCmd.addCommand(new Command({
 //   pocketbase backup-key set <key>   takes over the key of another computer
 $app.rootCmd.addCommand(new Command({
   use: "backup-key [set <key>]",
-  short: "Shows or sets the key of the encrypted backup copies (SongSetCentral)",
+  short: "Shows or sets the key of the encrypted backup copies (Songvelope)",
   silenceUsage: true,
   runE: (cmd, args) => {
     const copies = require(`${__hooks}/lib/backup_copies.js`);
@@ -102,7 +102,7 @@ $app.rootCmd.addCommand(new Command({
 //   pocketbase trial-restore [name]   really restores a backup, elsewhere
 $app.rootCmd.addCommand(new Command({
   use: "trial-restore [name]",
-  short: "Restores the newest backup into an empty directory and checks it (SongSetCentral)",
+  short: "Restores the newest backup into an empty directory and checks it (Songvelope)",
   silenceUsage: true,
   runE: (cmd, args) => {
     const r = require(`${__hooks}/lib/trial.js`).run($app, (args || [])[0]);
@@ -115,7 +115,7 @@ $app.rootCmd.addCommand(new Command({
 //   pocketbase check [repair] [json]  checks the data and its files
 $app.rootCmd.addCommand(new Command({
   use: "check [repair] [json]",
-  short: "Checks references and files, repairs only when asked (SongSetCentral)",
+  short: "Checks references and files, repairs only when asked (Songvelope)",
   silenceUsage: true,
   runE: (cmd, args) => {
     const check = require(`${__hooks}/lib/check.js`);
@@ -160,7 +160,7 @@ cronAdd("ssc_backup_copy_retry", "*/10 * * * *", () => {
 //   pocketbase address <https://…>    the address invitation links start with
 $app.rootCmd.addCommand(new Command({
   use: "address <url>",
-  short: "Sets the address people reach the server at (SongSetCentral)",
+  short: "Sets the address people reach the server at (Songvelope)",
   silenceUsage: true,
   runE: (cmd, args) => {
     const url = require(`${__hooks}/lib/setup.js`).cleanAddress((args || [])[0]);

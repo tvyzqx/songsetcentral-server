@@ -25,7 +25,7 @@ routerAdd("POST", "/api/ssc/diagnose/echo", (e) => require(`${__hooks}/lib/diagn
 //   pocketbase diagnose               what is wrong with this server?
 $app.rootCmd.addCommand(new Command({
   use: "diagnose",
-  short: "Checks address, https, proxy, realtime, mail, disk, clock and backups (SongSetCentral)",
+  short: "Checks address, https, proxy, realtime, mail, disk, clock and backups (Songvelope)",
   silenceUsage: true,
   runE: () => {
     const diagnose = require(`${__hooks}/lib/diagnose.js`);
@@ -40,7 +40,7 @@ $app.rootCmd.addCommand(new Command({
 //   pocketbase test-mail <address>    sends one mail there
 $app.rootCmd.addCommand(new Command({
   use: "test-mail <address>",
-  short: "Sends a test mail (SongSetCentral)",
+  short: "Sends a test mail (Songvelope)",
   silenceUsage: true,
   runE: (cmd, args) => {
     const to = String((args || [])[0] || "");
@@ -54,7 +54,7 @@ $app.rootCmd.addCommand(new Command({
 //   pocketbase password-link <address>   when there is no mail server
 $app.rootCmd.addCommand(new Command({
   use: "password-link <address>",
-  short: "Shows a link with which this person sets a new password (SongSetCentral)",
+  short: "Shows a link with which this person sets a new password (Songvelope)",
   silenceUsage: true,
   runE: (cmd, args) => {
     let user = null;
