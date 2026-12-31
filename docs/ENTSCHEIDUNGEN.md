@@ -197,3 +197,9 @@
 | 193 | Seiteneinstellungen gehören der Person und gehen auf ihre Geräte, nicht an die Gruppe; der spätere Stand gilt | Wahl von Thomas |
 | 194 | Umzug aus forScore mit PDFs, CSV und 4SS, erst nach einer Übersicht; keine Sicherungen (4SB), keine Bewertungen und Schwierigkeit | CSV und 4SS sind lesbar belegt; das Format 4SB ist nicht dokumentiert, die Stufen passen nicht sicher zusammen |
 | 195 | Nicht gebaut: Gesten mit dem Gesicht, zwei Geräte als Doppelseite, Notenerkennung mit KI | viel Aufwand, wenig Nutzen |
+| 196 | Akkorde im Text sind klingend, der Kapo des Originals steht als `{x_capo: n}` im Text; Griffe aus dem Netz (`{capo: n}`) rechnet der Import um, der Export schreibt wieder Griffe | Wahl von Thomas; so stimmt die Tonart, ältere Apps lassen die Zeile in Ruhe, und die Zentrale braucht keine Änderung |
+| 197 | Bei vorhandenen Songs rechnet nichts von selbst um; der Knopf „Das sind schon Griffe“ macht es, mit Rückweg | ob es Griffe sind, ist nicht sicher zu erkennen |
+| 198 | Fehlen Titel oder Interpret nach dem Import, fragt die App; „Später“ ist erlaubt | Wahl von Thomas; bei Volksliedern gibt es keinen Interpreten |
+| 199 | Akkordtext aus PDFs wird auf dem Gerät gelesen, das PDF bleibt am Song; Noten bleiben Seiten | Wahl von Thomas; nichts verlässt das Gerät |
+| 200 | Tabulatur unter den Noten: Melodie und Akkordgriffe, Bünde berechnet, wenn die Datei keine hat; Gitarre, Bass (Grundtöne statt Griffe) oder Ukulele; nur Ansicht | Wahl von Thomas; hilft beim Verbinden von Griff und Note, ohne die Noten zu ändern |
+| 201 | Neues Symbol immer auf Creme, auch in der roten Kopfzeile und im Dunkeln | Wahl von Thomas; das halbe Logo ist rot |

@@ -165,6 +165,23 @@ Zuerst R1 bis R5, sie hängen am Gerät und ließen sich hier gar nicht prüfen.
 | R12 | Falls du forScore hast: PDFs, CSV-Export (Backups) und eine Setliste (4SS) zusammen importieren | Übersicht stimmt; nach „Übernehmen“ sind Titel, Komponist, Schlagwörter und Setliste da | |
 | R13 | Zu zweit: gemeinsam blättern in einem PDF | Beide sind auf derselben Seite, auch mit anderer Reihenfolge der Seiten | |
 
+## S. Import, Kapo, Tabulatur, Symbol (noch in keinem Build, gebaut am 2026-12-31)
+
+Zuerst S1 bis S3 mit einem echten Song von deiner Gitarrenseite. Hier wurde nur mit selbst geschriebenen Blättern im gleichen Aufbau geprüft.
+
+| Nr. | Tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| S1 | Ein Akkordblatt mit Kapo 3 im Browser kopieren → Songs → Plus → „Aus der Zwischenablage“ | Titel, Interpret, Tonart und Kapo sind da; angezeigt werden die gleichen Akkorde wie auf der Seite | |
+| S2 | Dasselbe Blatt als PDF laden und importieren (auch über „Teilen“) | Wie S1, das PDF ist als Reiter dabei. Stehen die Akkorde über der richtigen Silbe? | |
+| S3 | Dein Lied in Bb von neulich öffnen → „Kapo“ → Bund 3 → „Das sind schon Griffe“ | Griffe wie im Original, Tonart Bb, „Bund 3 … (Original)“; „Rückgängig“ holt den alten Text zurück | |
+| S4 | Song bearbeiten → Feld „Kapo (Original)“ unter der Tonart | Umstellen und Speichern zeigt die passenden Griffe, der Text muss nicht von Hand geändert werden | |
+| S5 | Eine Datei ohne Interpret importieren, danach fünf auf einmal | Einmal fragt ein Dialog, bei fünf steht eine Zeile „… fehlt der Interpret“ | |
+| S6 | Song mit Tabulatur im Text auf dem iPhone, hoch und quer, auch auf der Bühne | Saiten genau untereinander, lange Zeilen brechen am Taktstrich um | |
+| S7 | Noten → „Ansicht“ → „Tabulatur unter den Noten“, Gitarre | Unter jeder Zeile die Bünde, bei Akkorden auch der Griff. Lassen sich die Bünde gut spielen? | |
+| S8 | S7 mit Bass und Ukulele, nur „Griffe“, mit Kapo, auf der Bühne und gedruckt | Überall gleich; auf dem iPhone noch lesbar? Sind Noten und Tab der Griffe zu viel auf einmal? | |
+| S9 | Symbol auf dem Startbildschirm, beim Start, auf Home und in den Einstellungen, hell und dunkel | Immer auf Creme, nichts abgeschnitten | |
+| S10 | Einen Song mit Kapo einer Gruppe geben und auf einem Gerät mit älterer App öffnen | Dort klingende Akkorde ohne Kapo, sonst nichts Auffälliges | |
+
 ## L. Rückmeldungen nach dem Party-Modus (ab 0.1.14)
 
 Teil K gilt als geprüft: Thomas am 2026-12-29: „Partymodus klappt sehr gut.“
