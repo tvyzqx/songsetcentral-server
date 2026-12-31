@@ -6,6 +6,11 @@ Stand 2026-12-30. **Offen**, betrifft nur die Web-App, auch 0.1.16 und 0.1.17. i
 
 **Neuer Auslöser (2026-12-31):** Beim Import von 203 kleinen PDFs am Stück, ein Tab, ohne Neuladen, bei laufendem Abgleich meldete der Browser nach rund 185 Dateien „database disk image is malformed“; danach scheiterte alles Weitere. Ein zweiter Lauf hatte eine einzelne nicht gelesene Datei (Ursache nicht aufgezeichnet). 53 Dateien liefen fehlerfrei, Speicher war genug frei. Außerhalb des Browsers liefen 200 Dateien fehlerfrei.
 
+**Nachgeprüft (2026-12-31, Chromium 161):**
+
+- Derselbe Import lief danach zweimal ohne Datenbankfehler (184 s und 198 s). Ohne die Code-Optimierung des Browsers (`--no-maglev --no-turbofan`) gab es in einem Lauf 8 Fehler. Der Fehler ist also sporadisch und kommt nicht von der Optimierung.
+- Unabhängig davon stürzt die Seite selten beim Schließen der Bühne nach dem Teilen eines Liederbuchs in 60 Songs ab. In der letzten Reihe war es 1 von 12 Läufen, und zwar ohne Optimierung; davor kam es häufiger vor. Der Speicher lag bei höchstens 560 MB, die Ursache ist offen. 20-mal Öffnen und Schließen ohne Buch lief ohne Absturz.
+
 **Messung** (`skripte/dbstress.sh`: neu laden beim Anlegen, dann zweiter Tab; `gastorg.sh`: üblicher Ablauf). Ein einfacher Start ohne Neuladen gelang mit 2.33.0 40 von 40 Mal.
 
 | drift / sqlite3 | Härtetest gescheitert | Browserläufe |
