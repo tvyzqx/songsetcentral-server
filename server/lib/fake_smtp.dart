@@ -94,7 +94,7 @@ class Mail {
 }
 
 /// A minimal SMTP server that keeps the mails it gets, so tests read what
-/// the server under test sent (no TLS, no authentication).
+/// the server under test sent (no TLS; takes every password).
 class FakeSmtp {
   FakeSmtp._(this._server);
 
@@ -103,6 +103,9 @@ class FakeSmtp {
 
   /// When true, every mail is refused, as a broken mail server would.
   bool refuse = false;
+
+  /// User name and password of the latest sign-in, as PLAIN sends them.
+  String signedInWith = '';
 
   int get port => _server.port;
 
@@ -160,7 +163,11 @@ class FakeSmtp {
               }
               final command = line.toUpperCase();
               if (command.startsWith('EHLO') || command.startsWith('HELO')) {
-                reply('250 fake.smtp');
+                reply('250-fake.smtp');
+                reply('250 AUTH PLAIN');
+              } else if (command.startsWith('AUTH PLAIN ')) {
+                signedInWith = utf8.decode(base64.decode(line.substring(11)));
+                reply('235 ok');
               } else if (command.startsWith('MAIL FROM')) {
                 reply(refuse ? '554 refused' : '250 ok');
               } else if (command.startsWith('RCPT TO')) {

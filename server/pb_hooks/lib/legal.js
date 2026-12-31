@@ -13,6 +13,8 @@ const STATE = "legal";
 const KINDS = ["imprint", "privacy", "terms"];
 const LANGUAGES = ["de", "en"];
 const MAX_LENGTH = 40000;
+/// So many agreements the operator sees at once; the search finds the others.
+const SHOWN = 200;
 
 const LABELS = {
   de: { imprint: "Impressum", privacy: "Datenschutz", terms: "Nutzungsbedingungen" },
@@ -213,6 +215,82 @@ function terms(e) {
   return e.json(200, { version: wording, accepted: !wording || agreed(e.app, e.auth.id, wording) });
 }
 
+/// Notes that the person agreed to today's wording: when, how ("app" or
+/// "email"), and the wording itself, should the operator change it later.
+function agree(app, userId, way) {
+  const wording = version(app, "terms");
+  if (!wording || agreed(app, userId, wording)) return;
+  app.runInTransaction((txApp) => {
+    if (txApp.countRecords("terms_versions", $dbx.hashExp({ version: wording })) === 0) {
+      const text = written(txApp, "terms");
+      const kept = new Record(txApp.findCollectionByNameOrId("terms_versions"));
+      kept.set("version", wording);
+      if (text) for (const lang of LANGUAGES) kept.set(lang, text[lang] || "");
+      else kept.set("url", url(txApp, "terms"));
+      txApp.save(kept);
+    }
+    const record = new Record(txApp.findCollectionByNameOrId("terms_acceptances"));
+    record.set("user", userId);
+    record.set("version", wording);
+    record.set("way", way);
+    txApp.save(record);
+  });
+}
+
+/// GET /api/ssc/operator/terms?search=…: every wording people agreed to, and
+/// who agreed when and how, the latest first.
+function agreements(e) {
+  const app = e.app;
+  const search = String(e.request.url.query().get("search") || "").trim().substring(0, 100).toLowerCase();
+  const all = (text, shape, bound) => {
+    const found = arrayOf(new DynamicModel(shape));
+    app.db().newQuery(text).bind(bound || {}).all(found);
+    return Array.from(found);
+  };
+  const current = version(app, "terms");
+  const versions = all(
+    "SELECT v.version, v.de, v.en, v.url, v.created, (SELECT COUNT(*) FROM terms_acceptances a WHERE a.version = v.version) AS n " +
+      "FROM terms_versions v ORDER BY v.created DESC, v.rowid DESC",
+    { version: "", de: "", en: "", url: "", created: "", n: 0 },
+  );
+  const who = "FROM terms_acceptances a JOIN users u ON u.id = a.user " +
+    "WHERE ({:q} = '' OR instr(lower(u.name), {:q}) > 0 OR instr(lower(u.email), {:q}) > 0)";
+  const people = all(
+    `SELECT u.name, u.email, a.version, a.way, a.created ${who} ORDER BY a.created DESC, a.rowid DESC LIMIT ${SHOWN}`,
+    { name: "", email: "", version: "", way: "", created: "" }, { q: search },
+  );
+  const total = all(`SELECT COUNT(*) AS n ${who}`, { n: 0 }, { q: search })[0].n;
+  e.response.header().set("Cache-Control", "no-store");
+  return e.json(200, {
+    current,
+    accounts: app.countRecords("users"),
+    agreed: current ? app.countRecords("terms_acceptances", $dbx.hashExp({ version: current })) : 0,
+    versions: versions.map((v) => ({
+      version: v.version, current: v.version === current, created: v.created, people: Number(v.n), url: v.url,
+      texts: Object.fromEntries(LANGUAGES.filter((l) => v[l]).map((l) => [l, v[l]])),
+    })),
+    total: Number(total),
+    people: people.map((p) => ({ name: p.name, email: p.email, version: p.version, way: p.way, created: p.created })),
+  });
+}
+
+/// The terms for the page behind the link in a mail: {version, html}; null
+/// when the operator has none.
+function forPage(app, lang) {
+  const wording = version(app, "terms");
+  if (!wording) return null;
+  const text = written(app, "terms");
+  const host = lib("invites").baseUrl(app).replace(/^https?:\/\//, "");
+  const shown = lang === "de" ? "de" : "en";
+  const own = text && (text[shown] ? shown : shown === "de" ? "en" : "de");
+  return {
+    version: wording,
+    html: `<p class="hint">${escape(NOTICE[shown](host))}</p>` + (text
+      ? `<div class="terms" tabindex="0" role="region" aria-label="${escape(LABELS[own].terms)}" lang="${own}">${html(text[own])}</div>`
+      : `<p><a href="${escape(url(app, "terms"))}" target="_blank" rel="noopener">${escape(LABELS[shown].terms)}</a></p>`),
+  };
+}
+
 /// POST /api/ssc/legal/terms: agrees to the wording the person has read. If it
 /// has changed meanwhile, they have to read the new one.
 function accept(e) {
@@ -223,13 +301,8 @@ function accept(e) {
       version: new ValidationError("outdated", "The terms have changed; read them again."),
     });
   }
-  if (!agreed(e.app, e.auth.id, wording)) {
-    const record = new Record(e.app.findCollectionByNameOrId("terms_acceptances"));
-    record.set("user", e.auth.id);
-    record.set("version", wording);
-    e.app.save(record);
-  }
+  agree(e.app, e.auth.id, "app");
   return e.json(200, { version: wording, accepted: true });
 }
 
-module.exports = { KINDS, LABELS, url, missing, version, invalidSettings, documents, save, page, footer, terms, accept };
+module.exports = { KINDS, LABELS, url, missing, version, invalidSettings, documents, save, page, footer, terms, accept, agree, agreements, forPage };

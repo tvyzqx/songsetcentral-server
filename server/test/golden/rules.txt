@@ -2017,6 +2017,32 @@ fields:
   user relation cascadeDelete=true collectionId=users maxSelect=1 required=true
   version text max=64 required=true
   created autodate onCreate=true
+  way select maxSelect=1 values=[app, email]
+
+## terms_versions (base)
+
+listRule:
+  null
+
+viewRule:
+  null
+
+createRule:
+  null
+
+updateRule:
+  null
+
+deleteRule:
+  null
+
+fields:
+  id text autogeneratePattern=[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} max=36 min=36 pattern=^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ primaryKey=true required=true system=true
+  version text max=64 required=true
+  de text max=40000
+  en text max=40000
+  url text max=500
+  created autodate onCreate=true
 
 ## user_settings (base)
 

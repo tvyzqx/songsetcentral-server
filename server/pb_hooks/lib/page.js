@@ -27,6 +27,9 @@ const STYLE =
   `background:var(--card);border:1px solid var(--line);border-radius:.5rem}` +
   `:focus-visible{outline:3px solid var(--accent);outline-offset:2px}` +
   `dt{color:var(--muted)}dd{margin:0 0 .75rem;white-space:pre-wrap}` +
+  `.terms{max-height:60vh;overflow:auto;margin:0 0 1rem;padding:0 1rem;background:var(--card);border:1px solid var(--line);border-radius:.5rem;overflow-wrap:anywhere}` +
+  `.terms h2{font-size:1.1rem}` +
+  `.check{display:flex;gap:.75rem;align-items:flex-start}.check input{flex:none;width:1.5rem;min-height:1.5rem;height:1.5rem;margin:0;accent-color:var(--accent)}` +
   `.error{color:var(--error)}.hint{color:var(--muted)}`;
 
 /// A whole page; `title` and `body` are HTML already, `lang` may be "".

@@ -129,7 +129,8 @@ next to the compose file, then `docker compose up -d`. Mac and Windows: a file `
 | Setting | Meaning | Default |
 |---|---|---|
 | `SSC_URL` | public address for invitation links | from the setup |
-| `SSC_SMTP_HOST`, `SSC_SMTP_PORT`, `SSC_SMTP_USER`, `SSC_SMTP_PASSWORD`, `SSC_MAIL_FROM` | mailbox for sending, so that “Forgot password” works | off |
+| `SSC_SMTP_HOST`, `SSC_SMTP_PORT`, `SSC_SMTP_USER`, `SSC_SMTP_PASSWORD`, `SSC_MAIL_FROM` | mailbox for sending; easier at `/operator` → Operation. If it is set here, only this counts | off |
+| `SSC_EMAIL_VERIFICATION` | Empty: new accounts confirm their address through a link as soon as there is a mailbox; can be turned off at `/operator` → Rules. `off`: never. `required`: all existing accounts, too | empty |
 | `SSC_IMPRINT_URL`, `SSC_PRIVACY_URL`, `SSC_TERMS_URL` | addresses of your legal notice, privacy policy and terms of use, if you do not write the texts at `/operator` | off |
 | `SSC_REGISTRATION` | `invite_only`: an account needs an invitation. `open`: anybody may create one | `invite_only` |
 | `SSC_ORG_STORAGE_LIMIT_MB` | storage per organization, `off` for no limit | `1024` |

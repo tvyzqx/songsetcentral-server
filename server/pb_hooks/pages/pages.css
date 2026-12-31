@@ -52,6 +52,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .choices label { display: flex; gap: .6rem; align-items: center; min-height: 2.75rem; margin: 0; font-weight: 400; }
 input[type=checkbox], input[type=radio] { width: 1.35rem; min-height: 1.35rem; height: 1.35rem; margin: 0; flex: none; accent-color: var(--accent); }
 textarea { width: 100%; margin-top: .25rem; padding: .5rem .75rem; font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: .5rem; resize: vertical; }
+.wording { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: .95rem; border-left: 3px solid var(--line); padding-left: .9rem; }
 .note { color: var(--muted); font-size: .9rem; }
 .message { border-radius: .5rem; padding: .6rem .75rem; background: var(--warn-bg); color: var(--warn); }
 .qr { background: #fff; border-radius: .5rem; padding: .75rem; width: 13rem; margin: .75rem 0; }

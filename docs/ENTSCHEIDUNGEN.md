@@ -174,3 +174,16 @@
 | 170 | „Mein Instrument steht in“ heißt „Für Blasinstrumente“ und ist zugeklappt, mit Beispielen | Wahl von Thomas; für alle anderen war es unverständlich |
 | 171 | Eigene Stimme im Kopfhörer nur mit Kabel, bei Bluetooth gesperrt mit Hinweis; nativ gebaut, mit Begrenzer | Wahl von Thomas; Bluetooth kommt viel zu spät, über den Lautsprecher würde es pfeifen, über Dart wäre es zu langsam |
 | 172 | Die Datenbank im Browser bleibt in 0.1.17 bei drift 2.33.0 und sqlite3 3.3.2, der Fehler beim Neuladen ist bekannt und offen ([Untersuchung](BROWSER-DATENBANK.md)) | drift 2.34.4 ließ den Abgleich hängen, 2.35.2 war im Browserlauf unzuverlässiger als der alte Stand; ein größerer Umbau gehört in eine eigene Version |
+| 173 | Die App enthält keine Beispiellieder mehr | Wunsch von Thomas; so gehört jedes Lied in der App der Person, die es eingefügt hat |
+| 174 | Angaben zur App sind feste Seiten auf t-velope.cc; Angaben des Betreibers liegen auf seiner Zentrale, die App lädt sie und kennzeichnet sie immer als nicht von ihr | Wunsch von Thomas; niemand soll beide verwechseln |
+| 175 | Rechtstexte schreibt der Betreiber auf `/operator`, mit Vorlagen für private Zentralen mit eigenen und freien Liedern; Platzhalter in eckigen Klammern werden abgelehnt; `SSC_…_URL` geht weiter, ein Text hat Vorrang | ohne eigene Homepage nutzbar, und eine unausgefüllte Vorlage wird nie veröffentlicht |
+| 176 | Neue Konten stimmen den Nutzungsbedingungen zu, vorhandene werden gebeten; niemand wird ausgesperrt | ältere Apps kennen die Frage nicht |
+| 177 | Meldungen gehen an den Betreiber, nicht an die Gruppe; Sperren legt in den Papierkorb, zurückholen kann dann nur er | wer etwas meldet, muss sich nicht mit der Leitung anlegen |
+| 178 | „Gruppen“ gibt es nur mit verbundener Zentrale; ohne stehen eigene Termine, Proben und Umfragen auf Home unter „Planung“ | Wunsch von Thomas; private Termine sollen erreichbar bleiben |
+| 179 | Eigene Stimme im Kopfhörer: Vorgabe 0 statt 6 dB, höchstens +12 statt +24 dB, Warnung vor dem ersten Mal | Schutz des Gehörs |
+| 180 | Der Hinweis „Darfst du das teilen?“ steht in jeder Gruppe, auch in Bands; die Leitung kann ihn abschalten | Bands teilen genauso geschützte Lieder |
+| 181 | Vorgaben von Thomas stehen als Vertrag in [VERTRAG.md](VERTRAG.md) und im App-Repo, jede Zusage mit Grund und schützendem Test | Wunsch von Thomas; spätere Entwicklung soll nichts davon kaputt machen |
+| 182 | Das Postfach lässt sich auf `/operator` eintragen; gespeichert wird erst nach einer Testmail, das Passwort kommt nie zurück, die Konfiguration hat Vorrang | Wahl von Thomas; ein falsches Postfach würde sonst neue Personen aussperren |
+| 183 | Mit Postfach bestätigen neue Konten ihre Adresse per Link, abschaltbar; ohne geht es wie bisher. Es zählt der Zeitpunkt, ab dem das gilt, Konten von vorher bleiben | Wahl von Thomas; auch bei Zentralen, die schon ein Postfach haben, sperrt das Update niemanden aus |
+| 184 | Den Nutzungsbedingungen wird auf der Seite hinter dem Link zugestimmt, in der App dann nicht noch einmal | Wahl von Thomas; die Zustimmung gehört zu einer geprüften Adresse |
+| 185 | Nachweis: Konto, Fassung samt Wortlaut, Zeitpunkt, Weg; keine IP-Adresse; mit dem Konto gelöscht | Wahl von Thomas |

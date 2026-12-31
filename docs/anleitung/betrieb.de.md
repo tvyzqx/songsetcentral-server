@@ -22,8 +22,8 @@ In dieser Anleitung steht vor jedem Befehl, was zu deiner Installation passt:
 | Überblick | Zahlen, und was deine Aufmerksamkeit braucht |
 | Organisationen | anlegen, umbenennen, Speicher begrenzen, Rollen ändern, schließen, zurückholen, endgültig löschen |
 | Konten | suchen, sehen, wer wo welche Rolle hat, Link für ein neues Passwort |
-| Regeln | private Bibliotheken, Gemeinsam singen, Kopieren von Songs |
-| Rechtliches | Impressum, Datenschutz und Nutzungsbedingungen, mit Vorlagen ([Hinweise](rechtliches.de.md)) |
+| Regeln | private Bibliotheken, Gemeinsam singen, Kopieren von Songs, Bestätigen neuer Konten per E-Mail |
+| Rechtliches | Impressum, Datenschutz und Nutzungsbedingungen, mit Vorlagen ([Hinweise](rechtliches.de.md)); wer wann welchem Wortlaut zugestimmt hat |
 | Meldungen | gemeldete Inhalte sperren, wieder freigeben oder löschen |
 | Betrieb | Prüfung, Sicherungen, Speicherplatz, E-Mail, Fehler |
 
@@ -152,6 +152,12 @@ Geräten bleiben noch nicht gesendete Änderungen erhalten.
   Daten als ZIP herunter.
 - **Passwort vergessen, aber kein E-Mail-Versand:** `password-link ADRESSE` zeigt einen Link, der 30 Minuten gilt. Gib ihn nur
   dieser Person.
+- **Postfach eintragen:** `/operator` → Betrieb → E-Mail. Mailserver, Port, Benutzername, Passwort und Absender stehen bei deinem
+  Mailanbieter. Gespeichert wird nur, wenn eine Testmail an dich hinausgeht. Das Passwort zeigt die Seite nie wieder an.
+- **Neue Konten bestätigen:** Mit Postfach bekommen neue Personen einen Link per E-Mail. Auf der Seite dahinter lesen sie deine
+  Nutzungsbedingungen und stimmen zu, erst dann können sie sich anmelden. Bestehende Konten betrifft das nicht. Kommt bei jemandem
+  keine E-Mail an, hilft `password-link ADRESSE`; das neue Passwort bestätigt die Adresse mit. Ältere Apps als 0.1.17 erklären
+  das Warten auf die E-Mail nicht. Ausschalten: `/operator` → Regeln.
 - **E-Mail testen:** `test-mail DEINE@MAIL` oder der Knopf auf der Betreiberseite. Nimmt der Mailserver eine Nachricht nicht an,
   versucht die Zentrale es einen Tag lang weiter.
 

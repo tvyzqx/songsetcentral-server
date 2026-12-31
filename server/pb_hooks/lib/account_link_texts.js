@@ -21,7 +21,12 @@ const TEXTS = {
     confirmQuestion: (email) => `Gehört ${email} zu deinem Konto bei SongSetCentral?`,
     confirmButton: "Adresse bestätigen",
     confirmDoneTitle: "Adresse bestätigt",
-    confirmDone: "Du kannst dich jetzt in SongSetCentral anmelden.",
+    confirmDone: "Du kannst dich jetzt in SongSetCentral anmelden. Hast du eine Einladung, öffne ihren Link danach noch einmal.",
+    termsTitle: "Nutzungsbedingungen",
+    termsAgree: "Ich habe die Nutzungsbedingungen gelesen und stimme zu.",
+    confirmAgreeButton: "Bestätigen und zustimmen",
+    termsMissing: "Bitte setze den Haken. Ohne Zustimmung lässt sich das Konto nicht nutzen.",
+    termsChanged: "Die Nutzungsbedingungen wurden gerade geändert. Bitte lies sie noch einmal.",
     confirmGone:
       "Dieser Link ist ungültig oder abgelaufen. " +
       "Melde dich in SongSetCentral an, dann bekommst du eine neue Mail.",
@@ -45,7 +50,12 @@ const TEXTS = {
     confirmQuestion: (email) => `Does ${email} belong to your SongSetCentral account?`,
     confirmButton: "Confirm address",
     confirmDoneTitle: "Address confirmed",
-    confirmDone: "You can now sign in to SongSetCentral.",
+    confirmDone: "You can now sign in to SongSetCentral. If you have an invitation, open its link again afterwards.",
+    termsTitle: "Terms of use",
+    termsAgree: "I have read the terms of use and agree.",
+    confirmAgreeButton: "Confirm and agree",
+    termsMissing: "Please tick the box. Without agreeing, the account cannot be used.",
+    termsChanged: "The terms of use have just changed. Please read them again.",
     confirmGone:
       "This link is invalid or expired. " +
       "Sign in to SongSetCentral and you get a new mail.",
@@ -69,7 +79,12 @@ const TEXTS = {
     confirmQuestion: (email) => `L’adresse ${email} appartient-elle à ton compte SongSetCentral ?`,
     confirmButton: "Confirmer l’adresse",
     confirmDoneTitle: "Adresse confirmée",
-    confirmDone: "Tu peux maintenant te connecter à SongSetCentral.",
+    confirmDone: "Tu peux maintenant te connecter à SongSetCentral. Si tu as une invitation, ouvre ensuite son lien à nouveau.",
+    termsTitle: "Conditions d’utilisation",
+    termsAgree: "J’ai lu les conditions d’utilisation et je les accepte.",
+    confirmAgreeButton: "Confirmer et accepter",
+    termsMissing: "Coche la case. Sans accord, le compte ne peut pas être utilisé.",
+    termsChanged: "Les conditions d’utilisation viennent de changer. Relis-les, s’il te plaît.",
     confirmGone:
       "Ce lien n’est pas valable ou a expiré. " +
       "Connecte-toi à SongSetCentral et tu recevras un nouvel e-mail.",
@@ -93,7 +108,12 @@ const TEXTS = {
     confirmQuestion: (email) => `${email} appartiene al tuo account SongSetCentral?`,
     confirmButton: "Conferma indirizzo",
     confirmDoneTitle: "Indirizzo confermato",
-    confirmDone: "Ora puoi accedere a SongSetCentral.",
+    confirmDone: "Ora puoi accedere a SongSetCentral. Se hai un invito, apri poi di nuovo il suo link.",
+    termsTitle: "Condizioni d'uso",
+    termsAgree: "Ho letto le condizioni d'uso e le accetto.",
+    confirmAgreeButton: "Conferma e accetta",
+    termsMissing: "Spunta la casella. Senza consenso l'account non può essere usato.",
+    termsChanged: "Le condizioni d'uso sono appena cambiate. Rileggile, per favore.",
     confirmGone:
       "Questo link non è valido o è scaduto. " +
       "Accedi a SongSetCentral e riceverai una nuova e-mail.",
@@ -117,7 +137,12 @@ const TEXTS = {
     confirmQuestion: (email) => `¿Pertenece ${email} a tu cuenta de SongSetCentral?`,
     confirmButton: "Confirmar dirección",
     confirmDoneTitle: "Dirección confirmada",
-    confirmDone: "Ya puedes iniciar sesión en SongSetCentral.",
+    confirmDone: "Ya puedes iniciar sesión en SongSetCentral. Si tienes una invitación, abre después su enlace otra vez.",
+    termsTitle: "Condiciones de uso",
+    termsAgree: "He leído las condiciones de uso y las acepto.",
+    confirmAgreeButton: "Confirmar y aceptar",
+    termsMissing: "Marca la casilla. Sin aceptar no se puede usar la cuenta.",
+    termsChanged: "Las condiciones de uso acaban de cambiar. Léelas de nuevo, por favor.",
     confirmGone:
       "Este enlace no es válido o ha caducado. " +
       "Inicia sesión en SongSetCentral y recibirás un nuevo correo.",
@@ -141,7 +166,12 @@ const TEXTS = {
     confirmQuestion: (email) => `${email} pertence à tua conta do SongSetCentral?`,
     confirmButton: "Confirmar endereço",
     confirmDoneTitle: "Endereço confirmado",
-    confirmDone: "Já podes iniciar sessão no SongSetCentral.",
+    confirmDone: "Já podes iniciar sessão no SongSetCentral. Se tens um convite, abre depois a ligação outra vez.",
+    termsTitle: "Condições de utilização",
+    termsAgree: "Li as condições de utilização e aceito-as.",
+    confirmAgreeButton: "Confirmar e aceitar",
+    termsMissing: "Assinala a caixa. Sem aceitação, a conta não pode ser usada.",
+    termsChanged: "As condições de utilização acabaram de mudar. Lê-as de novo, por favor.",
     confirmGone:
       "Esta ligação é inválida ou expirou. " +
       "Inicia sessão no SongSetCentral e recebes um novo e-mail.",

@@ -14,6 +14,8 @@ routerAdd("GET", "/api/ssc/operator/accounts", (e) =>
   require(`${__hooks}/lib/manage.js`).accounts(e), $apis.requireSuperuserAuth());
 routerAdd("GET", "/api/ssc/operator/reports", (e) =>
   require(`${__hooks}/lib/content_reports.js`).list(e), $apis.requireSuperuserAuth());
+routerAdd("GET", "/api/ssc/operator/terms", (e) =>
+  require(`${__hooks}/lib/legal.js`).agreements(e), $apis.requireSuperuserAuth());
 routerAdd("POST", "/api/ssc/operator/{action}", (e) =>
   require(`${__hooks}/lib/operator.js`).act(e), $apis.requireSuperuserAuth());
 
@@ -43,7 +45,7 @@ $app.rootCmd.addCommand(new Command({
   runE: (cmd, args) => {
     const to = String((args || [])[0] || "");
     if (!require(`${__hooks}/lib/registration.js`).isMailAddress(to)) throw new Error("Usage: test-mail <address>");
-    if (!$app.settings().smtp.enabled) throw new Error("No mail server is configured (SSC_SMTP_HOST).");
+    if (!$app.settings().smtp.enabled) throw new Error("No mail server is configured (/operator → Operation, or SSC_SMTP_HOST).");
     require(`${__hooks}/lib/mails.js`).test($app, to, require(`${__hooks}/lib/lang.js`).lang());
     console.log("sent");
   },

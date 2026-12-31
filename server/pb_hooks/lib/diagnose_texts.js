@@ -56,9 +56,9 @@ const TEXTS = {
     realtimePage: { text: "Von hier aus nicht prüfbar.", fix: (v) => `Öffne ${v.url}/operator und starte die Prüfung dort; der Browser prüft die Echtzeit mit.` },
     realtimeBlocked: { text: "Die offene Leitung für sofortige Änderungen kommt nicht durch. Die App gleicht trotzdem jede Minute ab.", fix: "Der Proxy hält Antworten zurück. nginx: proxy_buffering off; und proxy_read_timeout 360s;" },
     mail: { text: (v) => `Zuletzt verschickt am ${v.at}.` },
-    mailOff: { text: "Es ist kein Postfach eingetragen. „Passwort vergessen“ funktioniert so nicht.", fix: "Trage die Einstellungen SSC_SMTP_HOST, SSC_SMTP_USER, SSC_SMTP_PASSWORD und SSC_MAIL_FROM ein. Bis dahin hilft der Befehl password-link." },
+    mailOff: { text: "Es ist kein Postfach eingetragen. „Passwort vergessen“ funktioniert so nicht.", fix: "Trage es auf der Seite /operator unter „Betrieb“ ein, oder in der Konfiguration (SSC_SMTP_HOST, SSC_SMTP_USER, SSC_SMTP_PASSWORD, SSC_MAIL_FROM). Bis dahin hilft der Befehl password-link." },
     mailUntried: { text: "Das Postfach ist eingetragen, aber es ging noch keine E-Mail hinaus.", fix: "Schicke dir eine Testmail: auf der Seite /operator oder mit dem Befehl test-mail." },
-    mailFailed: { text: (v) => `Die letzte E-Mail wurde nicht angenommen: ${v.error}${v.waiting ? ` Es warten ${v.waiting}.` : ""}`, fix: "Stimmen Benutzername, Passwort und Port (465 oder 587)? Manche Anbieter verlangen ein App-Passwort, und SSC_MAIL_FROM muss die Adresse des Postfachs sein. Wartende Mails gehen danach von selbst hinaus." },
+    mailFailed: { text: (v) => `Die letzte E-Mail wurde nicht angenommen: ${v.error}${v.waiting ? ` Es warten ${v.waiting}.` : ""}`, fix: "Stimmen Benutzername, Passwort und Port (465 oder 587)? Manche Anbieter verlangen ein App-Passwort, und der Absender muss die Adresse des Postfachs sein. Wartende Mails gehen danach von selbst hinaus." },
   },
   en: {
     titles: {
@@ -114,9 +114,9 @@ const TEXTS = {
     realtimePage: { text: "Cannot be checked from here.", fix: (v) => `Open ${v.url}/operator and start the check there; the browser checks realtime, too.` },
     realtimeBlocked: { text: "The open line for instant changes does not get through. The app still syncs every minute.", fix: "The proxy holds answers back. nginx: proxy_buffering off; and proxy_read_timeout 360s;" },
     mail: { text: (v) => `Last sent on ${v.at}.` },
-    mailOff: { text: "No mailbox is configured. “Forgot password” does not work like this.", fix: "Set SSC_SMTP_HOST, SSC_SMTP_USER, SSC_SMTP_PASSWORD and SSC_MAIL_FROM. Until then the command password-link helps." },
+    mailOff: { text: "No mailbox is configured. “Forgot password” does not work like this.", fix: "Enter it on the page /operator under “Operation”, or in the configuration (SSC_SMTP_HOST, SSC_SMTP_USER, SSC_SMTP_PASSWORD, SSC_MAIL_FROM). Until then the command password-link helps." },
     mailUntried: { text: "The mailbox is configured, but no email has gone out yet.", fix: "Send yourself a test mail: on the page /operator or with the command test-mail." },
-    mailFailed: { text: (v) => `The last email was not accepted: ${v.error}${v.waiting ? ` ${v.waiting} are waiting.` : ""}`, fix: "Are user name, password and port (465 or 587) right? Some providers want an app password, and SSC_MAIL_FROM has to be the mailbox's address. Waiting mails go out by themselves afterwards." },
+    mailFailed: { text: (v) => `The last email was not accepted: ${v.error}${v.waiting ? ` ${v.waiting} are waiting.` : ""}`, fix: "Are user name, password and port (465 or 587) right? Some providers want an app password, and the sender has to be the mailbox's address. Waiting mails go out by themselves afterwards." },
   },
 };
 

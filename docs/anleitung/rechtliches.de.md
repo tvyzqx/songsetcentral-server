@@ -16,7 +16,9 @@ Zentralen in Deutschland geschrieben. Woanders gilt dein Recht.
    speichern. Versprich nur, was du einhältst.
 2. Lass die Anmeldung auf „nur mit Einladung“. Lade nur Menschen ein, die du kennst.
 3. Lass private Bibliotheken und „Gemeinsam singen“ aus, bis du weißt, dass du sie brauchst.
-4. Lege fest, wer Meldungen liest, und sieh regelmäßig nach.
+4. Trage unter **Betrieb** ein E-Mail-Postfach ein. Neue Personen bestätigen dann ihre Adresse über einen Link und stimmen auf der
+   Seite dahinter deinen Nutzungsbedingungen zu, bevor sie sich anmelden können.
+5. Lege fest, wer Meldungen liest, und sieh regelmäßig nach.
 
 Hast du schon eigene Seiten dafür, trage stattdessen ihre Adressen ein: `SSC_TERMS_URL`, `SSC_PRIVACY_URL`,
 `SSC_IMPRINT_URL`. Ein Text unter **Rechtliches** ersetzt die Adresse.
@@ -24,6 +26,11 @@ Hast du schon eigene Seiten dafür, trage stattdessen ihre Adressen ein: `SSC_TE
 Die App lädt deine Texte von deiner Zentrale und kennzeichnet sie als Angaben des Betreibers. Der Anbieter der App hat eigene
 Texte für die App; sie gelten nicht für deine Zentrale. Wer ein Konto anlegt, stimmt deinen Nutzungsbedingungen zu. Änderst du
 sie, bittet die App alle um eine neue Zustimmung. Ältere Apps fragen nicht danach.
+
+Die Zentrale hält fest, wer welcher Fassung wann und wie zugestimmt hat (in der App oder über den Link in der E-Mail), und bewahrt
+den Wortlaut jeder zugestimmten Fassung auf. Du siehst das unter **Rechtliches** → **Zustimmungen**. Eine IP-Adresse gehört nicht
+dazu. Löscht jemand sein Konto, wird sein Nachweis mitgelöscht. Steht statt eines Textes nur eine Adresse da, kennt die Zentrale
+den Wortlaut nicht; bewahre dann alte Fassungen selbst auf.
 
 ## Wofür die Vorlage passt
 

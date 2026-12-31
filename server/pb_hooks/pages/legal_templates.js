@@ -33,7 +33,7 @@ This server is private and free of charge. It is meant for [name of the band, or
 - Inhalte deiner Gruppen: Songs, Noten, Dateien, Setlisten, Aufnahmen, Anmerkungen und wer sie wann geändert hat, bis sie gelöscht werden, danach 30 Tage im Papierkorb. Grundlage: Art. 6 Abs. 1 Buchst. b DSGVO.
 - Planung: Termine, Zu- und Absagen, Umfragen, Besetzung und Lesebestätigungen, ebenso lange. Grundlage: Art. 6 Abs. 1 Buchst. b DSGVO.
 - Private Bibliothek, falls du sie einschaltest: zum Abgleich deiner Geräte, bis du sie löschst. Grundlage: Art. 6 Abs. 1 Buchst. b DSGVO.
-- Zustimmung zu den Nutzungsbedingungen: Fassung und Zeitpunkt, bis du dein Konto löschst. Grundlage: Art. 6 Abs. 1 Buchst. f DSGVO.
+- Zustimmung zu den Nutzungsbedingungen: Fassung, Zeitpunkt und ob in der App oder über den Link in der E-Mail, bis du dein Konto löschst. Grundlage: Art. 6 Abs. 1 Buchst. f DSGVO.
 - Protokoll der Verwaltung: wer Personen, Rollen und Einstellungen ändert oder Inhalte löscht, 90 Tage. Grundlage: Art. 6 Abs. 1 Buchst. f DSGVO.
 - Zugriffsprotokoll mit IP-Adresse, zur Sicherheit: [Zahl] Tage. Grundlage: Art. 6 Abs. 1 Buchst. f DSGVO.
 - Gemeldete Inhalte: Meldung, wer gemeldet hat und Entscheidung, drei Jahre nach Abschluss. Grundlage: Art. 6 Abs. 1 Buchst. f DSGVO.
@@ -51,7 +51,7 @@ Gäste brauchen kein Konto. Die Zentrale speichert eine Kopie der gezeigten Text
 Wer deine geheime Adresse kennt, kann die Termine deiner Gruppen lesen. Du kannst sie jederzeit sperren.
 
 # E-Mail
-Nur für vergessene Passwörter, neue Anmeldungen und Meldungen, über [Mailanbieter oder „keinen“].
+Nur zum Bestätigen deiner Adresse, für vergessene Passwörter, neue Anmeldungen und Meldungen, über [Mailanbieter oder „keinen“].
 
 # Dienstleister
 [Anbieter des Servers und Ort, vorgeschaltete Dienste wie Cloudflare, Speicher der Sicherungen; zu Hause „keine“]
@@ -71,7 +71,7 @@ Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Übertr
 - Content of your groups: songs, scores, files, setlists, recordings, annotations and who changed them when, until they are deleted, then 30 days in the trash. Basis: Art. 6(1)(b) GDPR.
 - Planning: events, replies, polls, lineup and read marks, for the same time. Basis: Art. 6(1)(b) GDPR.
 - Private library, if you turn it on: to sync your devices, until you delete it. Basis: Art. 6(1)(b) GDPR.
-- Agreement to the terms of use: version and time, until you delete your account. Basis: Art. 6(1)(f) GDPR.
+- Agreement to the terms of use: version, time and whether in the app or through the link in the email, until you delete your account. Basis: Art. 6(1)(f) GDPR.
 - Administration log: who changes people, roles and settings or deletes content, 90 days. Basis: Art. 6(1)(f) GDPR.
 - Access log with IP address, for security: [number] days. Basis: Art. 6(1)(f) GDPR.
 - Reported content: the report, who reported it and the decision, three years after it is closed. Basis: Art. 6(1)(f) GDPR.
@@ -89,7 +89,7 @@ Guests need no account. The server keeps a copy of the lyrics shown until the re
 Whoever knows your secret address can read the dates of your groups. You can block it at any time.
 
 # Email
-Only for forgotten passwords, new sign-ins and reports, through [mail provider or “none”].
+Only to confirm your address, for forgotten passwords, new sign-ins and reports, through [mail provider or “none”].
 
 # Service providers
 [Provider of the server and place, services in front of it such as Cloudflare, storage of the backups; at home “none”]

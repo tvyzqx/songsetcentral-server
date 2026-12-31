@@ -97,7 +97,9 @@ class PocketBase {
 
   /// [environment] is added to the server's environment (e.g. deep-link
   /// settings read by the hooks). Unless it says otherwise, sign-up is open
-  /// (`SSC_REGISTRATION=open`, ADR-0024), so tests can create users, and
+  /// (`SSC_REGISTRATION=open`, ADR-0024), so tests can create users, also with
+  /// a mail server without a link to open (`SSC_EMAIL_VERIFICATION=off`; ''
+  /// is what an installation has), and
   /// invitation tokens are stored encrypted (`SSC_INVITE_KEY`).
   /// [publicDir] holds static files (e.g. the web client, ADR-0018).
   /// The rate limits are turned off after the start unless [rateLimits].
@@ -117,6 +119,7 @@ class PocketBase {
   }) async {
     environment = {
       'SSC_REGISTRATION': 'open',
+      'SSC_EMAIL_VERIFICATION': 'off',
       'SSC_INVITE_KEY': 'test-invite-key',
       ...?environment,
     };
@@ -649,6 +652,7 @@ class Client {
     'read_keys',
     'guest_sets',
     'terms_acceptances',
+    'terms_versions',
     'content_reports',
   };
 

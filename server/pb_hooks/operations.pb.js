@@ -23,6 +23,7 @@ onBootstrap((e) => {
     ops.applyTrustedProxySettings(e.app);
     // `serve` would run them right after this; the setup needs the tables now.
     e.app.runAllMigrations();
+    require(`${__hooks}/lib/registration.js`).track(e.app);
     require(`${__hooks}/lib/revisions.js`).start(e.app);
     // The backup before an update was made too early for its second copy.
     if (saved) require(`${__hooks}/lib/backup_copies.js`).later(e.app, saved);

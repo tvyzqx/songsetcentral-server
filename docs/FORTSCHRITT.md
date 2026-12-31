@@ -2,14 +2,24 @@
 
 **Status: frei** (seit 2026-12-31; 0.1.17 wartet auf Freigabe, Thomas am 2026-12-30: „noch nicht“ veröffentlichen)
 
-**Als Nächstes:** 0.1.17 ist fertig getestet und auf `main`, aber **nicht veröffentlicht**. Veröffentlichen, live und TestFlight einzeln freigeben lassen. Danach prüft Thomas Teil P der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8.
+**Als Nächstes:** 0.1.17 ist fertig getestet und auf `main`, aber **nicht veröffentlicht**. Veröffentlichen, live und TestFlight einzeln freigeben lassen. Danach prüft Thomas die Teile P und Q der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8.
 
-**Texte zu Rechten und Datenschutz (2026-12-31):** Vorhandene Texte in App und Server durchgesehen, Entwürfe geschrieben, nichts davon gebaut oder veröffentlicht. Sie warten auf die Freigabe von Thomas und liegen im Betriebs-Repo.
+**Rechtliches, Teil von 0.1.17 (2026-12-31):** App @APP@, Server auf `main`, **nicht veröffentlicht**. Zwei Migrationen (`1801500000_legal`: `terms_acceptances`, `content_reports`; `1801600000_terms_wording`: `terms_versions`, Weg der Zustimmung), Schema der App unverändert. **Zuerst lesen: [Vertrag](VERTRAG.md).** Entscheidungen 173 bis 185, [Prüfliste Teil Q](PRUEFLISTE.md), Anleitung [Rechtliches](anleitung/rechtliches.de.md).
 
-- Geplant für den Server: Adresse eigener Nutzungsbedingungen neben Impressum und Datenschutz, Hinweise für Betreiber bei der Einrichtung, Vorlagen in der Anleitung, Meldestelle.
-- Geplant für die App: Hinweis zu Rechten vor dem ersten eigenen Lied, feste Rechtslinks unter „Über“, der Reiter „Gruppen“ nur mit eingetragener Zentrale.
+| Thema | Geprüft |
+|---|---|
+| Rechtstexte auf der Zentrale mit Vorlagen, Zustimmung mit Fassung | `legal_test.dart`, Browser (`recht.sh`, breit hell und schmal dunkel) |
+| Inhalte melden, sperren, freigeben, löschen | `content_reports_test.dart`, Browser |
+| Einrichtung mit Pflichthaken für Betreiber (fehlt er in einer Anfrage, geht sie weiter) | `legal_test.dart`, Browser |
+| Postfach auf `/operator`, Bestätigung per E-Mail-Link mit Zustimmung, Nachweis mit Wortlaut | `mail_confirmation_test.dart`, Browser (`mail.sh`) |
+| Vertrag: jede Zusage hat ihren Schutz | `contract_test.dart` in beiden Repos |
+| App: keine Beispiellieder, Hinweis auf Rechte, feste Seiten der App, Angaben des Betreibers mit Kennzeichnung | `legal_links_test.dart`, `song_rights_test.dart`, Browser (`neu18.sh`) |
+| „Gruppen“ nur mit Zentrale, sonst „Planung“ auf Home | `studio_design_test.dart` |
+| Gehörschutz, Bestätigung vor „Gemeinsam singen“, Teilen-Hinweis überall | `sing_along_test.dart`, `guests_screen_test.dart`, `group_rules_test.dart` |
 
-**0.1.17 fertig, nicht veröffentlicht (2026-12-30):** App 170c0a2, keine Migration, am Server nur Doku. Umfang: [Wünsche für 0.1.17](WUENSCHE-0.1.17.md), Entscheidungen 164 bis 172.
+@LAEUFE@
+
+**0.1.17, Stand vom 2026-12-30:** App 170c0a2, bis dahin ohne Migration. Umfang: [Wünsche für 0.1.17](WUENSCHE-0.1.17.md), Entscheidungen 164 bis 172.
 
 - Gesamtläufe: App 1134 grün, 2 übersprungen; Server 990 grün mit Paket und Image; Update mit Daten von 0.1.0 bis 0.1.16 grün; Kreuztest mit 0.1.16 in beide Richtungen grün (Server, Update und Kreuztest mit dem inhaltsgleichen Commit 85ff694); zehn Browserläufe ohne Befund.
 - **Nicht geprüft:** echtes iPhone. Die eigene Stimme im Kopfhörer (Swift und Kotlin) wurde hier nicht einmal gebaut. Dass die Lücken in der Stimme weg sind, ist nicht belegt: Mit künstlicher Stimme hatte auch 0.1.16 keine.

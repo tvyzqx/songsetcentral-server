@@ -117,6 +117,7 @@ function status(e) {
       enabled: app.settings().smtp.enabled,
       ...(state.get(app, lib("mails").STATE) || {}),
       waiting: lib("mails").waiting(app),
+      box: lib("mail_settings").show(app),
     },
     errors: errors(app),
   });
@@ -173,6 +174,17 @@ function act(e) {
   }
   if (action === "report") {
     return e.json(200, require(`${__hooks}/lib/content_reports.js`).decide(e, e.requestInfo().body || {}));
+  }
+  if (action === "mail-settings") {
+    // The mailbox; it counts only once a mail went out through it.
+    const box = require(`${__hooks}/lib/mail_settings.js`);
+    const problem = box.save(app, e.requestInfo().body || {}, e.auth.email(), langOf(e));
+    return e.json(200, problem ? { ok: false, error: problem } : { ok: true, box: box.show(app) });
+  }
+  if (action === "email-confirmation") {
+    // Whether new accounts have to open the link in a mail.
+    require(`${__hooks}/lib/registration.js`).chooseVerification(app, (e.requestInfo().body || {}).mode);
+    return e.json(200, require(`${__hooks}/lib/mail_settings.js`).show(app).confirm);
   }
   if (action === "test-mail") {
     // Only to the operator who is signed in.

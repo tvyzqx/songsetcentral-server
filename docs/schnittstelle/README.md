@@ -115,7 +115,8 @@ Generated from the running server with `make api-docs`; do not edit. A test comp
 | `song_versions` | ja | ja | ja | – | id, band, song, name, song_key, transpose, tempo, time_signature, style, sequence, sequence_base, notes, chordpro, score_file, edit_policy, is_default, created_by, revision, updated_by, deleted, created, updated, deleted_at, purged, joined, in_set, capo |
 | `songs` | ja | ja | ja | – | id, organization, title, chordpro, revision, updated_by, deleted, created, updated, created_by, deleted_at, purged, work_id, language, content_revision, review_state, review_reason, reviewed_by, reviewed_at, version_label, meta |
 | `stage_sessions` | ja | ja | ja | – | id, band, leader, song, set, item, place, active, step, created, updated |
-| `terms_acceptances` | – | – | – | – | id, user, version, created |
+| `terms_acceptances` | – | – | – | – | id, user, version, created, way |
+| `terms_versions` | – | – | – | – | id, version, de, en, url, created |
 | `user_settings` | ja | ja | ja | – | id, user, data, revision, updated_by, deleted, created, updated |
 | `users` | ja | ja | ja | ja | id, email, emailVisibility, verified, name, created, updated, first_name, last_name, nickname |
 | `version_files` | ja | ja | – | – | id, organization, song, version, file, size_bytes, sha256, created_by, deleted, purged, created, updated |

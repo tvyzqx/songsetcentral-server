@@ -139,28 +139,54 @@ function confirmed(e) {
 function confirmPage(e) {
   const record = accountOf(e.app, e.request.pathValue("token"), "verification");
   if (!record) return confirmGone(e);
-  if (record.verified()) return confirmed(e);
+  return record.verified() ? confirmed(e) : confirmForm(e, record, 200, "");
+}
+
+/// Asks whether the address is right and, when the operator has terms of
+/// use, for the agreement to them. One button does both.
+function confirmForm(e, record, status, error) {
   const { lang, t } = textsFor(e);
   const escapeHtml = require(`${__hooks}/lib/invites.js`).escapeHtml;
+  const terms = require(`${__hooks}/lib/legal.js`).forPage(e.app, lang);
   return page(
     e,
-    200,
+    status,
     lang,
     t.confirmTitle,
-    paragraph(t.confirmQuestion(record.email())) +
-      `<form method="post"><button type="submit">${escapeHtml(t.confirmButton)}</button></form>`,
+    (error ? `<p class="error" role="alert">${escapeHtml(error)}</p>` : "") +
+      paragraph(t.confirmQuestion(record.email())) +
+      (terms ? `<h2>${escapeHtml(t.termsTitle)}</h2>${terms.html}` : "") +
+      `<form method="post">` +
+      (terms
+        ? `<input type="hidden" name="terms" value="${escapeHtml(terms.version)}">` +
+          `<label class="check"><input type="checkbox" name="agree" value="yes" required><span>${escapeHtml(t.termsAgree)}</span></label>`
+        : "") +
+      `<button type="submit">${escapeHtml(terms ? t.confirmAgreeButton : t.confirmButton)}</button></form>`,
   );
 }
 
 /// POST /confirm-email/{token}: the button of the page.
 function confirm(e) {
+  const token = e.request.pathValue("token");
+  const record = accountOf(e.app, token, "verification");
+  if (!record) return confirmGone(e);
+  if (record.verified()) return confirmed(e);
+  const legal = require(`${__hooks}/lib/legal.js`);
+  const wording = legal.version(e.app, "terms");
+  if (wording) {
+    const { t } = textsFor(e);
+    // Only what the person had in front of them counts.
+    if (e.request.postFormValue("terms") !== wording) return confirmForm(e, record, 409, t.termsChanged);
+    if (e.request.postFormValue("agree") !== "yes") return confirmForm(e, record, 400, t.termsMissing);
+  }
   let done = false;
   e.app.runInTransaction((txApp) => {
-    const account = accountOf(txApp, e.request.pathValue("token"), "verification");
+    const account = accountOf(txApp, token, "verification");
     if (!account) return;
     if (!account.verified()) {
       account.setVerified(true);
       txApp.save(account);
+      if (wording) legal.agree(txApp, account.id, "email");
     }
     done = true;
   });

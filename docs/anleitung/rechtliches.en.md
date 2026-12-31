@@ -15,7 +15,9 @@ servers in Germany. Elsewhere your own law applies.
    promise what you will do.
 2. Keep registration on “invitation only”. Invite only people you know.
 3. Leave private libraries and “Sing together” off until you know that you need them.
-4. Decide who reads reports, and look regularly.
+4. Enter a mailbox at **Operation**. New people then confirm their address through a link and agree to your terms on the page behind
+   it before they can sign in.
+5. Decide who reads reports, and look regularly.
 
 If you already have such pages, enter their addresses instead: `SSC_TERMS_URL`, `SSC_PRIVACY_URL`, `SSC_IMPRINT_URL`. A text
 under **Legal** replaces the address.
@@ -23,6 +25,11 @@ under **Legal** replaces the address.
 The app loads your texts from your server and marks them as coming from the operator. The provider of the app has separate
 texts for the app; they do not cover your server. Whoever creates an account agrees to your terms. When you change them, the
 app asks everybody to agree again. Older apps do not ask.
+
+The server keeps who agreed to which version, when and how (in the app or through the link in the email), and the wording of every
+version somebody agreed to. You find it at **Legal** → **Agreements**. No IP address is kept. When somebody deletes their account,
+their proof goes with it. If there is only an address instead of a text, the server does not know the wording; keep old versions
+yourself then.
 
 ## What the template fits
 

@@ -127,6 +127,24 @@ Vorher unter https://ssc.t-velope.cc/operator → „Mitsingen für Gäste“ ei
 | P9 | Kopfhörer mit **Kabel** anschließen (auch über Adapter), Mitsingen → Kopfhörer-Zeichen oben → „Eigene Stimme im Kopfhörer“, „Verstärkung“ verstellen; dann den Stecker ziehen | Du hörst dich ohne störende Verzögerung, lauter und leiser; ohne Stecker ist sofort Ruhe. Die Tonerkennung geht weiter | |
 | P10 | Dasselbe mit Bluetooth-Kopfhörern | Die Funktion ist gesperrt, der Hinweis erklärt warum | |
 
+## Q. Rechtliches (ab 0.1.17)
+
+Q5 bis Q11 brauchen auch die neue Version der Zentrale.
+
+| Nr. | Tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| Q1 | Bibliothek → **+** | Einmal erscheint „Lieder haben Rechte“, danach nie wieder; Beispielsongs gibt es nicht mehr | |
+| Q2 | Einstellungen → „Über die App“ | „Angaben zur App“ öffnet deine Seiten auf t-velope.cc; darunter getrennt die Angaben des Betreibers | |
+| Q3 | App ohne Zentrale ansehen (Testgerät) | Unten kein „Gruppen“, auf Home „Planung“, in den Einstellungen „Zentrale verbinden“; ein Einladungslink öffnet trotzdem die App | |
+| Q4 | Mitsingen → „Eigene Stimme im Kopfhörer“ mit Kabel einschalten | Vor dem ersten Mal kommt die Warnung, Verstärkung beginnt bei 0 und geht bis +12 dB | |
+| Q5 | `/operator` → „Rechtliches“: Vorlagen einsetzen, ausfüllen, veröffentlichen | Verständlich, was wohin gehört? Passt die Vorlage für deine Band? | |
+| Q6 | Danach in der App „Gruppen“ öffnen | Die App bittet, die Nutzungsbedingungen zu lesen; oben steht deutlich, dass sie vom Betreiber sind | |
+| Q7 | Song einer Gruppe → Menü → „Inhalt melden“, dann `/operator` → „Meldungen“ → sperren, wieder freigeben | Song verschwindet bei allen und kommt zurück | |
+| Q8 | Setliste → „Gemeinsam singen“ → „Freigeben“ | Vor jeder Freigabe fragt die App, ob du die Lieder zeigen darfst | |
+| Q9 | `/operator` → „Betrieb“ → „E-Mail“: Postfach eintragen, „Testmail senden und speichern“ (steht es schon in der Konfiguration, zeigt die Seite es nur an) | Testmail kommt an; das Passwort ist danach nirgends zu sehen | |
+| Q10 | Mit einer zweiten E-Mail-Adresse über eine Einladung ein neues Konto anlegen | Die App sagt „Sieh in dein Postfach“; hinter dem Link stehen deine Nutzungsbedingungen mit Haken; danach klappt die Anmeldung und die Gruppe ist da | |
+| Q11 | `/operator` → „Rechtliches“ → „Zustimmungen“ | Das neue Konto steht dort mit Fassung, Zeit und „über den Link in der E-Mail“; der Wortlaut lässt sich öffnen | |
+
 ## L. Rückmeldungen nach dem Party-Modus (ab 0.1.14)
 
 Teil K gilt als geprüft: Thomas am 2026-12-29: „Partymodus klappt sehr gut.“
@@ -228,7 +246,7 @@ Anna leitet die Gruppe, Bert ist Mitglied.
 | D3 | Setliste mit vergangenem Datum anlegen, dann neue Setliste → „Songs hinzufügen“ → „Vorschläge“ | „2-mal, zuletzt am …“ ist richtig; sind die Vorschläge brauchbar? | |
 | D4 | Setliste → Ablaufplan als PDF; Setliste als Vorlage, daraus eine neue, mit einem Termin verbinden | Deutsch beschriftet; neue Setliste hat dieselben Einträge | |
 | D5 | „Passwort vergessen“ mit dem eigenen Konto | E-Mail kommt an, nicht im Spam | |
-| D6 | Mit leerer Bibliothek (neues Testkonto) starten, „Drei Beispielsongs laden“, unter **+** wieder löschen; Hilfe lesen | Guter erster Eindruck; Hilfe ist verständlich | |
+| D6 | Mit leerer Bibliothek (neues Testkonto) starten, ersten Song hinzufügen; Hilfe lesen | Guter erster Eindruck; Hilfe ist verständlich | |
 
 ## E. Auf der Bühne
 

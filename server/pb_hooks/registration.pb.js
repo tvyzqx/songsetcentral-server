@@ -8,9 +8,9 @@
 onBootstrap((e) => {
   e.next();
   const reg = require(`${__hooks}/lib/registration.js`);
-  if (reg.verificationRequested() && reg.emailVerification(e.app) === "off") {
+  if (reg.verificationSetting() === "required" && reg.emailVerification(e.app) === "off") {
     console.error(
-      "SSC_EMAIL_VERIFICATION=required needs SMTP (Settings → Mail settings); " +
+      "SSC_EMAIL_VERIFICATION=required needs a mailbox (SSC_SMTP_HOST or /operator → Operation); " +
         "email verification stays off.",
     );
   }
@@ -75,28 +75,25 @@ onRecordCreateRequest((e) => {
   e.next();
 }, "users");
 
+// The admin UI can change the mail server, too.
+onSettingsUpdateRequest((e) => {
+  e.next();
+  require(`${__hooks}/lib/registration.js`).track(e.app);
+});
+
 // Sends the verification mail right after sign-up when it is required.
 onRecordAfterCreateSuccess((e) => {
   e.next();
   const reg = require(`${__hooks}/lib/registration.js`);
-  if (reg.emailVerification(e.app) !== "required" || e.record.verified()) return;
-  try {
-    $mails.sendRecordVerification(e.app, e.record);
-  } catch (err) {
-    e.app.logger().error("Sending the verification mail failed", "error", String(err));
-  }
+  if (reg.mustConfirm(e.app, e.record)) reg.sendConfirmation(e.app, e.record);
 }, "users");
 
 // No sign-in or session refresh with an unconfirmed address when
 // verification is required; the mail is sent again.
 onRecordAuthRequest((e) => {
   const reg = require(`${__hooks}/lib/registration.js`);
-  if (reg.emailVerification(e.app) === "required" && !e.record.verified()) {
-    try {
-      $mails.sendRecordVerification(e.app, e.record);
-    } catch (err) {
-      e.app.logger().error("Sending the verification mail failed", "error", String(err));
-    }
+  if (reg.mustConfirm(e.app, e.record)) {
+    reg.sendConfirmation(e.app, e.record);
     throw new ForbiddenError("Please confirm your email address first.", {
       email: new ValidationError("email_not_verified", "The email address is not confirmed."),
     });

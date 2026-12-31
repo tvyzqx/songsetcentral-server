@@ -22,8 +22,8 @@ Open `https://your-address/operator`. There you manage the whole server:
 | Overview | numbers, and what needs your attention |
 | Organizations | create, rename, limit the space, change roles, close, restore, delete for good |
 | Accounts | search, see who has which role where, a link for a new password |
-| Rules | private libraries, Sing together, copying songs |
-| Legal | legal notice, privacy policy and terms of use, with templates ([notes](rechtliches.en.md)) |
+| Rules | private libraries, Sing together, copying songs, confirming new accounts by email |
+| Legal | legal notice, privacy policy and terms of use, with templates ([notes](rechtliches.en.md)); who agreed to which wording and when |
 | Reports | block, restore or delete reported content |
 | Operation | check, backups, disk space, email, errors |
 
@@ -150,6 +150,12 @@ devices have not sent yet stay there.
   download their data as a ZIP file.
 - **Forgot the password, but no email:** `password-link ADDRESS` shows a link that is valid for 30 minutes. Give it only to this
   person.
+- **Entering a mailbox:** `/operator` → Operation → Email. Your mail provider tells you the mail server, port, user name, password and
+  sender. It is saved only if a test mail to you goes out. The page never shows the password again.
+- **Confirming new accounts:** With a mailbox, new people get a link by email. On the page behind it they read your terms of use and
+  agree; only then can they sign in. Existing accounts are not affected. If no email reaches somebody, `password-link ADDRESS` helps;
+  the new password confirms the address, too. Apps older than 0.1.17 do not explain the wait for the email. To turn it off:
+  `/operator` → Rules.
 - **Testing email:** `test-mail YOUR@MAIL` or the button on the operator's page. If the mail server does not accept a message, the
   server keeps trying for a day.
 

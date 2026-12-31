@@ -3,7 +3,7 @@
 // reported content. The server side is in lib/legal.js and
 // lib/content_reports.js, the templates are in legal_templates.js.
 const LEGAL = (() => {
-  const { h, t, action, date } = SSC;
+  const { h, t, action, date, table } = SSC;
   const KINDS = ["imprint", "privacy", "terms"];
 
   const TEXTS = {
@@ -16,13 +16,18 @@ const LEGAL = (() => {
       kindHints: {
         imprint: "Wer du bist und wie man dich erreicht. Auch wer Rechte an einem Lied hat, muss dich finden.",
         privacy: "Welche Daten die Zentrale speichert, wofür und wie lange.",
-        terms: "Was andere hier speichern dürfen und was nicht. Wer ein Konto anlegt, stimmt zu. Änderst du den Text, bittet die App alle um eine neue Zustimmung.",
+        terms: "Was andere hier speichern dürfen und was nicht. Wer ein Konto anlegt, stimmt zu: über den Link in der E-Mail, ohne eingetragenes Postfach in der App. Änderst du den Text, bittet die App alle um eine neue Zustimmung.",
       },
       legalDe: "Text auf Deutsch", legalEn: "Text auf Englisch (freiwillig)", legalFormat: "„# “ am Zeilenanfang macht eine Überschrift, „- “ einen Listenpunkt.",
       legalInsert: "Vorlage einsetzen", legalReplace: "Den vorhandenen Text durch die Vorlage ersetzen?", legalSave: "Speichern und veröffentlichen",
       legalMissing: "fehlt", legalThere: (d) => `veröffentlicht, Stand ${d}`, legalLinked: "Adresse aus der Konfiguration", legalView: "Ansehen", legalEdit: "Text ändern", legalWrite: "Text schreiben",
       legalLinkedHint: "Schreibst du hier einen Text, ersetzt er diese Adresse.",
       legalTodo: (list) => `Es fehlt: ${list.join(", ")}. Hinterlege das, bevor andere mitmachen.`,
+      agreed: "Zustimmungen", agreedText: "Wer den Nutzungsbedingungen zugestimmt hat, wann, wie und in welchem Wortlaut. Löscht jemand das Konto, verschwindet auch dieser Nachweis.",
+      agreedNow: "Aktuelle Fassung", agreedCount: (a, b) => `${a} von ${b} Konten haben zugestimmt`, agreedNone: "Noch niemand.", agreedFind: "Name oder E-Mail", agreedSearch: "Suchen",
+      agreedHead: ["Name", "Fassung", "Wann", "Wie"], agreedWays: { app: "in der App", email: "über den Link in der E-Mail" }, agreedMore: (n, all) => `Die neuesten ${n} von ${all}. Suche nach einem Namen, um andere zu finden.`,
+      agreedWordings: "Wortlaut der Fassungen", agreedWording: (v) => `Fassung ${v.version}, zuerst zugestimmt am ${date(v.created)}, Personen: ${v.people}${v.current ? " (aktuell)" : ""}`,
+      agreedUrl: "Der Text stand unter dieser Adresse; seinen Wortlaut kennt die Zentrale nicht:",
       reports: "Meldungen", reportsText: "Was Mitglieder gemeldet haben. Sieh es dir bald an, sperre im Zweifel zuerst und kläre dann.",
       reportsHow: "Sperren nimmt den Inhalt von allen Geräten, sobald sie sich verbinden, und legt ihn in den Papierkorb der Gruppe; zurückholen kannst dann nur du. Nach 30 Tagen wird er endgültig gelöscht, danach geht Zurückholen nicht mehr. Meldet dir jemand per E-Mail etwas, lösche es in der Organisation oder bitte deren Admins darum.",
       reportsNone: "Keine Meldungen.", reportsTodo: (n) => (n === 1 ? "Eine Meldung ist offen." : `${n} Meldungen sind offen.`),
@@ -49,13 +54,18 @@ const LEGAL = (() => {
       kindHints: {
         imprint: "Who you are and how to reach you. People with rights in a song have to find you, too.",
         privacy: "Which data the server stores, what for and for how long.",
-        terms: "What others may store here and what not. Whoever creates an account agrees. When you change the text, the app asks everybody to agree again.",
+        terms: "What others may store here and what not. Whoever creates an account agrees: through the link in the email, or in the app when there is no mailbox. When you change the text, the app asks everybody to agree again.",
       },
       legalDe: "Text in German", legalEn: "Text in English", legalFormat: "“# ” at the start of a line makes a heading, “- ” an entry of a list.",
       legalInsert: "Insert template", legalReplace: "Replace the text with the template?", legalSave: "Save and publish",
       legalMissing: "missing", legalThere: (d) => `published, as of ${d}`, legalLinked: "address from the configuration", legalView: "View", legalEdit: "Change text", legalWrite: "Write text",
       legalLinkedHint: "A text you write here replaces this address.",
       legalTodo: (list) => `Missing: ${list.join(", ")}. Add this before others join.`,
+      agreed: "Agreements", agreedText: "Who agreed to the terms of use, when, how and to which wording. When somebody deletes the account, this proof goes with it.",
+      agreedNow: "Current version", agreedCount: (a, b) => `${a} of ${b} accounts have agreed`, agreedNone: "Nobody yet.", agreedFind: "Name or email", agreedSearch: "Search",
+      agreedHead: ["Name", "Version", "When", "How"], agreedWays: { app: "in the app", email: "through the link in the email" }, agreedMore: (n, all) => `The latest ${n} of ${all}. Search for a name to find others.`,
+      agreedWordings: "Wording of the versions", agreedWording: (v) => `Version ${v.version}, first agreed to on ${date(v.created)}, people: ${v.people}${v.current ? " (current)" : ""}`,
+      agreedUrl: "The text was at this address; the server does not know its wording:",
       reports: "Reports", reportsText: "What members have reported. Look at it soon, block first if in doubt, then clarify.",
       reportsHow: "Blocking takes the content off all devices as soon as they connect and puts it into the trash of the group; only you can bring it back then. After 30 days it is deleted for good and cannot be brought back. If somebody reports something by email, delete it in the organization or ask its admins to.",
       reportsNone: "No reports.", reportsTodo: (n) => (n === 1 ? "One report is open." : `${n} reports are open.`),
@@ -76,7 +86,32 @@ const LEGAL = (() => {
   };
 
   function views({ me, post, badge, facts }) {
-    function legal(into, state) {
+    /// Who agreed to the terms, and to which wording.
+    async function agreements(into) {
+      const get = (search) => me.api("GET", `/api/ssc/operator/terms?${new URLSearchParams({ search })}`);
+      const list = h("div", { role: "status" });
+      const show = (r) => list.replaceChildren(...[
+        r.people.length === 0 ? h("p", {}, t().agreedNone)
+          : table(t().agreed, t().agreedHead, r.people.map((p) => [`${p.name}, ${p.email}`, p.version, date(p.created, true), t().agreedWays[p.way] || ""])),
+        r.total > r.people.length && h("p.note", {}, t().agreedMore(r.people.length, r.total)),
+      ].filter(Boolean));
+      const all = await get("");
+      show(all);
+      const search = h("input", { id: "agreed-search", type: "search", maxlength: "100" });
+      const run = async () => show(await get(search.value));
+      search.addEventListener("keydown", (event) => { if (event.key === "Enter") button.querySelector("button").click(); });
+      const button = action(t().agreedSearch, run, "secondary");
+      into.append(h("section", {}, h("h2", {}, t().agreed), h("p.note", {}, t().agreedText),
+        all.current && facts([[t().agreedNow, `${all.current}: ${t().agreedCount(all.agreed, all.accounts)}`]]),
+        all.total > 0 && [h("label", { for: "agreed-search" }, t().agreedFind), search, h("div.row", {}, button)],
+        list,
+        all.versions.length > 0 && h("details", {}, h("summary", {}, t().agreedWordings), all.versions.map((v) =>
+          h("details", {}, h("summary", {}, t().agreedWording(v)),
+            v.url && h("p", {}, t().agreedUrl, " ", h("a", { href: v.url, target: "_blank", rel: "noopener" }, v.url)),
+            Object.entries(v.texts).map(([lang, text]) => h("pre.wording", { lang }, text)))))));
+    }
+
+    async function legal(into, state) {
       into.append(h("h2.title", {}, t().legal), h("p", {}, t().legalText),
         h("p", {}, h("a", { href: t().legalNotesUrl, target: "_blank", rel: "noopener" }, t().legalNotes)),
         h("p.note", {}, t().legalTemplate));
@@ -110,6 +145,7 @@ const LEGAL = (() => {
               await SSC.refresh();
             })))));
       }
+      await agreements(into);
     }
 
     async function reports(into) {
