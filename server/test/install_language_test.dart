@@ -106,7 +106,8 @@ void main() {
     expect(rest, isNot(matches(RegExp('Write-Host "'))));
     expect(
       german
-          .firstMatch(rest.replaceAll('Songvelope-Zentrale', ''))
+          // The folder of the data keeps the former name (Z14).
+          .firstMatch(rest.replaceAll('SongSetCentral-Zentrale', ''))
           ?.group(0),
       isNull,
     );
