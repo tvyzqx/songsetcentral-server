@@ -4,7 +4,7 @@
 
 **Als Nächstes:** 0.1.17 war fertig getestet und auf `main`, bevor Umbenennung und Notenansicht dazukamen, aber **nicht veröffentlicht**. Veröffentlichen, live und TestFlight einzeln freigeben lassen. Danach prüft Thomas die Teile P und Q der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8.
 
-**PDF und Bilder als Notenansicht (2026-12-31):** App bc78ca5 auf `main`, **nur lokal, nicht gepusht**, weil die Umbenennung davor liegt. Keine Migration, keine neuen Pakete, an der Zentrale nichts geändert. Entscheidungen 187 bis 195, [Prüfliste Teil R](PRUEFLISTE.md).
+**PDF und Bilder als Notenansicht (2026-12-31):** App bc78ca5 auf `main`, gepusht am 2026-12-31 zusammen mit der Umbenennung, **nicht veröffentlicht**. Die Repos heißen seitdem Songvelope und songvelope-server, alte Adressen leitet GitHub weiter. Keine Migration, keine neuen Pakete, an der Zentrale nichts geändert. Entscheidungen 187 bis 195, [Prüfliste Teil R](PRUEFLISTE.md).
 
 | Thema | Geprüft |
 |---|---|
