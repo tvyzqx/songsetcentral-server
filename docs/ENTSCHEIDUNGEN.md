@@ -188,3 +188,12 @@
 | 184 | Den Nutzungsbedingungen wird auf der Seite hinter dem Link zugestimmt, in der App dann nicht noch einmal | Wahl von Thomas; die Zustimmung gehört zu einer geprüften Adresse |
 | 185 | Nachweis: Konto, Fassung samt Wortlaut, Zeitpunkt, Weg; keine IP-Adresse; mit dem Konto gelöscht | Wahl von Thomas |
 | 186 | Aus SongSetCentral wird **Songvelope**, umbenannt ist alles Sichtbare; Kennungen, Befehl, Ordner, Paketnamen und Datenbank bleiben | Wahl von Thomas am 2026-12-31: im App Store gibt es eine fremde App „SongSet“; so laufen TestFlight und Zentralen mit ihren Daten weiter |
+| 187 | PDF und Bilder sind eine vollwertige Notenansicht; ein Song nur aus Seiten öffnet gleich die Bühne, in den Farben des Originals | Wahl von Thomas; Vorbild forScore, übernommen sind Ideen, keine Gestaltung |
+| 188 | Fotos: iOS nimmt den Dokumentenscanner des Systems, eigener Code ohne Paket; bei mehreren Bildern fragt die App einmal, ob sie ein Stück sind | Wahl von Thomas |
+| 189 | Dateinamen mit Strich: einmal für alle fragen, was der Interpret ist | aus dem Namen ist es nicht zu erkennen; Wahl von Thomas |
+| 190 | Liederbuch teilen: jeder Song bekommt ein eigenes kleines PDF, das Buch bleibt | Songs lassen sich so einzeln teilen und offline laden; Wahl von Thomas |
+| 191 | Stift auch auf der Bühne, mit eigenem Knopf; solange er an ist, blättert ein Tipp nicht | sonst blättert man beim Zeichnen; Wahl von Thomas |
+| 192 | Stempel, Text und Breiten liegen in `annotations` unter der Ebene `pdf+`, Seiteneinstellungen unter `page` | ältere Apps lassen unbekannte Ebenen in Ruhe, die Zentrale braucht keine Änderung |
+| 193 | Seiteneinstellungen gehören der Person und gehen auf ihre Geräte, nicht an die Gruppe; der spätere Stand gilt | Wahl von Thomas |
+| 194 | Umzug aus forScore mit PDFs, CSV und 4SS, erst nach einer Übersicht; keine Sicherungen (4SB), keine Bewertungen und Schwierigkeit | CSV und 4SS sind lesbar belegt; das Format 4SB ist nicht dokumentiert, die Stufen passen nicht sicher zusammen |
+| 195 | Nicht gebaut: Gesten mit dem Gesicht, zwei Geräte als Doppelseite, Notenerkennung mit KI | viel Aufwand, wenig Nutzen |

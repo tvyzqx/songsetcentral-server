@@ -1,8 +1,26 @@
 # Fortschritt
 
-**Status: in Arbeit** (seit 2026-12-31, PDF und Bilder als vollwertige Notenansicht; 0.1.17 wartet weiter auf Freigabe)
+**Status: frei** (2026-12-31). 0.1.17 und der neue Name warten auf Freigabe, die Notenansicht ist fertig, aber noch in keiner Version.
 
-**Als Nächstes:** 0.1.17 ist fertig getestet und auf `main`, aber **nicht veröffentlicht**. Veröffentlichen, live und TestFlight einzeln freigeben lassen. Danach prüft Thomas die Teile P und Q der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8.
+**Als Nächstes:** 0.1.17 war fertig getestet und auf `main`, bevor Umbenennung und Notenansicht dazukamen, aber **nicht veröffentlicht**. Veröffentlichen, live und TestFlight einzeln freigeben lassen. Danach prüft Thomas die Teile P und Q der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8.
+
+**PDF und Bilder als Notenansicht (2026-12-31):** App bc78ca5 auf `main`, **nur lokal, nicht gepusht**, weil die Umbenennung davor liegt. Keine Migration, keine neuen Pakete, an der Zentrale nichts geändert. Entscheidungen 187 bis 195, [Prüfliste Teil R](PRUEFLISTE.md).
+
+| Thema | Geprüft |
+|---|---|
+| Bühne für PDF und Bilder: zwei Seiten, halbe Seiten, Regler, Lesezeichen | `stage_*_test.dart`, `sheet_pages_test.dart`, Browser hoch und quer |
+| Fotos: Rand finden, Ecken ziehen, Schatten entfernen, ein Stück oder einzelne Songs | `photo_*_test.dart`, Browser |
+| Viele Dateien, Titel aus Namen, mehrere Songs zugleich bearbeiten | `import_queue_test.dart`, `file_title_test.dart`, Browser mit 203 PDFs |
+| Liederbuch in Songs teilen | `book_split_test.dart`, Browser mit 60 Songs aus 129 Seiten |
+| Stift auf der Bühne, Stempel, Text, Sprünge, eigene Ränder | `page_marks_test.dart`, Browser hoch und quer |
+| Seiteneinstellungen auf den eigenen Geräten | `calendar_sync_test.dart` gegen eine echte Zentrale |
+| Umzug aus forScore | `forscore_test.dart`, Browser mit einem echten Export (119 Songs, 3 Setlisten) |
+
+- Voller Lauf der App: 1205 Tests grün, 2 übersprungen (Commit bc78ca5).
+- **Nicht geprüft:** echtes iPhone, iPad und Android. Der Scanner für iOS (Swift) wurde nie gebaut: zuerst einen Build machen und R1 prüfen.
+- Vor dem Veröffentlichen noch `app-voll.sh`, `volltest.sh` und `alles.sh`, auch den Kreuztest mit älteren Apps.
+- Nur im Browser: seltener Absturz nach dem Teilen eines großen Buchs, [Untersuchung](BROWSER-DATENBANK.md).
+- Bekannt: Eine Setliste aus forScore, die auf ein Lesezeichen in einem Buch zeigt, bekommt das ganze Buch.
 
 **Rechtliches, Teil von 0.1.17 (2026-12-31):** App b54fccc, Server auf `main`, **nicht veröffentlicht**. Zwei Migrationen (`1801500000_legal`: `terms_acceptances`, `content_reports`; `1801600000_terms_wording`: `terms_versions`, Weg der Zustimmung), Schema der App unverändert. **Zuerst lesen: [Vertrag](VERTRAG.md).** Entscheidungen 173 bis 185, [Prüfliste Teil Q](PRUEFLISTE.md), Anleitung [Rechtliches](anleitung/rechtliches.de.md).
 

@@ -145,6 +145,26 @@ Q5 bis Q11 brauchen auch die neue Version der Zentrale.
 | Q10 | Mit einer zweiten E-Mail-Adresse über eine Einladung ein neues Konto anlegen | Die App sagt „Sieh in dein Postfach“; hinter dem Link stehen deine Nutzungsbedingungen mit Haken; danach klappt die Anmeldung und die Gruppe ist da | |
 | Q11 | `/operator` → „Rechtliches“ → „Zustimmungen“ | Das neue Konto steht dort mit Fassung, Zeit und „über den Link in der E-Mail“; der Wortlaut lässt sich öffnen | |
 
+## R. PDF und Bilder als Notenansicht (noch in keinem Build, gebaut am 2026-12-31)
+
+Zuerst R1 bis R5, sie hängen am Gerät und ließen sich hier gar nicht prüfen. Der Scanner (Swift) wurde noch nie gebaut.
+
+| Nr. | Tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| R1 | iPhone: Song hinzufügen → „Notenblätter fotografieren“ → scannen, drei Seiten | Der Scanner des iPhones öffnet sich, danach ist es ein Song mit drei geraden Seiten | |
+| R2 | Mehrere Fotos aus der Mediathek (auch HEIC) wählen, schräg und mit Schatten | Die App fragt einmal „ein Stück oder einzelne Songs“; Ecken lassen sich ziehen, Schatten sind weg. Wie lange dauert eine Seite? | |
+| R3 | Ein Bild und ein PDF aus „Dateien“ mit „Öffnen mit“ an die App geben | Beide werden Songs und öffnen direkt die Bühne | |
+| R4 | Viele PDFs auf einmal importieren (gern 200), dabei die App kurz verlassen | Läuft durch, die App bleibt bedienbar; danach eine Frage nach dem Interpreten, nicht 200 | |
+| R5 | Sehr großen Scan (über 50 MB) auf der Bühne durchblättern | Kein leeres Blatt beim Blättern, das Gerät wird nicht heiß | |
+| R6 | Bühne auf iPhone und iPad, hoch und quer: „Zwei Seiten“, halbe Seiten, Seitenregler | Im Querformat ist jede Seite groß genug; die Bedienung stört beim Lesen nicht | |
+| R7 | iPad: „Anmerken“ auf der Bühne, mit dem Pencil zeichnen, mit zwei Fingern zoomen, Pedal treten | Nur der Pencil zeichnet, der Finger verschiebt; das Pedal blättert weiter | |
+| R8 | Stempel und Text setzen und verschieben, Strichbreite wechseln | Groß genug zum Lesen aus Spielabstand? Fehlt ein Zeichen, das du oft brauchst? | |
+| R9 | Seiten einrichten → „Sprung hinzufügen“, danach auf der Bühne auf den Punkt tippen | Der Punkt ist leicht zu treffen, der Ring zeigt die Zielstelle lange genug | |
+| R10 | Ein Liederbuch importieren → „in einzelne Songs teilen“ | Titel und Seiten stimmen; das Buch bleibt als Song erhalten | |
+| R11 | Lesezeichen, Ränder und Sprung am iPad einstellen, dann iPhone öffnen (gleiche Zentrale) | Auf dem iPhone sieht es genauso aus; andere in der Gruppe sehen nichts davon | |
+| R12 | Falls du forScore hast: PDFs, CSV-Export (Backups) und eine Setliste (4SS) zusammen importieren | Übersicht stimmt; nach „Übernehmen“ sind Titel, Komponist, Schlagwörter und Setliste da | |
+| R13 | Zu zweit: gemeinsam blättern in einem PDF | Beide sind auf derselben Seite, auch mit anderer Reihenfolge der Seiten | |
+
 ## L. Rückmeldungen nach dem Party-Modus (ab 0.1.14)
 
 Teil K gilt als geprüft: Thomas am 2026-12-29: „Partymodus klappt sehr gut.“
