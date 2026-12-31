@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (2026-12-31). 0.1.17 und der neue Name warten auf Freigabe, die Notenansicht ist fertig, aber noch in keiner Version.
+**Status: in Arbeit** (2026-12-31, Import mit Kapo und Interpret, Tabulatur, neues Symbol). 0.1.17 und der neue Name warten auf Freigabe, die Notenansicht ist fertig, aber noch in keiner Version.
 
 **Als Nächstes:** 0.1.17 war fertig getestet und auf `main`, bevor Umbenennung und Notenansicht dazukamen, aber **nicht veröffentlicht**. Veröffentlichen, live und TestFlight einzeln freigeben lassen. Danach prüft Thomas die Teile P und Q der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8.
 
