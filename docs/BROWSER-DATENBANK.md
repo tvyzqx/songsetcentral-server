@@ -4,6 +4,8 @@ Stand 2026-12-30. **Offen**, betrifft nur die Web-App, auch 0.1.16 und 0.1.17. i
 
 **Was passiert:** Wird die Web-App neu geladen oder ein zweiter Tab geöffnet, während sie ihre Datenbank anlegt, greifen zwei Worker zugleich auf dieselbe Datei zu. Die App startet dann nicht („disk I/O error“, „unknown error“), selten ist die Datenbank beschädigt. Im Browserlauf stand dafür nur „PAGEERR Error“. Was schon abgeglichen war, liegt weiter auf der Zentrale; nicht Abgeglichenes in diesem Browser kann verloren gehen.
 
+**Neuer Auslöser (2026-12-31):** Beim Import von 203 kleinen PDFs am Stück, ein Tab, ohne Neuladen, bei laufendem Abgleich meldete der Browser nach rund 185 Dateien „database disk image is malformed“; danach scheiterte alles Weitere. Ein zweiter Lauf hatte eine einzelne nicht gelesene Datei (Ursache nicht aufgezeichnet). 53 Dateien liefen fehlerfrei, Speicher war genug frei. Außerhalb des Browsers liefen 200 Dateien fehlerfrei.
+
 **Messung** (`skripte/dbstress.sh`: neu laden beim Anlegen, dann zweiter Tab; `gastorg.sh`: üblicher Ablauf). Ein einfacher Start ohne Neuladen gelang mit 2.33.0 40 von 40 Mal.
 
 | drift / sqlite3 | Härtetest gescheitert | Browserläufe |
