@@ -1,8 +1,22 @@
 # Fortschritt
 
-**Status: in Arbeit** (2026-12-31, Import mit Kapo und Interpret, Tabulatur, neues Symbol). 0.1.17 und der neue Name warten auf Freigabe, die Notenansicht ist fertig, aber noch in keiner Version.
+**Status: frei** (2026-12-31). 0.1.17, der neue Name, die Notenansicht und Import/Kapo/Tabulatur/Symbol liegen auf `main`, warten aber auf Freigabe und sind in keiner Version.
 
 **Als Nächstes:** 0.1.17 war fertig getestet und auf `main`, bevor Umbenennung und Notenansicht dazukamen, aber **nicht veröffentlicht**. Veröffentlichen, live und TestFlight einzeln freigeben lassen. Danach prüft Thomas die Teile P und Q der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8.
+
+**Import, Kapo, Tabulatur, Symbol (2026-12-31):** App d9b55d3 auf `main`, **nicht veröffentlicht**. Keine Migration, keine neuen Pakete, an der Zentrale nur das Logo. Entscheidungen 196 bis 201, [Prüfliste Teil S](PRUEFLISTE.md).
+
+| Thema | Geprüft |
+|---|---|
+| Import von Text: Titel, Interpret, Tonart, Kapo, Tabulatur; fehlt ein Name, wird gefragt | `capo_test.dart`, `song_names_test.dart`, Browser (`import18.sh`) |
+| Akkordtext aus PDF, das PDF bleibt am Song | `pdf_sheet_text_test.dart`, Browser mit zwei von Chromium gedruckten Blättern |
+| Kapo des Originals: Griffe anzeigen, im Editor angeben, in Fassungen und Setlisten übernehmen | `capo_test.dart`, `key_capo_test.dart`, `set_versions_test.dart`, Browser |
+| Tabulatur unter den Noten für Gitarre, Bass, Ukulele | `tab_sheet_test.dart`, `tab_choice_test.dart`, Browser |
+| Symbol auf Creme in App und Zentrale | Vorschau in der Nextcloud, Browser |
+
+- Volle Läufe: App 1240 grün, 2 übersprungen (Commit d9b55d3), Server 1009 grün, 8 übersprungen.
+- **Nicht geprüft:** echtes iPhone, iPad und Android, eine echte Datei von Ultimate Guitar. Die Beispiele sind nachgebaut.
+- Das Symbol der Homepage ist unverändert, das braucht eine eigene Freigabe.
 
 **PDF und Bilder als Notenansicht (2026-12-31):** App bc78ca5 auf `main`, gepusht am 2026-12-31 zusammen mit der Umbenennung, **nicht veröffentlicht**. Die Repos heißen seitdem Songvelope und songvelope-server, alte Adressen leitet GitHub weiter. Keine Migration, keine neuen Pakete, an der Zentrale nichts geändert. Entscheidungen 187 bis 195, [Prüfliste Teil R](PRUEFLISTE.md).
 
