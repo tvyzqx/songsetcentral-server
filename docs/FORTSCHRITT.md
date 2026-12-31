@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (seit 2026-12-31; 0.1.17 wartet auf Freigabe, Thomas am 2026-12-30: „noch nicht“ veröffentlichen)
+**Status: in Arbeit** (seit 2026-12-31, PDF und Bilder als vollwertige Notenansicht; 0.1.17 wartet weiter auf Freigabe)
 
 **Als Nächstes:** 0.1.17 ist fertig getestet und auf `main`, aber **nicht veröffentlicht**. Veröffentlichen, live und TestFlight einzeln freigeben lassen. Danach prüft Thomas die Teile P und Q der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8.
 
