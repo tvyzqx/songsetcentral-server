@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (2026-12-31). 0.1.17, der neue Name, die Notenansicht und Import/Kapo/Tabulatur/Symbol liegen auf `main`, warten aber auf Freigabe und sind in keiner Version.
+**Status: in Arbeit** (2027-01-01): Spanisch, Französisch, Italienisch für App und Zentrale, danach Veröffentlichung als 0.1.17.
 
 **Als Nächstes:** 0.1.17 war fertig getestet und auf `main`, bevor Umbenennung und Notenansicht dazukamen, aber **nicht veröffentlicht**. Veröffentlichen, live und TestFlight einzeln freigeben lassen. Danach prüft Thomas die Teile P und Q der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8.
 
