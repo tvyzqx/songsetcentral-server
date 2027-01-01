@@ -1,6 +1,6 @@
 # Datenbank im Browser: Fehler beim Neuladen und mit mehreren Tabs
 
-Stand 2026-12-30. **Offen**, betrifft nur die Web-App, auch 0.1.16 und 0.1.17. iPhone und Android nutzen eine andere Anbindung.
+Stand 2027-01-01. **Offen**, betrifft nur die Web-App, auch 0.1.16 bis 0.1.18. iPhone und Android nutzen eine andere Anbindung.
 
 **Was passiert:** Wird die Web-App neu geladen oder ein zweiter Tab geöffnet, während sie ihre Datenbank anlegt, greifen zwei Worker zugleich auf dieselbe Datei zu. Die App startet dann nicht („disk I/O error“, „unknown error“), selten ist die Datenbank beschädigt. Im Browserlauf stand dafür nur „PAGEERR Error“. Was schon abgeglichen war, liegt weiter auf der Zentrale; nicht Abgeglichenes in diesem Browser kann verloren gehen.
 
@@ -20,6 +20,8 @@ Stand 2026-12-30. **Offen**, betrifft nur die Web-App, auch 0.1.16 und 0.1.17. i
 | 2.35.2 / 3.5.2 | 0 von 36 | `gastorg.sh` 4 von 4 gescheitert, einmal SQLite-Fehler beim Start |
 
 **Vor 0.1.17 (2027-01-01):** derselbe Ablauf (`skripte/ab14.sh`) mit drei Web-Bauen auf drift 2.33.0. Fehler beim ersten Anlegen: 0.1.17 in 3 von 25 Läufen, 0.1.16 in 0 von 11, ein Bau vom 2026-12-31 in 0 von 12. Der Unterschied ist zu klein für eine Aussage, eine Häufung durch 0.1.17 ist nicht ausgeschlossen.
+
+**Update der Datenbank (2027-01-01, `skripte/dbupdate.sh`):** 0.1.18 stellt die Datenbank von Version 11 auf 12 um. Web-App gerade erst angelegt, verlassen und wieder geöffnet: mit Update auf 0.1.18 in 2 von 84 Fällen beschädigt („malformed“), 0.1.17 ohne Update in 1 von 66. Das Update löst den Fehler also nicht erkennbar aus. Blieb die App nach dem ersten Start 1,5 Sekunden offen, war in 60 Fällen nichts beschädigt.
 
 **Vermutete Ursache:** `WasmFile.xUnlock` in sqlite3 3.5.2 setzt `lockStatus` nicht zurück, danach sperrt `xLock` nicht mehr. Laut Änderungsprotokoll behebt sqlite3 3.9.2 Sperrfehler in `WasmVfs` (Issue 439). Nicht mit 3.9.2 geprüft.
 

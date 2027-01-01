@@ -1,10 +1,27 @@
 # Fortschritt
 
-**Status: frei** (2027-01-01): Gruppen auf diesem Gerät sind auf `main` der App, **nicht veröffentlicht**.
+**Status: frei** (2027-01-01): 0.1.18 ist veröffentlicht und live, TestFlight-Build 18 angenommen.
 
-**Als Nächstes:** Thomas prüft TestFlight-Build 17 mit den Teilen P bis T der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8. Zuerst R1 bis R5 und S1 bis S3, sie hängen am Gerät. Teil U erst mit dem nächsten Build. Offen sind außerdem die Registerprüfung des Namens, der App-Name im App Store und die Datenbank im Browser ([BROWSER-DATENBANK.md](BROWSER-DATENBANK.md)).
+**Als Nächstes:** Thomas prüft TestFlight-Build 18 mit den Teilen P bis V der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8. Zuerst V1 bis V4 und V9, R1 bis R5 und S1 bis S3. Offen sind außerdem die Registerprüfung des Namens, der App-Name im App Store und die Datenbank im Browser ([BROWSER-DATENBANK.md](BROWSER-DATENBANK.md)).
 
-**Gruppen auf diesem Gerät (2027-01-01, nicht veröffentlicht):** Nur die App, an der Zentrale nichts geändert, keine neuen Pakete. Datenbank der App Version 12. Vertrag A8 der App mit Zustimmung von Thomas geändert. Entscheidungen 210 bis 218, [Prüfliste Teil U](PRUEFLISTE.md).
+**0.1.18 veröffentlicht und live (2027-01-01):** App b4ef88c, Server 0c5aef8, TestFlight-Build 18. Enthält Gruppen auf diesem Gerät, Griffe zu Akkorden, „Songs mit KI digitalisieren“ und den ABC-Import. An der Zentrale nur die Web-App und die Versionsnummer, keine Migration. Entscheidungen 210 bis 225, [Prüfliste Teil U und V](PRUEFLISTE.md).
+
+| Thema | Geprüft |
+|---|---|
+| Griffe für 14 Instrumente, Stimmungen, Kapo, Linkshänder | `chord_grips_test.dart`, `chords_screen_test.dart` |
+| Tipp auf Akkorde in Text und Noten, langes Drücken auf der Bühne | `stage_gestures_test.dart`, Browser (`akk.sh`) |
+| Üben → „Akkorde“ in beide Richtungen | `chords_screen_test.dart`, Browser mit fünf Instrumenten |
+| KI-Anweisung: kopieren, Antwort prüfen, importieren | `ai_songs_test.dart`, `ai_songs_screen_test.dart`, Browser mit einer nachgebauten Antwort |
+| ABC mit mehreren Stimmen, Text und Wiederholungen | `abc_score_test.dart`, `import_queue_test.dart` |
+
+- Gesamtläufe: App 1345 grün, 2 übersprungen; Server 1024 grün mit Paket und Image; Updates mit Daten von 0.1.0 bis 0.1.17 grün; Kreuztest mit 0.1.17 in beide Richtungen grün.
+- Der erste volle App-Lauf war rot: Das Beispiel in der KI-Anweisung hatte einen Titel und verstieß damit gegen Vertrag A2. Der Titel ist entfernt, Vertrag und Schutztest sind unverändert.
+- Browserläufe: `rueck14.sh` und `bib.sh` scheiterten einmal am bekannten Datenbankfehler und waren beim zweiten Mal grün. Messung zum Update im Browser: BROWSER-DATENBANK.md.
+- Live: Datensätze unverändert, Web-App bytegleich mit dem geprüften Bau. Sicherung davor: `/var/backups/umzug/2027-01-01/ssc-0.1.18/daten.tgz` und `docker-compose.yml.bak-2027-01-01-0.1.18`.
+- **Nicht geprüft:** echtes iPhone, iPad und Android; eine echte KI mit einem echten Notenblatt; die Griffe hat kein Musiker durchgesehen; die neuen Texte hat kein Muttersprachler gelesen.
+- Homepage und Store-Texte sind unverändert.
+
+**Gruppen auf diesem Gerät (2027-01-01, Teil von 0.1.18):** Nur die App, an der Zentrale nichts geändert, keine neuen Pakete. Datenbank der App Version 12. Vertrag A8 der App mit Zustimmung von Thomas geändert. Entscheidungen 210 bis 218, [Prüfliste Teil U](PRUEFLISTE.md).
 
 | Thema | Geprüft |
 |---|---|

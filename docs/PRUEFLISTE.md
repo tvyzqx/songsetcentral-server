@@ -196,7 +196,7 @@ Am besten mit jemandem, der die Sprache spricht: Übersetzt hat eine KI, kein Mu
 | T6 | „Passwort vergessen“ aus der App in dieser Sprache | Die Mail kommt in derselben Sprache | |
 | T7 | Jemand, der die Sprache spricht, liest Home, einen Song, „Verstehen“ und eine Einladung | Klingt natürlich? Falsche Fachwörter bitte notieren, das Glossar steht in `docs/SPRACHEN.md` der App | |
 
-## U. Gruppen auf diesem Gerät (ab dem nächsten Build)
+## U. Gruppen auf diesem Gerät (ab 0.1.18, TestFlight-Build 18)
 
 Ohne Zentrale prüfen, am besten auf einem Testgerät oder vor dem Verbinden. U6 bis U9 brauchen eine oder zwei Zentralen.
 
@@ -215,7 +215,7 @@ Ohne Zentrale prüfen, am besten auf einem Testgerät oder vor dem Verbinden. U6
 | U11 | „Alles sichern“, App löschen und neu installieren, wiederherstellen | Die lokalen Gruppen sind mit Inhalt wieder da | |
 | U12 | Größte Schrift in iOS, lange Gruppennamen | Nichts abgeschnitten, was man zum Bedienen braucht | |
 
-## V. Griffe zu Akkorden und Songs mit KI (ab dem nächsten Build)
+## V. Griffe zu Akkorden und Songs mit KI (ab 0.1.18, TestFlight-Build 18)
 
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|
