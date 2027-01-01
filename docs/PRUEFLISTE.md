@@ -215,6 +215,23 @@ Ohne Zentrale prüfen, am besten auf einem Testgerät oder vor dem Verbinden. U6
 | U11 | „Alles sichern“, App löschen und neu installieren, wiederherstellen | Die lokalen Gruppen sind mit Inhalt wieder da | |
 | U12 | Größte Schrift in iOS, lange Gruppennamen | Nichts abgeschnitten, was man zum Bedienen braucht | |
 
+## V. Griffe zu Akkorden und Songs mit KI (ab dem nächsten Build)
+
+| Nr. | Tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| V1 | Song mit Akkorden öffnen, auf einen Akkord tippen, dann wischen | Der Griff erscheint sofort, Wischen zeigt andere Griffe. Trifft man auch kleine Akkorde? | |
+| V2 | Im Griff oben rechts dein Instrument wählen, App neu starten | Die Wahl bleibt, auch in den Einstellungen unter „Musik“ | |
+| V3 | Noten → „Kombiniert“, auf einen Akkord tippen | Derselbe Griff. Noten antippen geht wie vorher | |
+| V4 | Bühne mit Text und mit Noten: Akkord lange drücken, danach kurz tippen | Langes Drücken zeigt den Griff und markiert keinen Text; kurzes Tippen blättert wie immer, auch direkt danach | |
+| V5 | Song mit Kapo, Griff für Gitarre und dann für Klavier oder Bass | Gitarre zeigt den Griff zum Kapo, Klavier und Bass den klingenden Akkord | |
+| V6 | Üben → „Akkorde“: einige Akkorde wählen, die du kennst (F, Bm7, D/F#) | Der erste Griff ist der, den du auch nimmst. Welcher nicht? | |
+| V7 | Dort „Griff → Akkord“: einen Griff antippen | Der richtige Name, „Anhören“ klingt passend | |
+| V8 | Jemand mit Bass, Ukulele, Geige oder Akkordeon sieht sich seine Griffe an | Spielbar und so dargestellt, wie es üblich ist? | |
+| V9 | Einstellungen → „Songs mit KI digitalisieren“ → „Noten mit Stimmen“: Anweisung kopieren, mit einem mehrstimmigen Blatt in deine KI geben, Antwort einfügen | Die Seite nennt Takte und Stimmen; stimmt etwas nicht, lässt sich die Korrektur für die KI kopieren | |
+| V10 | Den Song aus V9 importieren und mit dem Blatt vergleichen | Stimmen, Text, Akkorde und Wiederholungen sind da. Wie viele Töne sind falsch? | |
+| V11 | V9 mit „Text mit Akkorden“ und mit „Große Partitur“ | Beides lässt sich importieren, die Partitur auch als Datei | |
+| V12 | Eine `.abc`-Datei in „Dateien“ antippen | Songvelope steht zur Wahl und importiert sie | |
+
 ## L. Rückmeldungen nach dem Party-Modus (ab 0.1.14)
 
 Teil K gilt als geprüft: Thomas am 2026-12-29: „Partymodus klappt sehr gut.“

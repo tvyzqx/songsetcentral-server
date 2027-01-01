@@ -220,3 +220,10 @@
 | 216 | Umfragen gehören nicht in lokale Gruppen | niemand außer einem selbst könnte antworten |
 | 217 | Jede Auswahl von Gruppen hat dieselben Überschriften: erst „Auf diesem Gerät“ mit Handysymbol, dann jede Zentrale mit Wolke; in einer Zeile „Gruppe · Ort“ | zwei Zentralen können gleichnamige Gruppen haben |
 | 218 | „Auf eine Zentrale übertragen“ gibt Kopien: Songs als Ausgabe, Setlisten als Kopie. Hier bleibt alles; gleichnamige Setlisten dort sind abgewählt, Termine gehen nicht mit | ein zweites Mal überträgt nur, was neu ist; Termine hätten dort Zusagen und Besetzung |
+| 219 | Ein Tipp auf einen Akkord zeigt den Griff; auf der Bühne ist es langes Drücken | von Thomas gewählt; ein Tipp blättert dort |
+| 220 | Griffe gibt es für 14 Instrumente, auch Streicher und Akkordeon, dazu Linkshänder und die üblichen anderen Stimmungen. Sie werden aus der Stimmung berechnet, Gitarre und Ukulele beginnen mit bekannten Griffen | von Thomas gewählt; berechnet passt jeder Akkord, und das alte Paket entfällt |
+| 221 | Instrumente ohne Kapo (Bass, Klavier, Akkordeon, Streicher) zeigen den klingenden Akkord, die anderen den Griff zum Kapo | sonst passt es nicht zusammen |
+| 222 | „Songs mit KI digitalisieren“ steht nur in den Einstellungen, kein Hinweis beim Import und kein Entwicklermodus | von Thomas so gewünscht; Musiker sollen es nicht sehen müssen |
+| 223 | Die Anweisung an die KI ist für alle Sprachen derselbe englische Text, das Beispiel ist eine Tonleiter mit „la“ | die Formate sind englisch beschrieben; Vertrag A2 erlaubt kein Lied |
+| 224 | Die App sendet nichts an eine KI. Sie prüft nur die eingefügte Antwort und nennt Stimme und Takt, wo etwas nicht aufgeht | kein Schlüssel, keine Kosten; ob jeder Ton stimmt, muss ein Mensch vergleichen |
+| 225 | ABC wird als Notenformat gelesen (Datei, Zwischenablage, `.txt`) | kurz genug für einen Chat, kann mehrere Stimmen mit Text |
