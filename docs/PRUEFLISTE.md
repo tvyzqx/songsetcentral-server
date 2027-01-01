@@ -145,9 +145,9 @@ Q5 bis Q11 brauchen auch die neue Version der Zentrale.
 | Q10 | Mit einer zweiten E-Mail-Adresse über eine Einladung ein neues Konto anlegen | Die App sagt „Sieh in dein Postfach“; hinter dem Link stehen deine Nutzungsbedingungen mit Haken; danach klappt die Anmeldung und die Gruppe ist da | |
 | Q11 | `/operator` → „Rechtliches“ → „Zustimmungen“ | Das neue Konto steht dort mit Fassung, Zeit und „über den Link in der E-Mail“; der Wortlaut lässt sich öffnen | |
 
-## R. PDF und Bilder als Notenansicht (noch in keinem Build, gebaut am 2026-12-31)
+## R. PDF und Bilder als Notenansicht (ab 0.1.17, TestFlight-Build 17)
 
-Zuerst R1 bis R5, sie hängen am Gerät und ließen sich hier gar nicht prüfen. Der Scanner (Swift) wurde noch nie gebaut.
+Zuerst R1 bis R5, sie hängen am Gerät und ließen sich hier gar nicht prüfen. Der Scanner (Swift) ist in Build 17 zum ersten Mal enthalten.
 
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|
@@ -165,7 +165,7 @@ Zuerst R1 bis R5, sie hängen am Gerät und ließen sich hier gar nicht prüfen.
 | R12 | Falls du forScore hast: PDFs, CSV-Export (Backups) und eine Setliste (4SS) zusammen importieren | Übersicht stimmt; nach „Übernehmen“ sind Titel, Komponist, Schlagwörter und Setliste da | |
 | R13 | Zu zweit: gemeinsam blättern in einem PDF | Beide sind auf derselben Seite, auch mit anderer Reihenfolge der Seiten | |
 
-## S. Import, Kapo, Tabulatur, Symbol (noch in keinem Build, gebaut am 2026-12-31)
+## S. Import, Kapo, Tabulatur, Symbol (ab 0.1.17, TestFlight-Build 17)
 
 Zuerst S1 bis S3 mit einem echten Song von deiner Gitarrenseite. Hier wurde nur mit selbst geschriebenen Blättern im gleichen Aufbau geprüft.
 
@@ -182,7 +182,7 @@ Zuerst S1 bis S3 mit einem echten Song von deiner Gitarrenseite. Hier wurde nur 
 | S9 | Symbol auf dem Startbildschirm, beim Start, auf Home und in den Einstellungen, hell und dunkel | Immer auf Creme, nichts abgeschnitten | |
 | S10 | Einen Song mit Kapo einer Gruppe geben und auf einem Gerät mit älterer App öffnen | Dort klingende Akkorde ohne Kapo, sonst nichts Auffälliges | |
 
-## T. Spanisch, Französisch, Italienisch (ab 0.1.17)
+## T. Spanisch, Französisch, Italienisch (ab 0.1.17, TestFlight-Build 17)
 
 Am besten mit jemandem, der die Sprache spricht: Übersetzt hat eine KI, kein Muttersprachler hat es gelesen.
 

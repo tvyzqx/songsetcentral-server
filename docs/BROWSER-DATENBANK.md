@@ -19,6 +19,8 @@ Stand 2026-12-30. **Offen**, betrifft nur die Web-App, auch 0.1.16 und 0.1.17. i
 | 2.34.4 / 3.5.2 | 2 von 36 | Abgleich hängt; Fehler von drift 2.34.3 bei verschachtelten Transaktionen |
 | 2.35.2 / 3.5.2 | 0 von 36 | `gastorg.sh` 4 von 4 gescheitert, einmal SQLite-Fehler beim Start |
 
+**Vor 0.1.17 (2027-01-01):** derselbe Ablauf (`skripte/ab14.sh`) mit drei Web-Bauen auf drift 2.33.0. Fehler beim ersten Anlegen: 0.1.17 in 3 von 25 Läufen, 0.1.16 in 0 von 11, ein Bau vom 2026-12-31 in 0 von 12. Der Unterschied ist zu klein für eine Aussage, eine Häufung durch 0.1.17 ist nicht ausgeschlossen.
+
 **Vermutete Ursache:** `WasmFile.xUnlock` in sqlite3 3.5.2 setzt `lockStatus` nicht zurück, danach sperrt `xLock` nicht mehr. Laut Änderungsprotokoll behebt sqlite3 3.9.2 Sperrfehler in `WasmVfs` (Issue 439). Nicht mit 3.9.2 geprüft.
 
 **Nächste Schritte:** drift ab 2.35.2 zusammen mit sqlite3 ab 3.9.2 prüfen. Dem steht heute `drift_dev` entgegen (braucht analyzer 13, `freezed` 3.2.5 höchstens 10). Oder die App legt die Datenbank unter einer eigenen Sperre (`navigator.locks`) an und zeigt bei einem Fehler „Neu laden“ statt einer leeren Seite. Erst übernehmen, wenn `dbstress.sh` und jeder Browserlauf mehrmals grün sind.

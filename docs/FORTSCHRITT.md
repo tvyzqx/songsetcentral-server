@@ -1,10 +1,28 @@
 # Fortschritt
 
-**Status: in Arbeit** (2027-01-01): Spanisch, Französisch, Italienisch für App und Zentrale, danach Veröffentlichung als 0.1.17.
+**Status: frei** (2027-01-01).
 
-**Als Nächstes:** 0.1.17 war fertig getestet und auf `main`, bevor Umbenennung und Notenansicht dazukamen, aber **nicht veröffentlicht**. Veröffentlichen, live und TestFlight einzeln freigeben lassen. Danach prüft Thomas die Teile P und Q der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8.
+**Als Nächstes:** Thomas prüft TestFlight-Build 17 mit den Teilen P bis T der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8. Zuerst R1 bis R5 und S1 bis S3, sie hängen am Gerät. Offen sind außerdem die Registerprüfung des Namens, der App-Name im App Store und die Datenbank im Browser ([BROWSER-DATENBANK.md](BROWSER-DATENBANK.md)).
 
-**Import, Kapo, Tabulatur, Symbol (2026-12-31):** App d9b55d3 auf `main`, **nicht veröffentlicht**. Keine Migration, keine neuen Pakete, an der Zentrale nur das Logo. Entscheidungen 196 bis 201, [Prüfliste Teil S](PRUEFLISTE.md).
+**0.1.17 veröffentlicht und live (2027-01-01):** App 250116a, Server 312dc50, TestFlight-Build 17 angenommen. Enthält Recht, Notenansicht für PDF und Bilder, Import, Kapo, Tabulatur, den neuen Namen und drei neue Sprachen. Entscheidungen 202 bis 209, [Prüfliste Teil T](PRUEFLISTE.md).
+
+| Thema | Geprüft |
+|---|---|
+| App auf Spanisch, Französisch, Italienisch samt „Verstehen“ und den Fragen von iOS | `languages_test.dart` (Schlüssel, Platzhalter, Plural), `studio_design_test.dart` (320 dp, große Schrift), Browser (`sprachen.sh`) |
+| Do Re Mi als dritte Schreibweise, Import von Blättern in diesen Sprachen | `spelling_test.dart`, `text_import_test.dart` |
+| Serverseiten, Einladungen, Mails, Anleitungen | Servertests, Browser in fünf Sprachen bei 320 px, hell und dunkel (`anleitung.sh`) |
+| Mails in der Sprache der App (`Accept-Language`), vorher immer Englisch | `api_language_test.dart` |
+| Name Songvelope, Homepage in de und en | Adressen live geprüft, alte leiten weiter |
+
+- Gesamtläufe: App 1286 grün, 2 übersprungen; Server 1024 grün mit Paket und Image; Updates mit Daten von 0.1.0 bis 0.1.16 grün; Kreuztest mit 0.1.16 in beide Richtungen grün.
+- Browserläufe: `wuensche15.sh` und `stimmen14.sh` kannten die Frage nach dem Interpreten noch nicht, Skripte ergänzt, danach grün. `gastorg.sh` verfehlte einmal einen Schalter, danach dreimal grün. Datenbankfehler im Browser: siehe BROWSER-DATENBANK.md.
+- Im ersten Gesamtlauf fanden die Tests einen Fehler der neuen Sprachen: Die rechte Seite einer Zeile richtete sich nach dem Bildschirm statt nach der Zeile. Behoben in 250116a.
+- **Nicht geprüft:** kein Muttersprachler hat die Übersetzungen gelesen; echtes iPhone, iPad und Android; ein echter Mailanbieter; Start auf echten Mac- und Windows-Rechnern, ARM-Paket und NAS.
+- Image: seit dieser Version unter `ghcr.io/tvyzqx/songvelope-server` **und** dem alten Namen, beide ohne Anmeldung abrufbar (geprüft). Die Live-Zentrale nutzt den neuen Namen.
+- Live: Datensätze unverändert, dazu drei leere Tabellen (`content_reports`, `terms_acceptances`, `terms_versions`), Web-App bytegleich mit dem geprüften Bau. Sicherung davor: `/var/backups/umzug/2027-01-01/ssc-0.1.17/daten.tgz` und `docker-compose.yml.bak-2027-01-01-0.1.17`.
+- Homepage: Songvelope seit 2027-01-01 live, nur die Songvelope-Seiten wurden ausgerollt.
+
+**Import, Kapo, Tabulatur, Symbol (2026-12-31):** App d9b55d3, Teil von 0.1.17. Keine Migration, keine neuen Pakete, an der Zentrale nur das Logo. Entscheidungen 196 bis 201, [Prüfliste Teil S](PRUEFLISTE.md).
 
 | Thema | Geprüft |
 |---|---|
@@ -18,7 +36,7 @@
 - **Nicht geprüft:** echtes iPhone, iPad und Android, eine echte Datei von Ultimate Guitar. Die Beispiele sind nachgebaut.
 - Das Symbol der Homepage ist unverändert, das braucht eine eigene Freigabe.
 
-**PDF und Bilder als Notenansicht (2026-12-31):** App bc78ca5 auf `main`, gepusht am 2026-12-31 zusammen mit der Umbenennung, **nicht veröffentlicht**. Die Repos heißen seitdem Songvelope und songvelope-server, alte Adressen leitet GitHub weiter. Keine Migration, keine neuen Pakete, an der Zentrale nichts geändert. Entscheidungen 187 bis 195, [Prüfliste Teil R](PRUEFLISTE.md).
+**PDF und Bilder als Notenansicht (2026-12-31):** App bc78ca5 auf `main`, gepusht am 2026-12-31 zusammen mit der Umbenennung, Teil von 0.1.17. Die Repos heißen seitdem Songvelope und songvelope-server, alte Adressen leitet GitHub weiter. Keine Migration, keine neuen Pakete, an der Zentrale nichts geändert. Entscheidungen 187 bis 195, [Prüfliste Teil R](PRUEFLISTE.md).
 
 | Thema | Geprüft |
 |---|---|
@@ -36,7 +54,7 @@
 - Nur im Browser: seltener Absturz nach dem Teilen eines großen Buchs, [Untersuchung](BROWSER-DATENBANK.md).
 - Bekannt: Eine Setliste aus forScore, die auf ein Lesezeichen in einem Buch zeigt, bekommt das ganze Buch.
 
-**Rechtliches, Teil von 0.1.17 (2026-12-31):** App b54fccc, Server auf `main`, **nicht veröffentlicht**. Zwei Migrationen (`1801500000_legal`: `terms_acceptances`, `content_reports`; `1801600000_terms_wording`: `terms_versions`, Weg der Zustimmung), Schema der App unverändert. **Zuerst lesen: [Vertrag](VERTRAG.md).** Entscheidungen 173 bis 185, [Prüfliste Teil Q](PRUEFLISTE.md), Anleitung [Rechtliches](anleitung/rechtliches.de.md).
+**Rechtliches, Teil von 0.1.17 (2026-12-31):** App b54fccc, Server auf `main`, mit 0.1.17 veröffentlicht. Zwei Migrationen (`1801500000_legal`: `terms_acceptances`, `content_reports`; `1801600000_terms_wording`: `terms_versions`, Weg der Zustimmung), Schema der App unverändert. **Zuerst lesen: [Vertrag](VERTRAG.md).** Entscheidungen 173 bis 185, [Prüfliste Teil Q](PRUEFLISTE.md), Anleitung [Rechtliches](anleitung/rechtliches.de.md).
 
 | Thema | Geprüft |
 |---|---|
@@ -278,11 +296,11 @@ In E12 gefunden und behoben: Ein Mitglied konnte Inhalt in eine endgültig gelö
 **Nicht geprüft:** echte iPhones, Android-Geräte, Windows- und Mac-Rechner; automatisches https mit echter Domain; ARM-Paket auf echtem Gerät.
 
 - App: `main`, Repo öffentlich, Lizenz MIT mit Commons Clause. Worktree `/opt/songsetcentral-zentrale` (losgelöst auf `origin/main`); neue Arbeit auf einem neuen Zweig
-- Server: `main`, Repo öffentlich, Version 0.1.16 veröffentlicht (2026-12-30). Image baut `.github/workflows/image.yml` beim Veröffentlichen
+- Server: `main`, Repo öffentlich, Version 0.1.17 veröffentlicht (2027-01-01). Image baut `.github/workflows/image.yml` beim Veröffentlichen
 - Zweig `feature/rechtslinks` in **beiden** Repos (2026-12-25, inzwischen in `main`, für 0.1.1): Links auf Impressum und Datenschutz über `SSC_IMPRINT_URL` und `SSC_PRIVACY_URL`, sichtbar bei Anmeldung, unter Profil, auf Einrichtungs-, Einladungs- und Passwortseite. Gesamtläufe: App 658 grün, Server 839 grün und 2 übersprungen; im Browser bei Desktop- und Handybreite geprüft (`b_recht.js`, `b_recht2.js`)
 - Geprüft für 0.1.1: Server 839 grün; Aktualisierung von 0.1.0 mit Daten als Paket und als Image grün (`upgrade_test`, die zwei sonst übersprungenen Tests; Umgebungsvariablen `SSC_TEST_PREVIOUS_BUNDLE`, `SSC_TEST_BUNDLE`, `SSC_TEST_PREVIOUS_IMAGE`, `SSC_TEST_IMAGE`); alle Seiten im Browser mit `design.sh` ohne Fehler; App-Code seit dem Lauf mit 681 Tests unverändert
 - Zuvor geprüft (0.1.0): App 653 Tests grün, Server 836 grün und 2 übersprungen, Zwei-Personen-Ablauf und PDF-Ansicht im Browser gegen das fertige Image
-- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.16, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. Das Image in ghcr.io ist seit dem 2026-12-27 **öffentlich**: `docker compose pull && docker compose up -d` genügt. Geprüft auf dem VPS ohne Anmeldedaten: 0.1.0 bis 0.1.9 und `latest` sind abrufbar, 0.1.9 ließ sich laden. Live läuft seit 0.1.10 das veröffentlichte Image. Bricht das Laden über IPv6 ab, hilft der Umweg in SERVER.md
+- Live: https://ssc.t-velope.cc (Zentrale mit Web-App, Version 0.1.17, Impressum und Datenschutz verlinkt), Compose in `/opt/ssc-zentrale`, Daten in `/var/lib/ssc-zentrale`. Aktualisieren: Image der neuen Version in der Compose-Datei eintragen, `docker compose up -d`; vorher sichert die Zentrale selbst. Das Image in ghcr.io ist seit dem 2026-12-27 **öffentlich**: `docker compose pull && docker compose up -d` genügt. Geprüft auf dem VPS ohne Anmeldedaten: 0.1.0 bis 0.1.9 und `latest` sind abrufbar, 0.1.9 ließ sich laden. Live läuft seit 0.1.10 das veröffentlichte Image. Bricht das Laden über IPv6 ab, hilft der Umweg in SERVER.md
 - Voller Serverlauf: `/root/arbeit-ssc-neutral/skripte/volltest.sh <name>` (`zip` ist seit 31.12. installiert)
 - Vor dem Merge geprüft: App 4eb4b96 mit 646 Tests grün; Server seit dem Gesamtlauf nur Dokumente geändert, nicht erneut gelaufen
 - Umgebung: `. /opt/toolchains/env.sh`
