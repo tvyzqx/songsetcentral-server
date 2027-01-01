@@ -17,6 +17,7 @@
 | 320 dp, große Schrift, fünf Sprachen | `studio_design_test.dart`, `languages_test.dart`, Browser bei 320 px |
 | Ohne, mit einer und mit zwei Zentralen | Browser (`lokal.sh`) |
 
+- Volle Läufe: App 1303 grün, 2 übersprungen (Commit 3885653), Server 1016 grün, 8 übersprungen.
 - **Nicht geprüft:** echtes iPhone, iPad und Android; die neuen Texte hat kein Muttersprachler gelesen.
 
 **0.1.17 veröffentlicht und live (2027-01-01):** App 250116a, Server 312dc50, TestFlight-Build 17 angenommen. Enthält Recht, Notenansicht für PDF und Bilder, Import, Kapo, Tabulatur, den neuen Namen und drei neue Sprachen. Entscheidungen 202 bis 209, [Prüfliste Teil T](PRUEFLISTE.md).
