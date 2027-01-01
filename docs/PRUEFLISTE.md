@@ -135,7 +135,7 @@ Q5 bis Q11 brauchen auch die neue Version der Zentrale.
 |---|---|---|---|
 | Q1 | Bibliothek → **+** | Einmal erscheint „Lieder haben Rechte“, danach nie wieder; Beispielsongs gibt es nicht mehr | |
 | Q2 | Einstellungen → „Über die App“ | „Angaben zur App“ öffnet deine Seiten auf t-velope.cc; darunter getrennt die Angaben des Betreibers | |
-| Q3 | App ohne Zentrale ansehen (Testgerät) | Unten kein „Gruppen“, auf Home „Planung“, in den Einstellungen „Zentrale verbinden“; ein Einladungslink öffnet trotzdem die App | |
+| Q3 | ~~App ohne Zentrale: kein „Gruppen“~~ | **Überholt seit 2027-01-01:** „Gruppen“ gibt es jetzt immer, siehe U1 | entfällt |
 | Q4 | Mitsingen → „Eigene Stimme im Kopfhörer“ mit Kabel einschalten | Vor dem ersten Mal kommt die Warnung, Verstärkung beginnt bei 0 und geht bis +12 dB | |
 | Q5 | `/operator` → „Rechtliches“: Vorlagen einsetzen, ausfüllen, veröffentlichen | Verständlich, was wohin gehört? Passt die Vorlage für deine Band? | |
 | Q6 | Danach in der App „Gruppen“ öffnen | Die App bittet, die Nutzungsbedingungen zu lesen; oben steht deutlich, dass sie vom Betreiber sind | |
@@ -195,6 +195,25 @@ Am besten mit jemandem, der die Sprache spricht: Übersetzt hat eine KI, kein Mu
 | T5 | Größte Schrift in iOS einstellen, Home, Song, Bühne und Setliste ansehen | Nichts abgeschnitten; französische Texte sind die längsten | |
 | T6 | „Passwort vergessen“ aus der App in dieser Sprache | Die Mail kommt in derselben Sprache | |
 | T7 | Jemand, der die Sprache spricht, liest Home, einen Song, „Verstehen“ und eine Einladung | Klingt natürlich? Falsche Fachwörter bitte notieren, das Glossar steht in `docs/SPRACHEN.md` der App | |
+
+## U. Gruppen auf diesem Gerät (ab dem nächsten Build)
+
+Ohne Zentrale prüfen, am besten auf einem Testgerät oder vor dem Verbinden. U6 bis U9 brauchen eine oder zwei Zentralen.
+
+| Nr. | Tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| U1 | App ohne Zentrale öffnen, unten auf „Gruppen“ | Der Bereich ist da. „Auf diesem Gerät“ mit Handysymbol, darunter „Planung“ mit deinen Terminen, Proben und Umfragen | |
+| U2 | „Gruppe anlegen“ für zwei Bands, einen Song in beide aufnehmen (Song lange drücken → „Gruppen auf diesem Gerät“) | In der Bibliothek steht der Song nur einmal. Findest du den Weg ohne Hilfe? | |
+| U3 | Bibliothek → oben auf „Bibliothek“ → eine Band wählen | Nur ihre Songs; oben steht der Name und klein „Auf diesem Gerät“ | |
+| U4 | Dabei **+** und einen Song importieren | Ein Haken sagt, dass neue Songs in die Band kommen; abgewählt bleibt der Song draußen | |
+| U5 | Eine Setliste mit Songs in die Band aufnehmen, dann einen Termin oder eine Probe | Die App bietet an, die fehlenden Songs auch aufzunehmen. Dauert die Meldung lang genug zum Antippen? | |
+| U6 | Zentrale verbinden, „Gruppen“ und alle Auswahlen ansehen (neue Setliste, neuer Termin, „Einer Gruppe geben“) | Deine lokalen Gruppen bleiben. Überall steht dabei, ob eine Gruppe auf dem Gerät oder auf welcher Zentrale sie ist | |
+| U7 | Lokale Gruppe → „Verwaltung“ → „Auf eine Zentrale übertragen“ | Die App fragt nach der Gruppe und ob du das teilen darfst. Danach sind Songs und Setlisten dort **und** hier; Termine nur hier | |
+| U8 | Dasselbe noch einmal | Nichts ist doppelt; die Setliste ist mit „Gibt es dort schon“ abgewählt | |
+| U9 | Private Bibliothek ein- und wieder ausschalten | Die Songs bleiben in ihren lokalen Gruppen. Auf dem zweiten Gerät gibt es die Gruppen nicht, das steht auch unter „Verwaltung“ | |
+| U10 | Eine lokale Gruppe löschen | Songs, Setlisten und Termine sind alle noch da, die Bibliothek zeigt wieder alles | |
+| U11 | „Alles sichern“, App löschen und neu installieren, wiederherstellen | Die lokalen Gruppen sind mit Inhalt wieder da | |
+| U12 | Größte Schrift in iOS, lange Gruppennamen | Nichts abgeschnitten, was man zum Bedienen braucht | |
 
 ## L. Rückmeldungen nach dem Party-Modus (ab 0.1.14)
 

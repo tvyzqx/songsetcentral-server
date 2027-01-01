@@ -1,8 +1,23 @@
 # Fortschritt
 
-**Status: in Arbeit** (2027-01-01): lokale Gruppen ohne Zentrale (Vertrag A8 mit Zustimmung von Thomas geändert).
+**Status: frei** (2027-01-01): Gruppen auf diesem Gerät sind auf `main` der App, **nicht veröffentlicht**.
 
-**Als Nächstes:** Thomas prüft TestFlight-Build 17 mit den Teilen P bis T der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8. Zuerst R1 bis R5 und S1 bis S3, sie hängen am Gerät. Offen sind außerdem die Registerprüfung des Namens, der App-Name im App Store und die Datenbank im Browser ([BROWSER-DATENBANK.md](BROWSER-DATENBANK.md)).
+**Als Nächstes:** Thomas prüft TestFlight-Build 17 mit den Teilen P bis T der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8. Zuerst R1 bis R5 und S1 bis S3, sie hängen am Gerät. Teil U erst mit dem nächsten Build. Offen sind außerdem die Registerprüfung des Namens, der App-Name im App Store und die Datenbank im Browser ([BROWSER-DATENBANK.md](BROWSER-DATENBANK.md)).
+
+**Gruppen auf diesem Gerät (2027-01-01, nicht veröffentlicht):** Nur die App, an der Zentrale nichts geändert, keine neuen Pakete. Datenbank der App Version 12. Vertrag A8 der App mit Zustimmung von Thomas geändert. Entscheidungen 210 bis 218, [Prüfliste Teil U](PRUEFLISTE.md).
+
+| Thema | Geprüft |
+|---|---|
+| Zuordnen, mehrere Gruppen, Umbenennen, Löschen, Zusammenführen und Trennen von Songs, Kopie einer Setliste | `local_groups_test.dart` |
+| Umstellung der Datenbank 11 → 12, „Alles sichern“ und zurück | `db_upgrade_test.dart` mit dem Aufbau von Version 11, `full_backup_test.dart` |
+| Ohne Zentrale nur Gruppen auf dem Gerät, ohne Mitglieder (Vertrag A8) | Schutztest in `studio_design_test.dart` |
+| Auswahl mit Ort, neuer Song bei gewählter Gruppe, Songs einer Setliste anbieten | `local_groups_screen_test.dart` |
+| Übertragen auf eine von zwei Zentralen, zweites Mal ohne Doppelte | `local_groups_screen_test.dart`, Browser |
+| Private Bibliothek an und aus | `test/sync/editions_test.dart` gegen eine echte Testzentrale |
+| 320 dp, große Schrift, fünf Sprachen | `studio_design_test.dart`, `languages_test.dart`, Browser bei 320 px |
+| Ohne, mit einer und mit zwei Zentralen | Browser (`lokal.sh`) |
+
+- **Nicht geprüft:** echtes iPhone, iPad und Android; die neuen Texte hat kein Muttersprachler gelesen.
 
 **0.1.17 veröffentlicht und live (2027-01-01):** App 250116a, Server 312dc50, TestFlight-Build 17 angenommen. Enthält Recht, Notenansicht für PDF und Bilder, Import, Kapo, Tabulatur, den neuen Namen und drei neue Sprachen. Entscheidungen 202 bis 209, [Prüfliste Teil T](PRUEFLISTE.md).
 

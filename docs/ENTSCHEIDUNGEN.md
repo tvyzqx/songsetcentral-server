@@ -179,7 +179,7 @@
 | 175 | Rechtstexte schreibt der Betreiber auf `/operator`, mit Vorlagen für private Zentralen mit eigenen und freien Liedern; Platzhalter in eckigen Klammern werden abgelehnt; `SSC_…_URL` geht weiter, ein Text hat Vorrang | ohne eigene Homepage nutzbar, und eine unausgefüllte Vorlage wird nie veröffentlicht |
 | 176 | Neue Konten stimmen den Nutzungsbedingungen zu, vorhandene werden gebeten; niemand wird ausgesperrt | ältere Apps kennen die Frage nicht |
 | 177 | Meldungen gehen an den Betreiber, nicht an die Gruppe; Sperren legt in den Papierkorb, zurückholen kann dann nur er | wer etwas meldet, muss sich nicht mit der Leitung anlegen |
-| 178 | „Gruppen“ gibt es nur mit verbundener Zentrale; ohne stehen eigene Termine, Proben und Umfragen auf Home unter „Planung“ | Wunsch von Thomas; private Termine sollen erreichbar bleiben |
+| 178 | **Ersetzt durch 210.** „Gruppen“ gibt es nur mit verbundener Zentrale; ohne stehen eigene Termine, Proben und Umfragen auf Home unter „Planung“ | Wunsch von Thomas; private Termine sollen erreichbar bleiben |
 | 179 | Eigene Stimme im Kopfhörer: Vorgabe 0 statt 6 dB, höchstens +12 statt +24 dB, Warnung vor dem ersten Mal | Schutz des Gehörs |
 | 180 | Der Hinweis „Darfst du das teilen?“ steht in jeder Gruppe, auch in Bands; die Leitung kann ihn abschalten | Bands teilen genauso geschützte Lieder |
 | 181 | Vorgaben von Thomas stehen als Vertrag in [VERTRAG.md](VERTRAG.md) und im App-Repo, jede Zusage mit Grund und schützendem Test | Wunsch von Thomas; spätere Entwicklung soll nichts davon kaputt machen |
@@ -211,3 +211,12 @@
 | 207 | Alte App an neuer Zentrale und umgekehrt: Eine Zentrale ohne die neuen Sprachen antwortet englisch; keine Migration | das Sprachfeld des Kalender-Links fasst die neuen Kürzel schon |
 | 208 | Installationsskripte sprechen weiter Deutsch und Englisch (56); `check` und `diagnose` alle fünf Sprachen | die Skripte laufen einmal, die Befehle immer wieder |
 | 209 | Silbentrennung unter Noten, Store-Bilder und die Einreichung im Store nicht in den neuen Sprachen | eigene Regeln je Sprache nötig; die Store-Texte liegen als Entwurf bereit |
+| 210 | Gruppen gibt es immer, ohne Zentrale nur lokal auf diesem Gerät, ohne Mitglieder und Einladungen (Vertrag A8 der App geändert) | Entscheidung von Thomas vom 2027-01-01; wer mehrere Bands hat, will ordnen, ohne eine Zentrale zu betreiben |
+| 211 | Ein Song liegt einmal in der Bibliothek und kann in mehreren lokalen Gruppen sein; keine Kopien | sonst pflegt man jede Änderung mehrfach |
+| 212 | Lokale Gruppen liegen in eigenen Tabellen, nicht unter den Gruppen der Zentralen; ihre Kennung wird nie an den Abgleich gegeben | so kann nichts davon versehentlich das Gerät verlassen |
+| 213 | Sie gehen nicht mit der privaten Bibliothek auf andere Geräte, aber mit „Alles sichern“; die App sagt das | ein Abgleich bräuchte eine Änderung an der Zentrale |
+| 214 | Zeigt die Bibliothek eine lokale Gruppe, kommen neue Songs hinein; ein Haken auf der Seite sagt es und lässt sich abwählen | von Thomas gewählt; man sieht den neuen Song sonst nicht |
+| 215 | Kommt eine Setliste in eine lokale Gruppe, bietet die App ihre fehlenden Songs an, statt sie ungefragt aufzunehmen | von Thomas gewählt |
+| 216 | Umfragen gehören nicht in lokale Gruppen | niemand außer einem selbst könnte antworten |
+| 217 | Jede Auswahl von Gruppen hat dieselben Überschriften: erst „Auf diesem Gerät“ mit Handysymbol, dann jede Zentrale mit Wolke; in einer Zeile „Gruppe · Ort“ | zwei Zentralen können gleichnamige Gruppen haben |
+| 218 | „Auf eine Zentrale übertragen“ gibt Kopien: Songs als Ausgabe, Setlisten als Kopie. Hier bleibt alles; gleichnamige Setlisten dort sind abgewählt, Termine gehen nicht mit | ein zweites Mal überträgt nur, was neu ist; Termine hätten dort Zusagen und Besetzung |
