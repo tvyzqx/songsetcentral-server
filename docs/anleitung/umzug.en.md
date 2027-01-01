@@ -1,6 +1,6 @@
 # Moving
 
-[Auf Deutsch](umzug.de.md) · [Installation](installation.en.md) · [Running it](betrieb.en.md) · [Emergency](notfall.en.md)
+[Auf Deutsch](umzug.de.md) · [En español](umzug.es.md) · [En français](umzug.fr.md) · [In italiano](umzug.it.md) · [Installation](installation.en.md) · [Running it](betrieb.en.md) · [Emergency](notfall.en.md)
 
 | What moves? | Way |
 |---|---|

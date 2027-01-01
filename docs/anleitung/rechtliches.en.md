@@ -1,6 +1,6 @@
 # Notes for operators
 
-[Auf Deutsch](rechtliches.de.md) · [Installation](installation.en.md) · [Running](betrieb.en.md)
+[Auf Deutsch](rechtliches.de.md) · [En español](rechtliches.es.md) · [En français](rechtliches.fr.md) · [In italiano](rechtliches.it.md) · [Installation](installation.en.md) · [Running](betrieb.en.md)
 
 **Whoever runs a server is responsible for it.** This software is a free, private project under the MIT licence, without
 warranty. Its developer does not run your server, does not see your content and can neither check nor delete it.

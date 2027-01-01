@@ -1,6 +1,6 @@
 # Notfall
 
-[In English](notfall.en.md) · [Installation](installation.de.md) · [Betrieb](betrieb.de.md) · [Umzug](umzug.de.md)
+[In English](notfall.en.md) · [En español](notfall.es.md) · [En français](notfall.fr.md) · [In italiano](notfall.it.md) · [Installation](installation.de.md) · [Betrieb](betrieb.de.md) · [Umzug](umzug.de.md)
 
 **Ruhe bewahren: Jedes Gerät hat eine eigene Kopie der Noten und arbeitet ohne Zentrale weiter.** Ihr könnt proben und auftreten,
 während du das hier löst. Lass die Apps installiert.

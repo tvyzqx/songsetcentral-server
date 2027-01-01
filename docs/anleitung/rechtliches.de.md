@@ -1,6 +1,6 @@
 # Hinweise für Betreiber
 
-[In English](rechtliches.en.md) · [Installation](installation.de.md) · [Betrieb](betrieb.de.md)
+[In English](rechtliches.en.md) · [En español](rechtliches.es.md) · [En français](rechtliches.fr.md) · [In italiano](rechtliches.it.md) · [Installation](installation.de.md) · [Betrieb](betrieb.de.md)
 
 **Wer eine Zentrale betreibt, ist für sie verantwortlich.** Diese Software ist ein kostenloses, privates Projekt unter der
 MIT-Lizenz, ohne Gewähr. Wer sie entwickelt, betreibt deine Zentrale nicht, sieht deine Inhalte nicht und kann sie weder

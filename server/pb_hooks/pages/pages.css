@@ -35,7 +35,8 @@ dl { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: .35rem 
 dt { color: var(--muted); }
 dd { margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 30rem) { dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: .6rem; } }
-.state { display: inline-block; border-radius: 1rem; padding: .05rem .65rem; font-size: .85rem; font-weight: 700; white-space: nowrap; }
+.state { display: inline-block; border-radius: 1rem; padding: .05rem .65rem; font-size: .85rem; font-weight: 700; max-width: 100%; }
+td .state { white-space: nowrap; }
 .state.ok { background: #dcefd9; color: #1d4a1c; }
 .state.warn { background: var(--warn-bg); color: var(--warn); }
 .state.error { background: #f9dedc; color: #7d1712; }
@@ -63,7 +64,7 @@ td .row { margin-top: 0; }
 @media (max-width: 34rem) {
   thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   tr { display: block; padding: .5rem 0; border-top: 1px solid color-mix(in srgb, var(--line) 35%, transparent); }
-  td, td.number { display: grid; grid-template-columns: 7.5rem 1fr; gap: .75rem; padding: .2rem 0; border: 0; text-align: left; white-space: normal; }
+  td, td.number { display: grid; grid-template-columns: 7.25rem minmax(0, 1fr); gap: .5rem; overflow-wrap: anywhere; padding: .2rem 0; border: 0; text-align: left; white-space: normal; }
   td::before { content: attr(data-label); color: var(--muted); font-size: .85rem; }
   td:empty { display: none; }
 }

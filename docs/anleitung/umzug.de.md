@@ -1,6 +1,6 @@
 # Umziehen
 
-[In English](umzug.en.md) · [Installation](installation.de.md) · [Betrieb](betrieb.de.md) · [Notfall](notfall.de.md)
+[In English](umzug.en.md) · [En español](umzug.es.md) · [En français](umzug.fr.md) · [In italiano](umzug.it.md) · [Installation](installation.de.md) · [Betrieb](betrieb.de.md) · [Notfall](notfall.de.md)
 
 | Was zieht um? | Weg |
 |---|---|

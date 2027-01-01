@@ -1,6 +1,6 @@
 # Die Zentrale betreiben
 
-[In English](betrieb.en.md) · [Installation](installation.de.md) · [Umzug](umzug.de.md) · [Notfall](notfall.de.md)
+[In English](betrieb.en.md) · [En español](betrieb.es.md) · [En français](betrieb.fr.md) · [In italiano](betrieb.it.md) · [Installation](installation.de.md) · [Umzug](umzug.de.md) · [Notfall](notfall.de.md)
 
 Einmal eingerichtet, braucht die Zentrale wenig: ab und zu ein Blick auf die Betreiberseite und ein Update.
 
@@ -216,4 +216,4 @@ Wo sie stehen, sagt die [Installation](installation.de.md#7-einstellungen).
 | `SSC_BACKUP_KEY` | eigener Schlüssel statt des erzeugten, mindestens 16 Zeichen | wird erzeugt |
 | `SSC_BACKUP_TEST_CRON` | Zeitpunkt der Probe, `off` schaltet sie ab | `41 4 * * 0` |
 | `SSC_AUDIT_DAYS` | so viele Tage bleibt das Protokoll, `0` schreibt keines | `90` |
-| `SSC_LANG` | Sprache der Befehle, `de` oder `en` | wie das System |
+| `SSC_LANG` | Sprache der Befehle: `de`, `en`, `es`, `fr` oder `it` | wie das System |

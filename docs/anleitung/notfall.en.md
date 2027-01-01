@@ -1,6 +1,6 @@
 # Emergency
 
-[Auf Deutsch](notfall.de.md) · [Installation](installation.en.md) · [Running it](betrieb.en.md) · [Moving](umzug.en.md)
+[Auf Deutsch](notfall.de.md) · [En español](notfall.es.md) · [En français](notfall.fr.md) · [In italiano](notfall.it.md) · [Installation](installation.en.md) · [Running it](betrieb.en.md) · [Moving](umzug.en.md)
 
 **Stay calm: every device has its own copy of the scores and keeps working without the server.** You can rehearse and perform while
 you solve this. Leave the apps installed.

@@ -1,6 +1,6 @@
 # Set up your own server
 
-[Auf Deutsch](installation.de.md) · [Running it](betrieb.en.md) · [Moving](umzug.en.md) · [Emergency](notfall.en.md)
+[Auf Deutsch](installation.de.md) · [En español](installation.es.md) · [En français](installation.fr.md) · [In italiano](installation.it.md) · [Running it](betrieb.en.md) · [Moving](umzug.en.md) · [Emergency](notfall.en.md)
 
 The server connects the Songvelope apps of your band, choir or club. It runs on your own computer or server.
 The app also works entirely without it; you only need it for sharing.
@@ -59,9 +59,9 @@ curl -fsSL https://github.com/tvyzqx/songvelope-server/releases/latest/download/
 ```
 
 If a web server is in front already, use `--proxy` (see [Reverse proxy](#reverse-proxy-or-tunnel)). At the end the
-script shows the address and the one-time code; `sudo songsetcentral setup` shows them again. The script and the
-`songsetcentral` command speak German on a German system and English everywhere else; `SSC_LANG=en` or `SSC_LANG=de`
-chooses one.
+script shows the address and the one-time code; `sudo songsetcentral setup` shows them again. The script speaks
+German on a German system and English everywhere else. What the server itself says (`diagnose`, `check`) is also
+available in Spanish, French and Italian. `SSC_LANG=en` chooses the language.
 
 ### Mac
 

@@ -143,7 +143,7 @@ const LEGAL = (() => {
       agreedWordings: "Texte des versions", agreedWording: (v) => `Version ${v.version}, acceptée pour la première fois le ${date(v.created)}, personnes : ${v.people}${v.current ? " (actuelle)" : ""}`,
       agreedUrl: "Le texte se trouvait à cette adresse ; le serveur n'en connaît pas le contenu :",
       reports: "Signalements", reportsText: "Ce que des membres ont signalé. Regardez-le rapidement ; dans le doute, bloquez d'abord, puis clarifiez.",
-      reportsHow: "Le blocage retire le contenu de tous les appareils dès qu'ils se connectent et le place dans la corbeille du groupe ; vous seul pouvez alors le récupérer. Après 30 jours, il est supprimé définitivement et ne peut plus être récupéré. Si quelqu'un vous signale quelque chose par e-mail, supprimez-le dans l'organisation ou demandez-le à ses admins.",
+      reportsHow: "Le blocage retire le contenu de tous les appareils dès qu'ils se connectent et le place dans la corbeille du groupe ; personne d'autre que vous ne peut alors le récupérer. Après 30 jours, il est supprimé définitivement et ne peut plus être récupéré. Si quelqu'un vous signale quelque chose par e-mail, supprimez-le dans l'organisation ou demandez-le à ses admins.",
       reportsNone: "Aucun signalement.", reportsTodo: (n) => (n <= 1 ? `${n} signalement est ouvert.` : `${n} signalements sont ouverts.`),
       reportStates: { open: "ouvert", blocked: "bloqué", restored: "débloqué", deleted: "supprimé", closed: "réglé" },
       reportReasons: { copyright: "Porte atteinte au droit d'auteur", personal: "Montre ou nomme quelqu'un sans son accord", illegal: "Injurieux ou interdit", other: "Autre chose" },

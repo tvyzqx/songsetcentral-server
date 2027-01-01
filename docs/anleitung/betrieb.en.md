@@ -1,6 +1,6 @@
 # Running the server
 
-[Auf Deutsch](betrieb.de.md) · [Installation](installation.en.md) · [Moving](umzug.en.md) · [Emergency](notfall.en.md)
+[Auf Deutsch](betrieb.de.md) · [En español](betrieb.es.md) · [En français](betrieb.fr.md) · [In italiano](betrieb.it.md) · [Installation](installation.en.md) · [Moving](umzug.en.md) · [Emergency](notfall.en.md)
 
 Once it is set up, the server needs little: a look at the operator's page now and then, and an update.
 
@@ -214,4 +214,4 @@ The [installation guide](installation.en.md#7-settings) says where they are.
 | `SSC_BACKUP_KEY` | your own key instead of the made one, at least 16 characters | is made |
 | `SSC_BACKUP_TEST_CRON` | time of the trial, `off` turns it off | `41 4 * * 0` |
 | `SSC_AUDIT_DAYS` | the log is kept this many days, `0` writes none | `90` |
-| `SSC_LANG` | language of the commands, `de` or `en` | the system's |
+| `SSC_LANG` | language of the commands: `de`, `en`, `es`, `fr` or `it` | the system's |

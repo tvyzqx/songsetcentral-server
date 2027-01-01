@@ -1,6 +1,6 @@
 # Eine eigene Zentrale einrichten
 
-[In English](installation.en.md) · [Betrieb](betrieb.de.md) · [Umzug](umzug.de.md) · [Notfall](notfall.de.md)
+[In English](installation.en.md) · [En español](installation.es.md) · [En français](installation.fr.md) · [In italiano](installation.it.md) · [Betrieb](betrieb.de.md) · [Umzug](umzug.de.md) · [Notfall](notfall.de.md)
 
 Die Zentrale verbindet die Songvelope-Apps deiner Band, deines Chors oder deines Vereins. Sie läuft auf
 deinem eigenen Computer oder Server. Die App funktioniert auch ganz ohne sie; du brauchst sie nur zum Teilen.
@@ -60,8 +60,8 @@ curl -fsSL https://github.com/tvyzqx/songvelope-server/releases/latest/download/
 
 Steht schon ein Webserver davor, nimm `--proxy` (siehe [Reverse-Proxy](#reverse-proxy-oder-tunnel)). Am Ende
 zeigt das Skript Adresse und Einmal-Code; später zeigt sie `sudo songsetcentral setup`.
-Skript und Befehl sprechen Deutsch auf einem deutschen System, sonst Englisch; `SSC_LANG=de` oder `SSC_LANG=en`
-legt es fest.
+Das Skript spricht Deutsch auf einem deutschen System, sonst Englisch. Was die Zentrale selbst sagt (`diagnose`,
+`check`), gibt es auch auf Spanisch, Französisch und Italienisch. `SSC_LANG=de` legt die Sprache fest.
 
 ### Mac
 
