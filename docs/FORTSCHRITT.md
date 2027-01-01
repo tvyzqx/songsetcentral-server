@@ -1,8 +1,22 @@
 # Fortschritt
 
-**Status: frei** (2027-01-01): 0.1.18 ist veröffentlicht und live, TestFlight-Build 18 angenommen.
+**Status: frei** (2027-01-01): 0.1.18 ist veröffentlicht und live, TestFlight-Build 18 angenommen. Auf main liegen neue, noch nicht veröffentlichte Ansichten der App.
 
 **Als Nächstes:** Thomas prüft TestFlight-Build 18 mit den Teilen P bis V der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8. Zuerst V1 bis V4 und V9, R1 bis R5 und S1 bis S3. Offen sind außerdem die Registerprüfung des Namens, der App-Name im App Store und die Datenbank im Browser ([BROWSER-DATENBANK.md](BROWSER-DATENBANK.md)).
+
+**Ausgeschriebene Noten, Setlisten, Organisationen (2027-01-01, nach 0.1.18, noch nicht veröffentlicht):** App 4fa3d76. Nur die App, an der Zentrale nichts geändert, keine Migration, keine neuen Pakete, Vertrag unverändert. Entscheidungen 226 bis 229, [Prüfliste Teil W](PRUEFLISTE.md).
+
+| Thema | Geprüft |
+|---|---|
+| Noten ausschreiben: Reihenfolge, Klammern, D.C. al Fine, Silben je Strophe, Taktzahlen des Originals | `written_out_test.dart`, Browser (`aus.sh`) |
+| Schalter in Songansicht und Bühne, Vorliebe für alle Songs, Wiedergabe, Striche in jeder Strophe | `notation_view_test.dart`, `written_out_stage_test.dart`, Browser |
+| Setlisten aller Gruppen, die den Song haben, mit deren Ausgabe | `local_groups_screen_test.dart` |
+| Überschrift je Organisation in den Gruppenauswahlen | `local_groups_screen_test.dart` bei 375 px und bei 320 px mit großer Schrift |
+
+- Der erste Browserlauf fand einen Fehler, den die Tests nicht sahen: Verovio hängte Akkorde und Strophennummern aller Strophen an den ersten Takt mit derselben Nummer. Behoben, der Test prüft jetzt eindeutige Nummern.
+- Text und Noten nutzen dieselbe Reihenfolge (`sung_order.dart`). Dadurch ändert sich in Randfällen auch die Textansicht, zum Beispiel bei drei Strophen über einer zweimaligen Wiederholung.
+- Gesamtläufe: App 1362 grün, 2 übersprungen; der erste Lauf war rot, weil ein Test die doppelten Taktnummern noch erwartete. Serverlauf: SRV
+- **Nicht geprüft:** echtes iPhone, iPad und Android; zwei Organisationen und die Setlistenauswahl im Browser mit einer echten Zentrale; Updates und Kreuztest (erst vor einem Release); echte Lieder mit ungewöhnlichem Ablauf.
 
 **0.1.18 veröffentlicht und live (2027-01-01):** App b4ef88c, Server 0c5aef8, TestFlight-Build 18. Enthält Gruppen auf diesem Gerät, Griffe zu Akkorden, „Songs mit KI digitalisieren“ und den ABC-Import. An der Zentrale nur die Web-App und die Versionsnummer, keine Migration. Entscheidungen 210 bis 225, [Prüfliste Teil U und V](PRUEFLISTE.md).
 

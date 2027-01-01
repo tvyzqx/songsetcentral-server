@@ -215,6 +215,21 @@ Ohne Zentrale prüfen, am besten auf einem Testgerät oder vor dem Verbinden. U6
 | U11 | „Alles sichern“, App löschen und neu installieren, wiederherstellen | Die lokalen Gruppen sind mit Inhalt wieder da | |
 | U12 | Größte Schrift in iOS, lange Gruppennamen | Nichts abgeschnitten, was man zum Bedienen braucht | |
 
+## W. Ausgeschriebene Noten, Setlisten, Organisationen (nach 0.1.18, noch in keinem Build)
+
+| Nr. | Tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| W1 | Lied mit mehreren Strophen unter den Noten: Bühne → Menü oben rechts → „Ausgeschrieben“ | Jede Strophe hat eigene Noten und eine Textzeile, der Refrain steht nach jeder Strophe. Stimmt die Reihenfolge? | |
+| W2 | Dort singen und blättern | Du findest nach jeder Zeile sofort weiter. Ist die Größe gut? | |
+| W3 | Song schließen, wieder öffnen; einen anderen Song öffnen | Der erste bleibt ausgeschrieben, der andere nicht | |
+| W4 | Lied mit Klammern 1. und 2. oder D.C./D.S. ausschreiben | Nichts fehlt und nichts ist doppelt. Bei welchem Lied nicht? | |
+| W5 | „Noten“ → Ansicht → „Ausgeschrieben“, abspielen, in Strophe 2 tippen | Der goldene Takt läuft mit und springt in Strophe 2 | |
+| W6 | Ausgeschrieben einen Strich zeichnen, dann „Ausgeschrieben“ ausschalten | Der Strich liegt in jeder Strophe, danach einmal an seinem Takt | |
+| W7 | Einstellungen → Musikansicht → „Noten immer ausschreiben“ | Gilt für alle Lieder mit Strophen oder Wiederholungen | |
+| W8 | Song mit Reitern öffnen → Menü → „Zu einer Setliste hinzufügen“ | Deine Setlisten und die aller Gruppen, die den Song haben, mit Gruppe und Ort | |
+| W9 | Dort eine Setliste einer Gruppe wählen und sie öffnen | Der Song ist drin, mit der Ausgabe dieser Gruppe | |
+| W10 | Bibliothek → Titel antippen | Jede deiner zwei Organisationen hat eine eigene Überschrift mit ihren Gruppen | |
+
 ## V. Griffe zu Akkorden und Songs mit KI (ab 0.1.18, TestFlight-Build 18)
 
 | Nr. | Tun | Erwartung | Ergebnis |

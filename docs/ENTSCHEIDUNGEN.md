@@ -227,3 +227,7 @@
 | 223 | Die Anweisung an die KI ist für alle Sprachen derselbe englische Text, das Beispiel ist eine Tonleiter mit „la“ | die Formate sind englisch beschrieben; Vertrag A2 erlaubt kein Lied |
 | 224 | Die App sendet nichts an eine KI. Sie prüft nur die eingefügte Antwort und nennt Stimme und Takt, wo etwas nicht aufgeht | kein Schlüssel, keine Kosten; ob jeder Ton stimmt, muss ein Mensch vergleichen |
 | 225 | ABC wird als Notenformat gelesen (Datei, Zwischenablage, `.txt`) | kurz genug für einen Chat, kann mehrere Stimmen mit Text |
+| 226 | „Ausgeschrieben“ ist eine Ansicht je Song, dazu eine Vorliebe für alle Songs; anfangs aus | von Thomas: Die meisten lesen Strophen untereinander, gebraucht wird es bei Liedern, in denen man unsicher ist |
+| 227 | Ausgeschriebene Noten entstehen nur für die Ansicht, in derselben Reihenfolge wie der Text. Taktzahlen bleiben die des Originals, eigene Striche liegen in jeder Strophe | nichts wird doppelt gespeichert; „ab Takt 12“ meint für alle dasselbe |
+| 228 | „Zu einer Setliste hinzufügen“ zeigt eigene Setlisten und die aller Gruppen, die eine Ausgabe des Songs haben; die Gruppe bekommt ihre Ausgabe | von Thomas; Gruppen ohne den Song bleiben weg |
+| 229 | Hat eine Zentrale mehrere Organisationen, steht jede in allen Gruppenauswahlen unter eigener Überschrift | von Thomas; bei einer Organisation bleibt es wie vorher |
