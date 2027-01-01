@@ -15,7 +15,7 @@
 
 - Der erste Browserlauf fand einen Fehler, den die Tests nicht sahen: Verovio hängte Akkorde und Strophennummern aller Strophen an den ersten Takt mit derselben Nummer. Behoben, der Test prüft jetzt eindeutige Nummern.
 - Text und Noten nutzen dieselbe Reihenfolge (`sung_order.dart`). Dadurch ändert sich in Randfällen auch die Textansicht, zum Beispiel bei drei Strophen über einer zweimaligen Wiederholung.
-- Gesamtläufe: App 1362 grün, 2 übersprungen; der erste Lauf war rot, weil ein Test die doppelten Taktnummern noch erwartete. Serverlauf: SRV
+- Gesamtläufe: App 1362 grün, 2 übersprungen; der erste Lauf war rot, weil ein Test die doppelten Taktnummern noch erwartete. Server 1016 grün, 8 übersprungen (ohne Paket und Image).
 - **Nicht geprüft:** echtes iPhone, iPad und Android; zwei Organisationen und die Setlistenauswahl im Browser mit einer echten Zentrale; Updates und Kreuztest (erst vor einem Release); echte Lieder mit ungewöhnlichem Ablauf.
 
 **0.1.18 veröffentlicht und live (2027-01-01):** App b4ef88c, Server 0c5aef8, TestFlight-Build 18. Enthält Gruppen auf diesem Gerät, Griffe zu Akkorden, „Songs mit KI digitalisieren“ und den ABC-Import. An der Zentrale nur die Web-App und die Versionsnummer, keine Migration. Entscheidungen 210 bis 225, [Prüfliste Teil U und V](PRUEFLISTE.md).
