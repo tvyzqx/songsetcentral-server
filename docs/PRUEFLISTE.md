@@ -182,6 +182,20 @@ Zuerst S1 bis S3 mit einem echten Song von deiner Gitarrenseite. Hier wurde nur 
 | S9 | Symbol auf dem Startbildschirm, beim Start, auf Home und in den Einstellungen, hell und dunkel | Immer auf Creme, nichts abgeschnitten | |
 | S10 | Einen Song mit Kapo einer Gruppe geben und auf einem Gerät mit älterer App öffnen | Dort klingende Akkorde ohne Kapo, sonst nichts Auffälliges | |
 
+## T. Spanisch, Französisch, Italienisch (ab 0.1.17)
+
+Am besten mit jemandem, der die Sprache spricht: Übersetzt hat eine KI, kein Muttersprachler hat es gelesen.
+
+| Nr. | Tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| T1 | iPhone auf Spanisch, Französisch oder Italienisch stellen, App öffnen | Alles in dieser Sprache. Unter Einstellungen → „Darstellung“ lässt sich die Sprache auch nur für die App wählen | |
+| T2 | In dieser Sprache Mikrofon, Kamera und Erinnerungen zum ersten Mal benutzen | Auch die Fragen von iOS stehen in der Sprache | |
+| T3 | Einstellungen → „Musik“ → Tonnamen „Do Re Mi“, dann Song, Bühne, Griffe, Stimmgerät ansehen | Überall Do Re Mi, lange Akkorde wie „Sol#m7/Re#“ überdecken sich nicht | |
+| T4 | Ein Akkordblatt in der Sprache aus dem Netz einfügen (Estribillo, Couplet, Ritornello, Cejilla, Capo) | Abschnitte, Tonart und Kapo sind erkannt, Akkorde in Do Re Mi auch | |
+| T5 | Größte Schrift in iOS einstellen, Home, Song, Bühne und Setliste ansehen | Nichts abgeschnitten; französische Texte sind die längsten | |
+| T6 | „Passwort vergessen“ aus der App in dieser Sprache | Die Mail kommt in derselben Sprache | |
+| T7 | Jemand, der die Sprache spricht, liest Home, einen Song, „Verstehen“ und eine Einladung | Klingt natürlich? Falsche Fachwörter bitte notieren, das Glossar steht in `docs/SPRACHEN.md` der App | |
+
 ## L. Rückmeldungen nach dem Party-Modus (ab 0.1.14)
 
 Teil K gilt als geprüft: Thomas am 2026-12-29: „Partymodus klappt sehr gut.“

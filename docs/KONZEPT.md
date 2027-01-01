@@ -123,7 +123,7 @@ Danach führt eine Einrichtungsseite im Browser: Name der Organisation, erstes K
 - HTTPS: drei Wege in der Anleitung – automatisch über PocketBase mit eigener Domain, vorhandener Proxy, Tunnel. Nur im Heimnetz
   ohne Domain: auf iOS prüfen und ehrlich dokumentieren.
 - Backup: täglich automatisch, Wiederherstellung als ein Befehl. Update: neues Paket, vorher automatische Sicherung.
-- Anleitung auf Deutsch und Englisch für Menschen ohne Serverkenntnisse.
+- Anleitung für Menschen ohne Serverkenntnisse, auf Deutsch, Englisch, Spanisch, Französisch und Italienisch.
 
 ## 6. Etappen
 | Nr. | Inhalt | Fertig, wenn |
