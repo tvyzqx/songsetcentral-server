@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (2027-01-01).
+**Status: in Arbeit** (2027-01-01): lokale Gruppen ohne Zentrale (Vertrag A8 mit Zustimmung von Thomas geändert).
 
 **Als Nächstes:** Thomas prüft TestFlight-Build 17 mit den Teilen P bis T der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8. Zuerst R1 bis R5 und S1 bis S3, sie hängen am Gerät. Offen sind außerdem die Registerprüfung des Namens, der App-Name im App Store und die Datenbank im Browser ([BROWSER-DATENBANK.md](BROWSER-DATENBANK.md)).
 
