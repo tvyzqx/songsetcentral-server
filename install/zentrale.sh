@@ -15,7 +15,8 @@
 set -eu
 cd "$(dirname "$0")"
 case "${SSC_LANG:-${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}}" in de*) german=1 ;; *) german=0 ;; esac
-export SSC_LANG="${SSC_LANG:-$([ "$german" = 1 ] && echo de || echo en)}"
+# The server's own commands speak Spanish, French and Italian, too.
+export SSC_LANG="${SSC_LANG:-${LC_ALL:-${LC_MESSAGES:-${LANG:-en}}}}"
 t() { if [ "$german" = 1 ]; then printf '%s\n' "$1"; else printf '%s\n' "$2"; fi; }
 fail() { t "$1" "$2" >&2; exit 1; }
 service=songsetcentral

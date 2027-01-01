@@ -1,4 +1,4 @@
-// Mails about an account (pb_hooks/lib/mails.js): German and English texts,
+// Mails about an account (pb_hooks/lib/mails.js): texts in five languages,
 // and another try when the mail server does not take one. Only against a
 // mail server inside the test.
 import 'dart:io';
@@ -76,6 +76,21 @@ void main() {
     expect(both.subject, contains('New password for Songvelope'));
     expect(both.text, contains('Hallo Bert,'));
     expect(both.text, contains('Hello Bert,'));
+  });
+
+  test('speak Spanish, French and Italian, too', () async {
+    for (final (language, subject, hello, minutes) in [
+      ('es-MX,es;q=0.9', 'Nueva contraseña para Songvelope', 'Hola, Eva:', '30 minutos'),
+      ('fr-FR', 'Nouveau mot de passe pour Songvelope', 'Bonjour Eva,', '30 minutes'),
+      ('it', 'Nuova password per Songvelope', 'Ciao Eva,', '30 minuti'),
+    ]) {
+      await ask(await pb.signUp('Eva'), language: language);
+      final m = await mail();
+      expect(m.subject, subject);
+      expect(m.text, contains(hello));
+      expect(m.text, contains(minutes));
+      expect(m.text, isNot(contains('Hallo')));
+    }
   });
 
   test('a name cannot put anything else into the mail', () async {
@@ -192,7 +207,7 @@ void main() {
       'POST',
       '/api/collections/users/auth-with-password',
       body: {'identity': email, 'password': 'password-123'},
-      headers: {'user-agent': 'Neues Geraet', 'accept-language': 'fr'},
+      headers: {'user-agent': 'Neues Geraet', 'accept-language': 'ja'},
     )).expectStatus(200);
     final m = await mail();
     expect(m.subject, contains('Neue Anmeldung bei Songvelope'));

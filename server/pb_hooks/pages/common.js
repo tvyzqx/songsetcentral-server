@@ -2,13 +2,17 @@
 // What /account and /operator share: language, building elements, the API.
 // Everything a server or a person wrote is set as text, never as HTML.
 const SSC = (() => {
-  let lang = (localStorage.getItem("ssc-lang") || navigator.language || "").toLowerCase().startsWith("de") ? "de" : "en";
+  /// The languages of the pages, by their own names; the same as in lib/lang.js.
+  const LANGUAGES = { de: "Deutsch", en: "English", es: "Español", fr: "Français", it: "Italiano" };
+  const LOCALES = { de: "de-DE", en: "en-GB", es: "es-ES", fr: "fr-FR", it: "it-IT" };
+  let lang = [localStorage.getItem("ssc-lang"), ...(navigator.languages || [navigator.language])]
+    .map((x) => String(x || "").toLowerCase().split("-")[0]).find((x) => LANGUAGES[x]) || "en";
   let render = () => {};
-  let texts = { de: {}, en: {} };
+  let texts = {};
 
   const COMMON = {
     de: {
-      other: "English", imprint: "Impressum", privacy: "Datenschutz", terms: "Nutzungsbedingungen", email: "E-Mail", password: "Passwort", signIn: "Anmelden",
+      language: "Sprache", imprint: "Impressum", privacy: "Datenschutz", terms: "Nutzungsbedingungen", email: "E-Mail", password: "Passwort", signIn: "Anmelden",
       signOut: "Abmelden", working: "Einen Moment …", retry: "Noch einmal versuchen", copy: "Kopieren", copied: "Kopiert",
       errors: {
         credentials: "E-Mail oder Passwort stimmt nicht.", offline: "Die Zentrale antwortet nicht. Läuft sie noch?",
@@ -17,12 +21,39 @@ const SSC = (() => {
       },
     },
     en: {
-      other: "Deutsch", imprint: "Legal notice", privacy: "Privacy policy", terms: "Terms of use", email: "Email", password: "Password", signIn: "Sign in",
+      language: "Language", imprint: "Legal notice", privacy: "Privacy policy", terms: "Terms of use", email: "Email", password: "Password", signIn: "Sign in",
       signOut: "Sign out", working: "One moment …", retry: "Try again", copy: "Copy", copied: "Copied",
       errors: {
         credentials: "The email or the password is wrong.", offline: "The server does not answer. Is it still running?",
         busy: "Too many attempts. Wait a minute.", session: "Your session has ended. Sign in again.",
         other: "That did not work. Please try again.", unverified: "Confirm your email address first. The link is in your mailbox.",
+      },
+    },
+    es: {
+      language: "Idioma", imprint: "Aviso legal", privacy: "Privacidad", terms: "Condiciones de uso", email: "Correo electrónico", password: "Contraseña", signIn: "Iniciar sesión",
+      signOut: "Cerrar sesión", working: "Un momento …", retry: "Reintentar", copy: "Copiar", copied: "Copiado",
+      errors: {
+        credentials: "El correo o la contraseña no son correctos.", offline: "El servidor no responde. ¿Sigue en marcha?",
+        busy: "Demasiados intentos. Espera un minuto.", session: "Tu sesión ha caducado. Inicia sesión de nuevo.",
+        other: "No ha funcionado. Inténtalo de nuevo.", unverified: "Confirma primero tu dirección de correo. El enlace está en tu buzón.",
+      },
+    },
+    fr: {
+      language: "Langue", imprint: "Mentions légales", privacy: "Confidentialité", terms: "Conditions d'utilisation", email: "E-mail", password: "Mot de passe", signIn: "Se connecter",
+      signOut: "Se déconnecter", working: "Un instant …", retry: "Réessayer", copy: "Copier", copied: "Copié",
+      errors: {
+        credentials: "L'e-mail ou le mot de passe est incorrect.", offline: "Le serveur ne répond pas. Fonctionne-t-il encore ?",
+        busy: "Trop de tentatives. Attendez une minute.", session: "Votre session a expiré. Reconnectez-vous.",
+        other: "Cela n'a pas fonctionné. Réessayez.", unverified: "Confirmez d'abord votre adresse e-mail. Le lien se trouve dans votre boîte de réception.",
+      },
+    },
+    it: {
+      language: "Lingua", imprint: "Note legali", privacy: "Privacy", terms: "Condizioni d'uso", email: "E-mail", password: "Password", signIn: "Accedi",
+      signOut: "Esci", working: "Un momento …", retry: "Riprova", copy: "Copia", copied: "Copiato",
+      errors: {
+        credentials: "L'e-mail o la password non è corretta.", offline: "Il server non risponde. È ancora in funzione?",
+        busy: "Troppi tentativi. Aspetta un minuto.", session: "La tua sessione è scaduta. Accedi di nuovo.",
+        other: "Non ha funzionato. Riprova.", unverified: "Conferma prima il tuo indirizzo e-mail. Il link è nella tua casella di posta.",
       },
     },
   };
@@ -193,15 +224,15 @@ const SSC = (() => {
   const date = (value, time) => {
     if (!value) return "–";
     const d = new Date(typeof value === "number" ? value : value.replace(" ", "T"));
-    return Number.isNaN(d.getTime()) ? "–" : d.toLocaleString(lang === "de" ? "de-DE" : "en-GB",
+    return Number.isNaN(d.getTime()) ? "–" : d.toLocaleString(LOCALES[lang],
       time ? { dateStyle: "medium", timeStyle: "short" } : { dateStyle: "medium" });
   };
   const size = (bytes) => {
-    const units = ["Byte", "KB", "MB", "GB", "TB"];
+    const units = lang === "fr" ? ["octets", "Ko", "Mo", "Go", "To"] : ["Byte", "KB", "MB", "GB", "TB"];
     let n = Number(bytes) || 0;
     let i = 0;
     while (n >= 1024 && i < units.length - 1) { n /= 1024; i++; }
-    return `${n.toLocaleString(lang === "de" ? "de-DE" : "en-GB", { maximumFractionDigits: i > 1 ? 1 : 0 })} ${units[i]}`;
+    return `${n.toLocaleString(LOCALES[lang], { maximumFractionDigits: i > 1 ? 1 : 0 })} ${units[i]}`;
   };
 
   function copyButton(text) {
@@ -229,17 +260,18 @@ const SSC = (() => {
 
   function start(pageTexts, draw) {
     texts = pageTexts;
-    const button = document.getElementById("language");
+    const choice = document.getElementById("language");
+    for (const [code, name] of Object.entries(LANGUAGES)) choice.append(h("option", { value: code, lang: code }, name));
     render = () => {
       document.documentElement.lang = lang;
       document.title = `${t().title} – Songvelope`;
-      button.textContent = t().other;
-      button.lang = lang === "de" ? "en" : "de";
+      choice.value = lang;
+      choice.setAttribute("aria-label", t().language);
       legal();
       return draw(document.getElementById("main"));
     };
-    button.addEventListener("click", () => {
-      lang = lang === "de" ? "en" : "de";
+    choice.addEventListener("change", () => {
+      lang = choice.value;
       localStorage.setItem("ssc-lang", lang);
       render();
     });

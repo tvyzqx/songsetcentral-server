@@ -70,24 +70,24 @@ const TEXTS = {
     resetTitle: "Réinitialiser le mot de passe",
     resetButton: "Enregistrer le mot de passe",
     resetDoneTitle: "Mot de passe changé",
-    resetDone: "Connecte-toi à Songvelope avec le nouveau mot de passe, sur tous tes appareils.",
-    goneTitle: "Lien plus valable",
+    resetDone: "Connectez-vous à Songvelope avec le nouveau mot de passe, sur tous vos appareils.",
+    goneTitle: "Ce lien n'est plus valable",
     resetGone:
-      "Ce lien n’est pas valable, a expiré ou a déjà été utilisé. " +
-      "Demandes-en un nouveau dans Songvelope avec « Mot de passe oublié ? ».",
-    confirmTitle: "Confirmer l’adresse e-mail",
-    confirmQuestion: (email) => `L’adresse ${email} appartient-elle à ton compte Songvelope ?`,
-    confirmButton: "Confirmer l’adresse",
+      "Ce lien n'est pas valable, a expiré ou a déjà été utilisé. " +
+      "Demandez-en un nouveau dans Songvelope avec « Mot de passe oublié ? ».",
+    confirmTitle: "Confirmer l'adresse e-mail",
+    confirmQuestion: (email) => `L'adresse ${email} appartient-elle à votre compte Songvelope ?`,
+    confirmButton: "Confirmer l'adresse",
     confirmDoneTitle: "Adresse confirmée",
-    confirmDone: "Tu peux maintenant te connecter à Songvelope. Si tu as une invitation, ouvre ensuite son lien à nouveau.",
-    termsTitle: "Conditions d’utilisation",
-    termsAgree: "J’ai lu les conditions d’utilisation et je les accepte.",
+    confirmDone: "Vous pouvez maintenant vous connecter à Songvelope. Si vous avez une invitation, ouvrez ensuite son lien à nouveau.",
+    termsTitle: "Conditions d'utilisation",
+    termsAgree: "J'ai lu les conditions d'utilisation et je les accepte.",
     confirmAgreeButton: "Confirmer et accepter",
-    termsMissing: "Coche la case. Sans accord, le compte ne peut pas être utilisé.",
-    termsChanged: "Les conditions d’utilisation viennent de changer. Relis-les, s’il te plaît.",
+    termsMissing: "Cochez la case. Sans votre accord, le compte ne peut pas être utilisé.",
+    termsChanged: "Les conditions d'utilisation viennent de changer. Veuillez les relire.",
     confirmGone:
-      "Ce lien n’est pas valable ou a expiré. " +
-      "Connecte-toi à Songvelope et tu recevras un nouvel e-mail.",
+      "Ce lien n'est pas valable ou a expiré. " +
+      "Connectez-vous à Songvelope et vous recevrez un nouvel e-mail.",
   },
   it: {
     email: "E-mail",
@@ -132,7 +132,7 @@ const TEXTS = {
     goneTitle: "El enlace ya no es válido",
     resetGone:
       "Este enlace no es válido, ha caducado o ya se ha usado. " +
-      "Pide uno nuevo en Songvelope con «¿Olvidaste la contraseña?».",
+      "Pide uno nuevo en Songvelope con «¿Has olvidado la contraseña?».",
     confirmTitle: "Confirmar la dirección de correo",
     confirmQuestion: (email) => `¿Pertenece ${email} a tu cuenta de Songvelope?`,
     confirmButton: "Confirmar dirección",
@@ -141,7 +141,7 @@ const TEXTS = {
     termsTitle: "Condiciones de uso",
     termsAgree: "He leído las condiciones de uso y las acepto.",
     confirmAgreeButton: "Confirmar y aceptar",
-    termsMissing: "Marca la casilla. Sin aceptar no se puede usar la cuenta.",
+    termsMissing: "Marca la casilla. Sin aceptarlas no se puede usar la cuenta.",
     termsChanged: "Las condiciones de uso acaban de cambiar. Léelas de nuevo, por favor.",
     confirmGone:
       "Este enlace no es válido o ha caducado. " +

@@ -20,6 +20,18 @@ const LABELS = {
     rehearsal: "Rehearsal", meeting_point: "Meeting point", contact: "Contact", clothing: "Clothing",
     equipment: "Bring along", notes: "Notes", agenda: "Agenda", goals: "Goals",
   },
+  es: {
+    rehearsal: "Ensayo", meeting_point: "Punto de encuentro", contact: "Contacto", clothing: "Ropa",
+    equipment: "Traer", notes: "Notas", agenda: "Orden del día", goals: "Objetivos",
+  },
+  fr: {
+    rehearsal: "Répétition", meeting_point: "Point de rendez-vous", contact: "Contact", clothing: "Tenue",
+    equipment: "À apporter", notes: "Notes", agenda: "Ordre du jour", goals: "Objectifs",
+  },
+  it: {
+    rehearsal: "Prova", meeting_point: "Punto di ritrovo", contact: "Contatto", clothing: "Abbigliamento",
+    equipment: "Da portare", notes: "Note", agenda: "Ordine del giorno", goals: "Obiettivi",
+  },
 };
 
 function linkOf(app, userId) {
@@ -39,7 +51,7 @@ function state(e) {
 /// Makes a new address; the former one stops working.
 function create(e) {
   const token = $security.randomString(TOKEN_LENGTH);
-  const lang = String((e.requestInfo().body || {})["lang"] || "") === "de" ? "de" : "en";
+  const lang = require(`${__hooks}/lib/lang.js`).of((e.requestInfo().body || {})["lang"]);
   e.app.runInTransaction((app) => {
     const link = linkOf(app, e.auth.id) || new Record(app.findCollectionByNameOrId("calendar_links"));
     link.set("user", e.auth.id);

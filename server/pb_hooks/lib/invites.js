@@ -634,6 +634,42 @@ const TEXTS = {
       "or paste it in the app under Settings → “Connect a server” (older versions: “Groups → +”).",
     invalid: "This invitation is invalid, expired or revoked. Please ask for a new link.",
   },
+  es: {
+    title: "Invitación a Songvelope",
+    invited: (org) => `Tienes una invitación para unirte a ${org} en Songvelope.`,
+    found: (org) => `Tienes una invitación para fundar la organización ${org} en Songvelope.`,
+    open: "Abrir en Songvelope",
+    browser: "Abrir en el navegador",
+    browserHint: "O en el navegador, sin instalar nada:",
+    install:
+      "¿Aún no tienes la aplicación? Instala Songvelope y vuelve a abrir este enlace, " +
+      "o pégalo en la aplicación en Ajustes → «Conectar un servidor».",
+    invalid: "Esta invitación no es válida, ha caducado o se ha revocado. Pide un enlace nuevo.",
+  },
+  fr: {
+    title: "Invitation à Songvelope",
+    invited: (org) => `Vous avez reçu une invitation à rejoindre ${org} sur Songvelope.`,
+    found: (org) => `Vous avez reçu une invitation à créer l'organisation ${org} sur Songvelope.`,
+    open: "Ouvrir dans Songvelope",
+    browser: "Ouvrir dans le navigateur",
+    browserHint: "Ou dans le navigateur, sans rien installer :",
+    install:
+      "Pas encore l'application ? Installez Songvelope, puis ouvrez de nouveau ce lien " +
+      "ou collez-le dans l'application sous Réglages → « Connecter un serveur ».",
+    invalid: "Cette invitation n'est pas valable, a expiré ou a été révoquée. Demandez un nouveau lien.",
+  },
+  it: {
+    title: "Invito a Songvelope",
+    invited: (org) => `Hai un invito a unirti a ${org} su Songvelope.`,
+    found: (org) => `Hai un invito a fondare l'organizzazione ${org} su Songvelope.`,
+    open: "Apri in Songvelope",
+    browser: "Apri nel browser",
+    browserHint: "Oppure nel browser, senza installare nulla:",
+    install:
+      "Non hai ancora l'app? Installa Songvelope, poi apri di nuovo questo link " +
+      "oppure incollalo nell'app in Impostazioni → «Collega un server».",
+    invalid: "Questo invito non è valido, è scaduto o è stato revocato. Chiedi un nuovo link.",
+  },
 };
 
 /// Landing page for people who open a link without the app (ADR-0005).
@@ -642,8 +678,8 @@ const TEXTS = {
 /// appears in no log.
 function landing(e) {
   const web = require(`${__hooks}/lib/web.js`);
-  const lang = (e.request.header.get("Accept-Language") || "").toLowerCase();
-  const t = lang.indexOf("de") === 0 ? TEXTS.de : TEXTS.en;
+  const lang = require(`${__hooks}/lib/lang.js`).ofRequest(e);
+  const t = TEXTS[lang];
   const token = e.request.pathValue("token");
   const invite = findByToken(e.app, token);
   let body;
@@ -661,7 +697,6 @@ function landing(e) {
           `${escapeHtml(t.browser)}</a></p>`
         : "");
   }
-  const pageLang = lang.indexOf("de") === 0 ? "de" : "en";
   // Only the inline style; links to the app and the web client are
   // navigations (#1196).
   web.securityHeaders(
@@ -672,9 +707,9 @@ function landing(e) {
   return e.html(
     200,
     require(`${__hooks}/lib/page.js`).frame(
-      pageLang,
+      lang,
       escapeHtml(t.title),
-      `<h1>${escapeHtml(t.title)}</h1>${body}${require(`${__hooks}/lib/legal.js`).footer(pageLang)}`,
+      `<h1>${escapeHtml(t.title)}</h1>${body}${require(`${__hooks}/lib/legal.js`).footer(lang)}`,
     ),
   );
 }

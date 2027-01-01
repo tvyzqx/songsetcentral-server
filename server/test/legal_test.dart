@@ -147,6 +147,47 @@ void main() {
     },
   );
 
+  test('the operator text stays as written, the page around it speaks the '
+      'language of the browser', () async {
+    final pb = await PocketBase.start();
+    addTearDown(pb.stop);
+    Future<String> page(String lang, {String query = ''}) async =>
+        (await pb.guest.send(
+          'GET',
+          '/legal/privacy$query',
+          headers: {'accept-language': lang},
+        )).raw.body;
+    (await save(pb.superuser, {
+      'kind': 'privacy',
+      'de': 'Deutscher Wortlaut',
+      'en': '',
+    })).expectStatus(200);
+    final fr = await page('fr-FR');
+    expect(fr, contains('<html lang="fr">'));
+    expect(fr, contains('<h1>Confidentialité</h1>'));
+    expect(fr, contains("Informations de l'exploitant de ce serveur"));
+    expect(fr, contains('<div lang="de"><p>Deutscher Wortlaut</p></div>'));
+
+    // With both texts, people who read neither German nor English get English.
+    (await save(pb.superuser, {
+      'kind': 'privacy',
+      'de': 'Deutscher Wortlaut',
+      'en': 'English wording',
+    })).expectStatus(200);
+    for (final (lang, title) in [
+      ('es', 'Privacidad'),
+      ('fr', 'Confidentialité'),
+      ('it', 'Privacy'),
+    ]) {
+      final body = await page(lang);
+      expect(body, contains('<h1>$title</h1>'), reason: lang);
+      expect(body, contains('<div lang="en"><p>English wording</p></div>'));
+      expect(body, contains('?lang=de" lang="de">Deutsch</a>'));
+    }
+    expect(await page('es', query: '?lang=de'), contains('Deutscher Wortlaut'));
+    expect(await page('de'), isNot(contains('English wording')));
+  });
+
   test(
     'a text with open placeholders or of an unknown kind is refused',
     () async {

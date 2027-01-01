@@ -1,6 +1,6 @@
 /// <reference path="../../pb_data/types.d.ts" />
 
-// Mails to people about their account: the texts (German and English), and
+// Mails to people about their account: the texts, and
 // another try when the mail server does not take one.
 
 /// Minutes until the next try, by the number of tries before.
@@ -33,6 +33,10 @@ const TEXTS = {
       button: "Konto öffnen",
       note: () => "Warst du das, ist alles gut. Wenn nicht: Ändere auf der Kontoseite dein Passwort, das meldet alle Geräte ab.",
     },
+    test: {
+      subject: "Test der Songvelope-Zentrale",
+      text: (url) => `Diese Testnachricht kommt von deiner Songvelope-Zentrale ${url}. Der Mailversand funktioniert.`,
+    },
     minutes: (n) => `${n} Minuten`,
     hours: (n) => (n === 1 ? "eine Stunde" : `${n} Stunden`),
   },
@@ -58,8 +62,99 @@ const TEXTS = {
       button: "Open account",
       note: () => "If this was you, all is well. If not, change your password on the account page; that signs out every device.",
     },
+    test: {
+      subject: "Test of the Songvelope server",
+      text: (url) => `This test message comes from your Songvelope server ${url}. Sending mail works.`,
+    },
     minutes: (n) => `${n} minutes`,
     hours: (n) => (n === 1 ? "one hour" : `${n} hours`),
+  },
+  es: {
+    hello: (name) => (name ? `Hola, ${name}:` : "Hola:"),
+    copy: "Si el botón no funciona, abre esta dirección:",
+    from: (url) => `Este mensaje viene del servidor de Songvelope ${url}.`,
+    passwordReset: {
+      subject: "Nueva contraseña para Songvelope",
+      lead: "Se ha pedido una nueva contraseña para tu cuenta. Elígela aquí:",
+      button: "Elegir una nueva contraseña",
+      note: (t) => `El enlace vale durante ${t}. Si no lo has pedido, puedes borrar este mensaje; tu contraseña sigue igual.`,
+    },
+    verification: {
+      subject: "Confirma tu dirección de correo para Songvelope",
+      lead: "Te damos la bienvenida a Songvelope. Confirma que esta dirección es tuya:",
+      button: "Confirmar dirección",
+      note: (t) => `El enlace vale durante ${t}. Si no has creado ninguna cuenta, puedes borrar este mensaje.`,
+    },
+    authAlert: {
+      subject: "Nuevo inicio de sesión en Songvelope",
+      lead: "Un dispositivo nuevo ha iniciado sesión en tu cuenta:",
+      button: "Abrir la cuenta",
+      note: () => "Si has sido tú, todo está bien. Si no, cambia tu contraseña en la página de la cuenta; eso cierra la sesión en todos los dispositivos.",
+    },
+    test: {
+      subject: "Prueba del servidor de Songvelope",
+      text: (url) => `Este mensaje de prueba viene de tu servidor de Songvelope ${url}. El envío de correo funciona.`,
+    },
+    minutes: (n) => `${n} minutos`,
+    hours: (n) => (n === 1 ? "una hora" : `${n} horas`),
+  },
+  fr: {
+    hello: (name) => (name ? `Bonjour ${name},` : "Bonjour,"),
+    copy: "Si le bouton ne fonctionne pas, ouvrez cette adresse :",
+    from: (url) => `Ce message vient du serveur Songvelope ${url}.`,
+    passwordReset: {
+      subject: "Nouveau mot de passe pour Songvelope",
+      lead: "un nouveau mot de passe a été demandé pour votre compte. Choisissez-le ici :",
+      button: "Choisir un nouveau mot de passe",
+      note: (t) => `Le lien est valable ${t}. Si vous n'avez rien demandé, vous pouvez supprimer ce message ; votre mot de passe reste inchangé.`,
+    },
+    verification: {
+      subject: "Confirmez votre adresse e-mail pour Songvelope",
+      lead: "bienvenue sur Songvelope. Merci de confirmer que cette adresse est la vôtre :",
+      button: "Confirmer l'adresse",
+      note: (t) => `Le lien est valable ${t}. Si vous n'avez pas créé de compte, vous pouvez supprimer ce message.`,
+    },
+    authAlert: {
+      subject: "Nouvelle connexion à Songvelope",
+      lead: "un nouvel appareil s'est connecté à votre compte :",
+      button: "Ouvrir le compte",
+      note: () => "Si c'était vous, tout va bien. Sinon, changez votre mot de passe sur la page du compte ; cela déconnecte tous les appareils.",
+    },
+    test: {
+      subject: "Test du serveur Songvelope",
+      text: (url) => `Ce message de test vient de votre serveur Songvelope ${url}. L'envoi d'e-mails fonctionne.`,
+    },
+    minutes: (n) => `${n} minutes`,
+    hours: (n) => (n === 1 ? "une heure" : `${n} heures`),
+  },
+  it: {
+    hello: (name) => (name ? `Ciao ${name},` : "Ciao,"),
+    copy: "Se il pulsante non funziona, apri questo indirizzo:",
+    from: (url) => `Questo messaggio arriva dal server Songvelope ${url}.`,
+    passwordReset: {
+      subject: "Nuova password per Songvelope",
+      lead: "è stata richiesta una nuova password per il tuo account. Sceglila qui:",
+      button: "Scegli una nuova password",
+      note: (t) => `Il link vale ${t}. Se non l'hai chiesta tu, puoi eliminare questo messaggio; la tua password resta com'è.`,
+    },
+    verification: {
+      subject: "Conferma il tuo indirizzo e-mail per Songvelope",
+      lead: "ti diamo il benvenuto in Songvelope. Conferma che questo indirizzo è tuo:",
+      button: "Conferma indirizzo",
+      note: (t) => `Il link vale ${t}. Se non hai creato un account, puoi eliminare questo messaggio.`,
+    },
+    authAlert: {
+      subject: "Nuovo accesso a Songvelope",
+      lead: "un nuovo dispositivo ha effettuato l'accesso al tuo account:",
+      button: "Apri l'account",
+      note: () => "Se eri tu, va tutto bene. Altrimenti cambia la password nella pagina dell'account: così esci da tutti i dispositivi.",
+    },
+    test: {
+      subject: "Prova del server Songvelope",
+      text: (url) => `Questo messaggio di prova arriva dal tuo server Songvelope ${url}. L'invio delle e-mail funziona.`,
+    },
+    minutes: (n) => `${n} minuti`,
+    hours: (n) => (n === 1 ? "un'ora" : `${n} ore`),
   },
 };
 
@@ -81,17 +176,17 @@ function isUntouched(users, kind) {
 }
 
 /// The languages of a mail to [user]: the one their browser or app asked in
-/// last, otherwise both.
+/// last, otherwise German and English.
 function languages(app, user) {
   const known = app.store().get(`sscMailLang:${user.id}`);
-  return known === "de" || known === "en" ? [known] : ["de", "en"];
+  return known && TEXTS[known] ? [known] : ["de", "en"];
 }
 
 /// Remembers the language of a request that leads to a mail.
 function rememberLanguage(e) {
-  const header = String(e.requestInfo().headers["accept_language"] || "").toLowerCase();
-  if (!e.record || !/^(de|en)/.test(header)) return;
-  e.app.store().set(`sscMailLang:${e.record.id}`, header.substring(0, 2));
+  const lang = require(`${__hooks}/lib/lang.js`).accepted(e.requestInfo().headers["accept_language"]);
+  if (!e.record || !lang) return;
+  e.app.store().set(`sscMailLang:${e.record.id}`, lang);
 }
 
 /// Puts our text into the message of a mail hook.
@@ -264,16 +359,13 @@ function clean(e, err) {
 /// A mail to the operator, to see that it arrives.
 function test(app, to, lang) {
   const meta = app.settings().meta;
-  const de = lang === "de";
-  const base = require(`${__hooks}/lib/invites.js`).baseUrl(app);
-  const text = de
-    ? `Diese Testnachricht kommt von deiner Songvelope-Zentrale ${base}. Der Mailversand funktioniert.`
-    : `This test message comes from your Songvelope server ${base}. Sending mail works.`;
+  const t = (TEXTS[lang] || TEXTS.en).test;
+  const text = t.text(require(`${__hooks}/lib/invites.js`).baseUrl(app));
   app.newMailClient().send(
     new MailerMessage({
       from: { address: meta.senderAddress, name: meta.senderName },
       to: [{ address: to }],
-      subject: de ? "Test der Songvelope-Zentrale" : "Test of the Songvelope server",
+      subject: t.subject,
       text,
       html: `<p>${escapeHtml(text)}</p>`,
     }),

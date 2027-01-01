@@ -124,7 +124,7 @@ function status(e) {
 }
 
 function langOf(e) {
-  return String((e.requestInfo().body || {}).lang || "") === "de" ? "de" : "en";
+  return require(`${__hooks}/lib/lang.js`).of((e.requestInfo().body || {}).lang);
 }
 
 /// POST /api/ssc/operator/{action}

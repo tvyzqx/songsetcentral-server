@@ -60,7 +60,7 @@ button, .button {
 }
 button:disabled { opacity: .6; cursor: default; }
 .secondary { background: transparent; color: var(--accent); }
-#language { border-color: transparent; background: transparent; color: #fff; }
+#language { width: auto; margin: 0; border-color: transparent; background: transparent; color: #fff; font-weight: 600; cursor: pointer; }
 #language:focus-visible { outline-color: #fff; }
 #submit { width: 100%; }
 #qr { background: #fff; border-radius: .5rem; padding: 1rem; width: 15rem; margin: 1rem auto; }

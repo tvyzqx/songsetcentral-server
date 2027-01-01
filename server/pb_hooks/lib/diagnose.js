@@ -56,7 +56,7 @@ function room(app, add, lang) {
   const used = disk.usage(app);
   // A backup needs as much as the data, a restore twice as much.
   const wanted = Math.max(500 * MB, 2 * (used.database + used.files));
-  const gb = (n) => (n / (1024 * MB)).toFixed(1).replace(".", lang === "de" ? "," : ".");
+  const gb = (n) => require(`${__hooks}/lib/lang.js`).decimal((n / (1024 * MB)).toFixed(1), lang);
   if (used.free === null) {
     try {
       disk.probe(app.dataDir());
@@ -233,12 +233,8 @@ function report(list, lang) {
   });
   const bad = list.filter((c) => c.level === "error").length;
   const warn = list.filter((c) => c.level === "warn").length;
-  lines.push(
-    "",
-    lang === "de"
-      ? bad + warn === 0 ? "Alles in Ordnung." : `${bad} Fehler, ${warn} ${warn === 1 ? "Warnung" : "Warnungen"}.`
-      : bad + warn === 0 ? "Everything is fine." : `${bad} ${bad === 1 ? "error" : "errors"}, ${warn} ${warn === 1 ? "warning" : "warnings"}.`,
-  );
+  const t = require(`${__hooks}/lib/diagnose_texts.js`).TEXTS[lang];
+  lines.push("", bad + warn === 0 ? t.fine : t.problems(bad, warn));
   return lines.join("\n");
 }
 

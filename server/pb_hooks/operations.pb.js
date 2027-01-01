@@ -126,11 +126,7 @@ $app.rootCmd.addCommand(new Command({
     else console.log(check.report(result, lang));
     if (words.indexOf("repair") < 0) return;
     const r = check.repair($app, result.findings);
-    console.log(
-      lang === "de"
-        ? `Repariert: ${r.done}, offen: ${r.left}${r.backup ? `. Sicherung davor: ${r.backup}` : ""}`
-        : `Repaired: ${r.done}, left: ${r.left}${r.backup ? `. Backup before: ${r.backup}` : ""}`,
-    );
+    console.log(check.repaired(r, lang));
   },
 }));
 

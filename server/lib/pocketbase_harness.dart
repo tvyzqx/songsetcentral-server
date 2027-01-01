@@ -485,10 +485,11 @@ class PocketBase {
   static const portAttempts = 5;
 
   /// Runs a console command of the server's binary on its data, with its
-  /// hooks (e.g. `founder-invite`, ADR-0024).
+  /// hooks (e.g. `founder-invite`, ADR-0024), or with those of [hooksDir].
   Future<ProcessResult> command(
     List<String> args, {
     Map<String, String>? environment,
+    String? hooksDir,
   }) {
     if (_process == null) {
       throw StateError('commands of a remote server run where it runs');
@@ -500,7 +501,13 @@ class PocketBase {
         '--dev=false',
         // As for `migrate down`: never restart on a hooks change (#1240).
         '--hooksWatch=false',
-        ..._without(_flags, ['--publicDir', '--http', '--hooksWatch']),
+        ..._without(_flags, [
+          '--publicDir',
+          '--http',
+          '--hooksWatch',
+          if (hooksDir != null) '--hooksDir',
+        ]),
+        if (hooksDir != null) ...['--hooksDir', hooksDir],
       ],
       environment: environment,
       workingDirectory: _workingDirectory,

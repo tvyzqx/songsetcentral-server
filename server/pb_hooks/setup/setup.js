@@ -2,7 +2,7 @@
 (() => {
   const TEXTS = {
     de: {
-      other_language: "English",
+      language: "Sprache",
       imprint: "Impressum",
       privacy: "Datenschutz",
       terms: "Nutzungsbedingungen",
@@ -66,7 +66,7 @@
       },
     },
     en: {
-      other_language: "Deutsch",
+      language: "Language",
       imprint: "Legal notice",
       privacy: "Privacy policy",
       terms: "Terms of use",
@@ -129,11 +129,205 @@
         other: "That did not work. The server's log says more.",
       },
     },
+    es: {
+      language: "Idioma",
+      imprint: "Aviso legal",
+      privacy: "Privacidad",
+      terms: "Condiciones de uso",
+      title: "Configurar tu servidor",
+      intro: "Son dos minutos. Después ya puedes invitar a los demás.",
+      codeTitle: "1. Código de un solo uso",
+      code: "Código",
+      codeHint: "Aparece en la ventana o en el registro donde has iniciado el servidor. Así nadie más puede quedarse con tu servidor.",
+      orgTitle: "2. La comunidad",
+      organization: "Nombre de la organización",
+      organizationHint: "Por ejemplo la asociación, la escuela o simplemente el nombre de la banda.",
+      group: "Primer grupo",
+      groupHint: "Por ejemplo «Coro de cámara». Más adelante puedes añadir otros grupos en la aplicación.",
+      kind: "Tipo de grupo",
+      choir: "Coro", band: "Banda", orchestra: "Orquesta / conjunto", club: "Asociación", school: "Escuela / curso", other: "Otra cosa",
+      accountTitle: "3. Tu cuenta",
+      firstName: "Nombre", lastName: "Apellidos", email: "Correo electrónico", password: "Contraseña",
+      passwordHint: "Al menos 8 caracteres. Solo vale en este servidor.",
+      addressTitle: "4. Dirección del servidor",
+      address: "Dirección",
+      addressHint: "Todos los enlaces de invitación empiezan por ella. Casi siempre ya es correcta.",
+      privateTitle: "5. Bibliotecas privadas",
+      privateLabel: "¿Quién puede sincronizar sus propias canciones con este servidor?",
+      privateOff: "Nadie", privateOn: "Cualquier persona con cuenta", privateOrganizations: "Cada organización decide para sus miembros",
+      privateHint: "Una biblioteca privada lleva las canciones propias de una persona a todos sus dispositivos. Los demás no las ven. Puedes cambiarlo más tarde en /operator.",
+      guestTitle: "6. Cantar juntos",
+      guestLabel: "¿Quién puede mostrar una setlist a invitados sin cuenta?",
+      guestOn: "Quienes planifican setlists", guestOrganizations: "Cada organización decide",
+      guestHint: "Los invitados leen las letras durante unas horas con un código QR. Solo para el ámbito privado: la mayoría de las letras están protegidas, y este ajuste no te da ningún derecho sobre ellas.",
+      noticeTitle: "7. Tu responsabilidad",
+      notice: "Quien opera este servidor eres tú, no quienes desarrollan el programa. Eres responsable del servidor y de lo que otros guarden en él.",
+      noticeLink: "Indicaciones para operadores",
+      noticeUrl: "https://github.com/tvyzqx/songvelope-server/blob/main/docs/anleitung/rechtliches.es.md",
+      noticeRead: "He leído las indicaciones para operadores. Antes de que participen otras personas publicaré mis propias condiciones de uso, un texto de privacidad y, donde haga falta, un aviso legal.",
+      nextTitle: "Antes de que participen otros", next: "Añade el aviso legal, la privacidad y las condiciones de uso. Hay plantillas en alemán e inglés en la página del operador:",
+      warnLocal: "Esta dirección solo funciona en este ordenador. Escribe aquí la dirección con la que llegan a él los demás dispositivos, por ejemplo http://192.168.1.20:8090.",
+      warnHttp: "Sin https, alguien en la misma red wifi puede leer los datos. En casa es aceptable. Así el servidor no debe ser accesible desde internet.",
+      submit: "Configurar el servidor",
+      working: "Configurando …",
+      doneTitle: "Listo. Tu servidor está en marcha.",
+      doneInvite: "Con este enlace o código QR los demás entran en tu grupo:",
+      copy: "Copiar enlace", copied: "Copiado",
+      openApp: "Abrir la aplicación en el navegador",
+      expires: (d) => `Válido hasta el ${d}. Puedes crear nuevas invitaciones cuando quieras en la aplicación, en «Grupos».`,
+      ownTitle: "Conectar tu propia aplicación",
+      own: (a, m) => `Abre en Songvelope Ajustes → «Conectar un servidor», escribe la dirección ${a} e inicia sesión con ${m}.`,
+      rightsTitle: "Partituras y derechos",
+      rights: "Comparte solo partituras que se puedan compartir: música de dominio público, arreglos propios o partituras para las que haya permiso. De eso es responsable el propio grupo.",
+      qr: "Código QR con el enlace de invitación",
+      errors: {
+        notice: "Lee las indicaciones para operadores y confírmalas.",
+        blank: "Rellena todos los campos.",
+        code: "El código no es correcto.",
+        password: "La contraseña necesita al menos 8 caracteres.",
+        email: "Esta dirección de correo no es válida.",
+        address: "Esto no es una dirección como https://coro.example.org.",
+        done: "Este servidor ya está configurado.",
+        offline: "El servidor no responde. ¿Sigue en marcha?",
+        busy: "Demasiados intentos. Espera un momento.",
+        other: "No ha funcionado. El registro del servidor dice más.",
+      },
+    },
+    fr: {
+      language: "Langue",
+      imprint: "Mentions légales",
+      privacy: "Confidentialité",
+      terms: "Conditions d'utilisation",
+      title: "Configurer votre serveur",
+      intro: "Cela prend deux minutes. Ensuite, vous pourrez inviter les autres.",
+      codeTitle: "1. Code à usage unique",
+      code: "Code",
+      codeHint: "Il s'affiche dans la fenêtre ou le journal où vous avez démarré le serveur. Personne d'autre ne peut ainsi prendre le contrôle de votre serveur.",
+      orgTitle: "2. Votre communauté",
+      organization: "Nom de l'organisation",
+      organizationHint: "Par exemple l'association, l'école ou simplement le nom de votre groupe.",
+      group: "Premier groupe",
+      groupHint: "Par exemple « Chœur de chambre ». Vous ajouterez d'autres groupes plus tard dans l'application.",
+      kind: "Type de groupe",
+      choir: "Chœur", band: "Groupe de musique", orchestra: "Orchestre / ensemble", club: "Association", school: "École / cours", other: "Autre chose",
+      accountTitle: "3. Votre compte",
+      firstName: "Prénom", lastName: "Nom", email: "E-mail", password: "Mot de passe",
+      passwordHint: "Au moins 8 caractères. Il ne vaut que sur ce serveur.",
+      addressTitle: "4. Adresse du serveur",
+      address: "Adresse",
+      addressHint: "Tous les liens d'invitation commencent par elle. Le plus souvent, elle est déjà juste.",
+      privateTitle: "5. Bibliothèques privées",
+      privateLabel: "Qui peut synchroniser ses propres morceaux avec ce serveur ?",
+      privateOff: "Personne", privateOn: "Toute personne qui a un compte", privateOrganizations: "Chaque organisation décide pour ses membres",
+      privateHint: "Une bibliothèque privée apporte les morceaux d'une personne sur tous ses appareils. Les autres ne les voient pas. Vous pourrez changer cela plus tard sous /operator.",
+      guestTitle: "6. Chanter ensemble",
+      guestLabel: "Qui peut montrer une setlist à des invités sans compte ?",
+      guestOn: "Toutes les personnes qui planifient des setlists", guestOrganizations: "Chaque organisation décide",
+      guestHint: "Les invités lisent les paroles pendant quelques heures grâce à un code QR. Uniquement dans un cadre privé : les paroles sont le plus souvent protégées, et ce réglage ne vous donne aucun droit sur elles.",
+      noticeTitle: "7. Votre responsabilité",
+      notice: "C'est vous qui exploitez ce serveur, pas les développeurs du logiciel. Vous êtes responsable du serveur et de ce que d'autres y enregistrent.",
+      noticeLink: "Conseils aux exploitants",
+      noticeUrl: "https://github.com/tvyzqx/songvelope-server/blob/main/docs/anleitung/rechtliches.fr.md",
+      noticeRead: "J'ai lu les conseils aux exploitants. Avant que d'autres participent, je publie mes propres conditions d'utilisation, un texte sur la confidentialité et, si nécessaire, des mentions légales.",
+      nextTitle: "Avant que d'autres participent", next: "Ajoutez les mentions légales, la confidentialité et les conditions d'utilisation. Des modèles en allemand et en anglais se trouvent sur la page de l'exploitant :",
+      warnLocal: "Cette adresse ne fonctionne que sur cet ordinateur. Saisissez l'adresse à laquelle les autres appareils le joignent, par exemple http://192.168.1.20:8090.",
+      warnHttp: "Sans https, quelqu'un dans le même réseau wifi peut lire les échanges. À la maison, c'est acceptable. Le serveur ne doit pas être joignable ainsi depuis internet.",
+      submit: "Configurer le serveur",
+      working: "Configuration en cours …",
+      doneTitle: "Terminé. Votre serveur fonctionne.",
+      doneInvite: "Avec ce lien ou ce code QR, les autres rejoignent votre groupe :",
+      copy: "Copier le lien", copied: "Copié",
+      openApp: "Ouvrir l'application dans le navigateur",
+      expires: (d) => `Valable jusqu'au ${d}. Vous créez de nouvelles invitations à tout moment dans l'application, sous « Groupes ».`,
+      ownTitle: "Connecter votre propre application",
+      own: (a, m) => `Dans Songvelope, ouvrez Réglages → « Connecter un serveur », saisissez l'adresse ${a} et connectez-vous avec ${m}.`,
+      rightsTitle: "Partitions et droits",
+      rights: "Ne partagez que les partitions que vous avez le droit de partager : musique du domaine public, vos propres arrangements ou partitions pour lesquelles vous avez une autorisation. Vous en êtes vous-mêmes responsables.",
+      qr: "Code QR avec le lien d'invitation",
+      errors: {
+        notice: "Veuillez lire les conseils aux exploitants et les confirmer.",
+        blank: "Veuillez remplir tous les champs.",
+        code: "Le code est incorrect.",
+        password: "Le mot de passe doit avoir au moins 8 caractères.",
+        email: "Cette adresse e-mail n'est pas valable.",
+        address: "Ce n'est pas une adresse comme https://choeur.example.org.",
+        done: "Ce serveur est déjà configuré.",
+        offline: "Le serveur ne répond pas. Fonctionne-t-il encore ?",
+        busy: "Trop de tentatives. Attendez un instant.",
+        other: "Cela n'a pas fonctionné. Le journal du serveur en dit plus.",
+      },
+    },
+    it: {
+      language: "Lingua",
+      imprint: "Note legali",
+      privacy: "Privacy",
+      terms: "Condizioni d'uso",
+      title: "Configura il tuo server",
+      intro: "Bastano due minuti. Poi puoi invitare gli altri.",
+      codeTitle: "1. Codice monouso",
+      code: "Codice",
+      codeHint: "Si trova nella finestra o nel registro in cui hai avviato il server. Così nessun altro può impadronirsi del tuo server.",
+      orgTitle: "2. La vostra comunità",
+      organization: "Nome dell'organizzazione",
+      organizationHint: "Per esempio l'associazione, la scuola o semplicemente il nome della vostra band.",
+      group: "Primo gruppo",
+      groupHint: "Per esempio «Coro da camera». Altri gruppi li aggiungi più tardi nell'app.",
+      kind: "Tipo di gruppo",
+      choir: "Coro", band: "Band", orchestra: "Orchestra / ensemble", club: "Associazione", school: "Scuola / corso", other: "Altro",
+      accountTitle: "3. Il tuo account",
+      firstName: "Nome", lastName: "Cognome", email: "E-mail", password: "Password",
+      passwordHint: "Almeno 8 caratteri. Vale solo su questo server.",
+      addressTitle: "4. Indirizzo del server",
+      address: "Indirizzo",
+      addressHint: "Tutti i link d'invito iniziano così. Di solito è già giusto.",
+      privateTitle: "5. Librerie private",
+      privateLabel: "Chi può sincronizzare i propri brani con questo server?",
+      privateOff: "Nessuno", privateOn: "Chiunque abbia un account", privateOrganizations: "Ogni organizzazione decide per i propri membri",
+      privateHint: "Una libreria privata porta i brani di una persona su tutti i suoi dispositivi. Gli altri non li vedono. Puoi cambiarlo più tardi in /operator.",
+      guestTitle: "6. Cantare insieme",
+      guestLabel: "Chi può mostrare una scaletta a ospiti senza account?",
+      guestOn: "Chi pianifica le scalette", guestOrganizations: "Ogni organizzazione decide",
+      guestHint: "Gli ospiti leggono i testi per qualche ora tramite un codice QR. Solo in ambito privato: i testi sono per lo più protetti, e questa impostazione non ti dà alcun diritto su di essi.",
+      noticeTitle: "7. La tua responsabilità",
+      notice: "A gestire questo server sei tu, non chi sviluppa il software. Sei responsabile del server e di ciò che altri vi salvano.",
+      noticeLink: "Indicazioni per i gestori",
+      noticeUrl: "https://github.com/tvyzqx/songvelope-server/blob/main/docs/anleitung/rechtliches.it.md",
+      noticeRead: "Ho letto le indicazioni per i gestori. Prima che altri partecipino, pubblico le mie condizioni d'uso, un testo sulla privacy e, dove serve, le note legali.",
+      nextTitle: "Prima che altri partecipino", next: "Aggiungi note legali, privacy e condizioni d'uso. Nella pagina del gestore trovi modelli in tedesco e inglese:",
+      warnLocal: "Questo indirizzo funziona solo su questo computer. Inserisci qui l'indirizzo con cui lo raggiungono gli altri dispositivi, per esempio http://192.168.1.20:8090.",
+      warnHttp: "Senza https qualcuno nella stessa rete Wi-Fi può leggere i dati. A casa è accettabile. Così il server non deve essere raggiungibile da internet.",
+      submit: "Configura il server",
+      working: "Configurazione in corso …",
+      doneTitle: "Fatto. Il tuo server è in funzione.",
+      doneInvite: "Con questo link o codice QR gli altri entrano nel tuo gruppo:",
+      copy: "Copia link", copied: "Copiato",
+      openApp: "Apri l'app nel browser",
+      expires: (d) => `Valido fino al ${d}. Nuovi inviti li crei quando vuoi nell'app, in «Gruppi».`,
+      ownTitle: "Collegare la tua app",
+      own: (a, m) => `Apri in Songvelope Impostazioni → «Collega un server», inserisci l'indirizzo ${a} e accedi con ${m}.`,
+      rightsTitle: "Spartiti e diritti",
+      rights: "Condividi solo spartiti che potete condividere: musica di pubblico dominio, arrangiamenti vostri o spartiti per cui avete un permesso. Di questo siete responsabili voi stessi.",
+      qr: "Codice QR con il link d'invito",
+      errors: {
+        notice: "Leggi le indicazioni per i gestori e confermale.",
+        blank: "Compila tutti i campi.",
+        code: "Il codice non è corretto.",
+        password: "La password deve avere almeno 8 caratteri.",
+        email: "Questo indirizzo e-mail non è valido.",
+        address: "Questo non è un indirizzo come https://coro.example.org.",
+        done: "Questo server è già configurato.",
+        offline: "Il server non risponde. È ancora in funzione?",
+        busy: "Troppi tentativi. Aspetta un momento.",
+        other: "Non ha funzionato. Il registro del server dice di più.",
+      },
+    },
   };
 
   const $ = (id) => document.getElementById(id);
   const form = $("form");
-  let lang = (navigator.language || "").toLowerCase().startsWith("de") ? "de" : "en";
+  const LANGUAGES = { de: "Deutsch", en: "English", es: "Español", fr: "Français", it: "Italiano" };
+  let lang = (navigator.languages || [navigator.language])
+    .map((x) => String(x || "").toLowerCase().split("-")[0]).find((x) => LANGUAGES[x]) || "en";
   let result = null;
   let failure = "";
   const t = () => TEXTS[lang];
@@ -150,9 +344,9 @@
   function render() {
     document.documentElement.lang = lang;
     for (const el of document.querySelectorAll("[data-t]")) el.textContent = t()[el.dataset.t];
-    $("language").textContent = t().other_language;
+    $("language").value = lang;
+    $("language").setAttribute("aria-label", t().language);
     $("notice-link").href = t().noticeUrl;
-    $("language").lang = lang === "de" ? "en" : "de";
     $("error").hidden = !failure;
     $("error").textContent = failure ? t().errors[failure] : "";
     warnAddress();
@@ -244,8 +438,13 @@
   });
 
   $("address").addEventListener("input", warnAddress);
-  $("language").addEventListener("click", () => {
-    lang = lang === "de" ? "en" : "de";
+  for (const [code, name] of Object.entries(LANGUAGES)) {
+    const option = new Option(name, code);
+    option.lang = code;
+    $("language").append(option);
+  }
+  $("language").addEventListener("change", () => {
+    lang = $("language").value;
     render();
   });
   $("copy").addEventListener("click", async () => {

@@ -8,7 +8,7 @@ const TEXTS = {
     approvedSubject: (name) => `Songvelope: Deine Organisation «${name}» ist eingerichtet`,
     approvedAccount: (name) =>
       `Deine Anfrage wurde bestätigt. Die Organisation «${name}» gibt es jetzt, und du bist ihr Admin.\n\n` +
-      `Sie erscheint in Songvelope nach der nächsten Synchronisation unter «Einstellungen → Organisation & Bands».`,
+      `Sie erscheint in Songvelope nach der nächsten Synchronisation unter «Gruppen».`,
     approvedGuest: (name, url, days) =>
       `Deine Anfrage für die Organisation «${name}» wurde bestätigt.\n\n` +
       `Öffne diesen Link, erstelle dein Konto und gründe die Organisation; du wirst ihr Admin. ` +
@@ -21,7 +21,7 @@ const TEXTS = {
     approvedSubject: (name) => `Songvelope: your organization “${name}” is set up`,
     approvedAccount: (name) =>
       `Your request was approved. The organization “${name}” now exists, and you are its admin.\n\n` +
-      `It appears in Songvelope after the next sync, under “Settings → Organization & bands”.`,
+      `It appears in Songvelope after the next sync, under “Groups”.`,
     approvedGuest: (name, url, days) =>
       `Your request for the organization “${name}” was approved.\n\n` +
       `Open this link, create your account and found the organization; you become its admin. ` +
@@ -31,23 +31,23 @@ const TEXTS = {
     reason: "Reason given by the operator:",
   },
   fr: {
-    approvedSubject: (name) => `Songvelope : ton organisation « ${name} » est créée`,
+    approvedSubject: (name) => `Songvelope : votre organisation « ${name} » est créée`,
     approvedAccount: (name) =>
-      `Ta demande a été acceptée. L’organisation « ${name} » existe maintenant, et tu en es l’admin.\n\n` +
-      `Elle apparaît dans Songvelope après la prochaine synchronisation, sous « Réglages → Organisation et groupes ».`,
+      `Votre demande a été acceptée. L'organisation « ${name} » existe maintenant, et vous en êtes l'admin.\n\n` +
+      `Elle apparaît dans Songvelope après la prochaine synchronisation, sous « Groupes ».`,
     approvedGuest: (name, url, days) =>
-      `Ta demande pour l’organisation « ${name} » a été acceptée.\n\n` +
-      `Ouvre ce lien, crée ton compte et fonde l’organisation ; tu en deviens l’admin. ` +
-      `Le lien est valable ${days} jours et ne peut être utilisé qu’une fois.\n\n${url}`,
-    declinedSubject: (name) => `Songvelope : ta demande pour « ${name} »`,
-    declined: (name) => `Ta demande pour l’organisation « ${name} » a été refusée.`,
-    reason: "Motif donné par l’exploitant :",
+      `Votre demande pour l'organisation « ${name} » a été acceptée.\n\n` +
+      `Ouvrez ce lien, créez votre compte, puis l'organisation ; vous en devenez l'admin. ` +
+      `Le lien est valable ${days} jours et ne peut être utilisé qu'une fois.\n\n${url}`,
+    declinedSubject: (name) => `Songvelope : votre demande pour « ${name} »`,
+    declined: (name) => `Votre demande pour l'organisation « ${name} » a été refusée.`,
+    reason: "Motif donné par l'exploitant :",
   },
   it: {
     approvedSubject: (name) => `Songvelope: la tua organizzazione «${name}» è pronta`,
     approvedAccount: (name) =>
       `La tua richiesta è stata approvata. L'organizzazione «${name}» ora esiste e tu ne sei l'admin.\n\n` +
-      `Appare in Songvelope dopo la prossima sincronizzazione, in «Impostazioni → Organizzazione e band».`,
+      `Appare in Songvelope dopo la prossima sincronizzazione, in «Gruppi».`,
     approvedGuest: (name, url, days) =>
       `La tua richiesta per l'organizzazione «${name}» è stata approvata.\n\n` +
       `Apri questo link, crea il tuo account e fonda l'organizzazione; ne diventi l'admin. ` +
@@ -60,7 +60,7 @@ const TEXTS = {
     approvedSubject: (name) => `Songvelope: tu organización «${name}» está lista`,
     approvedAccount: (name) =>
       `Tu solicitud fue aprobada. La organización «${name}» ya existe y tú eres su admin.\n\n` +
-      `Aparece en Songvelope tras la próxima sincronización, en «Ajustes → Organización y bandas».`,
+      `Aparece en Songvelope tras la próxima sincronización, en «Grupos».`,
     approvedGuest: (name, url, days) =>
       `Tu solicitud para la organización «${name}» fue aprobada.\n\n` +
       `Abre este enlace, crea tu cuenta y funda la organización; pasas a ser su admin. ` +
@@ -73,7 +73,7 @@ const TEXTS = {
     approvedSubject: (name) => `Songvelope: a tua organização «${name}» está criada`,
     approvedAccount: (name) =>
       `O teu pedido foi aprovado. A organização «${name}» já existe e tu és o admin.\n\n` +
-      `Aparece no Songvelope após a próxima sincronização, em «Definições → Organização e bandas».`,
+      `Aparece no Songvelope após a próxima sincronização, em «Groups».`,
     approvedGuest: (name, url, days) =>
       `O teu pedido para a organização «${name}» foi aprovado.\n\n` +
       `Abre este link, cria a tua conta e funda a organização; passas a ser o admin. ` +

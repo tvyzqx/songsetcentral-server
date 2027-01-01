@@ -380,8 +380,8 @@ void main() {
       }
     }
 
-    Future<String> make(User u) async {
-      final r = await u.send('POST', '/api/ssc/calendar-link', body: {'lang': 'de'});
+    Future<String> make(User u, [String lang = 'de']) async {
+      final r = await u.send('POST', '/api/ssc/calendar-link', body: {'lang': lang});
       r.expectStatus(200);
       return r.json['url'] as String;
     }
@@ -394,7 +394,7 @@ void main() {
       (await other.admin.post('events', {
         'id': uuid(), 'band': other.id, 'title': 'Fremd', 'starts_at': '2027-05-01 18:00:00Z',
       })).expectStatus(200);
-      final url = await make(f.member);
+      var url = await make(f.member);
       final (status, body) = await open(url);
       expect(status, 200);
       expect(body, contains(r'SUMMARY:The Band: Konzert\; groß\, schön'));
@@ -404,7 +404,14 @@ void main() {
       for (final line in body.split('\r\n')) {
         expect(utf8.encode(line).length, lessThanOrEqualTo(75));
       }
+      // In the language of the app, and in English for one it does not know.
+      for (final (lang, notes) in [
+        ('es', 'Notas'), ('fr', 'Notes'), ('it', 'Note'), ('pt', 'Notes'),
+      ]) {
+        expect((await open(await make(f.member, lang))).$2, contains('$notes: a'));
+      }
       // A new address ends the old one.
+      url = await make(f.member);
       final second = await make(f.member);
       expect((await open(url)).$1, 404);
       expect((await open(second)).$1, 200);

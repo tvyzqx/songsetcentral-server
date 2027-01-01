@@ -11,6 +11,9 @@
 
 const STATE = "legal";
 const KINDS = ["imprint", "privacy", "terms"];
+/// The languages an operator writes in. They are not translated: what people
+/// agree to is the operator's own wording. Only the frame around it
+/// (LABELS, NOTICE) speaks every language of lib/lang.js.
 const LANGUAGES = ["de", "en"];
 const MAX_LENGTH = 40000;
 /// So many agreements the operator sees at once; the search finds the others.
@@ -19,12 +22,20 @@ const SHOWN = 200;
 const LABELS = {
   de: { imprint: "Impressum", privacy: "Datenschutz", terms: "Nutzungsbedingungen" },
   en: { imprint: "Legal notice", privacy: "Privacy policy", terms: "Terms of use" },
+  es: { imprint: "Aviso legal", privacy: "Privacidad", terms: "Condiciones de uso" },
+  fr: { imprint: "Mentions légales", privacy: "Confidentialité", terms: "Conditions d'utilisation" },
+  it: { imprint: "Note legali", privacy: "Privacy", terms: "Condizioni d'uso" },
 };
 
 const NOTICE = {
   de: (host) => `Angaben des Betreibers dieser Zentrale (${host}). Sie stammen nicht vom Anbieter der App.`,
   en: (host) => `Information from the operator of this server (${host}). It does not come from the provider of the app.`,
+  es: (host) => `Información del operador de este servidor (${host}). No procede del proveedor de la aplicación.`,
+  fr: (host) => `Informations de l'exploitant de ce serveur (${host}). Elles ne viennent pas du fournisseur de l'application.`,
+  it: (host) => `Informazioni del gestore di questo server (${host}). Non provengono dal fornitore dell'app.`,
 };
+
+const NAMES = { de: "Deutsch", en: "English" };
 
 const SETTINGS = { imprint: "SSC_IMPRINT_URL", privacy: "SSC_PRIVACY_URL", terms: "SSC_TERMS_URL" };
 
@@ -163,6 +174,12 @@ function html(text) {
     .join("");
 }
 
+/// The language in which [text] is shown to somebody who asked for [asked]:
+/// that one, otherwise English, otherwise what there is.
+function shownLanguage(text, asked) {
+  return [asked, "en", ...LANGUAGES].find((l) => text[l]);
+}
+
 /// GET /legal/{kind}
 function page(e) {
   const kind = e.request.pathValue("kind");
@@ -172,9 +189,13 @@ function page(e) {
     if (other) return e.redirect(302, other);
     throw new NotFoundError();
   }
-  const asked = String(e.requestInfo().query["lang"] || e.request.header.get("Accept-Language") || "").toLowerCase();
-  let lang = asked.indexOf("de") === 0 ? "de" : "en";
-  if (!text[lang]) lang = lang === "de" ? "en" : "de";
+  const langs = lib("lang");
+  // ?lang= chooses the text; the frame stays in the language of the browser
+  // where the operator has no text in it.
+  const chosen = langs.known(e.requestInfo().query["lang"]);
+  const asked = chosen || langs.ofRequest(e);
+  const lang = shownLanguage(text, asked);
+  const frame = LANGUAGES.includes(asked) ? lang : asked;
   const second = lang === "de" ? "en" : "de";
   lib("web").securityHeaders(
     e.response.header(),
@@ -182,13 +203,13 @@ function page(e) {
   );
   e.response.header().set("Cache-Control", "no-store");
   const host = lib("invites").baseUrl(e.app).replace(/^https?:\/\//, "");
-  const title = LABELS[lang][kind];
+  const title = LABELS[frame][kind];
   return e.html(200, lib("page").frame(
-    lang,
+    frame,
     `${escape(title)} – ${escape(host)}`,
-    `<p class="hint">${escape(NOTICE[lang](host))}</p><h1>${escape(title)}</h1>` +
-      (text[second] ? `<p><a href="/legal/${kind}?lang=${second}" lang="${second}">${second === "de" ? "Deutsch" : "English"}</a></p>` : "") +
-      html(text[lang]) + footer(lang),
+    `<p class="hint">${escape(NOTICE[frame](host))}</p><h1>${escape(title)}</h1>` +
+      (text[second] ? `<p><a href="/legal/${kind}?lang=${second}" lang="${second}">${NAMES[second]}</a></p>` : "") +
+      (frame === lang ? html(text[lang]) : `<div lang="${lang}">${html(text[lang])}</div>`) + footer(frame),
   ));
 }
 
@@ -281,12 +302,12 @@ function forPage(app, lang) {
   if (!wording) return null;
   const text = written(app, "terms");
   const host = lib("invites").baseUrl(app).replace(/^https?:\/\//, "");
-  const shown = lang === "de" ? "de" : "en";
-  const own = text && (text[shown] ? shown : shown === "de" ? "en" : "de");
+  const shown = LABELS[lang] ? lang : "en";
+  const own = text && shownLanguage(text, shown);
   return {
     version: wording,
     html: `<p class="hint">${escape(NOTICE[shown](host))}</p>` + (text
-      ? `<div class="terms" tabindex="0" role="region" aria-label="${escape(LABELS[own].terms)}" lang="${own}">${html(text[own])}</div>`
+      ? `<div class="terms" tabindex="0" role="region" aria-label="${escape(LABELS[shown].terms)}" lang="${own}">${html(text[own])}</div>`
       : `<p><a href="${escape(url(app, "terms"))}" target="_blank" rel="noopener">${escape(LABELS[shown].terms)}</a></p>`),
   };
 }

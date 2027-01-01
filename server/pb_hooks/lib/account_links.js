@@ -21,12 +21,8 @@ function accountOf(app, token, type) {
 /// The texts in the language the browser prefers among the app's.
 function textsFor(e) {
   const texts = require(`${__hooks}/lib/account_link_texts.js`);
-  const accepted = (e.request.header.get("Accept-Language") || "").toLowerCase().split(",");
-  for (const entry of accepted) {
-    const lang = entry.trim().split(/[-;]/)[0];
-    if (texts.LANGUAGES.indexOf(lang) >= 0) return { lang: lang, t: texts.TEXTS[lang] };
-  }
-  return { lang: "en", t: texts.TEXTS.en };
+  const lang = require(`${__hooks}/lib/lang.js`).ofRequest(e, texts.LANGUAGES);
+  return { lang: lang, t: texts.TEXTS[lang] };
 }
 
 function page(e, status, lang, title, body) {

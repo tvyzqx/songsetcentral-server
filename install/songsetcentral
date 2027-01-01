@@ -1,8 +1,10 @@
 #!/bin/sh
 # Manages the Songvelope server on Linux (put here by install.sh).
-# Speaks German or English, by the language of the system (SSC_LANG=de|en).
+# Speaks German or English, by the language of the system (SSC_LANG=de|en|es|fr|it);
+# what the server itself says (check, diagnose) comes in all five languages.
 set -eu
-case "${SSC_LANG:-${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}}" in de*) german=1 ;; *) german=0 ;; esac
+language="${SSC_LANG:-${LC_ALL:-${LC_MESSAGES:-${LANG:-en}}}}"
+case "$language" in de*) german=1 ;; *) german=0 ;; esac
 # t GERMAN ENGLISH
 t() { if [ "$german" = 1 ]; then printf '%s\n' "$1"; else printf '%s\n' "$2"; fi; }
 ENV=/etc/songsetcentral/songsetcentral.env
@@ -65,7 +67,7 @@ pb() {
     content="${content#\"}"
     export "$setting=${content%\"}"
   done <"$ENV"
-  export SSC_KEY_DIR=$DATA/keys SSC_LANG="$([ "$german" = 1 ] && echo de || echo en)"
+  export SSC_KEY_DIR=$DATA/keys SSC_LANG="$language"
   cd /
   runuser -u songsetcentral -- "$CURRENT/pocketbase" "$@" --dev=false --encryptionEnv=SSC_SETTINGS_KEY \
     --dir="$DATA/pb_data" --hooksDir="$CURRENT/pb_hooks" --migrationsDir="$CURRENT/pb_migrations"

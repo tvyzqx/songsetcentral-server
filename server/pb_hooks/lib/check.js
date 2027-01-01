@@ -305,56 +305,111 @@ function copyTwin(app, f, record) {
   return false;
 }
 
-const KINDS = {
+const TEXTS = {
   de: {
-    database: "Datenbankdatei beschädigt",
-    reference: "Verweis führt ins Leere",
-    organization: "gehört zu zwei Organisationen",
-    missing: "Datei fehlt",
-    damaged: "Datei beschädigt",
-    size: "falsche Dateigröße vermerkt",
-    orphan: "Datei gehört zu nichts",
-    s3: "Dateien liegen in S3 und wurden nicht geprüft",
+    checked: (c) => `Geprüft: ${c.users} Konten, ${c.bands} Gruppen, ${c.songs} Stücke, ${c.setlists} Setlisten, ${c.files} Dateien.`,
+    fine: "Alles in Ordnung.",
+    found: (n) => `${n} Funde.`, repair: "Reparieren (sichert vorher): check repair", restore: "Hier hilft nur eine Sicherung: restore <Name>",
+    repaired: (r) => `Repariert: ${r.done}, offen: ${r.left}${r.backup ? `. Sicherung davor: ${r.backup}` : ""}`,
+    kinds: {
+      database: "Datenbankdatei beschädigt",
+      reference: "Verweis führt ins Leere",
+      organization: "gehört zu zwei Organisationen",
+      missing: "Datei fehlt",
+      damaged: "Datei beschädigt",
+      size: "falsche Dateigröße vermerkt",
+      orphan: "Datei gehört zu nichts",
+      s3: "Dateien liegen in S3 und wurden nicht geprüft",
+    },
   },
   en: {
-    database: "database file damaged",
-    reference: "reference leads nowhere",
-    organization: "belongs to two organizations",
-    missing: "file is missing",
-    damaged: "file is damaged",
-    size: "wrong file size noted",
-    orphan: "file belongs to nothing",
-    s3: "files are in S3 and were not checked",
+    checked: (c) => `Checked: ${c.users} accounts, ${c.bands} groups, ${c.songs} songs, ${c.setlists} sets, ${c.files} files.`,
+    fine: "Everything is fine.",
+    found: (n) => `${n} findings.`, repair: "Repair (backs up first): check repair", restore: "Only a backup helps here: restore <name>",
+    repaired: (r) => `Repaired: ${r.done}, left: ${r.left}${r.backup ? `. Backup before: ${r.backup}` : ""}`,
+    kinds: {
+      database: "database file damaged",
+      reference: "reference leads nowhere",
+      organization: "belongs to two organizations",
+      missing: "file is missing",
+      damaged: "file is damaged",
+      size: "wrong file size noted",
+      orphan: "file belongs to nothing",
+      s3: "files are in S3 and were not checked",
+    },
+  },
+  es: {
+    checked: (c) => `Comprobado: ${c.users} cuentas, ${c.bands} grupos, ${c.songs} canciones, ${c.setlists} setlists, ${c.files} archivos.`,
+    fine: "Todo en orden.",
+    found: (n) => `Hallazgos: ${n}.`, repair: "Reparar (antes hace una copia): check repair", restore: "Aquí solo ayuda una copia de seguridad: restore <nombre>",
+    repaired: (r) => `Reparados: ${r.done}, pendientes: ${r.left}${r.backup ? `. Copia anterior: ${r.backup}` : ""}`,
+    kinds: {
+      database: "archivo de la base de datos dañado",
+      reference: "referencia que no lleva a nada",
+      organization: "pertenece a dos organizaciones",
+      missing: "falta el archivo",
+      damaged: "archivo dañado",
+      size: "tamaño de archivo mal anotado",
+      orphan: "archivo que no pertenece a nada",
+      s3: "los archivos están en S3 y no se han comprobado",
+    },
+  },
+  fr: {
+    checked: (c) => `Vérifié : ${c.users} comptes, ${c.bands} groupes, ${c.songs} morceaux, ${c.setlists} setlists, ${c.files} fichiers.`,
+    fine: "Tout est en ordre.",
+    found: (n) => `Anomalies : ${n}.`, repair: "Réparer (avec une sauvegarde avant) : check repair", restore: "Seule une sauvegarde peut aider ici : restore <nom>",
+    repaired: (r) => `Réparées : ${r.done}, restantes : ${r.left}${r.backup ? `. Sauvegarde faite avant : ${r.backup}` : ""}`,
+    kinds: {
+      database: "fichier de la base de données endommagé",
+      reference: "référence qui ne mène nulle part",
+      organization: "appartient à deux organisations",
+      missing: "fichier manquant",
+      damaged: "fichier endommagé",
+      size: "taille de fichier mal notée",
+      orphan: "fichier qui n'appartient à rien",
+      s3: "les fichiers sont dans S3 et n'ont pas été vérifiés",
+    },
+  },
+  it: {
+    checked: (c) => `Controllati: ${c.users} account, ${c.bands} gruppi, ${c.songs} brani, ${c.setlists} scalette, ${c.files} file.`,
+    fine: "Tutto in ordine.",
+    found: (n) => `Problemi trovati: ${n}.`, repair: "Riparare (prima fa un backup): check repair", restore: "Qui serve un backup: restore <nome>",
+    repaired: (r) => `Riparati: ${r.done}, rimasti: ${r.left}${r.backup ? `. Backup fatto prima: ${r.backup}` : ""}`,
+    kinds: {
+      database: "file del database danneggiato",
+      reference: "riferimento che non porta a nulla",
+      organization: "appartiene a due organizzazioni",
+      missing: "file mancante",
+      damaged: "file danneggiato",
+      size: "dimensione del file annotata male",
+      orphan: "file che non appartiene a nulla",
+      s3: "i file sono in S3 e non sono stati controllati",
+    },
   },
 };
 
 /// The result for people, as text.
 function report(result, lang) {
-  const de = lang === "de";
-  const lines = [];
-  const c = result.counts;
-  lines.push(
-    de
-      ? `Geprüft: ${c.users} Konten, ${c.bands} Gruppen, ${c.songs} Stücke, ${c.setlists} Setlisten, ${c.files} Dateien.`
-      : `Checked: ${c.users} accounts, ${c.bands} groups, ${c.songs} songs, ${c.setlists} sets, ${c.files} files.`,
-  );
+  const t = TEXTS[lang];
+  const lines = [t.checked(result.counts)];
   const real = result.findings.filter((f) => !f.hint);
   for (const f of result.findings.slice(0, 200)) {
     const where = [f.collection, f.id, f.field, f.file || f.ref || f.detail].filter((x) => x).join(" ");
-    lines.push(`  - ${KINDS[lang][f.kind]}: ${where}`);
+    lines.push(`  - ${t.kinds[f.kind]}: ${where}`);
   }
   if (result.findings.length > 200) lines.push(`  … ${result.findings.length - 200}`);
   if (real.length === 0) {
-    lines.push(de ? "Alles in Ordnung." : "Everything is fine.");
+    lines.push(t.fine);
   } else {
     const n = real.filter((f) => f.repair).length;
-    lines.push(
-      de
-        ? `${real.length} Funde. ${n ? "Reparieren (sichert vorher): check repair" : "Hier hilft nur eine Sicherung: restore <Name>"}`
-        : `${real.length} findings. ${n ? "Repair (backs up first): check repair" : "Only a backup helps here: restore <name>"}`,
-    );
+    lines.push(`${t.found(real.length)} ${n ? t.repair : t.restore}`);
   }
   return lines.join("\n");
 }
 
-module.exports = { scan, repair, report, namedFiles, notedMd5, fileInfo };
+/// What repairing did, as text.
+function repaired(result, lang) {
+  return TEXTS[lang].repaired(result);
+}
+
+module.exports = { TEXTS, scan, repair, report, repaired, namedFiles, notedMd5, fileInfo };
