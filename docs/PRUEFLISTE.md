@@ -215,7 +215,7 @@ Ohne Zentrale prüfen, am besten auf einem Testgerät oder vor dem Verbinden. U6
 | U11 | „Alles sichern“, App löschen und neu installieren, wiederherstellen | Die lokalen Gruppen sind mit Inhalt wieder da | |
 | U12 | Größte Schrift in iOS, lange Gruppennamen | Nichts abgeschnitten, was man zum Bedienen braucht | |
 
-## Y. Bühne auf dem iPad (nach 0.1.18, noch in keinem Build)
+## Y. Bühne auf dem iPad (nach 0.1.18, ab TestFlight-Build 20)
 
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|
@@ -224,7 +224,7 @@ Ohne Zentrale prüfen, am besten auf einem Testgerät oder vor dem Verbinden. U6
 | Y3 | Bühne schließen, App neu starten, andere Setliste abspielen | Die Wahl ist geblieben | |
 | Y4 | „Schwarz auf Weiß“, Song mit Text und Akkorden, mit einer und mit mehreren Spalten | Der Liedtext ist schwarz, die Akkorde sind rot | |
 
-## X. Papierkorb, Akkordmuster, Stimmen, Sounddateien (nach 0.1.18, noch in keinem Build)
+## X. Papierkorb, Akkordmuster, Stimmen, Sounddateien (nach 0.1.18, ab TestFlight-Build 19)
 
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|
@@ -239,7 +239,7 @@ Ohne Zentrale prüfen, am besten auf einem Testgerät oder vor dem Verbinden. U6
 | X9 | Song löschen, Setliste löschen → Einstellungen → „Papierkorb“ → wiederherstellen | Beides ist vollständig wieder da, auch mit Dateien und Reihenfolge | |
 | X10 | Song zu einer Setliste hinzufügen, in der er schon ist | Der Hinweis steht da, hinzufügen geht trotzdem | |
 
-## W. Ausgeschriebene Noten, Setlisten, Organisationen (nach 0.1.18, noch in keinem Build)
+## W. Ausgeschriebene Noten, Setlisten, Organisationen (nach 0.1.18, ab TestFlight-Build 19)
 
 | Nr. | Tun | Erwartung | Ergebnis |
 |---|---|---|---|

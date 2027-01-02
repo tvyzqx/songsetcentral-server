@@ -1,8 +1,8 @@
 # Fortschritt
 
-**Status: frei** (2027-01-02). 0.1.18 ist live, TestFlight-Build 18. Auf main, noch nicht veröffentlicht: Teile W, X und Y der Prüfliste.
+**Status: frei** (2027-01-02). 0.1.18 ist live. TestFlight-Build 20 (App 724112f) enthält zusätzlich die Teile W, X und Y der Prüfliste, sie sind noch nicht veröffentlicht.
 
-**Als Nächstes:** Thomas prüft TestFlight-Build 18 mit den Teilen P bis V der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8. Zuerst V1 bis V4 und V9, R1 bis R5 und S1 bis S3. Offen sind außerdem die Registerprüfung des Namens, der App-Name im App Store und die Datenbank im Browser ([BROWSER-DATENBANK.md](BROWSER-DATENBANK.md)).
+**Als Nächstes:** Thomas prüft mit TestFlight-Build 20 zuerst X1, X2 und Y1 bis Y4, danach folgt das Release 0.1.19. Weiter offen sind die Teile P bis W der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8. Zuerst V1 bis V4 und V9, R1 bis R5 und S1 bis S3. Offen sind außerdem die Registerprüfung des Namens, der App-Name im App Store und die Datenbank im Browser ([BROWSER-DATENBANK.md](BROWSER-DATENBANK.md)).
 
 **Bühne auf dem iPad (2027-01-02, nach 0.1.18, noch nicht veröffentlicht):** App 724112f. Nur die App, an der Zentrale nichts geändert, keine Migration, keine neuen Pakete, Vertrag unverändert. Entscheidung 237, [Prüfliste Teil Y](PRUEFLISTE.md).
 
@@ -26,7 +26,8 @@
 
 - Der Seitentest fand einen Fehler vor dem Push: Bei großer Schrift nahm die Musterzeile den Noten den Platz. Der Browser fand weiße Symbole auf weißem Grund in Blättern aus dem Songmenü. Beides behoben, mit Test.
 - Gesamtlauf: App 1402 grün, 2 übersprungen; der erste Lauf war rot, weil ein älterer Test auf dem vollen Rechner zu kurz wartete (nur der Test geändert). Server unverändert, deshalb nicht neu gelaufen.
-- **Nicht geprüft:** Der Swift- und Kotlin-Code für M4A ist noch nie gebaut worden. Schlägt das Umwandeln fehl, entsteht WAV; ein Fehler beim Bauen würde erst der nächste Build zeigen. Echtes iPhone, iPad und Android; Papierkorb der privaten Bibliothek mit einer echten Zentrale im Browser; die neuen Texte hat kein Muttersprachler gelesen.
+- Der Swift-Code für M4A baut (TestFlight-Builds 19 und 20, 2027-01-02).
+- **Nicht geprüft:** ob er am iPhone richtig umwandelt (X1, X2); schlägt das fehl, entsteht WAV. Der Kotlin-Code für Android ist noch nie gebaut worden. Echtes iPhone, iPad und Android; Papierkorb der privaten Bibliothek mit einer echten Zentrale im Browser; die neuen Texte hat kein Muttersprachler gelesen.
 - Grenzen: Sounddateien gibt es nur für Songs mit Noten. Haben zwei Stimmen zur selben Zeit verschiedenen Text, behält die neue Stimme den der höheren. Akkordmuster stehen nicht im PDF.
 
 **Ausgeschriebene Noten, Setlisten, Organisationen (2027-01-01, nach 0.1.18, noch nicht veröffentlicht):** App 4fa3d76. Nur die App, an der Zentrale nichts geändert, keine Migration, keine neuen Pakete, Vertrag unverändert. Entscheidungen 226 bis 229, [Prüfliste Teil W](PRUEFLISTE.md).
