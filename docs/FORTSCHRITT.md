@@ -11,7 +11,7 @@
 | Setliste neben dem Song: mit Titeln, nur Nummern, ausgeblendet, gemerkt; der Song behält seine Stelle | `setlist_stage_list_test.dart`, Browser bei 1180 × 820 (`liste19.sh`) |
 | Liedtext und Akkorde in der Spaltenansicht in den Farben der hellen Bühne; vorher weiß auf weiß | `setlist_stage_list_test.dart` hell und dunkel, Browser |
 
-- Gesamtlauf: App 1405 grün, 2 übersprungen.
+- Gesamtläufe: App 1405 grün, 2 übersprungen; Server 1016 grün, 8 übersprungen (ohne Paket und Image).
 - **Nicht geprüft:** echtes iPad; die neuen Texte hat kein Muttersprachler gelesen.
 
 **Papierkorb, Akkordmuster, Stimmen, Sounddateien (2027-01-02, nach 0.1.18, noch nicht veröffentlicht):** App ecbdc28. Nur die App, an der Zentrale nichts geändert, keine Migration, Datenbank weiter Version 12, keine neuen Pakete, Vertrag unverändert. Entscheidungen 230 bis 236, [Prüfliste Teil X](PRUEFLISTE.md).
