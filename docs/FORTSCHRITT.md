@@ -1,8 +1,18 @@
 # Fortschritt
 
-**Status: frei** (2027-01-02). 0.1.18 ist live, TestFlight-Build 18. Auf main, noch nicht veröffentlicht: Teile W und X der Prüfliste.
+**Status: frei** (2027-01-02). 0.1.18 ist live, TestFlight-Build 18. Auf main, noch nicht veröffentlicht: Teile W, X und Y der Prüfliste.
 
 **Als Nächstes:** Thomas prüft TestFlight-Build 18 mit den Teilen P bis V der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8. Zuerst V1 bis V4 und V9, R1 bis R5 und S1 bis S3. Offen sind außerdem die Registerprüfung des Namens, der App-Name im App Store und die Datenbank im Browser ([BROWSER-DATENBANK.md](BROWSER-DATENBANK.md)).
+
+**Bühne auf dem iPad (2027-01-02, nach 0.1.18, noch nicht veröffentlicht):** App 724112f. Nur die App, an der Zentrale nichts geändert, keine Migration, keine neuen Pakete, Vertrag unverändert. Entscheidung 237, [Prüfliste Teil Y](PRUEFLISTE.md).
+
+| Thema | Geprüft |
+|---|---|
+| Setliste neben dem Song: mit Titeln, nur Nummern, ausgeblendet, gemerkt; der Song behält seine Stelle | `setlist_stage_list_test.dart`, Browser bei 1180 × 820 (`liste19.sh`) |
+| Liedtext und Akkorde in der Spaltenansicht in den Farben der hellen Bühne; vorher weiß auf weiß | `setlist_stage_list_test.dart` hell und dunkel, Browser |
+
+- Gesamtlauf: App 1405 grün, 2 übersprungen.
+- **Nicht geprüft:** echtes iPad; die neuen Texte hat kein Muttersprachler gelesen.
 
 **Papierkorb, Akkordmuster, Stimmen, Sounddateien (2027-01-02, nach 0.1.18, noch nicht veröffentlicht):** App ecbdc28. Nur die App, an der Zentrale nichts geändert, keine Migration, Datenbank weiter Version 12, keine neuen Pakete, Vertrag unverändert. Entscheidungen 230 bis 236, [Prüfliste Teil X](PRUEFLISTE.md).
 

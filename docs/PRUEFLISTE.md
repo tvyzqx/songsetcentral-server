@@ -215,6 +215,15 @@ Ohne Zentrale prüfen, am besten auf einem Testgerät oder vor dem Verbinden. U6
 | U11 | „Alles sichern“, App löschen und neu installieren, wiederherstellen | Die lokalen Gruppen sind mit Inhalt wieder da | |
 | U12 | Größte Schrift in iOS, lange Gruppennamen | Nichts abgeschnitten, was man zum Bedienen braucht | |
 
+## Y. Bühne auf dem iPad (nach 0.1.18, noch in keinem Build)
+
+| Nr. | Tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| Y1 | iPad quer, Setliste abspielen, oben in der Liste auf den Doppelpfeil | Nur noch die Nummern; Antippen wechselt den Song. Sind sie groß genug? | |
+| Y2 | Daneben auf „Setliste ausblenden“, dann oben neben dem X auf das Symbol mit der Spalte | Der Song hat die ganze Breite und bleibt an seiner Stelle; die Liste kommt zurück, wie sie war | |
+| Y3 | Bühne schließen, App neu starten, andere Setliste abspielen | Die Wahl ist geblieben | |
+| Y4 | „Schwarz auf Weiß“, Song mit Text und Akkorden, mit einer und mit mehreren Spalten | Der Liedtext ist schwarz, die Akkorde sind rot | |
+
 ## X. Papierkorb, Akkordmuster, Stimmen, Sounddateien (nach 0.1.18, noch in keinem Build)
 
 | Nr. | Tun | Erwartung | Ergebnis |

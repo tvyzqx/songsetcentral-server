@@ -238,3 +238,4 @@
 | 234 | Die Setlistenauswahl sagt nur, dass der Song schon enthalten ist, und lässt ihn trotzdem hinzufügen | von Thomas; manche Lieder kommen mehrfach vor |
 | 235 | Sounddateien als M4A über das System (iOS, macOS, Android), sonst WAV; der Name der Stimme steht im Dateinamen, mehrere Dateien werden im Browser ein ZIP | von Thomas gewählt; klein genug zum Verschicken, kein neues Paket |
 | 236 | Alle Exporte stehen auf einem eigenen Blatt | das Menü war auf kleinen Handys zu lang |
+| 237 | Die Setliste neben der Bühne gibt es mit Titeln, nur mit Nummern oder ausgeblendet; die Knöpfe stehen in der Liste, die Wahl bleibt auf dem Gerät | von Thomas gewählt; das Symbol in der oberen Leiste allein war nicht zu finden |
