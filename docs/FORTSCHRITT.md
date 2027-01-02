@@ -1,6 +1,6 @@
 # Fortschritt
 
-**Status: frei** (2027-01-01): 0.1.18 ist veröffentlicht und live, TestFlight-Build 18 angenommen. Auf main liegen neue, noch nicht veröffentlichte Ansichten der App.
+**Status: in Arbeit** (2027-01-02): Papierkorb für Eigenes, Akkordmuster, Stimmen zusammenführen, Hinweis bei Setlisten, Sounddateien. 0.1.18 ist live, TestFlight-Build 18.
 
 **Als Nächstes:** Thomas prüft TestFlight-Build 18 mit den Teilen P bis V der [Prüfliste](PRUEFLISTE.md), dazu N3, N4, N7, N8. Zuerst V1 bis V4 und V9, R1 bis R5 und S1 bis S3. Offen sind außerdem die Registerprüfung des Namens, der App-Name im App Store und die Datenbank im Browser ([BROWSER-DATENBANK.md](BROWSER-DATENBANK.md)).
 
