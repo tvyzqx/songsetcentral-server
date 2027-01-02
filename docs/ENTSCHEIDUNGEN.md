@@ -231,3 +231,10 @@
 | 227 | Ausgeschriebene Noten entstehen nur für die Ansicht, in derselben Reihenfolge wie der Text. Taktzahlen bleiben die des Originals, eigene Striche liegen in jeder Strophe | nichts wird doppelt gespeichert; „ab Takt 12“ meint für alle dasselbe |
 | 228 | „Zu einer Setliste hinzufügen“ zeigt eigene Setlisten und die aller Gruppen, die eine Ausgabe des Songs haben; die Gruppe bekommt ihre Ausgabe | von Thomas; Gruppen ohne den Song bleiben weg |
 | 229 | Hat eine Zentrale mehrere Organisationen, steht jede in allen Gruppenauswahlen unter eigener Überschrift | von Thomas; bei einer Organisation bleibt es wie vorher |
+| 230 | Der Papierkorb für Eigenes gilt für Songs, Setlisten und deren Dateien, erreichbar über die Einstellungen; endgültig gelöscht nach 30 Tagen, am Gerät einstellbar. Was vor dem Update gelöscht wurde, zählt ab dem Update | von Thomas gewählt, ohne Termine, Proben und Umfragen; niemand soll durch ein Update etwas verlieren |
+| 231 | Gruppen auf einer Zentrale behalten ihre festen 30 Tage und ihren eigenen Papierkorb, die Einstellungen führen dorthin | das räumt die Zentrale auf, nicht das Gerät |
+| 232 | Akkordmuster gehören zum Song, mit Vorschlägen aus dem Text und aus anderen Songs, und stehen im ChordPro-Text | von Thomas gewählt; so gehen sie bei Tonart, Gruppe und Sicherung mit |
+| 233 | Stimmen zusammenführen ergibt eine neue Stimme, die Originale bleiben; gleiche Noten stehen einmal | von Thomas gewählt; nichts geht verloren |
+| 234 | Die Setlistenauswahl sagt nur, dass der Song schon enthalten ist, und lässt ihn trotzdem hinzufügen | von Thomas; manche Lieder kommen mehrfach vor |
+| 235 | Sounddateien als M4A über das System (iOS, macOS, Android), sonst WAV; der Name der Stimme steht im Dateinamen, mehrere Dateien werden im Browser ein ZIP | von Thomas gewählt; klein genug zum Verschicken, kein neues Paket |
+| 236 | Alle Exporte stehen auf einem eigenen Blatt | das Menü war auf kleinen Handys zu lang |

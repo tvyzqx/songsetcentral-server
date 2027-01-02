@@ -215,6 +215,21 @@ Ohne Zentrale prüfen, am besten auf einem Testgerät oder vor dem Verbinden. U6
 | U11 | „Alles sichern“, App löschen und neu installieren, wiederherstellen | Die lokalen Gruppen sind mit Inhalt wieder da | |
 | U12 | Größte Schrift in iOS, lange Gruppennamen | Nichts abgeschnitten, was man zum Bedienen braucht | |
 
+## X. Papierkorb, Akkordmuster, Stimmen, Sounddateien (nach 0.1.18, noch in keinem Build)
+
+| Nr. | Tun | Erwartung | Ergebnis |
+|---|---|---|---|
+| X1 | Song mit Noten → Menü → „Exportieren“ → „Als Sounddatei“ → „Alle Stimmen“, „Je Stimme eine Datei“ → teilen, in „Dateien“ sichern | Je Stimme eine Datei mit der Endung .m4a und der Stimme im Namen. Steht dort .wav, bitte melden | |
+| X2 | Eine der Dateien in einem anderen Player abspielen, auch auf einem anderen Handy | Sie klingt richtig und ist von Anfang bis Ende da | |
+| X3 | Eine Stimme wählen, „Die anderen Stimmen leise dazu“, Tempo 80 % | Deine Stimme ist gut zu hören, die anderen dahinter. Passt das Verhältnis? | |
+| X4 | Song in eine andere Tonart legen, dann Sounddatei | Sie klingt in der gezeigten Tonart | |
+| X5 | Song → Reiter „Stimmen“ → Menü bei Sopran → „Mit einer Stimme zusammenführen“ → Alt → „Nur diese zeigen“ | Beide in einem Notensystem, gleiche Noten einmal. Ist es bei deinen Liedern lesbar? | |
+| X6 | Song → Menü → „Akkordmuster“, einen Vorschlag antippen, speichern, Tonart ändern | Die Zeile steht über Text und Noten und geht mit | |
+| X7 | Bei einem zweiten Song „Aus einem anderen Song“ | Das Muster kommt in der Tonart dieses Songs | |
+| X8 | Bühne: Akkordmuster ein- und ausblenden | Gut lesbar, nimmt nicht zu viel Platz? | |
+| X9 | Song löschen, Setliste löschen → Einstellungen → „Papierkorb“ → wiederherstellen | Beides ist vollständig wieder da, auch mit Dateien und Reihenfolge | |
+| X10 | Song zu einer Setliste hinzufügen, in der er schon ist | Der Hinweis steht da, hinzufügen geht trotzdem | |
+
 ## W. Ausgeschriebene Noten, Setlisten, Organisationen (nach 0.1.18, noch in keinem Build)
 
 | Nr. | Tun | Erwartung | Ergebnis |
